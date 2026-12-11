@@ -1,0 +1,149 @@
+---
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { loadNews, loadNewsPost } from "../../lib/content";
+import { NEWS_TOPIC_LABELS } from "../../lib/types";
+
+const slug = Astro.params.slug;
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const post = await loadNewsPost(slug);
+
+if (!post) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const others = (await loadNews(4))
+	.filter((entry) => entry.slug !== post.slug)
+	.slice(0, 3);
+
+const formattedDate = post.publishedAt
+	? new Intl.DateTimeFormat("en-GB", {
+			day: "numeric",
+			month: "long",
+			year: "numeric",
+		}).format(new Date(post.publishedAt))
+	: null;
+---
+
+<Base
+	title={post.title}
+	description={post.standfirst}
+	canonical={`${Astro.url.origin}/news/${post.slug}`}
+>
+	<article class="section">
+		<div class="container article">
+			<header class="article__head">
+				<span class="badge">{NEWS_TOPIC_LABELS[post.topic]}</span>
+				<h1>{post.title}</h1>
+				<p class="lead">{post.standfirst}</p>
+				<p class="article__meta muted">
+					{formattedDate}
+					{formattedDate && post.readTime && <span> · </span>}
+					{post.readTime}
+				</p>
+			</header>
+
+			{
+				post.body && post.body.length > 0 ? (
+					<div class="prose">
+						<PortableText value={post.body as any} />
+					</div>
+				) : (
+					<div class="prose">
+						<p>
+							The full article is being written up. The summary above is the
+							honest version in the meantime.
+						</p>
+					</div>
+				)
+			}
+
+			{
+				post.whatItMeans && (
+					<aside class="takeaway">
+						<h2>What it means for you</h2>
+						<p>{post.whatItMeans}</p>
+					</aside>
+				)
+			}
+
+			<a class="btn btn--text article__back" href="/news">← All news</a>
+		</div>
+	</article>
+
+	{
+		others.length > 0 && (
+			<section class="section section--tint">
+				<div class="container">
+					<h2 style="margin-bottom: var(--space-6)">More news</h2>
+					<div class="grid-3">
+						{others.map((entry) => (
+							<NewsCard post={entry} />
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+</Base>
+
+<style>
+	.article {
+		max-width: 780px;
+	}
+
+	.article__head {
+		display: grid;
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
+	}
+
+	.article__head .badge {
+		justify-self: start;
+	}
+
+	.article__meta {
+		font-size: var(--text-label);
+	}
+
+	.takeaway {
+		margin-top: var(--space-8);
+		padding: var(--space-6);
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		border-radius: var(--md-sys-shape-corner-medium);
+	}
+
+	.takeaway h2 {
+		font-size: var(--text-h3);
+		margin-bottom: var(--space-2);
+	}
+
+	.article__back {
+		margin-top: var(--space-8);
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	@media (max-width: 960px) {
+		.grid-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

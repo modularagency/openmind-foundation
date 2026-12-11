@@ -1,0 +1,98 @@
+---
+import Base from "../../layouts/Base.astro";
+import NewsCard from "../../components/NewsCard.astro";
+import { loadNews } from "../../lib/content";
+import type { NewsTopic } from "../../lib/types";
+
+const topicParam = Astro.url.searchParams.get("topic");
+const activeTopic: NewsTopic | "all" =
+	topicParam === "policy" ||
+	topicParam === "safety" ||
+	topicParam === "tools" ||
+	topicParam === "research"
+		? topicParam
+		: "all";
+
+const all = await loadNews();
+const posts =
+	activeTopic === "all" ? all : all.filter((post) => post.topic === activeTopic);
+
+const chips: { label: string; value: NewsTopic | "all" }[] = [
+	{ label: "All news", value: "all" },
+	{ label: "Policy", value: "policy" },
+	{ label: "Safety", value: "safety" },
+	{ label: "Tools", value: "tools" },
+	{ label: "Research", value: "research" },
+];
+---
+
+<Base
+	title="News"
+	description="Plain-English AI news and explainers: what happened, and what it means for you."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">News</span>
+			<h1>What's happening, without the waffle</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Short explainers on the stories that affect ordinary life. No hype, no
+				doom, and a clear answer to "what does this mean for me?"
+			</p>
+
+			<nav class="chips" aria-label="Filter news by topic">
+				{
+					chips.map((chip) => (
+						<a
+							class="chip"
+							href={chip.value === "all" ? "/news" : `/news?topic=${chip.value}`}
+							aria-current={activeTopic === chip.value ? "page" : undefined}
+						>
+							{chip.label}
+						</a>
+					))
+				}
+			</nav>
+
+			{
+				posts.length === 0 ? (
+					<p class="muted">
+						Nothing here yet. <a href="/news">See all news</a>.
+					</p>
+				) : (
+					<div class="grid-3">
+						{posts.map((post) => (
+							<NewsCard post={post} />
+						))}
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-block: var(--space-6) var(--space-8);
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	@media (max-width: 960px) {
+		.grid-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

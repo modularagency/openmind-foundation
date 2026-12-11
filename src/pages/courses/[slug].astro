@@ -1,0 +1,129 @@
+---
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import { loadCourse } from "../../lib/content";
+import {
+	COURSE_FORMAT_LABELS,
+	COURSE_LEVEL_LABELS,
+	PATHWAY_LABELS,
+} from "../../lib/types";
+
+const slug = Astro.params.slug;
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const course = await loadCourse(slug);
+
+if (!course) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+---
+
+<Base
+	title={course.title}
+	description={course.summary}
+	canonical={`${Astro.url.origin}/courses/${course.slug}`}
+>
+	<article class="section">
+		<div class="container course">
+			<header class="course__head">
+				<div class="course__badges">
+					<span class="badge">{PATHWAY_LABELS[course.pathway]}</span>
+					<span class="badge badge--secondary">
+						{COURSE_LEVEL_LABELS[course.level]}
+					</span>
+					<span class="badge badge--quiet">
+						{COURSE_FORMAT_LABELS[course.format]}
+					</span>
+				</div>
+				<h1>{course.title}</h1>
+				<p class="lead">{course.summary}</p>
+				<p class="course__meta muted">
+					{course.duration}
+					{course.lessonCount > 0 && (
+						<span>
+							{" "}
+							· {course.lessonCount}{" "}
+							{course.lessonCount === 1 ? "lesson" : "lessons"}
+						</span>
+					)}
+				</p>
+			</header>
+
+			<div class="course__body">
+				{
+					course.body && course.body.length > 0 ? (
+						<div class="prose">
+							<PortableText value={course.body as any} />
+						</div>
+					) : (
+						<div class="prose">
+							<p>
+								This course is being written up at the moment. In the
+								meantime, the summary above is an honest description of what
+								it covers.
+							</p>
+						</div>
+					)
+				}
+
+				<aside class="course__cta">
+					<h2 style="font-size: var(--text-h3)">Want to do this with a group?</h2>
+					<p class="muted">
+						We run free classes for community groups and workplaces, and can
+						start from wherever your group is.
+					</p>
+					<a class="btn btn--filled" href="/book-a-class">Book a Class</a>
+					<a class="btn btn--text" href="/courses">← All courses</a>
+				</aside>
+			</div>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.course {
+		max-width: 900px;
+	}
+
+	.course__head {
+		display: grid;
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
+	}
+
+	.course__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.course__meta {
+		font-size: var(--text-label);
+	}
+
+	.course__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		gap: var(--space-8);
+		align-items: start;
+	}
+
+	.course__cta {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--md-sys-shape-corner-medium);
+	}
+
+	@media (max-width: 820px) {
+		.course__body {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

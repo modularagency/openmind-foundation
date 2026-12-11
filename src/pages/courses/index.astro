@@ -1,0 +1,114 @@
+---
+import Base from "../../layouts/Base.astro";
+import CourseCard from "../../components/CourseCard.astro";
+import { loadCourses } from "../../lib/content";
+import type { Pathway } from "../../lib/types";
+
+const pathwayParam = Astro.url.searchParams.get("pathway");
+const activePathway: Pathway | "all" =
+	pathwayParam === "everyday" ||
+	pathwayParam === "work" ||
+	pathwayParam === "community"
+		? pathwayParam
+		: "all";
+
+const all = await loadCourses();
+const courses =
+	activePathway === "all"
+		? all
+		: all.filter((course) => course.pathway === activePathway);
+
+const chips: { label: string; value: Pathway | "all" }[] = [
+	{ label: "All courses", value: "all" },
+	{ label: "Everyday basics", value: "everyday" },
+	{ label: "Practical skills for work", value: "work" },
+	{ label: "Teaching and community", value: "community" },
+];
+---
+
+<Base
+	title="Courses"
+	description="Short, beginner-friendly AI and digital safety courses. No jargon, no account needed to read."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Courses</span>
+			<h1>Small lessons, real confidence</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Each course is a handful of short lessons you can finish over a cup of
+				tea. Start anywhere; nothing assumes you have done this before.
+			</p>
+
+			<nav class="chips" aria-label="Filter courses by pathway">
+				{
+					chips.map((chip) => (
+						<a
+							class="chip"
+							href={chip.value === "all" ? "/courses" : `/courses?pathway=${chip.value}`}
+							aria-current={activePathway === chip.value ? "page" : undefined}
+						>
+							{chip.label}
+						</a>
+					))
+				}
+			</nav>
+
+			{
+				courses.length === 0 ? (
+					<p class="muted">
+						No courses in this pathway yet.{" "}
+						<a href="/courses">See all courses</a>.
+					</p>
+				) : (
+					<div class="grid-3">
+						{courses.map((course) => (
+							<CourseCard course={course} />
+						))}
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<div class="card" style="max-width: 760px">
+				<h2 style="font-size: var(--text-h3)">Prefer to learn with people?</h2>
+				<p>
+					We run free classes for community groups, workplaces and anyone who
+					would rather ask questions out loud. No question is too basic.
+				</p>
+				<a class="btn btn--tonal" href="/book-a-class" style="justify-self: start">
+					Book a Class
+				</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-block: var(--space-6) var(--space-8);
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	@media (max-width: 960px) {
+		.grid-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
