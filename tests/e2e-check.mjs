@@ -18,6 +18,7 @@ const routes = [
 	"/accessibility",
 	"/contact",
 	"/about",
+	"/ask-andromeda",
 	"/pathways",
 	"/prompts",
 	"/glossary",
@@ -54,6 +55,8 @@ for (const route of routes) {
 const home = await get("/");
 const homeChecks = [
 	["header logo", "/images/openmind-foundation-logo.png"],
+	["ask andromeda pill", 'class="btn btn--assistant"'],
+	["ask andromeda href", 'href="/ask-andromeda"'],
 	["mega trigger learning", 'aria-controls="mega-learning"'],
 	["mega trigger tools", 'aria-controls="mega-tools-safety"'],
 	["mega trigger foundation", 'aria-controls="mega-foundation"'],

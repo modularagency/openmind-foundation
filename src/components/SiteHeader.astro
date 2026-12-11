@@ -1,5 +1,6 @@
 ---
 import { megaMenus, mobileLinks } from "../data/navigation";
+import { andromeda } from "../data/andromeda";
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -81,6 +82,29 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		</nav>
 
 		<div class="actions">
+			<a
+				class="btn btn--assistant"
+				href={andromeda.href}
+				target={andromeda.external ? "_blank" : undefined}
+				rel={andromeda.external ? "noopener noreferrer" : undefined}
+			>
+				<svg
+					class="assistant-icon"
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z" />
+					<path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+				</svg>
+				{andromeda.label}
+			</a>
 			<a class="btn btn--filled" href="/book-a-class">Book a Class</a>
 			<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
 		</div>
@@ -115,6 +139,29 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 					}
 				</nav>
 				<div class="menu__actions">
+					<a
+						class="btn btn--assistant"
+						href={andromeda.href}
+						target={andromeda.external ? "_blank" : undefined}
+						rel={andromeda.external ? "noopener noreferrer" : undefined}
+					>
+						<svg
+					class="assistant-icon"
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.7"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z" />
+					<path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+				</svg>
+						{andromeda.label}
+					</a>
 					<a class="btn btn--filled" href="/book-a-class">Book a Class</a>
 					<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
 				</div>
@@ -235,7 +282,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		});
 
 		window.addEventListener("resize", () => {
-			if (window.innerWidth <= 1240) closeAll();
+			if (window.innerWidth < 1280) closeAll();
 		});
 	}
 </script>
@@ -257,7 +304,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	.site-header__inner {
 		display: flex;
 		align-items: center;
-		gap: var(--space-6);
+		gap: var(--space-4);
 		min-height: var(--header-height);
 	}
 
@@ -446,7 +493,53 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	.actions {
 		display: flex;
 		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.actions .btn {
+		padding-inline: var(--space-5);
+	}
+
+	.btn--assistant {
 		gap: var(--space-2);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+		border-color: color-mix(in srgb, currentColor 16%, transparent);
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard), box-shadow
+			var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
+			transform var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.btn--assistant:hover {
+		background: color-mix(
+			in srgb,
+			var(--md-sys-color-secondary-container) 88%,
+			var(--md-sys-color-secondary)
+		);
+		box-shadow: var(--md-sys-elevation-1);
+		text-decoration: none;
+	}
+
+	.btn--assistant:active {
+		background: color-mix(
+			in srgb,
+			var(--md-sys-color-secondary-container) 82%,
+			var(--md-sys-color-secondary)
+		);
+		transform: translateY(1px);
+	}
+
+	.btn--assistant:focus-visible {
+		outline: 2px solid var(--md-sys-color-secondary);
+		outline-offset: 2px;
+	}
+
+	.assistant-icon {
+		width: 20px;
+		height: 20px;
+		flex: none;
 	}
 
 	.menu {
@@ -501,7 +594,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	.menu__actions {
 		display: grid;
-		gap: var(--space-2);
+		gap: var(--space-3);
 		margin-top: var(--space-4);
 	}
 
@@ -515,7 +608,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	@media (min-width: 768px) {
 		.brand img {
-			height: 32px;
+			height: 28px;
 		}
 	}
 
@@ -541,7 +634,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		}
 	}
 
-	@media (max-width: 1240px) {
+	@media (max-width: 1279px) {
 		.nav,
 		.actions {
 			display: none;

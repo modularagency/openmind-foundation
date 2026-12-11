@@ -45,7 +45,7 @@ export const megaMenus: MegaMenu[] = [
 	},
 	{
 		id: "tools-safety",
-		label: "AI Tools & Safety",
+		label: "Tools & Safety",
 		title: "Tools worth knowing, scams worth spotting",
 		href: "/tools",
 		cta: "Browse the directory",
@@ -74,7 +74,7 @@ export const megaMenus: MegaMenu[] = [
 	},
 	{
 		id: "foundation",
-		label: "Foundation & Educators",
+		label: "Foundation",
 		title: "Open, transparent and local",
 		href: "/for-educators",
 		cta: "For educators",
