@@ -53,6 +53,8 @@ for (const route of routes) {
 
 const home = await get("/");
 const homeChecks = [
+	["header logo", "/images/openmind-foundation-logo.png"],
+	["header logo alt", 'alt="Open Mind Foundation"'],
 	["hero headline", "Practical AI skills and online safety for everyone"],
 	["hero pillar pills", "Everyday safety"],
 	["spotlight safety", "Spot a scam in two minutes"],

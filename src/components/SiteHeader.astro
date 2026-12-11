@@ -1,6 +1,4 @@
 ---
-import Logo from "./Logo.astro";
-
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
 	href === "/"
@@ -19,8 +17,13 @@ const navItems = [
 <header class="site-header">
 	<div class="container site-header__inner">
 		<a class="brand" href="/" aria-label="Open Mind Foundation home">
-			<Logo />
-			<span class="brand__name">Open Mind Foundation</span>
+			<img
+				src="/images/openmind-foundation-logo.png"
+				alt="Open Mind Foundation"
+				width="2153"
+				height="209"
+				decoding="async"
+			/>
 		</a>
 
 		<nav class="nav" aria-label="Primary">
@@ -103,16 +106,18 @@ const navItems = [
 	.brand {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-3);
-		color: var(--md-sys-color-on-surface);
+		flex: none;
+		padding: var(--space-1);
+		margin-left: calc(-1 * var(--space-1));
+		border-radius: var(--md-sys-shape-corner-xs);
 		text-decoration: none;
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		white-space: nowrap;
 	}
 
-	.brand__name {
-		font-size: 1.0625rem;
+	.brand img {
+		display: block;
+		width: auto;
+		height: 28px;
+		object-fit: contain;
 	}
 
 	.nav {
@@ -123,7 +128,7 @@ const navItems = [
 	}
 
 	.nav a {
-		padding: 0.5rem 0.75rem;
+		padding: 0.5rem;
 		border-radius: var(--md-sys-shape-corner-full);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-label);
@@ -204,17 +209,23 @@ const navItems = [
 		margin-top: var(--space-4);
 	}
 
-	@media (max-width: 1180px) {
-		.nav {
-			gap: 0;
-		}
-
-		.nav a {
-			padding-inline: 0.55rem;
+	@media (min-width: 768px) {
+		.brand img {
+			height: 32px;
 		}
 	}
 
-	@media (max-width: 1080px) {
+	@media (max-width: 360px) {
+		.site-header__inner {
+			gap: var(--space-2);
+		}
+
+		.brand img {
+			height: 20px;
+		}
+	}
+
+	@media (max-width: 1240px) {
 		.nav,
 		.actions {
 			display: none;
