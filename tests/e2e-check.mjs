@@ -78,7 +78,7 @@ const homeChecks = [
 	["mega foundation title", "Open, transparent and local"],
 	["header logo alt", 'alt="Open Mind Foundation"'],
 	["hero headline", "AI Training for everyone."],
-	["hero image", "/images/home/hero-jumping.avif"],
+	["hero image", "/images/home/hero-jumper.png"],
 	["first steps image", "/images/home/first-steps.avif"],
 	["work image", "/images/home/work-and-time.avif"],
 	["scam image", "/images/home/scams-safety.avif"],

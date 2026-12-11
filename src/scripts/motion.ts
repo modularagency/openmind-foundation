@@ -32,19 +32,18 @@ function initMotion() {
 	}
 
 	const heroFrame = document.querySelector<HTMLElement>(".hero__visual");
-	const heroImage = heroFrame?.querySelector<HTMLElement>(".hero__image");
+	const heroLayer = heroFrame?.querySelector<HTMLElement>("[data-hero-parallax]");
 
-	if (heroFrame && heroImage) {
+	if (heroFrame && heroLayer) {
 		ScrollTrigger.create({
 			trigger: heroFrame,
 			start: "top bottom",
 			end: "bottom top",
 			scrub: 0.6,
 			onUpdate: (self) => {
-				// Scroll-linked parallax, kept inside the image oversize so the
-				// head, raised hand and feet never touch the frame edge.
+				// The backdrop and cut-out move together at a gentle half-speed.
 				const shift = (0.5 - self.progress) * heroFrame.offsetHeight * 0.08;
-				gsap.set(heroImage, { y: shift });
+				gsap.set(heroLayer, { y: shift });
 			},
 		});
 	}
