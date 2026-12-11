@@ -28,6 +28,7 @@
 	--glass-border: rgb(255 255 255 / 0.12);
 	--glass-highlight: rgb(255 255 255 / 0.04);
 	--glass-blur: 32px;
+	--outline-pill: rgb(255 255 255 / 0.18);
 
 	/* Editorial accents, used sparingly on dark surfaces. */
 	--accent-violet: #a78bfa;
