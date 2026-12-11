@@ -111,6 +111,16 @@ fontCss.body.includes("Google+Sans+Flex") || fontCss.body.includes("Google Sans 
 	? pass("Google Sans Flex stylesheet linked")
 	: fail("Google Sans Flex stylesheet missing");
 
+for (const id of ["pathways", "courses", "tools", "scam-checker", "news"]) {
+	home.body.includes(`id="${id}"`)
+		? pass(`home section #${id}`)
+		: fail(`home section #${id} missing`);
+}
+
+home.body.includes("data-section-bar") && home.body.includes("Page sections")
+	? pass("floating section bar present")
+	: fail("floating section bar missing");
+
 const failures = checks.filter((check) => !check.ok);
 for (const check of checks) {
 	console.log(`${check.ok ? "  ok  " : " FAIL "} ${check.message}`);

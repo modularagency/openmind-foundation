@@ -1,0 +1,194 @@
+---
+const items = [
+	{ label: "Overview", target: "pathways" },
+	{ label: "Courses", target: "courses" },
+	{ label: "AI Tools", target: "tools" },
+	{ label: "Scam Checker", target: "scam-checker" },
+	{ label: "News", target: "news" },
+];
+---
+
+<div class="section-bar-anchor" data-section-sentinel aria-hidden="true"></div>
+
+<div class="section-bar" data-section-bar>
+	<nav class="section-bar__track" aria-label="Page sections">
+		{
+			items.map((item, index) => (
+				<a
+					class="section-bar__pill"
+					href={`#${item.target}`}
+					data-section-link={item.target}
+					aria-current={index === 0 ? "location" : "false"}
+				>
+					{item.label}
+				</a>
+			))
+		}
+	</nav>
+</div>
+
+<script>
+	const bar = document.querySelector<HTMLElement>("[data-section-bar]");
+	const sentinel = document.querySelector<HTMLElement>("[data-section-sentinel]");
+
+	if (bar && sentinel) {
+		const links = Array.from(
+			bar.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
+		);
+		const sections = links
+			.map((link) =>
+				document.getElementById(link.dataset.sectionLink ?? ""),
+			)
+			.filter((section): section is HTMLElement => Boolean(section));
+
+		const setActive = (id: string | null) => {
+			for (const link of links) {
+				const active = link.dataset.sectionLink === id;
+				link.setAttribute("aria-current", active ? "location" : "false");
+			}
+		};
+
+		let frame = 0;
+		const updateDock = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(() => {
+				const docked = sentinel.getBoundingClientRect().top <= 16;
+				bar.classList.toggle("is-docked", docked);
+			});
+		};
+
+		window.addEventListener("scroll", updateDock, { passive: true });
+		window.addEventListener("resize", updateDock);
+		updateDock();
+
+		const hasIntersectionObserver =
+			typeof IntersectionObserver !== "undefined";
+
+		const pickActive = () => {
+			const line = 168;
+			let current: string | null = sections[0]?.id ?? null;
+
+			for (const section of sections) {
+				if (section.getBoundingClientRect().top <= line) {
+					current = section.id;
+				}
+			}
+
+			setActive(current);
+		};
+
+		if (hasIntersectionObserver) {
+			const observer = new IntersectionObserver(
+				() => pickActive(),
+				{ rootMargin: "-160px 0px -55% 0px", threshold: [0, 0.1, 0.5] },
+			);
+
+			for (const section of sections) observer.observe(section);
+		} else {
+			window.addEventListener("scroll", pickActive, { passive: true });
+			pickActive();
+		}
+
+		for (const link of links) {
+			link.addEventListener("click", () => {
+				setActive(link.dataset.sectionLink ?? null);
+			});
+		}
+	}
+</script>
+
+<style>
+	.section-bar-anchor {
+		height: 1px;
+		margin-bottom: -1px;
+	}
+
+	.section-bar {
+		position: sticky;
+		top: calc(var(--header-height) + var(--space-4));
+		z-index: 30;
+		display: flex;
+		justify-content: center;
+		padding-inline: var(--container-padding-mobile);
+		margin-block: var(--space-2) var(--space-4);
+		pointer-events: none;
+	}
+
+	.section-bar__track {
+		pointer-events: auto;
+		display: flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-width: 0;
+		max-width: 100%;
+		padding: var(--space-2);
+		background: var(--md-sys-color-surface-container-lowest);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-full);
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+		transition: box-shadow var(--duration-medium) var(--easing-standard),
+			background-color var(--duration-medium) var(--easing-standard);
+	}
+
+	.section-bar__track::-webkit-scrollbar {
+		display: none;
+	}
+
+	.section-bar.is-docked .section-bar__track {
+		box-shadow: var(--md-sys-elevation-floating);
+	}
+
+	.section-bar__pill {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--control-height-compact);
+		padding: 0 var(--space-4);
+		border-radius: var(--md-sys-shape-corner-full);
+		color: var(--md-sys-color-on-surface-variant);
+		font-family: var(--font-sans);
+		font-size: var(--text-label);
+		font-weight: 500;
+		line-height: var(--leading-ui);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color var(--duration-short) var(--easing-standard),
+			color var(--duration-short) var(--easing-standard);
+	}
+
+	.section-bar__pill:hover {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.section-bar__pill[aria-current="location"] {
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+	}
+
+	.section-bar__pill[aria-current="location"]:focus-visible {
+		outline-color: var(--md-sys-color-on-primary);
+	}
+
+	@media (min-width: 768px) {
+		.section-bar {
+			padding-inline: var(--container-padding-tablet);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.section-bar {
+			padding-inline: var(--container-padding-desktop);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.section-bar__track,
+		.section-bar__pill {
+			transition: none;
+		}
+	}
+</style>

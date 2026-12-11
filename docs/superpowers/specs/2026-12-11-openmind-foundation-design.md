@@ -311,3 +311,6 @@ Recorded so the document matches what shipped:
   audience pathways are still covered (everyday, work, community) and safety
   is added as a fourth route, with a visual preview in each card. The old
   three-card block was removed rather than duplicated.
+- **A floating section bar sits above the feature grid.** It rests in the page
+  flow and docks below the sticky header (not at 16px, which the header would
+  cover), so anchored headings use a 160px scroll offset rather than 88–96px.

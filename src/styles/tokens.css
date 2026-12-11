@@ -65,6 +65,8 @@
 		0 8px 20px rgb(24 24 27 / 0.07);
 	--md-sys-elevation-3: 0 4px 8px rgb(24 24 27 / 0.07),
 		0 16px 36px rgb(24 24 27 / 0.09);
+	--md-sys-elevation-floating: 0 6px 24px -4px rgb(24 24 27 / 0.1),
+		0 2px 6px -1px rgb(24 24 27 / 0.06);
 
 	/* -------------------------------------------------- 4px spatial grid */
 	--space-0: 0px;
@@ -87,6 +89,9 @@
 
 	/* Component dimensions (all multiples of 4) */
 	--header-height: 72px;
+	/* Docked section bar sits below the sticky header, so anchored headings
+	   clear header + bar + breathing room. */
+	--anchor-offset: 160px;
 	--control-height: 44px;
 	--control-height-compact: 40px;
 	--icon-size-sm: 20px;

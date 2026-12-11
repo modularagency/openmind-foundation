@@ -135,6 +135,10 @@ a:hover {
 	padding-block: clamp(64px, 7vw, 96px);
 }
 
+section[id] {
+	scroll-margin-top: var(--anchor-offset);
+}
+
 .section--tint {
 	background: var(--md-sys-color-surface-container-low);
 }
