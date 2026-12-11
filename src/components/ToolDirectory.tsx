@@ -113,7 +113,7 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 									{tool.costNote && <span>{tool.costNote}</span>}
 									{tool.url && (
 										<a
-											className="tool-card__link"
+											className="btn btn--text tool-card__link"
 											href={tool.url}
 											target="_blank"
 											rel="noopener noreferrer"

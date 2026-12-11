@@ -169,3 +169,17 @@ Page sequences:
 Motion stays sparse: one entrance per editorial rail, one scrub drift per
 story, and section-level reveals only. Cards are no longer animated
 individually. Everything is skipped under `prefers-reduced-motion: reduce`.
+
+## Button tiers
+
+All standalone actions use the shared pill classes in `global.css`:
+
+- `.btn--filled` / `.btn--primary`: white fill, black type, subtle scale on hover.
+- `.btn--tonal` / `.btn--outlined` / `.btn--secondary`: #1b1b1d charcoal,
+  white type, 1px rgba(255,255,255,0.14) border, brighter hover.
+- `.btn--text` / `.btn--ghost`: transparent at rest, white type, charcoal
+  fill and a 1px outline on hover, with a 4px trailing-arrow nudge.
+
+Pills are 44px high, 20–24px inline padded, radius 9999px, and keep the white
+focus-visible ring. Inline links inside prose stay underlined and are not
+turned into buttons.

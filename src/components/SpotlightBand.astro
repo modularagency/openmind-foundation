@@ -26,7 +26,7 @@ const panels = [
 						<span class="eyebrow">{panel.eyebrow}</span>
 						<h2>{panel.title}</h2>
 						<p>{panel.body}</p>
-						<a class="spotlight__link" href={panel.href}>
+						<a class="btn btn--text spotlight__link" href={panel.href}>
 							{panel.linkLabel}
 							<span aria-hidden="true">→</span>
 						</a>
@@ -74,24 +74,7 @@ const panels = [
 	}
 
 	.spotlight__link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--control-height-compact);
 		margin-top: var(--space-1);
-		padding: var(--space-2) var(--space-4);
-		margin-left: calc(-1 * var(--space-4));
-		border-radius: var(--md-sys-shape-corner-full);
-		font-size: var(--text-ui);
-		font-weight: 600;
-		text-decoration: none;
-		transition: background-color var(--duration-short) var(--easing-standard);
-	}
-
-	.spotlight__link:hover {
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
-		text-decoration: none;
 	}
 
 	@media (min-width: 900px) {

@@ -25,7 +25,7 @@ const threads = threadsForCategory(category.slug);
 >
 	<section class="section">
 		<div class="container">
-			<a class="back" href="/forum">← All categories</a>
+			<a class="btn btn--text back" href="/forum">← All categories</a>
 			<span class="eyebrow">{category.title}</span>
 			<h1>{category.title}</h1>
 			<p class="lead">{category.description}</p>
@@ -80,7 +80,6 @@ const threads = threadsForCategory(category.slug);
 
 <style>
 	.back {
-		display: inline-block;
 		margin-bottom: var(--space-6);
 		font-size: var(--text-small);
 	}

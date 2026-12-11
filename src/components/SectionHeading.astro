@@ -18,7 +18,7 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 	</div>
 	{
 		href && linkLabel && (
-			<a class="section-heading__link" href={href}>
+			<a class="btn btn--text section-heading__link" href={href}>
 				{linkLabel}
 			</a>
 		)
@@ -46,7 +46,6 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 
 	.section-heading__link {
 		font-size: var(--text-small);
-		font-weight: 600;
 		white-space: nowrap;
 	}
 </style>

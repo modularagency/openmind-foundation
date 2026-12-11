@@ -23,7 +23,7 @@ const category = getForumCategory(thread.category);
 >
 	<section class="section">
 		<div class="container narrow">
-			<a class="back" href={category ? `/forum/${category.slug}` : "/forum"}>
+			<a class="btn btn--text back" href={category ? `/forum/${category.slug}` : "/forum"}>
 				← {category ? category.title : "Community forum"}
 			</a>
 
@@ -79,7 +79,6 @@ const category = getForumCategory(thread.category);
 	}
 
 	.back {
-		display: inline-block;
 		margin-bottom: var(--space-6);
 		font-size: var(--text-small);
 	}
