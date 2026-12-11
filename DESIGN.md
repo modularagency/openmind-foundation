@@ -118,3 +118,22 @@ actions; the preview card is the only other element.
 
 `prefers-reduced-motion: reduce` skips initialisation entirely, leaving static
 content. Triggers are killed on `pagehide`.
+
+## Discovery cues
+
+The tools and courses indexes borrow a light experimental-showcase rhythm from
+Google Labs without giving up the dark canvas:
+
+- Hero carries a 24px dot grid at 5% white over its tonal surface, beneath the
+  accent glows.
+- Filter chips on Tools carry a ±1.4° resting tilt that straightens on hover
+  and when selected; reduced motion removes the tilt entirely.
+- Tool cards expose a per-category accent through the glyph tint and the dot
+  beside the pricing label, using the four accent tokens; no borders are added.
+- Cards lift 2px and cast a soft black shadow on hover, and the visit arrow
+  shifts 2px outwards.
+- Index headlines use one accented phrase (coral on Courses, violet on Tools)
+  inside the normal display scale, so the type scale and measure do not change.
+
+All hover and reveal transitions are suppressed under
+`prefers-reduced-motion: reduce`.

@@ -82,6 +82,7 @@ function initMotion() {
 						stagger: 0.06,
 						ease: "power2.out",
 						overwrite: true,
+						clearProps: "opacity,visibility,transform",
 					},
 				);
 			},

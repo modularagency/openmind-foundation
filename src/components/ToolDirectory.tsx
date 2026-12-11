@@ -51,7 +51,7 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 				>
 					<button
 						type="button"
-						className="chip"
+						className="chip chip--discover"
 						aria-pressed={category === "all"}
 						onClick={() => setCategory("all")}
 					>
@@ -61,7 +61,7 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 						<button
 							key={value}
 							type="button"
-							className="chip"
+							className="chip chip--discover"
 							aria-pressed={category === value}
 							onClick={() => setCategory(value)}
 						>
@@ -92,7 +92,7 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 				<ul className="directory__grid">
 					{results.map((tool) => (
 						<li key={tool.slug}>
-							<article className="card tool-card">
+							<article className="card tool-card" data-category={tool.category}>
 								<div className="tool-card__top">
 									<span className="tool-card__glyph" aria-hidden="true">
 										{tool.name.charAt(0).toUpperCase()}

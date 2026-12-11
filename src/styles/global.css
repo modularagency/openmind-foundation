@@ -858,3 +858,129 @@ a.card:hover {
 .card-rail > * {
 	scroll-snap-align: start;
 }
+
+/* ------------------------------------------------------ Experimental cues */
+/* Labs-style discovery accents: one colour per experiment category. */
+.accent-violet {
+	color: var(--accent-violet);
+}
+
+.accent-amber {
+	color: var(--accent-amber);
+}
+
+.accent-coral {
+	color: var(--accent-coral);
+}
+
+.accent-teal {
+	color: var(--accent-teal);
+}
+
+.chip--discover {
+	transition: transform var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard),
+		background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard),
+		color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+}
+
+.chip--discover:nth-child(3n + 1) {
+	transform: rotate(-1.4deg);
+}
+
+.chip--discover:nth-child(3n + 2) {
+	transform: rotate(0.9deg);
+}
+
+.chip--discover:nth-child(3n) {
+	transform: rotate(-0.5deg);
+}
+
+.chip--discover:hover,
+.chip--discover[aria-pressed="true"] {
+	transform: none;
+}
+
+.directory__chips {
+	padding-block: var(--space-1);
+}
+
+/* Category identity on tool cards, without outlines. */
+.tool-card[data-category="everyday-help"] {
+	--tool-accent: var(--accent-violet);
+	--tool-soft: var(--accent-violet-soft);
+}
+
+.tool-card[data-category="writing"] {
+	--tool-accent: var(--accent-amber);
+	--tool-soft: var(--accent-amber-soft);
+}
+
+.tool-card[data-category="images-design"] {
+	--tool-accent: var(--accent-coral);
+	--tool-soft: var(--accent-coral-soft);
+}
+
+.tool-card[data-category="research-study"] {
+	--tool-accent: var(--accent-teal);
+	--tool-soft: var(--accent-teal-soft);
+}
+
+.tool-card[data-category="work-productivity"] {
+	--tool-accent: var(--accent-amber);
+	--tool-soft: var(--accent-amber-soft);
+}
+
+.tool-card[data-category="safety-privacy"] {
+	--tool-accent: var(--accent-coral);
+	--tool-soft: var(--accent-coral-soft);
+}
+
+.tool-card .tool-card__glyph {
+	background: var(--tool-soft, var(--md-sys-color-surface-container-high));
+	color: var(--tool-accent, var(--md-sys-color-on-surface));
+}
+
+.tool-card__price {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.tool-card__price::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--tool-accent, var(--md-sys-color-outline));
+}
+
+.tool-card .tool-card__link span[aria-hidden] {
+	transition: transform var(--md-sys-motion-duration-150)
+		var(--md-sys-motion-easing-standard);
+}
+
+.tool-card:hover .tool-card__link span[aria-hidden] {
+	transform: translate(2px, -2px);
+}
+
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card,
+	.chip--discover,
+	.tool-card .tool-card__link span[aria-hidden] {
+		transition: none;
+	}
+
+	.card:hover,
+	.chip--discover,
+	.tool-card:hover .tool-card__link span[aria-hidden] {
+		transform: none;
+	}
+}

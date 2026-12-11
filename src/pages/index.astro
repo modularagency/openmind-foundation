@@ -177,7 +177,12 @@ const lessonPreview = [
 		align-items: center;
 		margin-top: 40px;
 		padding: clamp(32px, 4vw, 56px);
-		background: var(--md-sys-color-surface-container-low);
+		background-color: var(--md-sys-color-surface-container-low);
+		background-image: radial-gradient(
+			rgb(255 255 255 / 0.05) 1px,
+			transparent 1px
+		);
+		background-size: 24px 24px;
 		border-radius: var(--radius-hero);
 		overflow: hidden;
 		isolation: isolate;
