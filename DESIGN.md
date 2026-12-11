@@ -76,3 +76,37 @@ card as borderless pills on `surface-container-highest`, with white labels.
 - No decorative borders, shadows on cards, or coloured focus tints.
 - Spacing, padding, gaps, radii and sizes are multiples of 4px.
 - Read content through the shared components; do not re-tune sections per page.
+
+## Accents
+
+Vibrant accents are limited to small, meaningful moments on the dark canvas:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| --accent-violet | #a78bfa | everyday course marks, everyday news topics |
+| --accent-amber | #f6c177 | work course marks, work news topics, hero dot |
+| --accent-coral | #fb8a8a | safety marks and verdicts |
+| --accent-teal | #6ee7d7 | completion and policy highlights |
+
+Each has a `-soft` rgba variant for tinted fills. Contrast on `#131314`:
+violet 6.82, amber 11.33, coral 8.05, teal 12.45. Accents never carry the
+main body text, only labels, marks and small highlights.
+
+## Hero
+
+`.hero__shell` sits 40px below the header, uses `--radius-hero` (32px), 48px
+internal padding and two low-opacity radial glows (violet top-left, amber
+bottom-right). The copy column is kicker, display headline, one summary and two
+actions; the preview card is the only other element.
+
+## Motion
+
+`src/scripts/motion.ts` initialises GSAP with ScrollTrigger once per page:
+
+- hero copy and preview rise and fade in on load;
+- the preview card drifts 20px on scroll;
+- section headings, cards, feature panels, forum posts and lesson blocks fade
+  up in batches at 90% viewport, once each.
+
+`prefers-reduced-motion: reduce` skips initialisation entirely, leaving static
+content. Triggers are killed on `pagehide`.

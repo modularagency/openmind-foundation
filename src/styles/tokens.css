@@ -22,6 +22,16 @@
 	--md-sys-color-outline: #8e918f;
 	--md-sys-color-outline-variant: #2a2a2c;
 
+	/* Editorial accents, used sparingly on dark surfaces. */
+	--accent-violet: #a78bfa;
+	--accent-amber: #f6c177;
+	--accent-coral: #fb8a8a;
+	--accent-teal: #6ee7d7;
+	--accent-violet-soft: rgb(167 139 250 / 0.14);
+	--accent-amber-soft: rgb(246 193 119 / 0.14);
+	--accent-coral-soft: rgb(251 138 138 / 0.14);
+	--accent-teal-soft: rgb(110 231 215 / 0.14);
+
 	/* Primary is ink rather than a hue: white fills, black type. */
 	--md-sys-color-primary: #ffffff;
 	--md-sys-color-on-primary: #000000;
@@ -79,6 +89,7 @@
 
 	/* Editorial aliases */
 	--radius-card: 24px;
+	--radius-hero: 32px;
 	--radius-pill: 9999px;
 
 	/* ----------------------------------------------------------- Elevation */

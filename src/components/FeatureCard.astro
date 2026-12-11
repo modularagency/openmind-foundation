@@ -226,7 +226,7 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		display: block;
 		height: 100%;
 		border-radius: inherit;
-		background: var(--md-sys-color-primary);
+		background: linear-gradient(90deg, var(--accent-violet), var(--accent-amber));
 	}
 
 	/* ---------- Safety visual ---------- */
@@ -253,7 +253,7 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		background: var(--md-sys-color-secondary);
+		background: var(--accent-coral);
 	}
 
 	.v-safety__msg {
@@ -281,8 +281,8 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		justify-self: start;
 		padding: var(--space-1) var(--space-3);
 		border-radius: var(--md-sys-shape-corner-full);
-		background: var(--md-sys-color-secondary-container);
-		color: var(--md-sys-color-on-secondary-container);
+		background: var(--accent-coral-soft);
+		color: #ffcaca;
 		font-size: 13px;
 		font-weight: 600;
 	}

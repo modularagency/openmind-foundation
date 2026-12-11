@@ -47,9 +47,6 @@ const lessonPreview = [
 							Check a suspicious message
 						</a>
 					</div>
-					<p class="hero__trust">
-						No account needed to read. No jargon. Nothing sold to you.
-					</p>
 				</div>
 
 			<div class="hero__panel" aria-hidden="true">
@@ -169,20 +166,84 @@ const lessonPreview = [
 
 <style>
 	.hero {
-		padding-block: var(--space-10) var(--space-6);
+		padding-block: 0 var(--space-10);
 	}
 
 	.hero__shell {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 		gap: var(--space-12);
 		align-items: center;
+		margin-top: 40px;
+		padding: clamp(32px, 4vw, 56px);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--radius-hero);
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.hero__shell::before,
+	.hero__shell::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		width: 520px;
+		height: 520px;
+		border-radius: 50%;
+		pointer-events: none;
+		filter: blur(20px);
+	}
+
+	.hero__shell::before {
+		top: -240px;
+		left: -180px;
+		background: radial-gradient(
+			circle,
+			rgb(167 139 250 / 0.34),
+			transparent 68%
+		);
+	}
+
+	.hero__shell::after {
+		right: -200px;
+		bottom: -260px;
+		background: radial-gradient(
+			circle,
+			rgb(246 193 119 / 0.22),
+			transparent 66%
+		);
+	}
+
+	.hero__copy,
+	.hero__panel {
+		position: relative;
+		z-index: 1;
+	}
+
+	.hero .eyebrow {
+		color: #d9d0ff;
+	}
+
+	.hero .eyebrow::before {
+		content: "";
+		display: inline-block;
+		width: 20px;
+		height: 2px;
+		margin-right: var(--space-2);
+		vertical-align: middle;
+		border-radius: var(--radius-pill);
+		background: linear-gradient(
+			90deg,
+			var(--accent-violet),
+			var(--accent-amber)
+		);
 	}
 
 
 
 	.hero h1 {
-		font-size: clamp(40px, 4vw + 16px, 56px);
+		font-size: clamp(44px, 4vw + 16px, 64px);
 		line-height: var(--leading-display);
 		margin-bottom: var(--space-4);
 	}
@@ -197,20 +258,21 @@ const lessonPreview = [
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-bottom: var(--space-4);
+		align-items: center;
+		gap: var(--space-3);
+		margin-top: var(--space-6);
 	}
 
-	.hero__trust {
-		margin-top: var(--space-4);
-		font-size: var(--text-label);
-		color: var(--md-sys-color-on-surface-variant);
+	.hero .btn--filled:hover {
+		box-shadow: 0 0 0 1px rgb(167 139 250 / 0.45),
+			0 12px 32px -12px rgb(167 139 250 / 0.45);
 	}
 
 	.hero__panel {
 		padding: var(--space-8);
 		background: var(--md-sys-color-surface-container);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--radius-card);
+		box-shadow: 0 24px 60px -32px rgb(0 0 0 / 0.9);
 	}
 
 	.hero__panel-head {
@@ -222,8 +284,19 @@ const lessonPreview = [
 	}
 
 	.hero__panel-time {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
 		font-size: var(--text-label);
 		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.hero__panel-time::before {
+		content: "";
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--accent-amber);
 	}
 
 	.hero__panel-title {
