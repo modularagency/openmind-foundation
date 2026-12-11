@@ -138,3 +138,34 @@ Google Labs without giving up the dark canvas:
 
 All hover and reveal transitions are suppressed under
 `prefers-reduced-motion: reduce`.
+
+## Editorial choreography
+
+Pages compose from seven reusable archetypes in `src/components/editorial/`.
+No page places the same archetype or density back to back.
+
+| Archetype | Component | Use |
+| --- | --- | --- |
+| A, asymmetric split | `EditorialSplit` | copy on one side, a full-bleed media frame on the other |
+| B, statement band | `StatementBand` | oversized statement with an offset supporting paragraph |
+| C, editorial track | `EditorialTrack` | horizontal scroll rail with circular chevron controls |
+| D, staggered showcase | `StaggeredShowcase` | offset copy and an interactive panel |
+| E, index feed | `IndexFeed` | unboxed rows with date, topic, title, summary and arrow |
+| F, scrub story | `ScrubStory` | media and copy with a slow scroll-linked image drift |
+| G, discovery band | `DiscoveryBand` | closing callout with next-step pills |
+
+Page sequences:
+
+- Home: A hero, D spotlight, B statement, D pathways, C course track,
+  D tools, A scam split, C news rail, F scrub story, G discovery.
+- Journal: B hero statement, E index feed, G discovery.
+- About: A hero, media story, B band, media story, B band, C carousel,
+  B quote, D video, G discovery.
+- Courses: B header, filter utility, level groups, G discovery.
+- Tools: B introduction, D directory, G discovery.
+- Scam checker: A split, G discovery.
+- Forum: B header, category grid, E thread feed, guidelines, G discovery.
+
+Motion stays sparse: one entrance per editorial rail, one scrub drift per
+story, and section-level reveals only. Cards are no longer animated
+individually. Everything is skipped under `prefers-reduced-motion: reduce`.

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import CourseCard from "../../components/CourseCard.astro";
 import Icon from "../../components/Icon.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
 import { loadCourses } from "../../lib/content";
 import {
 	COURSE_LEVEL_LABELS,
@@ -106,21 +107,15 @@ const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 		</div>
 	</section>
 
-	<section class="section section--tint" id="learn-with-people">
-		<div class="container">
-			<div class="card next-steps">
-				<h2>Not sure where to start?</h2>
-				<p>
-					Try the free first course, or bring a group and we will start from
-					wherever you are. No question is too basic, and nothing is sold to
-					you.
-				</p>
-				<div class="next-steps__actions">
-					<a class="btn btn--tonal" href="/book">Book a Class</a>
-				</div>
-			</div>
-		</div>
-	</section>
+	<DiscoveryBand
+		title="Not sure where to start?"
+		body="Start with the free first course, or bring a group and we will start from wherever you are."
+		links={[
+			{ label: "Start the free course", href: "/courses/first-hour-ai" },
+			{ label: "Book a Class", href: "/book" },
+			{ label: "Ask a question", href: "/forum" },
+		]}
+	/>
 </Base>
 
 <style>

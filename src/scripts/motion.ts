@@ -61,21 +61,51 @@ function initMotion() {
 		});
 	}
 
+	// One signature motion per editorial track: the rail eases in once.
+	gsap.utils.toArray<HTMLElement>("[data-editorial-track]").forEach((track) => {
+		const rail = track.querySelector<HTMLElement>("[data-track-rail]");
+		if (!rail) return;
+		gsap.from(rail, {
+			x: 24,
+			autoAlpha: 0,
+			duration: 0.6,
+			ease: "power2.out",
+			scrollTrigger: { trigger: track, start: "top 90%", once: true },
+			clearProps: "transform,opacity,visibility",
+		});
+	});
+
+	// Scrub story: a slow vertical drift inside the rounded media frame.
+	gsap.utils.toArray<HTMLElement>("[data-scrub-story]").forEach((story) => {
+		const image = story.querySelector<HTMLElement>("[data-scrub-image]");
+		if (!image) return;
+		gsap.fromTo(
+			image,
+			{ yPercent: -4 },
+			{
+				yPercent: 4,
+				ease: "none",
+				scrollTrigger: {
+					trigger: story,
+					start: "top bottom",
+					end: "bottom top",
+					scrub: 0.6,
+				},
+			},
+		);
+	});
+
 	const revealTargets = gsap.utils.toArray<HTMLElement>(
 		[
 			".section-heading",
 			".spotlight__panel",
 			".feature-card",
-			".card",
 			".scam",
-			".closing__inner",
 			".course__section",
-			".lesson",
 			".post",
 			".feature-post",
 			".post-row",
 			".discover",
-			".building-band",
 		].join(", "),
 	);
 

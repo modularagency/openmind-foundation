@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
 
 const slides = [
 	{
@@ -294,6 +295,16 @@ const slides = [
 			</figure>
 		</div>
 	</section>
+
+	<DiscoveryBand
+		title="Keep exploring"
+		body="Start with a short course, check a tool before you use it, or join the community conversation."
+		links={[
+			{ label: "Browse courses", href: "/courses" },
+			{ label: "AI tool directory", href: "/tools" },
+			{ label: "Community forum", href: "/forum" },
+		]}
+	/>
 
 	<section class="section legal-note">
 		<div class="container">

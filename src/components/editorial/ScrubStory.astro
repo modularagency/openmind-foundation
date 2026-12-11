@@ -1,0 +1,94 @@
+---
+interface Props {
+	image: string;
+	alt: string;
+	title: string;
+	body: string;
+	href?: string;
+	label?: string;
+	side?: "left" | "right";
+}
+const { image, alt, title, body, href, label, side = "left" } = Astro.props;
+---
+
+<section
+	class:list={["section", "scrub", side === "right" && "scrub--reverse"]}
+	data-scrub-story
+>
+	<div class="container scrub__grid">
+		<figure class="scrub__media">
+			<img
+				src={image}
+				alt={alt}
+				width="1920"
+				height="1080"
+				loading="lazy"
+				decoding="async"
+				data-scrub-image
+			/>
+		</figure>
+		<div class="scrub__copy">
+			<h2>{title}</h2>
+			<p>{body}</p>
+			{href && label && <a class="btn btn--tonal" href={href}>{label}</a>}
+		</div>
+	</div>
+</section>
+
+<style>
+	.scrub__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: var(--space-12);
+		align-items: center;
+	}
+
+	.scrub--reverse .scrub__media {
+		order: 2;
+	}
+
+	.scrub__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+		aspect-ratio: 16 / 10;
+	}
+
+	.scrub__media img {
+		display: block;
+		width: 100%;
+		height: 115%;
+		object-fit: cover;
+		object-position: center;
+		will-change: transform;
+	}
+
+	.scrub__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+	}
+
+	.scrub__copy h2 {
+		font-size: clamp(30px, 2.8vw + 12px, 44px);
+		max-width: 22ch;
+	}
+
+	.scrub__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+		max-width: 52ch;
+	}
+
+	@media (max-width: 960px) {
+		.scrub__grid {
+			grid-template-columns: 1fr;
+			gap: var(--space-8);
+		}
+
+		.scrub--reverse .scrub__media {
+			order: 0;
+		}
+	}
+</style>

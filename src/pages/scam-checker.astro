@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
 import ScamChecker from "../components/ScamChecker";
 ---
 
@@ -77,6 +78,16 @@ import ScamChecker from "../components/ScamChecker";
 			</div>
 		</div>
 	</section>
+
+	<DiscoveryBand
+		title="Practise, then keep going"
+		body="If this felt useful, a short course will give you the habits behind the check."
+		links={[
+			{ label: "Browse courses", href: "/courses" },
+			{ label: "AI tool directory", href: "/tools" },
+			{ label: "Community forum", href: "/forum" },
+		]}
+	/>
 </Base>
 
 <style>

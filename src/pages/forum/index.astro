@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
 import Icon from "../../components/Icon.astro";
 import {
 	forumCategories,
@@ -107,6 +108,16 @@ const threads = activeCategory
 			</p>
 		</div>
 	</section>
+
+	<DiscoveryBand
+		title="Keep learning"
+		body="The forum is one part of the work. Short courses and plain-English guides are free to read."
+		links={[
+			{ label: "Browse courses", href: "/courses" },
+			{ label: "Read the journal", href: "/news" },
+			{ label: "Book a Class", href: "/book" },
+		]}
+	/>
 </Base>
 
 <style>

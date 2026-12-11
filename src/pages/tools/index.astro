@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
 import ToolDirectory from "../../components/ToolDirectory";
 import { loadTools } from "../../lib/content";
 
@@ -47,4 +48,14 @@ const tools = await loadTools();
 			</div>
 		</div>
 	</section>
+
+	<DiscoveryBand
+		title="Keep going"
+		body="If a tool is not right for you, start with a short course or check a message that feels off."
+		links={[
+			{ label: "Browse courses", href: "/courses" },
+			{ label: "Scam checker", href: "/scam-checker" },
+			{ label: "Community forum", href: "/forum" },
+		]}
+	/>
 </Base>

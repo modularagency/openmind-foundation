@@ -1,0 +1,108 @@
+---
+interface Props {
+	title: string;
+	body: string;
+	image: string;
+	alt: string;
+	href?: string;
+	label?: string;
+	side?: "left" | "right";
+}
+const { title, body, image, alt, href, label, side = "right" } = Astro.props;
+---
+
+<section class:list={["section", "editorial-split"]}>
+	<div class:list={["editorial-split__grid", side === "left" && "editorial-split__grid--reverse"]}>
+		<div class="editorial-split__copy">
+			<h2>{title}</h2>
+			<p>{body}</p>
+			{href && label && <a class="btn btn--tonal" href={href}>{label}</a>}
+		</div>
+		<figure class="editorial-split__media">
+			<img src={image} alt={alt} width="2688" height="1512" loading="lazy" decoding="async" />
+		</figure>
+	</div>
+</section>
+
+<style>
+	.editorial-split {
+		padding-block: var(--section-gap-lg);
+	}
+
+	.editorial-split__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: var(--space-12);
+		align-items: center;
+		padding-left: var(--gutter-mobile);
+	}
+
+	.editorial-split__grid--reverse {
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+	}
+
+	.editorial-split__grid--reverse .editorial-split__media {
+		order: -1;
+	}
+
+	.editorial-split__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 56ch;
+	}
+
+	.editorial-split h2 {
+		font-size: clamp(30px, 2.8vw + 12px, 44px);
+		max-width: 20ch;
+	}
+
+	.editorial-split p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.editorial-split__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card) 0 0 var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+		height: clamp(360px, 52vh, 600px);
+	}
+
+	.editorial-split__media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	@media (min-width: 768px) {
+		.editorial-split__grid {
+			padding-left: var(--gutter-tablet);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.editorial-split__grid {
+			padding-left: var(--gutter-desktop);
+		}
+	}
+
+	@media (max-width: 960px) {
+		.editorial-split__grid,
+		.editorial-split__grid--reverse {
+			grid-template-columns: 1fr;
+			padding-right: var(--gutter-mobile);
+			gap: var(--space-8);
+		}
+
+		.editorial-split__grid--reverse .editorial-split__media {
+			order: 0;
+		}
+
+		.editorial-split__media {
+			border-radius: var(--radius-card);
+			height: clamp(280px, 40vh, 420px);
+		}
+	}
+</style>

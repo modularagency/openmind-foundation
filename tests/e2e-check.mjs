@@ -211,10 +211,12 @@ const newsPage = await get("/news");
 newsPage.body.includes("Our latest guides and updates") &&
 newsPage.body.includes("Learn more") &&
 newsPage.body.includes("See more from Open Mind Foundation") &&
-newsPage.body.includes("feature-post") &&
-newsPage.body.includes("post-row")
+newsPage.body.includes("feed__row")
 	? pass("news: editorial feed and discovery band")
 	: fail("news: editorial feed missing");
+newsPage.body.match(/feed__row/g)?.length >= 5
+	? pass("news: five feed entries")
+	: fail("news: feed entries missing");
 
 const newsArticle = await get("/news/why-ai-makes-things-up");
 newsArticle.body.includes("What happened") &&

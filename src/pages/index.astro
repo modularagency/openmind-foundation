@@ -1,6 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import StatementBand from "../components/editorial/StatementBand.astro";
+import EditorialTrack from "../components/editorial/EditorialTrack.astro";
+import ScrubStory from "../components/editorial/ScrubStory.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
 import FeatureCards from "../components/FeatureCards.astro";
 import SpotlightBand from "../components/SpotlightBand.astro";
 import SectionBar from "../components/SectionBar.astro";
@@ -62,13 +66,13 @@ const [courses, tools, news] = await Promise.all([
 
 	<SectionBar />
 
-	<section class="section" id="pathways">
+	<StatementBand
+		statement="Four ways to get comfortable"
+		support="Pick the one that sounds most like your week. Everything here is free to read, and nothing is sold to you."
+	/>
+
+	<section class="section" id="pathways" style="padding-top: 0">
 		<div class="container">
-			<SectionHeading
-				eyebrow="Where to start"
-				title="Four ways to get comfortable"
-				intro="Pick the one that sounds most like your week. Everything here is free to read, and nothing is sold to you."
-			/>
 			<FeatureCards />
 		</div>
 	</section>
@@ -82,9 +86,9 @@ const [courses, tools, news] = await Promise.all([
 				href="/courses"
 				linkLabel="All courses →"
 			/>
-			<div class="grid-3">
+			<EditorialTrack label="Courses">
 				{courses.map((course) => <CourseCard course={course} />)}
-			</div>
+			</EditorialTrack>
 		</div>
 	</section>
 
@@ -147,43 +151,25 @@ const [courses, tools, news] = await Promise.all([
 		</div>
 	</section>
 
-	<section class="section" id="building-for-everyone">
-		<div class="container building-band">
-			<figure class="building-band__media">
-				<img
-					src="/images/home/building-for-everyone.avif"
-					alt="Colourful translucent spheres scattered across a magenta background, illustrating many perspectives in AI design."
-					width="1920"
-					height="1080"
-					loading="lazy"
-					decoding="async"
-				/>
-			</figure>
-			<div class="building-band__copy">
-				<span class="eyebrow">Building for everyone</span>
-				<h2>Built with communities, not just for them</h2>
-				<p>
-					Every course and session starts with the questions people actually
-					ask. We test the wording with beginners, rewrite what does not land,
-					and share the result openly.
-				</p>
-				<a class="btn btn--tonal" href="/about">Read about our approach</a>
-			</div>
-		</div>
-	</section>
+	<ScrubStory
+		image="/images/home/building-for-everyone.avif"
+		alt="Colourful translucent spheres scattered across a magenta background, illustrating many perspectives in AI design."
+		title="Built with communities, not just for them"
+		body="Every course and session starts with the questions people actually ask. We test the wording with beginners, rewrite what does not land, and share the result openly."
+		href="/about"
+		label="Read about our approach"
+		side="left"
+	/>
 
-	<section class="section closing">
-		<div class="container closing__inner">
-			<div>
-				<h2>Not sure where to begin?</h2>
-				<p class="muted">
-					Book a free class for your group, your workplace or yourself. We will
-					start from where you are.
-				</p>
-			</div>
-			<a class="btn btn--filled" href="/book">Book a Class</a>
-		</div>
-	</section>
+	<DiscoveryBand
+		title="Not sure where to begin?"
+		body="Start with the free first course, or bring a group and we will start from wherever you are."
+		links={[
+			{ label: "Start the free course", href: "/courses/first-hour-ai" },
+			{ label: "Book a Class", href: "/book" },
+			{ label: "Ask a question", href: "/forum" },
+		]}
+	/>
 </Base>
 
 <style>
@@ -294,12 +280,6 @@ const [courses, tools, news] = await Promise.all([
 		}
 	}
 
-	.grid-3 {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--grid-gap);
-	}
-
 	.scam-section {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -355,28 +335,6 @@ const [courses, tools, news] = await Promise.all([
 	.building-band__copy p {
 		color: var(--md-sys-color-on-surface-variant);
 		line-height: 1.7;
-		max-width: 52ch;
-	}
-
-	.closing__inner {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-8);
-		padding: var(--space-10);
-		background: var(--md-sys-color-primary-container);
-		border-radius: var(--md-sys-shape-corner-lg);
-	}
-
-	.closing__inner h2 {
-		color: var(--md-sys-color-on-primary-container);
-		margin-bottom: var(--space-2);
-	}
-
-	.closing__inner p {
-		color: var(--md-sys-color-on-primary-container);
-		opacity: 0.85;
 		max-width: 52ch;
 	}
 
