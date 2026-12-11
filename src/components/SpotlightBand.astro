@@ -45,10 +45,8 @@ const panels = [
 	.spotlight {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		background: var(--md-sys-color-surface-container-low);
-		border: var(--hairline) solid var(--md-sys-color-outline-variant);
-		border-radius: var(--md-sys-shape-corner-xl);
-		overflow: hidden;
+		gap: var(--space-4);
+		background: transparent;
 	}
 
 	.spotlight__panel {
@@ -57,10 +55,8 @@ const panels = [
 		justify-items: start;
 		gap: var(--space-3);
 		padding: var(--space-8);
-	}
-
-	.spotlight__panel + .spotlight__panel {
-		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--md-sys-shape-corner-xl);
 	}
 
 	.spotlight__panel .eyebrow {
@@ -110,8 +106,7 @@ const panels = [
 		}
 
 		.spotlight__panel + .spotlight__panel {
-			border-left: 0;
-			border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+			border: 0;
 		}
 	}
 </style>

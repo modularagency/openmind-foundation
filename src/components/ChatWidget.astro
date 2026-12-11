@@ -306,7 +306,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		gap: var(--space-2);
 		height: 52px;
 		padding: 0 var(--space-5);
-		border: 1px solid transparent;
+		border: 0;
 		border-radius: var(--md-sys-shape-corner-full);
 		background: var(--md-sys-color-primary);
 		color: var(--md-sys-color-on-primary);
@@ -325,11 +325,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 	}
 
 	.chat-trigger:hover {
-		background: color-mix(
-			in srgb,
-			var(--md-sys-color-primary) 88%,
-			var(--md-sys-color-scrim)
-		);
+		background: #e4e4df;
 		box-shadow: var(--md-sys-elevation-3);
 	}
 
@@ -338,7 +334,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 	}
 
 	.chat-trigger:focus-visible {
-		outline: 2px solid var(--md-sys-color-secondary);
+		outline: 2px solid var(--md-sys-color-primary);
 		outline-offset: 2px;
 	}
 
@@ -352,8 +348,8 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		width: 384px;
 		max-width: calc(100vw - var(--space-8));
 		max-height: min(560px, calc(100dvh - 120px));
-		background: var(--md-sys-color-surface-container-lowest);
-		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container-low);
+		border: 0;
 		border-radius: var(--md-sys-shape-corner-xl);
 		box-shadow: var(--md-sys-elevation-menu);
 		overflow: hidden;
@@ -387,8 +383,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		justify-content: space-between;
 		gap: var(--space-4);
 		padding: var(--space-4) var(--space-5);
-		background: var(--md-sys-color-surface-container-lowest);
-		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container);
 	}
 
 	.chat-head h2 {
@@ -416,7 +411,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 	}
 
 	.chat-close:hover {
-		background: var(--md-sys-color-surface-container-low);
+		background: var(--md-sys-color-surface-container-high);
 		color: var(--md-sys-color-on-surface);
 	}
 
@@ -429,7 +424,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		padding: var(--space-5);
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		background: var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-surface-container-low);
 	}
 
 	.chat-msg {
@@ -444,15 +439,15 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 
 	.chat-msg--assistant {
 		align-self: flex-start;
-		background: var(--md-sys-color-surface-container-low);
+		background: var(--md-sys-color-surface-container-high);
 		color: var(--md-sys-color-on-surface);
 		border-bottom-left-radius: var(--md-sys-shape-corner-xs);
 	}
 
 	.chat-msg--user {
 		align-self: flex-end;
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
 		border-bottom-right-radius: var(--md-sys-shape-corner-xs);
 	}
 
@@ -492,8 +487,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		align-items: center;
 		gap: var(--space-2);
 		padding: var(--space-4) var(--space-5);
-		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
-		background: var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-surface-container);
 	}
 
 	.chat-form input {
@@ -501,9 +495,9 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		min-width: 0;
 		height: var(--control-height);
 		padding: 0 var(--space-4);
-		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border: var(--hairline) solid var(--md-sys-color-outline);
 		border-radius: var(--md-sys-shape-corner-full);
-		background: var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-surface-container-low);
 		color: var(--md-sys-color-on-surface);
 		font-family: var(--font-sans);
 		font-size: var(--text-small);
@@ -521,7 +515,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 
 	.chat-fallback {
 		padding: 0 var(--space-5) var(--space-4);
-		background: var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-surface-container);
 		font-size: var(--text-caption);
 		line-height: 1.5;
 		color: var(--md-sys-color-on-surface-variant);

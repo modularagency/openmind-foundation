@@ -27,18 +27,25 @@ that were missing from ours.
 
 ## Deliberate differences
 
-- **Palette.** The site's light palette (`#0f5c4c` primary, warm neutral
-  surfaces) replaces Material's baseline purple. The baseline palette is not
-  vendored.
+- **Palette.** The site uses a dark editorial palette: a `#000000` canvas,
+  surface tiers at `#0a0a0a`, `#101010`, `#161616` and `#1c1c1c`, white
+  primary ink, light-grey body copy (`#c8c8c3`) and a neutral `#8c8c87`
+  outline reserved for functional borders. There are no hue accents: primary
+  is white, and hover, active and focus states come from tonal shifts or
+  white-on-black inversion. Error keeps Material's red because it carries
+  meaning. The baseline palette is not vendored.
 - **Typeface.** All type roles point at Google Sans Flex, not Roboto. The
   applied scale in components is `--text-*`, tuned for the variable axes;
   `--md-sys-typescale-*` is the canonical role set for new components.
 - **Elevation naming.** `--md-sys-elevation-level*` is Material's overlay height
   in dp. `--md-sys-elevation-0…3` are this site's soft shadow recipes used by
   cards and floating surfaces. They are different scales on purpose.
-- **Light only.** The repository ships light and dark themes. This site is
-  light-only by design, so no dark scheme is defined; adding one is a design
-  decision, not a token import.
+- **Dark only.** The repository ships light and dark themes. This site is
+  dark-only by design: `color-scheme: dark`, no second scheme, and no light
+  fallbacks. A light theme would be a design decision, not a token import.
+- **Borderless surfaces.** Cards, sections, hero panels and callouts separate
+  by surface tone and spacing rather than borders. Hairlines remain only on
+  text inputs and keyboard focus, where they carry accessibility meaning.
 - **Utilities not copied.** The repository defines helper classes
   (`.primary`, `.label-large`, `.elevation-2`). This project styles components
   with scoped CSS and the primitives in `global.css` instead.

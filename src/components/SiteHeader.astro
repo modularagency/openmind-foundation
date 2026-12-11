@@ -320,13 +320,9 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		position: sticky;
 		top: 0;
 		z-index: 40;
-		background: color-mix(
-			in srgb,
-			var(--md-sys-color-background) 92%,
-			transparent
-		);
-		backdrop-filter: blur(10px);
-		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+		background: rgb(0 0 0 / 0.72);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
 	}
 
 	.site-header__inner {
@@ -435,15 +431,9 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		pointer-events: auto;
 		width: min(1120px, calc(100vw - var(--space-12)));
 		padding: var(--space-8);
-		background: rgba(255, 255, 255, 0.88);
-		background: color-mix(
-			in srgb,
-			var(--md-sys-color-surface-container-lowest) 86%,
-			transparent
-		);
-		-webkit-backdrop-filter: blur(20px);
-		backdrop-filter: blur(20px);
-		border: 1px solid var(--md-sys-color-outline-variant);
+		background: rgb(10 10 10 / 0.95);
+		-webkit-backdrop-filter: blur(24px);
+		backdrop-filter: blur(24px);
 		border-radius: var(--md-sys-shape-corner-xl);
 		box-shadow: var(--md-sys-elevation-menu);
 		animation: mega-in var(--md-sys-motion-duration-150)
@@ -501,7 +491,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.mega__link:hover {
-		background: var(--md-sys-color-surface-container-low);
+		background: var(--md-sys-color-surface-container-high);
 		text-decoration: none;
 	}
 
@@ -530,9 +520,8 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	.btn--assistant {
 		gap: var(--space-2);
-		background: var(--md-sys-color-secondary-container);
-		color: var(--md-sys-color-on-secondary-container);
-		border-color: color-mix(in srgb, currentColor 16%, transparent);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 		transition: background-color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard), box-shadow
 			var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
@@ -541,26 +530,17 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.btn--assistant:hover {
-		background: color-mix(
-			in srgb,
-			var(--md-sys-color-secondary-container) 88%,
-			var(--md-sys-color-secondary)
-		);
-		box-shadow: var(--md-sys-elevation-1);
+		background: var(--md-sys-color-surface-container-highest);
 		text-decoration: none;
 	}
 
 	.btn--assistant:active {
-		background: color-mix(
-			in srgb,
-			var(--md-sys-color-secondary-container) 82%,
-			var(--md-sys-color-secondary)
-		);
+		background: var(--md-sys-color-surface-container-high);
 		transform: translateY(1px);
 	}
 
 	.btn--assistant:focus-visible {
-		outline: 2px solid var(--md-sys-color-secondary);
+		outline: 2px solid var(--md-sys-color-primary);
 		outline-offset: 2px;
 	}
 
@@ -580,9 +560,9 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		place-items: center;
 		width: 44px;
 		height: 44px;
-		border: 1px solid var(--md-sys-color-outline-variant);
+		border: 0;
 		border-radius: var(--md-sys-shape-corner-full);
-		background: var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-surface-container-high);
 		cursor: pointer;
 		list-style: none;
 	}
@@ -600,8 +580,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: var(--space-4) clamp(20px, 5vw, 40px) var(--space-6);
-		background: var(--md-sys-color-surface-container-lowest);
-		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+		background: #0a0a0a;
 		box-shadow: var(--md-sys-elevation-2);
 	}
 
@@ -610,7 +589,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.menu__group + .menu__group {
-		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		margin-top: var(--space-2);
 	}
 
 	.menu__group-title {
@@ -638,7 +617,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	.menu__panel nav a:hover,
 	.menu__panel nav a[aria-current="page"] {
-		background: var(--md-sys-color-surface-container-low);
+		background: var(--md-sys-color-surface-container-high);
 	}
 
 	.menu__actions {
@@ -651,7 +630,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		(backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))
 	) {
 		.mega__panel {
-			background: var(--md-sys-color-surface-container-lowest);
+			background: #101010;
 		}
 	}
 
@@ -697,11 +676,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	@media (prefers-reduced-motion: reduce) {
 		.mega__panel {
 			animation: none;
-			background: color-mix(
-				in srgb,
-				var(--md-sys-color-surface-container-lowest) 98%,
-				transparent
-			);
+			background: #0c0c0c;
 		}
 
 		.nav__trigger,

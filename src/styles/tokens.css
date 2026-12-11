@@ -2,59 +2,61 @@
    Strict 4px spatial grid · Google Sans Flex variable typography */
 
 :root {
-	color-scheme: light;
+	color-scheme: dark;
 
 	/* ---------------------------------------------------------------- Color */
-	--md-sys-color-background: #faf9f6;
-	--md-sys-color-on-background: #18181b;
-	--md-sys-color-surface: #faf9f6;
-	--md-sys-color-surface-dim: #f1efe9;
-	--md-sys-color-surface-bright: #ffffff;
-	--md-sys-color-surface-container-lowest: #ffffff;
-	--md-sys-color-surface-container-low: #f4f3ef;
-	--md-sys-color-surface-container: #eeece6;
-	--md-sys-color-surface-container-high: #e7e4dc;
-	--md-sys-color-surface-container-highest: #dfdcd2;
+	/* Editorial dark neutral: black canvas, white ink, no hue accents. */
+	--md-sys-color-background: #000000;
+	--md-sys-color-on-background: #ffffff;
+	--md-sys-color-surface: #000000;
+	--md-sys-color-surface-dim: #000000;
+	--md-sys-color-surface-bright: #161616;
+	--md-sys-color-surface-container-lowest: #000000;
+	--md-sys-color-surface-container-low: #0a0a0a;
+	--md-sys-color-surface-container: #101010;
+	--md-sys-color-surface-container-high: #161616;
+	--md-sys-color-surface-container-highest: #1c1c1c;
 
-	--md-sys-color-on-surface: #18181b;
-	--md-sys-color-on-surface-variant: #474a52;
-	--md-sys-color-outline: #737680;
-	--md-sys-color-outline-variant: #d6d3c9;
+	--md-sys-color-on-surface: #ffffff;
+	--md-sys-color-on-surface-variant: #c8c8c3;
+	--md-sys-color-outline: #8c8c87;
+	--md-sys-color-outline-variant: #2a2a28;
 
-	--md-sys-color-primary: #0f5c4c;
-	--md-sys-color-on-primary: #ffffff;
-	--md-sys-color-primary-container: #c7ebe2;
-	--md-sys-color-on-primary-container: #042019;
+	/* Primary is ink rather than a hue: white fills, black type. */
+	--md-sys-color-primary: #ffffff;
+	--md-sys-color-on-primary: #000000;
+	--md-sys-color-primary-container: #1c1c1c;
+	--md-sys-color-on-primary-container: #ffffff;
 
-	--md-sys-color-secondary: #24477a;
-	--md-sys-color-on-secondary: #ffffff;
-	--md-sys-color-secondary-container: #dae6ff;
-	--md-sys-color-on-secondary-container: #081b38;
+	--md-sys-color-secondary: #d9d9d4;
+	--md-sys-color-on-secondary: #000000;
+	--md-sys-color-secondary-container: #161616;
+	--md-sys-color-on-secondary-container: #f5f5f1;
 
-	--md-sys-color-tertiary: #7c4a12;
-	--md-sys-color-on-tertiary: #ffffff;
-	--md-sys-color-tertiary-container: #ffdfb8;
-	--md-sys-color-on-tertiary-container: #2b1600;
+	--md-sys-color-tertiary: #b9b9b4;
+	--md-sys-color-on-tertiary: #000000;
+	--md-sys-color-tertiary-container: #101010;
+	--md-sys-color-on-tertiary-container: #f5f5f1;
 
-	--md-sys-color-error: #b3261e;
-	--md-sys-color-on-error: #ffffff;
-	--md-sys-color-error-container: #f9dedc;
-	--md-sys-color-on-error-container: #410e0b;
+	--md-sys-color-error: #ffb4ab;
+	--md-sys-color-on-error: #690005;
+	--md-sys-color-error-container: #690005;
+	--md-sys-color-on-error-container: #ffdad6;
 
 	--md-sys-color-scrim: #000000;
 	--md-sys-color-shadow: #000000;
 
 	/* Deprecated M3 2021 role, kept for token compatibility */
-	--md-sys-color-surface-variant: #e7e4dc;
+	--md-sys-color-surface-variant: #161616;
 
 	/* Inverse roles */
-	--md-sys-color-inverse-surface: #2f3133;
-	--md-sys-color-inverse-on-surface: #f4f3ef;
-	--md-sys-color-inverse-primary: #7fd3c0;
+	--md-sys-color-inverse-surface: #f5f5f1;
+	--md-sys-color-inverse-on-surface: #0a0a0a;
+	--md-sys-color-inverse-primary: #0a0a0a;
 
-	/* Surface tint */
-	--md-sys-color-surface-tint: var(--md-sys-color-primary);
-	--md-sys-color-surface-tint-color: var(--md-sys-color-primary);
+	/* Surface tint stays neutral; no coloured wash on elevation. */
+	--md-sys-color-surface-tint: #000000;
+	--md-sys-color-surface-tint-color: #000000;
 
 	/* State layers (canonical names + short aliases used in components) */
 	--md-sys-state-hover-state-layer-opacity: 0.08;
@@ -85,18 +87,14 @@
 	--md-sys-elevation-level5: 12px;
 	--md-sys-elevation-surface-tint-color: var(--md-sys-color-surface-tint);
 
-	/* Shadow recipes used by the site's surfaces */
+	/* Shadow recipes for floating surfaces on a black canvas. Cards separate
+	   by surface tone, not by shadow. */
 	--md-sys-elevation-0: none;
-	--md-sys-elevation-1: 0 1px 2px rgb(24 24 27 / 0.05),
-		0 2px 6px rgb(24 24 27 / 0.05);
-	--md-sys-elevation-2: 0 2px 4px rgb(24 24 27 / 0.06),
-		0 8px 20px rgb(24 24 27 / 0.07);
-	--md-sys-elevation-3: 0 4px 8px rgb(24 24 27 / 0.07),
-		0 16px 36px rgb(24 24 27 / 0.09);
-	--md-sys-elevation-floating: 0 6px 24px -4px rgb(24 24 27 / 0.1),
-		0 2px 6px -1px rgb(24 24 27 / 0.06);
-	--md-sys-elevation-menu: 0 16px 40px -12px rgb(24 24 27 / 0.14),
-		0 4px 12px -2px rgb(24 24 27 / 0.06);
+	--md-sys-elevation-1: 0 1px 2px rgb(0 0 0 / 0.6);
+	--md-sys-elevation-2: 0 8px 24px rgb(0 0 0 / 0.55);
+	--md-sys-elevation-3: 0 16px 48px rgb(0 0 0 / 0.6);
+	--md-sys-elevation-floating: 0 8px 32px rgb(0 0 0 / 0.65);
+	--md-sys-elevation-menu: 0 24px 64px rgb(0 0 0 / 0.75);
 
 	/* -------------------------------------------------- 4px spatial grid */
 	--space-0: 0px;
