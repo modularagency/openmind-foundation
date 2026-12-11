@@ -1,55 +1,93 @@
-# EmDash Starter Template (Cloudflare)
+# Open Mind Foundation
 
-A general-purpose starting point for building sites with [EmDash](https://github.com/emdash-cms/emdash) on Cloudflare Workers. Includes posts, pages, categories, and tags with minimal styling -- designed as a base you can build on rather than a finished theme.
+The public site for [openmind.foundation](https://openmind.foundation): free,
+plain-English AI literacy and digital safety training.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/starter-cloudflare)
+Built with **Astro** and **EmDash** (an Astro-native CMS), deployed to
+**Cloudflare Workers** with **D1** for content and **R2** for media.
 
-## What's Included
-
-- Posts with category and tag archives
-- Static pages via slug routing
-- Seed data with demo content
-- D1 database and R2 storage pre-configured
-
-## Pages
-
-| Page | Route |
-|---|---|
-| Homepage | `/` |
-| All posts | `/posts` |
-| Single post | `/posts/:slug` |
-| Category archive | `/category/:slug` |
-| Tag archive | `/tag/:slug` |
-| Static pages | `/:slug` |
-| 404 | fallback |
-
-## Infrastructure
-
-- **Runtime:** Cloudflare Workers
-- **Database:** D1
-- **Storage:** R2
-- **Framework:** Astro with `@astrojs/cloudflare`
-
-## Local Development
+## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run dev          # http://localhost:4321
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the starter seed during setup. The site is available at http://localhost:4321.
+The admin panel is at `http://localhost:4321/_emdash/admin/`. On a fresh
+database the first visit runs the setup wizard.
 
-## Deploying
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Astro dev server with the admin panel |
+| `npm run build` | Production build (Cloudflare adapter) |
+| `npm run preview` | Astro preview of the build |
+| `npm run deploy` | Build, then `wrangler deploy` |
+| `npm run check` | Astro + TypeScript diagnostics |
+| `npm test` | Vitest unit tests |
+| `npm run seed:validate` | Validate `seed/seed.json` |
+| `npm run seed` | Apply the seed to a local SQLite database |
+
+## Content
+
+Courses, AI tools and news are EmDash collections defined in
+`seed/seed.json`, with starter entries so the site renders immediately.
+Editors add and update content in the admin panel — see
+[docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md).
+
+If a collection is empty or the database is not reachable, `src/lib/content.ts`
+falls back to the typed starter data in `src/data/starter-content.ts`. That is
+why the site works before setup.
+
+## First deploy
+
+The Worker, D1 and R2 bindings are configured in `wrangler.jsonc`
+(`compatibility_date` 2026-12-11, D1 binding `DB`, R2 binding `MEDIA`, route
+`openmind.foundation`). Wrangler creates the named resources on first deploy.
 
 ```bash
 npx wrangler login
-npm run deploy
+npm run build
+npx wrangler deploy
 ```
 
-The first deployment provisions the named D1 database and R2 bucket from `wrangler.jsonc`. See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) for production setup, or use the deploy button above.
+Then:
 
-## See Also
+1. Open `https://openmind.foundation/_emdash/admin/`.
+2. Complete the setup wizard. **The first account created becomes the
+   administrator** — do this immediately after deploying.
+3. Tick the box to include sample content if you want the seeded courses,
+   tools and news. The homepage renders either way.
+4. Upload the `EMDASH_ENCRYPTION_KEY` from `.env` as a Worker secret:
 
-- [Node.js variant](../starter) -- same template using SQLite and local file storage
-- [All templates](../)
-- [EmDash documentation](https://docs.emdashcms.com/)
+   ```bash
+   npx wrangler secret put EMDASH_ENCRYPTION_KEY
+   ```
+
+5. Publish a test entry and confirm it appears on the site.
+
+`openmind.foundation` must already be an active zone in the same Cloudflare
+account. To test before the domain is ready, remove the `routes` block and use
+the `workers.dev` address. Complete setup on whichever address you intend to
+use: passkeys only work on the hostname where they were created.
+
+The built Worker is roughly 5.6 MB compressed (EmDash's admin panel is most of
+it). Cloudflare's Free plan caps Worker size at 3 MB, so deploy this on the
+**Workers Paid** plan.
+
+## Notes
+
+- The homepage hero and section copy live in `src/pages/index.astro`, not in
+  the CMS. Editable hero copy is a possible follow-up.
+- "Student Login" points at the EmDash admin sign-in. There is no separate
+  learner account system yet.
+- No analytics or tracking cookies are used. See `/privacy`.
+- Design tokens: `src/styles/m3-tokens.css`; shared primitives:
+  `src/styles/global.css`.
+
+## Troubleshooting
+
+`npx emdash doctor` reports `database: not found … run "emdash init"`. That
+check looks for a local SQLite file; this project runs on D1, so the failure is
+expected. The check that matters is `scheduler wiring`, which should pass.
