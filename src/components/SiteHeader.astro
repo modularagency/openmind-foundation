@@ -1,5 +1,5 @@
 ---
-import { megaMenus, mobileLinks } from "../data/navigation";
+import { megaMenus } from "../data/navigation";
 import { andromeda } from "../data/andromeda";
 
 const path = Astro.url.pathname;
@@ -109,8 +109,8 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 			<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
 		</div>
 
-		<details class="menu">
-			<summary>
+		<details class="menu" data-menu>
+			<summary aria-controls="mobile-menu">
 				<span class="visually-hidden">Menu</span>
 				<svg
 					width="22"
@@ -125,19 +125,24 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 					<path d="M4 7h16M4 12h16M4 17h16"></path>
 				</svg>
 			</summary>
-			<div class="menu__panel">
-				<nav aria-label="Mobile">
-					{
-						mobileLinks.map((item) => (
-							<a
-								href={item.href}
-								aria-current={isActive(item.href) ? "page" : undefined}
-							>
-								{item.label}
-							</a>
-						))
-					}
-				</nav>
+			<div class="menu__panel" id="mobile-menu" tabindex="-1">
+				{
+					megaMenus.map((menu) => (
+						<section class="menu__group">
+							<p class="menu__group-title">{menu.label}</p>
+							<nav aria-label={menu.label}>
+								{menu.items.map((item) => (
+									<a
+										href={item.href}
+										aria-current={isActive(item.href) ? "page" : undefined}
+									>
+										{item.title}
+									</a>
+								))}
+							</nav>
+						</section>
+					))
+				}
 				<div class="menu__actions">
 					<a
 						class="btn btn--assistant"
@@ -283,6 +288,39 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 		window.addEventListener("resize", () => {
 			if (window.innerWidth < 1280) closeAll();
+		});
+	}
+
+	const mobileMenu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+	if (mobileMenu) {
+		const summary = mobileMenu.querySelector<HTMLElement>("summary");
+		const panel = mobileMenu.querySelector<HTMLElement>(".menu__panel");
+
+		mobileMenu.addEventListener("toggle", () => {
+			document.documentElement.classList.toggle("nav-open", mobileMenu.open);
+			if (mobileMenu.open) panel?.focus();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || !mobileMenu.open) return;
+			event.preventDefault();
+			mobileMenu.open = false;
+			summary?.focus();
+		});
+
+		document.addEventListener("pointerdown", (event) => {
+			const target = event.target;
+			if (
+				mobileMenu.open &&
+				target instanceof Node &&
+				!mobileMenu.contains(target)
+			) {
+				mobileMenu.open = false;
+			}
+		});
+
+		window.addEventListener("resize", () => {
+			if (window.innerWidth >= 1280) mobileMenu.open = false;
 		});
 	}
 </script>
@@ -568,10 +606,31 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		left: 0;
 		right: 0;
 		top: 100%;
+		max-height: calc(100dvh - var(--header-height));
+		overflow-y: auto;
+		overscroll-behavior: contain;
 		padding: var(--space-4) clamp(20px, 5vw, 40px) var(--space-6);
 		background: var(--md-sys-color-surface-container-lowest);
 		border-bottom: 1px solid var(--md-sys-color-outline-variant);
 		box-shadow: var(--md-sys-elevation-2);
+	}
+
+	.menu__group {
+		padding-block: var(--space-3);
+	}
+
+	.menu__group + .menu__group {
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.menu__group-title {
+		padding: var(--space-2) var(--space-2);
+		font-size: var(--text-eyebrow);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		line-height: var(--leading-ui);
+		text-transform: uppercase;
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.menu__panel nav {
@@ -580,7 +639,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.menu__panel nav a {
-		padding: 0.75rem 0.5rem;
+		padding: var(--space-3) var(--space-2);
 		border-radius: var(--md-sys-shape-corner-xs);
 		color: var(--md-sys-color-on-surface);
 		font-weight: 600;

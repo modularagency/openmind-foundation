@@ -107,15 +107,3 @@ export const megaMenus: MegaMenu[] = [
 		],
 	},
 ];
-
-/** Flat links for the mobile drawer, where panels are not used. */
-export const mobileLinks = [
-	{ label: "Courses", href: "/courses" },
-	{ label: "Pathways", href: "/pathways" },
-	{ label: "AI Tool Directory", href: "/tools" },
-	{ label: "Scam Checker", href: "/scam-checker" },
-	{ label: "News", href: "/news" },
-	{ label: "For Educators", href: "/for-educators" },
-	{ label: "About", href: "/about" },
-	{ label: "Contact", href: "/contact" },
-];
