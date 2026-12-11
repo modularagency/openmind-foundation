@@ -54,6 +54,13 @@ for (const route of routes) {
 const home = await get("/");
 const homeChecks = [
 	["header logo", "/images/openmind-foundation-logo.png"],
+	["mega trigger learning", 'aria-controls="mega-learning"'],
+	["mega trigger tools", 'aria-controls="mega-tools-safety"'],
+	["mega trigger foundation", 'aria-controls="mega-foundation"'],
+	["mega panel learning", 'id="mega-learning"'],
+	["mega learning title", "Pick up a practical skill"],
+	["mega tools title", "Tools worth knowing, scams worth spotting"],
+	["mega foundation title", "Open, transparent and local"],
 	["header logo alt", 'alt="Open Mind Foundation"'],
 	["hero headline", "Practical AI skills and online safety for everyone"],
 	["hero pillar pills", "Everyday safety"],

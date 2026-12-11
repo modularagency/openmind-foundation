@@ -1,17 +1,15 @@
 ---
+import { megaMenus, mobileLinks } from "../data/navigation";
+
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
 	href === "/"
 		? path === "/"
 		: path === href || path.startsWith(`${href}/`);
 
-const navItems = [
-	{ label: "Courses", href: "/courses" },
-	{ label: "AI Tool Directory", href: "/tools" },
-	{ label: "Scam Checker", href: "/scam-checker" },
-	{ label: "News", href: "/news" },
-	{ label: "For Educators", href: "/for-educators" },
-];
+const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
+	isActive(menu.href) ||
+	menu.items.some((item) => isActive(item.href));
 ---
 
 <header class="site-header">
@@ -28,13 +26,56 @@ const navItems = [
 
 		<nav class="nav" aria-label="Primary">
 			{
-				navItems.map((item) => (
-					<a
-						href={item.href}
-						aria-current={isActive(item.href) ? "page" : undefined}
-					>
-						{item.label}
-					</a>
+				megaMenus.map((menu) => (
+					<div class="mega-group" data-mega-group>
+						<button
+							type="button"
+							class="nav__trigger"
+							aria-expanded="false"
+							aria-controls={`mega-${menu.id}`}
+							aria-current={isMenuCurrent(menu) ? "page" : undefined}
+							data-mega-trigger
+						>
+							{menu.label}
+							<svg
+								class="nav__chevron"
+								width="16"
+								height="16"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<path d="m6 9 6 6 6-6" />
+							</svg>
+						</button>
+
+						<div class="mega" id={`mega-${menu.id}`} data-mega-panel hidden>
+							<div class="mega__panel">
+								<div class="mega__head">
+									<h2>{menu.title}</h2>
+									<a class="btn btn--tonal mega__cta" href={menu.href}>
+										{menu.cta}
+										<span aria-hidden="true">→</span>
+									</a>
+								</div>
+
+								<ul class="mega__grid">
+									{menu.items.map((item) => (
+										<li>
+											<a class="mega__link" href={item.href}>
+												<span class="mega__link-title">{item.title}</span>
+												<span class="mega__link-desc">{item.description}</span>
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					</div>
 				))
 			}
 		</nav>
@@ -63,7 +104,7 @@ const navItems = [
 			<div class="menu__panel">
 				<nav aria-label="Mobile">
 					{
-						navItems.map((item) => (
+						mobileLinks.map((item) => (
 							<a
 								href={item.href}
 								aria-current={isActive(item.href) ? "page" : undefined}
@@ -81,6 +122,123 @@ const navItems = [
 		</details>
 	</div>
 </header>
+
+<script>
+	const groups = Array.from(
+		document.querySelectorAll<HTMLElement>("[data-mega-group]"),
+	);
+
+	if (groups.length > 0) {
+		const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
+		let openGroup: HTMLElement | null = null;
+		let openTimer = 0;
+		let closeTimer = 0;
+
+		const triggerOf = (group: HTMLElement) =>
+			group.querySelector<HTMLButtonElement>("[data-mega-trigger]");
+		const panelOf = (group: HTMLElement) =>
+			group.querySelector<HTMLElement>("[data-mega-panel]");
+
+		const openMenu = (group: HTMLElement) => {
+			if (openGroup === group) return;
+			if (openGroup) closeMenu(openGroup);
+
+			openGroup = group;
+			group.classList.add("is-open");
+			triggerOf(group)?.setAttribute("aria-expanded", "true");
+			const panel = panelOf(group);
+			if (panel) panel.hidden = false;
+		};
+
+		const closeMenu = (group: HTMLElement) => {
+			group.classList.remove("is-open");
+			triggerOf(group)?.setAttribute("aria-expanded", "false");
+			const panel = panelOf(group);
+			if (panel) panel.hidden = true;
+			if (openGroup === group) openGroup = null;
+		};
+
+		const closeAll = (except?: HTMLElement) => {
+			for (const group of groups) {
+				if (group !== except) closeMenu(group);
+			}
+		};
+
+		const scheduleOpen = (group: HTMLElement) => {
+			window.clearTimeout(closeTimer);
+			window.clearTimeout(openTimer);
+			openTimer = window.setTimeout(() => openMenu(group), 120);
+		};
+
+		const scheduleClose = (group: HTMLElement) => {
+			window.clearTimeout(openTimer);
+			closeTimer = window.setTimeout(() => {
+				if (group.contains(document.activeElement)) return;
+				closeMenu(group);
+			}, 200);
+		};
+
+		for (const group of groups) {
+			const trigger = triggerOf(group);
+
+			trigger?.addEventListener("click", (event) => {
+				event.stopPropagation();
+				if (openGroup === group) {
+					closeMenu(group);
+				} else {
+					closeAll(group);
+					openMenu(group);
+				}
+			});
+
+			trigger?.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowDown") return;
+				event.preventDefault();
+				closeAll(group);
+				openMenu(group);
+				panelOf(group)?.querySelector<HTMLElement>("a")?.focus();
+			});
+
+			group.addEventListener("pointerenter", () => {
+				if (hoverable.matches) scheduleOpen(group);
+			});
+
+			group.addEventListener("pointerleave", () => {
+				if (hoverable.matches) scheduleClose(group);
+			});
+
+			group.addEventListener("focusout", (event) => {
+				const next = event.relatedTarget as Node | null;
+				if (openGroup === group && (!next || !group.contains(next))) {
+					closeMenu(group);
+				}
+			});
+
+			panelOf(group)?.addEventListener("click", (event) => {
+				if ((event.target as HTMLElement).closest("a")) closeMenu(group);
+			});
+		}
+
+		document.addEventListener("pointerdown", (event) => {
+			const target = event.target;
+			const insideMenu =
+				target instanceof Element && target.closest("[data-mega-group]");
+			if (openGroup && !insideMenu) closeAll();
+		});
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape" || !openGroup) return;
+			event.preventDefault();
+			const group = openGroup;
+			closeMenu(group);
+			triggerOf(group)?.focus();
+		});
+
+		window.addEventListener("resize", () => {
+			if (window.innerWidth <= 1240) closeAll();
+		});
+	}
+</script>
 
 <style>
 	.site-header {
@@ -127,24 +285,162 @@ const navItems = [
 		margin-inline: auto;
 	}
 
-	.nav a {
-		padding: 0.5rem;
-		border-radius: var(--md-sys-shape-corner-full);
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-label);
-		font-weight: 600;
-		text-decoration: none;
-		white-space: nowrap;
+	.mega-group {
+		position: static;
 	}
 
-	.nav a:hover {
+	.nav__trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		padding: var(--space-2);
+		border: 0;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		font-family: var(--font-sans);
+		font-size: var(--text-label);
+		font-weight: 600;
+		line-height: var(--leading-ui);
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard), color
+			var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
+	}
+
+	.nav__trigger:hover {
 		background: var(--md-sys-color-surface-container-low);
 		color: var(--md-sys-color-on-surface);
 	}
 
-	.nav a[aria-current="page"] {
+	.nav__trigger[aria-current="page"]:not([aria-expanded="true"]) {
 		background: var(--md-sys-color-primary-container);
 		color: var(--md-sys-color-on-primary-container);
+	}
+
+	.nav__trigger[aria-expanded="true"] {
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+	}
+
+	.nav__trigger[aria-expanded="true"]:focus-visible {
+		outline-color: var(--md-sys-color-on-primary);
+	}
+
+	.nav__chevron {
+		width: 16px;
+		height: 16px;
+		flex: none;
+		transition: transform var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.nav__trigger[aria-expanded="true"] .nav__chevron {
+		transform: rotate(180deg);
+	}
+
+	.mega {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		right: 0;
+		z-index: 5;
+		display: flex;
+		justify-content: center;
+		padding-top: var(--space-2);
+		pointer-events: none;
+	}
+
+	.mega[hidden] {
+		display: none;
+	}
+
+	.mega__panel {
+		pointer-events: auto;
+		width: min(1120px, calc(100vw - var(--space-12)));
+		padding: var(--space-8);
+		background: rgba(255, 255, 255, 0.88);
+		background: color-mix(
+			in srgb,
+			var(--md-sys-color-surface-container-lowest) 86%,
+			transparent
+		);
+		-webkit-backdrop-filter: blur(20px);
+		backdrop-filter: blur(20px);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-xl);
+		box-shadow: var(--md-sys-elevation-menu);
+		animation: mega-in var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	@keyframes mega-in {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.mega__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-6);
+		margin-bottom: var(--space-6);
+	}
+
+	.mega__head h2 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+		font-variation-settings: "opsz" 24, "ROND" 24;
+	}
+
+	.mega__cta {
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+		flex: none;
+	}
+
+	.mega__grid {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-3) var(--space-6);
+	}
+
+	.mega__link {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-3);
+		margin: calc(-1 * var(--space-3));
+		border-radius: var(--md-sys-shape-corner-sm);
+		text-decoration: none;
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.mega__link:hover {
+		background: var(--md-sys-color-surface-container-low);
+		text-decoration: none;
+	}
+
+	.mega__link-title {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-body);
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.mega__link-desc {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.45;
 	}
 
 	.actions {
@@ -209,9 +505,29 @@ const navItems = [
 		margin-top: var(--space-4);
 	}
 
+	@supports not (
+		(backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))
+	) {
+		.mega__panel {
+			background: var(--md-sys-color-surface-container-lowest);
+		}
+	}
+
 	@media (min-width: 768px) {
 		.brand img {
 			height: 32px;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.mega__panel {
+			padding: var(--space-10);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.mega__grid {
+			grid-template-columns: 1fr;
 		}
 	}
 
@@ -233,6 +549,23 @@ const navItems = [
 
 		.menu {
 			display: block;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mega__panel {
+			animation: none;
+			background: color-mix(
+				in srgb,
+				var(--md-sys-color-surface-container-lowest) 98%,
+				transparent
+			);
+		}
+
+		.nav__trigger,
+		.nav__chevron,
+		.mega__link {
+			transition: none;
 		}
 	}
 </style>
