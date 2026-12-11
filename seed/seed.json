@@ -2,12 +2,12 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Open Mind Foundation",
+		"name": "OpenMind™ Foundation",
 		"description": "Plain-English AI literacy and digital safety training",
 		"author": "Open Mind Foundation"
 	},
 	"settings": {
-		"title": "Open Mind Foundation",
+		"title": "OpenMind™ Foundation",
 		"tagline": "Plain-English AI and digital safety training",
 		"timezone": "Europe/London",
 		"postsPerPage": 12
@@ -571,7 +571,7 @@
 				"status": "published",
 				"data": {
 					"title": "AI at Work, Without the Hype",
-					"summary": "Drafting, summarising and tidying up dull admin \u2014 plus when to keep a human firmly in the loop.",
+					"summary": "Drafting, summarising and tidying up dull admin — plus when to keep a human firmly in the loop.",
 					"level": "beginner",
 					"pathway": "work",
 					"duration": "About 40 minutes",
@@ -597,7 +597,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "You will draft an email, summarise a long document and tidy up a messy set of notes \u2014 with a simple rule for checking the output before you send it.",
+									"text": "You will draft an email, summarise a long document and tidy up a messy set of notes — with a simple rule for checking the output before you send it.",
 									"_key": "k3"
 								}
 							],
@@ -697,7 +697,7 @@
 					"summary": "A ready-to-use session plan for libraries, community centres, unions and classrooms.",
 					"level": "teaching",
 					"pathway": "community",
-					"duration": "3 \u00d7 1 hour",
+					"duration": "3 × 1 hour",
 					"format": "online",
 					"lesson_count": 3,
 					"featured": true,
@@ -1061,7 +1061,7 @@
 							"_key": "k4"
 						}
 					],
-					"what_happened": "More files and messages now carry a small \u201cmade with AI\u201d label. The labels come from different places and mean different things.",
+					"what_happened": "More files and messages now carry a small “made with AI” label. The labels come from different places and mean different things.",
 					"why_it_matters": "A label is a hint about how something was made, not a guarantee that it is accurate, honest or safe.",
 					"practical_takeaway": "Check who published it and whether the claim can be traced. Treat the label as a prompt to look, not a verdict."
 				}

@@ -33,7 +33,7 @@ if (Astro.cache?.enabled && result.cacheHint) {
 
 const seo = result.entry
 	? getSeoMeta(result.entry as never, {
-			siteTitle: "Open Mind Foundation",
+			siteTitle: "OpenMind™ Foundation",
 			siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
 			path: Astro.url.pathname.replace(/\/$/, ""),
 		})

@@ -12,7 +12,7 @@ export interface StarterSiteIdentitySettings {
 	favicon?: MediaReference;
 }
 
-const DEFAULT_SITE_TITLE = "Open Mind Foundation";
+const DEFAULT_SITE_TITLE = "OpenMind™ Foundation";
 const DEFAULT_SITE_TAGLINE = "Plain-English AI and digital safety training";
 
 export function resolveStarterSiteIdentity(settings?: StarterSiteIdentitySettings) {

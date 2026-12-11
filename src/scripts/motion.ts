@@ -29,28 +29,24 @@ function initMotion() {
 			clearProps: "opacity,visibility,transform",
 		});
 
-		const panel = hero.querySelector<HTMLElement>(".hero__panel");
-		if (panel) {
-			gsap.from(panel, {
-				y: 28,
-				autoAlpha: 0,
-				duration: 0.8,
-				delay: 0.15,
-				ease: "power2.out",
-				clearProps: "opacity,visibility,transform",
-			});
+	}
 
-			gsap.to(panel, {
-				y: -20,
-				ease: "none",
-				scrollTrigger: {
-					trigger: hero,
-					start: "top top",
-					end: "bottom top",
-					scrub: 0.6,
-				},
-			});
-		}
+	const heroFrame = document.querySelector<HTMLElement>(".hero__visual");
+	const heroImage = heroFrame?.querySelector<HTMLElement>(".hero__image");
+
+	if (heroFrame && heroImage) {
+		ScrollTrigger.create({
+			trigger: heroFrame,
+			start: "top bottom",
+			end: "bottom top",
+			scrub: 0.6,
+			onUpdate: (self) => {
+				// Half-speed parallax, kept inside the image's oversize so the
+				// frame never shows a gap and the jump figure stays framed.
+				const shift = (0.5 - self.progress) * heroFrame.offsetHeight * 0.16;
+				gsap.set(heroImage, { y: shift });
+			},
+		});
 	}
 
 	const blogHero = document.querySelector<HTMLElement>(".blog-hero__copy");

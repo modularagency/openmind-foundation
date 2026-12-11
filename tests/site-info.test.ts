@@ -32,7 +32,7 @@ describe("loadSiteIdentity", () => {
 
 		const identity = await loadSiteIdentity();
 
-		expect(identity.siteTitle).toBe("Open Mind Foundation");
+		expect(identity.siteTitle).toBe("OpenMind™ Foundation");
 		expect(identity.siteTagline).toContain("digital safety");
 		expect(console.warn).toHaveBeenCalled();
 	});
