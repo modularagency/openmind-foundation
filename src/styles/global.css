@@ -449,6 +449,105 @@ a.card:hover {
 	}
 }
 
+/* Scam checker */
+.scam {
+	display: grid;
+	gap: var(--space-4);
+	padding: var(--space-6);
+	background: var(--md-sys-color-surface-container-lowest);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	border-radius: var(--md-sys-shape-corner-large);
+	box-shadow: var(--md-sys-elevation-1);
+	max-width: 620px;
+}
+
+.scam__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+
+.scam__progress {
+	font-size: var(--text-label);
+	font-weight: 700;
+	color: var(--md-sys-color-on-surface-variant);
+	letter-spacing: 0.03em;
+}
+
+.scam__phone {
+	padding: var(--space-4);
+	border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium)
+		var(--md-sys-shape-corner-medium) 6px;
+	background: var(--md-sys-color-surface-container-low);
+	border: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.scam__from {
+	font-size: var(--text-label);
+	font-weight: 700;
+	color: var(--md-sys-color-on-surface-variant);
+	margin-bottom: var(--space-2);
+	overflow-wrap: anywhere;
+}
+
+.scam__body {
+	font-size: var(--text-small);
+	color: var(--md-sys-color-on-surface);
+	white-space: pre-line;
+}
+
+.scam__choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.scam__reveal {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-3);
+	padding: var(--space-4);
+	border-radius: var(--md-sys-shape-corner-medium);
+	background: var(--md-sys-color-surface-container-low);
+}
+
+.scam__reveal--right {
+	box-shadow: inset 3px 0 0 var(--md-sys-color-primary);
+}
+
+.scam__reveal--wrong {
+	box-shadow: inset 3px 0 0 var(--md-sys-color-secondary);
+}
+
+.scam__verdict {
+	font-weight: 700;
+}
+
+.scam__signs {
+	margin: 0;
+	padding-left: 1.2em;
+	display: grid;
+	gap: var(--space-1);
+	font-size: var(--text-small);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.scam__action {
+	font-size: var(--text-small);
+}
+
+.scam__result {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-3);
+}
+
+.scam__note {
+	font-size: var(--text-label);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
 /* Prose for Portable Text */
 .prose {
 	max-width: 68ch;

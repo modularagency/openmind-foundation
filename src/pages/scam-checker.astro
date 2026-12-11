@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import ScamChecker from "../components/ScamChecker";
+---
+
+<Base
+	title="Spot the AI Scam"
+	description="A two-minute check: would you spot the scam? Realistic messages, plain-English warning signs, and what to do next."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Safety check</span>
+			<h1>Spot the AI Scam</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Scams are getting better at sounding human. Four short messages: decide
+				which are dodgy, then see the warning signs. It takes about two
+				minutes and nothing leaves your browser.
+			</p>
+		</div>
+	</section>
+
+	<section class="section" style="padding-top: 0">
+		<div class="container">
+			<ScamChecker client:load />
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<div class="split">
+				<div class="stack">
+					<h2>If you have already been caught</h2>
+					<p class="muted">
+						It happens to careful people every day. Act quickly, tell your
+						bank, and do not feel foolish — embarrassment is what these
+						criminals rely on.
+					</p>
+					<ul class="stack" style="padding-left: 1.2em">
+						<li>
+							Ring your bank using the number on your card. Ask them to stop
+							the payment.
+						</li>
+						<li>
+							Report it to
+							<a href="https://www.actionfraud.police.uk/" rel="noopener">
+								Action Fraud
+							</a>.
+						</li>
+						<li>
+							Get free, independent advice from
+							<a href="https://www.citizensadvice.org.uk/" rel="noopener">
+								Citizens Advice
+							</a>.
+						</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h2 style="font-size: var(--text-h3)">The three-question check</h2>
+					<ol class="stack" style="padding-left: 1.2em">
+						<li>
+							<strong>Who is really asking?</strong> A logo and a friendly
+							tone prove nothing.
+						</li>
+						<li>
+							<strong>Why now?</strong> Urgency is the most common tool in a
+							scam.
+						</li>
+						<li>
+							<strong>What are they asking for?</strong> Money, codes, card
+							details or a click. That is the moment to stop.
+						</li>
+					</ol>
+					<a class="btn btn--tonal" href="/for-educators">
+						Run this with a group
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: var(--space-8);
+		align-items: start;
+	}
+
+	@media (max-width: 820px) {
+		.split {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
