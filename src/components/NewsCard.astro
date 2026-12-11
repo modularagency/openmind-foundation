@@ -1,0 +1,27 @@
+---
+import { NEWS_TOPIC_LABELS, type NewsView } from "../lib/types";
+
+interface Props {
+	post: NewsView;
+}
+
+const { post } = Astro.props;
+
+const formattedDate = post.publishedAt
+	? new Intl.DateTimeFormat("en-GB", {
+			day: "numeric",
+			month: "long",
+			year: "numeric",
+		}).format(new Date(post.publishedAt))
+	: null;
+---
+
+<a class="card news-card" href={`/news/${post.slug}`}>
+	<span class="badge">{NEWS_TOPIC_LABELS[post.topic]}</span>
+	<h3>{post.title}</h3>
+	<p>{post.standfirst}</p>
+	<span class="card__footer">
+		{formattedDate && <span>{formattedDate}</span>}
+		{post.readTime && <span>{post.readTime}</span>}
+	</span>
+</a>

@@ -1,0 +1,75 @@
+---
+import {
+	COURSE_LEVEL_LABELS,
+	PATHWAY_LABELS,
+	type CourseView,
+} from "../lib/types";
+
+interface Props {
+	course: CourseView;
+}
+
+const { course } = Astro.props;
+
+const initials = course.title
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => word[0]?.toUpperCase() ?? "")
+	.join("");
+---
+
+<a class="card course-card" href={`/courses/${course.slug}`}>
+	<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
+		{initials}
+	</span>
+	<span class="badge badge--quiet">{PATHWAY_LABELS[course.pathway]}</span>
+	<h3>{course.title}</h3>
+	<p>{course.summary}</p>
+	<span class="card__footer">
+		{course.duration && <span>{course.duration}</span>}
+		{course.lessonCount > 0 && (
+			<span>
+				{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}
+			</span>
+		)}
+		<span>{COURSE_LEVEL_LABELS[course.level]}</span>
+	</span>
+</a>
+
+<style>
+	.course-card__mark {
+		display: grid;
+		place-items: center;
+		width: 84px;
+		height: 84px;
+		border-radius: var(--md-sys-shape-corner-medium);
+		font-size: 1.5rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		margin-bottom: var(--space-2);
+	}
+
+	.course-card__mark--everyday {
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+	}
+
+	.course-card__mark--work {
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+	}
+
+	.course-card__mark--community {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.course-card .badge {
+		align-self: flex-start;
+	}
+
+	.course-card h3 {
+		margin-top: var(--space-1);
+	}
+</style>
