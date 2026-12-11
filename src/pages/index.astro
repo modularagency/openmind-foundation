@@ -180,15 +180,15 @@ const lessonPreview = [
 
 <style>
 	.hero {
-		padding-block: var(--space-6) var(--space-4);
+		padding-block: var(--space-10) var(--space-6);
 	}
 
 	.hero__shell {
 		display: grid;
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		gap: var(--space-8);
+		gap: var(--space-12);
 		align-items: center;
-		padding: var(--space-8);
+		padding: var(--space-10);
 		background: var(--md-sys-color-surface-container-low);
 		border-radius: var(--md-sys-shape-corner-xl);
 	}
@@ -231,7 +231,7 @@ const lessonPreview = [
 	}
 
 	.hero__panel {
-		padding: var(--space-6);
+		padding: var(--space-8);
 		background: var(--md-sys-color-surface-container);
 		border-radius: var(--md-sys-shape-corner-lg);
 	}
@@ -355,18 +355,20 @@ const lessonPreview = [
 		}
 	}
 
-	@media (max-width: 959px) {
-		.hero__shell,
-		.scam-section {
-			grid-template-columns: 1fr;
-		}
-
+	@media (max-width: 1200px) {
 		.grid-3 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 959px) {
+		.hero__shell,
+		.scam-section {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 720px) {
 		.grid-3 {
 			grid-template-columns: 1fr;
 		}

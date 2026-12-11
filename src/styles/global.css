@@ -132,7 +132,7 @@ a:hover {
 }
 
 .section {
-	padding-block: clamp(64px, 7vw, 96px);
+	padding-block: clamp(80px, 8vw, 120px);
 }
 
 section[id] {
@@ -141,6 +141,15 @@ section[id] {
 
 .section--tint {
 	background: var(--md-sys-color-surface-container-low);
+}
+
+/* On a tinted band the cards need one step more lift to read as cards. */
+.section--tint .card {
+	background: var(--md-sys-color-surface-container-high);
+}
+
+.section--tint a.card:hover {
+	background: var(--md-sys-color-surface-container-highest);
 }
 
 .stack > * + * {
@@ -372,12 +381,12 @@ section[id] {
 .card {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-3);
+	gap: var(--space-4);
 	height: 100%;
 	padding: var(--card-padding);
 	background: var(--md-sys-color-surface-container-low);
 	border: 0;
-	border-radius: var(--md-sys-shape-corner-md);
+	border-radius: var(--md-sys-shape-corner-lg);
 	box-shadow: none;
 	color: inherit;
 	text-decoration: none;
@@ -408,11 +417,14 @@ a.card:hover {
 
 .card h3 {
 	color: var(--md-sys-color-on-surface);
+	font-size: var(--text-h3);
+	line-height: 1.25;
 }
 
 .card p {
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: var(--text-small);
+	font-size: var(--text-ui);
+	line-height: 1.6;
 }
 
 .card__footer {
@@ -421,7 +433,7 @@ a.card:hover {
 	align-items: center;
 	gap: var(--space-2) var(--space-4);
 	margin-top: auto;
-	padding-top: var(--space-2);
+	padding-top: var(--space-4);
 	font-size: var(--text-label);
 	color: var(--md-sys-color-on-surface-variant);
 }
@@ -511,10 +523,11 @@ a.card:hover {
 .tool-card__glyph {
 	display: grid;
 	place-items: center;
-	width: 40px;
-	height: 40px;
-	border-radius: var(--md-sys-shape-corner-sm);
+	width: 48px;
+	height: 48px;
+	border-radius: var(--md-sys-shape-corner-md);
 	background: var(--md-sys-color-surface-container-high);
+	font-size: var(--text-body-lg);
 	font-weight: 600;
 }
 
@@ -523,10 +536,11 @@ a.card:hover {
 }
 
 .tool-card__safety {
-	padding: var(--space-3);
-	border-radius: var(--md-sys-shape-corner-xs);
-	background: var(--md-sys-color-surface-container-low);
-	font-size: var(--text-label) !important;
+	padding: var(--space-4);
+	border-radius: var(--md-sys-shape-corner-sm);
+	background: var(--md-sys-color-surface-container);
+	font-size: var(--text-small) !important;
+	line-height: 1.6;
 }
 
 .tool-card__link {
@@ -544,13 +558,13 @@ a.card:hover {
 	border-radius: var(--md-sys-shape-corner-md);
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
 	.directory__grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
 	.directory__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}

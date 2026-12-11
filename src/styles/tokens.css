@@ -111,6 +111,9 @@
 	--space-16: 64px;
 	--space-20: 80px;
 	--space-24: 96px;
+	--space-28: 112px;
+	--space-30: 120px;
+	--space-40: 160px;
 
 	/* Hairline only: borders and dividers, never layout spacing */
 	--hairline: 1px;
@@ -129,18 +132,18 @@
 	--icon-size-lg: 32px;
 
 	/* ------------------------------------------------------------ Layout */
-	--container-max: 1280px;
+	--container-max: 1320px;
 	--container-reading: 1200px;
 	--container-padding-mobile: 16px;
 	--container-padding-tablet: 32px;
 	--container-padding-desktop: 48px;
 	--container-padding-wide: 48px;
 
-	--section-space: var(--space-20);
-	--card-padding: var(--space-6);
-	--card-padding-featured: var(--space-8);
-	--grid-gap: var(--space-6);
-	--grid-gap-loose: var(--space-8);
+	--section-space: var(--space-30);
+	--card-padding: var(--space-8);
+	--card-padding-featured: var(--space-10);
+	--grid-gap: var(--space-8);
+	--grid-gap-loose: var(--space-10);
 
 	/* ------------------------------------------------------------- Type */
 	--font-sans: "Google Sans Flex", system-ui, -apple-system,

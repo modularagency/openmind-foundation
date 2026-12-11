@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 import {
 	COURSE_LEVEL_LABELS,
 	PATHWAY_LABELS,
@@ -26,16 +27,20 @@ const initials = course.title
 ---
 
 <article class="card course-card">
-	<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
-		{initials}
-	</span>
-	<span class="badge badge--quiet">{PATHWAY_LABELS[course.pathway]}</span>
+	<div class="course-card__top">
+		<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
+			{initials}
+		</span>
+		<span class="badge badge--quiet">{PATHWAY_LABELS[course.pathway]}</span>
+	</div>
+
 	<h3>
 		<a class="course-card__title" href={`/courses/${course.slug}`}>
 			{course.title}
 		</a>
 	</h3>
 	<p>{course.summary}</p>
+
 	<span class="card__footer">
 		{course.duration && <span>{course.duration}</span>}
 		{course.lessonCount > 0 && (
@@ -45,51 +50,51 @@ const initials = course.title
 		)}
 		<span>{COURSE_LEVEL_LABELS[course.level]}</span>
 		{course.priceLabel && <span class="course-card__price">{course.priceLabel}</span>}
-		<a
-			class="course-card__book"
-			href={cta.href}
-			target={cta.href === bookHref && course.stripeLink ? "_blank" : undefined}
-			rel={cta.href === bookHref && course.stripeLink ? "noopener noreferrer" : undefined}
-		>
-			{cta.label}
-		</a>
 	</span>
+
+	<a
+		class="course-card__action"
+		href={cta.href}
+		target={cta.href === bookHref && course.stripeLink ? "_blank" : undefined}
+		rel={cta.href === bookHref && course.stripeLink ? "noopener noreferrer" : undefined}
+	>
+		{cta.label}
+		<Icon name="arrow_forward" size={16} />
+	</a>
 </article>
 
 <style>
+	.course-card__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
 	.course-card__mark {
 		display: grid;
 		place-items: center;
-		width: 84px;
-		height: 84px;
-		border-radius: var(--md-sys-shape-corner-md);
-		font-size: 1.5rem;
-		font-weight: 800;
+		width: 96px;
+		height: 96px;
+		border-radius: var(--md-sys-shape-corner-lg);
+		font-size: 28px;
+		font-weight: 700;
 		letter-spacing: -0.02em;
-		margin-bottom: var(--space-2);
 	}
 
 	.course-card__mark--everyday {
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
+		background: var(--md-sys-color-surface-container-highest);
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.course-card__mark--work {
-		background: var(--md-sys-color-secondary-container);
-		color: var(--md-sys-color-on-secondary-container);
-	}
-
-	.course-card__mark--community {
 		background: var(--md-sys-color-surface-container-high);
 		color: var(--md-sys-color-on-surface);
 	}
 
-	.course-card .badge {
-		align-self: flex-start;
-	}
-
-	.course-card h3 {
-		margin-top: var(--space-1);
+	.course-card__mark--community {
+		background: var(--md-sys-color-surface-container);
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.course-card__title {
@@ -98,7 +103,10 @@ const initials = course.title
 	}
 
 	.course-card__title:hover {
-		color: var(--md-sys-color-primary);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--md-sys-color-outline);
 	}
 
 	.course-card__price {
@@ -106,10 +114,21 @@ const initials = course.title
 		color: var(--md-sys-color-on-surface);
 	}
 
-	.course-card__book {
-		margin-left: auto;
-		font-weight: 600;
-		color: var(--md-sys-color-primary);
-		white-space: nowrap;
+	.course-card__action {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--control-height-compact);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.course-card__action:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--md-sys-color-outline);
 	}
 </style>

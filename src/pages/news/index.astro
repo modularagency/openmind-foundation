@@ -20,21 +20,21 @@ const leadDate = lead ? formatDate(lead.publishedAt) : null;
 		<div class="container">
 			<span class="eyebrow">News</span>
 			<h1>What's happening, without the waffle</h1>
-			<p class="lead" style="margin-top: var(--space-4)">
+			<p class="page-intro" style="margin-top: var(--space-4)">
 				Short explainers on the stories that affect ordinary life. No hype, no
 				doom, and a clear answer to what it means for you.
 			</p>
 
 			{
 				lead && (
-					<article class="lead news-item" data-topic={lead.topic}>
-						<div class="lead__body">
+					<article class="lead-story news-item" data-topic={lead.topic}>
+						<div class="lead-story__body">
 							<span class="badge">{NEWS_TOPIC_LABELS[lead.topic]}</span>
 							<h2>
 								<a href={`/news/${lead.slug}`}>{lead.title}</a>
 							</h2>
-							<p class="lead__standfirst">{lead.standfirst}</p>
-							<p class="muted lead__meta">
+							<p class="lead-story__standfirst">{lead.standfirst}</p>
+							<p class="muted lead-story__meta">
 								{leadDate}
 								{leadDate && lead.readTime && <span> · </span>}
 								{lead.readTime}
@@ -130,40 +130,47 @@ const leadDate = lead ? formatDate(lead.publishedAt) : null;
 </script>
 
 <style>
-	.lead {
+	.page-intro {
+		font-size: var(--text-lead);
+		line-height: 1.6;
+		color: var(--md-sys-color-on-surface-variant);
+		max-width: var(--measure);
+	}
+
+	.lead-story {
 		margin-block: var(--space-8) var(--space-6);
 		padding: var(--card-padding-featured);
 		background: var(--md-sys-color-surface-container-low);
 		border-radius: var(--md-sys-shape-corner-lg);
 	}
 
-	.lead__body {
+	.lead-story__body {
 		display: grid;
 		justify-items: start;
 		gap: var(--space-3);
 		max-width: 68ch;
 	}
 
-	.lead h2 {
+	.lead-story h2 {
 		font-size: var(--text-h2);
 		line-height: 1.2;
 	}
 
-	.lead h2 a {
+	.lead-story h2 a {
 		color: inherit;
 		text-decoration: none;
 	}
 
-	.lead h2 a:hover {
+	.lead-story h2 a:hover {
 		color: var(--md-sys-color-primary);
 	}
 
-	.lead__standfirst {
+	.lead-story__standfirst {
 		font-size: var(--text-lead);
 		color: var(--md-sys-color-on-surface-variant);
 	}
 
-	.lead__meta {
+	.lead-story__meta {
 		font-size: var(--text-label);
 	}
 
@@ -202,13 +209,13 @@ const leadDate = lead ? formatDate(lead.publishedAt) : null;
 		font-size: var(--text-caption);
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 1200px) {
 		.grid-3 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 720px) {
 		.grid-3 {
 			grid-template-columns: 1fr;
 		}

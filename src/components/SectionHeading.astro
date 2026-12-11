@@ -32,7 +32,7 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--space-4) var(--space-8);
-		margin-bottom: var(--space-8);
+		margin-bottom: var(--space-10);
 	}
 
 	.section-heading__text {
@@ -40,7 +40,14 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 	}
 
 	.section-heading h2 {
-		margin-bottom: var(--space-2);
+		margin-bottom: var(--space-3);
+		font-size: 32px;
+	}
+
+	@media (min-width: 768px) {
+		.section-heading h2 {
+			font-size: 36px;
+		}
 	}
 
 	.section-heading__link {

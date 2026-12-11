@@ -136,13 +136,13 @@ const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 	}
 
 	.level-group + .level-group {
-		margin-top: var(--space-12);
+		margin-top: var(--space-16);
 	}
 
 	.level-group__head {
 		display: grid;
-		gap: var(--space-2);
-		margin-bottom: var(--space-6);
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
 	}
 
 	.level-group__head h2 {
@@ -170,13 +170,13 @@ const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 		justify-self: start;
 	}
 
-	@media (max-width: 960px) {
+	@media (max-width: 1200px) {
 		.grid-3 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 720px) {
 		.grid-3 {
 			grid-template-columns: 1fr;
 		}
