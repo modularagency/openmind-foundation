@@ -32,8 +32,8 @@ const category = getForumCategory(thread.category);
 				<h1>{thread.title}</h1>
 				<p class="lead">{thread.excerpt}</p>
 				<p class="muted thread-meta">
-					Started by {thread.author} · {replyCount(thread)}{" "}
-					{replyCount(thread) === 1 ? "reply" : "replies"} ·{" "}
+					Started by {thread.author}, {replyCount(thread)}{" "}
+					{replyCount(thread) === 1 ? "reply" : "replies"},{" "}
 					{thread.lastActivity}
 				</p>
 			</header>

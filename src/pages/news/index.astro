@@ -38,7 +38,7 @@ const leadDate = lead ? formatDate(lead.publishedAt) : null;
 							<p class="lead-story__standfirst">{lead.standfirst}</p>
 							<p class="muted lead-story__meta">
 								{leadDate}
-								{leadDate && lead.readTime && <span> · </span>}
+								{leadDate && lead.readTime && <span>, </span>}
 								{lead.readTime}
 							</p>
 							<a class="btn btn--tonal" href={`/news/${lead.slug}`}>

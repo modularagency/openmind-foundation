@@ -32,7 +32,7 @@ const lessonPreview = [
 		<div class="container">
 			<div class="hero__shell">
 				<div class="hero__copy">
-					<span class="eyebrow">Free · Beginner friendly</span>
+					<span class="eyebrow">Free and beginner friendly</span>
 					<h1>AI Training for everyone.</h1>
 					<p class="hero__lead">
 						Plain-English lessons about AI and online safety. Learn at your
@@ -51,7 +51,7 @@ const lessonPreview = [
 
 			<div class="hero__panel" aria-hidden="true">
 				<div class="hero__panel-head">
-					<span class="hero__panel-time">Beginner course · about 50 min</span>
+					<span class="hero__panel-time">Beginner course, about 50 min</span>
 				</div>
 				<p class="hero__panel-title">Your First Hour with AI</p>
 				<ul class="hero__lessons">
@@ -178,11 +178,6 @@ const lessonPreview = [
 		margin-top: 40px;
 		padding: clamp(32px, 4vw, 56px);
 		background-color: var(--md-sys-color-surface-container-low);
-		background-image: radial-gradient(
-			rgb(255 255 255 / 0.05) 1px,
-			transparent 1px
-		);
-		background-size: 24px 24px;
 		border-radius: var(--radius-hero);
 		overflow: hidden;
 		isolation: isolate;
@@ -294,14 +289,6 @@ const lessonPreview = [
 		gap: var(--space-2);
 		font-size: var(--text-label);
 		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.hero__panel-time::before {
-		content: "";
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--accent-amber);
 	}
 
 	.hero__panel-title {

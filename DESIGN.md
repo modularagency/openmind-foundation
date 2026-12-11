@@ -92,7 +92,7 @@ Vibrant accents are limited to small, meaningful moments on the dark canvas:
 | Token | Value | Use |
 | --- | --- | --- |
 | --accent-violet | #a78bfa | everyday course marks, everyday news topics |
-| --accent-amber | #f6c177 | work course marks, work news topics, hero dot |
+| --accent-amber | #f6c177 | work course marks, work news topics |
 | --accent-coral | #fb8a8a | safety marks and verdicts |
 | --accent-teal | #6ee7d7 | completion and policy highlights |
 
@@ -124,12 +124,11 @@ content. Triggers are killed on `pagehide`.
 The tools and courses indexes borrow a light experimental-showcase rhythm from
 Google Labs without giving up the dark canvas:
 
-- Hero carries a 24px dot grid at 5% white over its tonal surface, beneath the
-  accent glows.
+- Hero uses the accent glows over its tonal surface; there is no dot texture.
 - Filter chips on Tools carry a ±1.4° resting tilt that straightens on hover
   and when selected; reduced motion removes the tilt entirely.
-- Tool cards expose a per-category accent through the glyph tint and the dot
-  beside the pricing label, using the four accent tokens; no borders are added.
+- Tool cards expose a per-category accent through the glyph tint, using the
+  four accent tokens; no borders or status dots are added.
 - Cards lift 2px and cast a soft black shadow on hover, and the visit arrow
   shifts 2px outwards.
 - Index headlines use one accented phrase (coral on Courses, violet on Tools)

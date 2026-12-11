@@ -68,7 +68,7 @@ const others = (await loadNews())
 					hasMeta && (
 						<p class="article__meta muted">
 							{formattedDate}
-							{formattedDate && post.readTime && <span> · </span>}
+							{formattedDate && post.readTime && <span>, </span>}
 							{post.readTime}
 						</p>
 					)

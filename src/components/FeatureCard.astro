@@ -48,7 +48,6 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 				<div class="v-safety">
 					<div class="v-safety__head">
 						<span>Unknown sender</span>
-						<span class="v-safety__dot" />
 					</div>
 					<p class="v-safety__msg">
 						Your parcel is held. Pay £1.45 within 12 hours or it will be
@@ -247,13 +246,6 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		font-size: var(--text-caption);
 		font-weight: 600;
 		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.v-safety__dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--accent-coral);
 	}
 
 	.v-safety__msg {
