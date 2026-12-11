@@ -151,7 +151,9 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 				}
 			};
 
-			trigger.addEventListener("click", () => setOpen(panel.hidden));
+			trigger.addEventListener("click", () =>
+				setOpen(!panel.hasAttribute("hidden")),
+			);
 
 			closeButton.addEventListener("click", () => setOpen(false));
 
@@ -180,7 +182,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 				const bubble = document.createElement("div");
 				bubble.className = `chat-msg chat-msg--${role}`;
 				bubble.textContent = text;
-				log.append(bubble);
+				log.appendChild(bubble);
 				scrollLog();
 				return bubble;
 			};
@@ -215,10 +217,10 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 						anchor.target = "_blank";
 						anchor.rel = "noopener noreferrer";
 					}
-					row.append(anchor);
+					row.appendChild(anchor);
 				}
 
-				if (row.childElementCount > 0) log.append(row);
+				if (row.childElementCount > 0) log.appendChild(row);
 			};
 
 			const setBusy = (busy: boolean) => {

@@ -20,7 +20,6 @@ export function sanitiseMessages(input: unknown): ChatMessage[] {
 			(item): item is ChatMessage =>
 				typeof item === "object" &&
 				item !== null &&
-				(item as ChatMessage).role !== "system" &&
 				((item as ChatMessage).role === "user" ||
 					(item as ChatMessage).role === "assistant") &&
 				typeof (item as ChatMessage).content === "string",
