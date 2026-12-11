@@ -14,22 +14,32 @@
 	--md-sys-color-surface-container-low: #f4f3ef;
 	--md-sys-color-surface-container: #eeece6;
 	--md-sys-color-surface-container-high: #e7e4dc;
-	--md-sys-color-surface-container-highest: #e0ddd4;
+	--md-sys-color-surface-container-highest: #dfdcd2;
 
 	--md-sys-color-on-surface: #18181b;
 	--md-sys-color-on-surface-variant: #474a52;
-	--md-sys-color-outline: #8e918a;
-	--md-sys-color-outline-variant: #d4d1c8;
+	--md-sys-color-outline: #737680;
+	--md-sys-color-outline-variant: #d6d3c9;
 
 	--md-sys-color-primary: #0f5c4c;
 	--md-sys-color-on-primary: #ffffff;
 	--md-sys-color-primary-container: #c7ebe2;
 	--md-sys-color-on-primary-container: #042019;
 
-	--md-sys-color-secondary: #2b4c7e;
+	--md-sys-color-secondary: #24477a;
 	--md-sys-color-on-secondary: #ffffff;
-	--md-sys-color-secondary-container: #d8e2ff;
-	--md-sys-color-on-secondary-container: #091b38;
+	--md-sys-color-secondary-container: #dae6ff;
+	--md-sys-color-on-secondary-container: #081b38;
+
+	--md-sys-color-tertiary: #7c4a12;
+	--md-sys-color-on-tertiary: #ffffff;
+	--md-sys-color-tertiary-container: #ffdfb8;
+	--md-sys-color-on-tertiary-container: #2b1600;
+
+	--md-sys-color-error: #b3261e;
+	--md-sys-color-on-error: #ffffff;
+	--md-sys-color-error-container: #f9dedc;
+	--md-sys-color-on-error-container: #410e0b;
 
 	--md-sys-color-scrim: #000000;
 
@@ -39,13 +49,12 @@
 	--state-pressed: 0.12;
 
 	/* --------------------------------------------------------------- Shape */
-	--md-sys-shape-corner-extra-small: 4px;
-	--md-sys-shape-corner-small: 8px;
-	--md-sys-shape-corner-medium: 16px;
-	--md-sys-shape-corner-large: 24px;
+	--md-sys-shape-corner-none: 0px;
+	--md-sys-shape-corner-xs: 8px;
+	--md-sys-shape-corner-sm: 12px;
+	--md-sys-shape-corner-md: 16px;
 	--md-sys-shape-corner-lg: 24px;
 	--md-sys-shape-corner-xl: 28px;
-	--md-sys-shape-corner-extra-large: 32px;
 	--md-sys-shape-corner-full: 9999px;
 
 	/* ----------------------------------------------------------- Elevation */
@@ -78,7 +87,7 @@
 
 	/* Component dimensions (all multiples of 4) */
 	--header-height: 72px;
-	--control-height: 48px;
+	--control-height: 44px;
 	--control-height-compact: 40px;
 	--icon-size-sm: 20px;
 	--icon-size: 24px;
@@ -87,8 +96,8 @@
 	--container-max: 1280px;
 	--container-reading: 1200px;
 	--container-padding-mobile: 16px;
-	--container-padding-tablet: 24px;
-	--container-padding-desktop: 40px;
+	--container-padding-tablet: 32px;
+	--container-padding-desktop: 48px;
 	--container-padding-wide: 48px;
 
 	--section-space: var(--space-20);

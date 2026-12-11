@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import FeatureCards from "../components/FeatureCards.astro";
+import SpotlightBand from "../components/SpotlightBand.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
 import ToolDirectory from "../components/ToolDirectory";
@@ -26,27 +27,34 @@ const lessonPreview = [
 	description="Free, friendly AI and digital safety lessons for everyday life and work. No jargon, no pressure, nothing sold to you."
 >
 	<section class="hero">
-		<div class="container hero__inner">
-			<div class="hero__copy">
-				<span class="eyebrow">Free · Beginner friendly · No jargon</span>
-				<h1>AI, without the fear.</h1>
-				<p class="hero__lead">
-					Short, friendly lessons that explain what AI actually does — and how
-					to stay safe online. Built for people who never signed up for any of
-					this.
-				</p>
-				<div class="hero__actions">
-					<a class="btn btn--filled" href="/courses">
-						Start with the basics
-					</a>
-					<a class="btn btn--outlined" href="/scam-checker">
-						Check a suspicious message
-					</a>
+		<div class="container">
+			<div class="hero__shell">
+				<div class="hero__copy">
+					<span class="eyebrow">Free · Beginner friendly · No jargon</span>
+					<h1>Practical AI skills and online safety for everyone</h1>
+					<p class="hero__lead">
+						Free lessons that explain what AI actually does, how to use it
+						without giving yourself away, and how to spot a scam that sounds
+						human. No jargon, no pressure.
+					</p>
+					<div class="hero__actions">
+						<a class="btn btn--filled" href="/courses">
+							Start with the basics
+						</a>
+						<a class="btn btn--outlined" href="/scam-checker">
+							Check a suspicious message
+						</a>
+					</div>
+					<nav class="hero__pillars" aria-label="Explore the site">
+						<a class="chip" href="/scam-checker">Everyday safety</a>
+						<a class="chip" href="/courses">Practical courses</a>
+						<a class="chip" href="/tools">Tool directory</a>
+						<a class="chip" href="/book-a-class">Workshops</a>
+					</nav>
+					<p class="hero__trust">
+						No account needed to read. No jargon. Nothing sold to you.
+					</p>
 				</div>
-				<p class="hero__trust">
-					No account needed to read. No jargon. Nothing sold to you.
-				</p>
-			</div>
 
 			<div class="hero__panel" aria-hidden="true">
 				<div class="hero__panel-head">
@@ -69,9 +77,12 @@ const lessonPreview = [
 					<span class="hero__dot"></span>
 					<span>Nothing to install. Nothing to sign up for.</span>
 				</div>
+				</div>
 			</div>
 		</div>
 	</section>
+
+	<SpotlightBand />
 
 	<section class="section">
 		<div class="container">
@@ -165,14 +176,25 @@ const lessonPreview = [
 
 <style>
 	.hero {
-		padding-block: clamp(40px, 6vw, 80px) clamp(32px, 5vw, 64px);
+		padding-block: var(--space-6) var(--space-4);
 	}
 
-	.hero__inner {
+	.hero__shell {
 		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		gap: clamp(32px, 5vw, 64px);
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: var(--space-8);
 		align-items: center;
+		padding: var(--space-8);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-xl);
+	}
+
+	.hero__pillars {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-5);
 	}
 
 	.hero h1 {
@@ -195,7 +217,12 @@ const lessonPreview = [
 		margin-bottom: var(--space-4);
 	}
 
+	.hero__pillars .chip {
+		background: var(--md-sys-color-surface-container-lowest);
+	}
+
 	.hero__trust {
+		margin-top: var(--space-4);
 		font-size: var(--text-label);
 		color: var(--md-sys-color-on-surface-variant);
 	}
@@ -204,7 +231,7 @@ const lessonPreview = [
 		padding: var(--space-6);
 		background: var(--md-sys-color-surface-container-lowest);
 		border: 1px solid var(--md-sys-color-outline-variant);
-		border-radius: var(--md-sys-shape-corner-large);
+		border-radius: var(--md-sys-shape-corner-lg);
 		box-shadow: var(--md-sys-elevation-2);
 	}
 
@@ -222,8 +249,9 @@ const lessonPreview = [
 	}
 
 	.hero__panel-title {
-		font-weight: 700;
-		font-size: 1.125rem;
+		font-weight: 600;
+		font-size: var(--text-h4);
+		line-height: 1.3;
 		margin-bottom: var(--space-3);
 	}
 
@@ -240,7 +268,7 @@ const lessonPreview = [
 		align-items: center;
 		gap: var(--space-3);
 		padding: var(--space-3);
-		border-radius: var(--md-sys-shape-corner-small);
+		border-radius: var(--md-sys-shape-corner-xs);
 		background: var(--md-sys-color-surface-container-low);
 		font-size: var(--text-small);
 	}
@@ -305,7 +333,7 @@ const lessonPreview = [
 		gap: var(--space-8);
 		padding: var(--space-10);
 		background: var(--md-sys-color-primary-container);
-		border-radius: var(--md-sys-shape-corner-large);
+		border-radius: var(--md-sys-shape-corner-lg);
 	}
 
 	.closing__inner h2 {
@@ -319,8 +347,15 @@ const lessonPreview = [
 		max-width: 52ch;
 	}
 
-	@media (max-width: 960px) {
-		.hero__inner,
+	@media (min-width: 960px) {
+		.hero__shell {
+			padding: var(--space-12);
+			gap: var(--space-12);
+		}
+	}
+
+	@media (max-width: 959px) {
+		.hero__shell,
 		.scam-section {
 			grid-template-columns: 1fr;
 		}
@@ -333,6 +368,16 @@ const lessonPreview = [
 	@media (max-width: 640px) {
 		.grid-3 {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero__lesson-time {
+			display: none;
+		}
+
+		.hero__lessons li {
+			grid-template-columns: 28px minmax(0, 1fr);
 		}
 	}
 </style>

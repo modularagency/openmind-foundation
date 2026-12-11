@@ -53,7 +53,10 @@ for (const route of routes) {
 
 const home = await get("/");
 const homeChecks = [
-	["hero headline", "AI, without the fear."],
+	["hero headline", "Practical AI skills and online safety for everyone"],
+	["hero pillar pills", "Everyday safety"],
+	["spotlight safety", "Spot a scam in two minutes"],
+	["spotlight courses", "Start with one short course"],
 	["featured course", "Your First Hour with AI"],
 	["tool directory", "Tools worth knowing"],
 	["scam preview", "Would you spot it?"],

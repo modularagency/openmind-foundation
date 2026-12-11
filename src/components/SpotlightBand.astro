@@ -1,0 +1,117 @@
+---
+const panels = [
+	{
+		eyebrow: "Safety first",
+		title: "Spot a scam in two minutes",
+		body: "Four realistic messages, including an AI voice clone. Decide which are dodgy, then see the three warning signs that give a fake away.",
+		href: "/scam-checker",
+		linkLabel: "Try the scam check",
+	},
+	{
+		eyebrow: "Then confidence",
+		title: "Start with one short course",
+		body: "Five lessons, about ten minutes each. What AI is, how to try it without giving yourself away, and what to do when an answer sounds too sure.",
+		href: "/courses",
+		linkLabel: "Browse the courses",
+	},
+];
+---
+
+<section class="section spotlight-section" aria-label="Two good places to start">
+	<div class="container">
+		<div class="spotlight">
+			{
+				panels.map((panel) => (
+					<article class="spotlight__panel">
+						<span class="eyebrow">{panel.eyebrow}</span>
+						<h2>{panel.title}</h2>
+						<p>{panel.body}</p>
+						<a class="spotlight__link" href={panel.href}>
+							{panel.linkLabel}
+							<span aria-hidden="true">→</span>
+						</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.spotlight-section {
+		padding-block: var(--space-8) var(--space-16);
+	}
+
+	.spotlight {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-xl);
+		overflow: hidden;
+	}
+
+	.spotlight__panel {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: var(--space-8);
+	}
+
+	.spotlight__panel + .spotlight__panel {
+		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.spotlight__panel .eyebrow {
+		margin-bottom: 0;
+	}
+
+	.spotlight__panel h2 {
+		font-size: var(--text-h2);
+		line-height: 1.25;
+	}
+
+	.spotlight__panel p {
+		color: var(--md-sys-color-on-surface-variant);
+		max-width: 46ch;
+	}
+
+	.spotlight__link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--control-height-compact);
+		margin-top: var(--space-1);
+		padding: var(--space-2) var(--space-4);
+		margin-left: calc(-1 * var(--space-4));
+		border-radius: var(--md-sys-shape-corner-full);
+		font-size: var(--text-ui);
+		font-weight: 600;
+		text-decoration: none;
+		transition: background-color var(--duration-short) var(--easing-standard);
+	}
+
+	.spotlight__link:hover {
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		text-decoration: none;
+	}
+
+	@media (min-width: 900px) {
+		.spotlight__panel {
+			padding: var(--space-10) var(--space-12);
+		}
+	}
+
+	@media (max-width: 899px) {
+		.spotlight {
+			grid-template-columns: 1fr;
+		}
+
+		.spotlight__panel + .spotlight__panel {
+			border-left: 0;
+			border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		}
+	}
+</style>

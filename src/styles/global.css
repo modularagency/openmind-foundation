@@ -108,7 +108,7 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--md-sys-color-primary);
 	outline-offset: 3px;
-	border-radius: var(--md-sys-shape-corner-extra-small);
+	border-radius: var(--md-sys-shape-corner-xs);
 }
 
 /* Layout */
@@ -119,7 +119,7 @@ a:hover {
 	padding-inline: var(--container-padding-mobile);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
 	.container {
 		padding-inline: var(--container-padding-tablet);
 	}
@@ -128,12 +128,6 @@ a:hover {
 @media (min-width: 1024px) {
 	.container {
 		padding-inline: var(--container-padding-desktop);
-	}
-}
-
-@media (min-width: 1360px) {
-	.container {
-		padding-inline: var(--container-padding-wide);
 	}
 }
 
@@ -319,7 +313,7 @@ a:hover {
 	padding: var(--card-padding);
 	background: var(--md-sys-color-surface-container-lowest);
 	border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: var(--md-sys-shape-corner-medium);
+	border-radius: var(--md-sys-shape-corner-md);
 	box-shadow: var(--md-sys-elevation-1);
 	color: inherit;
 	text-decoration: none;
@@ -452,7 +446,7 @@ a.card:hover {
 
 .tool-card__safety {
 	padding: var(--space-3);
-	border-radius: var(--md-sys-shape-corner-small);
+	border-radius: var(--md-sys-shape-corner-xs);
 	background: var(--md-sys-color-surface-container-low);
 	font-size: var(--text-label) !important;
 }
@@ -469,7 +463,7 @@ a.card:hover {
 	gap: var(--space-4);
 	padding: var(--space-8);
 	background: var(--md-sys-color-surface-container-low);
-	border-radius: var(--md-sys-shape-corner-medium);
+	border-radius: var(--md-sys-shape-corner-md);
 }
 
 @media (max-width: 1000px) {
@@ -491,7 +485,7 @@ a.card:hover {
 	padding: var(--space-6);
 	background: var(--md-sys-color-surface-container-lowest);
 	border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: var(--md-sys-shape-corner-large);
+	border-radius: var(--md-sys-shape-corner-lg);
 	box-shadow: var(--md-sys-elevation-1);
 	max-width: 620px;
 }
@@ -512,8 +506,8 @@ a.card:hover {
 
 .scam__phone {
 	padding: var(--space-4);
-	border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium)
-		var(--md-sys-shape-corner-medium) 6px;
+	border-radius: var(--md-sys-shape-corner-md) var(--md-sys-shape-corner-md)
+		var(--md-sys-shape-corner-md) 6px;
 	background: var(--md-sys-color-surface-container-low);
 	border: 1px solid var(--md-sys-color-outline-variant);
 }
@@ -543,7 +537,7 @@ a.card:hover {
 	justify-items: start;
 	gap: var(--space-3);
 	padding: var(--space-4);
-	border-radius: var(--md-sys-shape-corner-medium);
+	border-radius: var(--md-sys-shape-corner-md);
 	background: var(--md-sys-color-surface-container-low);
 }
 
