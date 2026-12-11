@@ -1,7 +1,6 @@
 ---
 import { megaMenus } from "../data/navigation";
 import Icon from "./Icon.astro";
-import { andromeda } from "../data/andromeda";
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -83,29 +82,6 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		</nav>
 
 		<div class="actions">
-			<a
-				class="btn btn--assistant"
-				href={andromeda.href}
-				target={andromeda.external ? "_blank" : undefined}
-				rel={andromeda.external ? "noopener noreferrer" : undefined}
-			>
-				<svg
-					class="assistant-icon"
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.7"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z" />
-					<path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
-				</svg>
-				{andromeda.label}
-			</a>
 			<a class="btn btn--filled" href="/book">Book a Class</a>
 			<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
 		</div>
@@ -134,29 +110,6 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 					))
 				}
 				<div class="menu__actions">
-					<a
-						class="btn btn--assistant"
-						href={andromeda.href}
-						target={andromeda.external ? "_blank" : undefined}
-						rel={andromeda.external ? "noopener noreferrer" : undefined}
-					>
-						<svg
-					class="assistant-icon"
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.7"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.4l-1.9-5.6L4.5 10.9 10.1 9z" />
-					<path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
-				</svg>
-						{andromeda.label}
-					</a>
 					<a class="btn btn--filled" href="/book">Book a Class</a>
 					<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
 				</div>
@@ -516,38 +469,6 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	.actions .btn {
 		padding-inline: var(--space-5);
-	}
-
-	.btn--assistant {
-		gap: var(--space-2);
-		background: var(--md-sys-color-surface-container-high);
-		color: var(--md-sys-color-on-surface);
-		transition: background-color var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard), box-shadow
-			var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
-			transform var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
-	}
-
-	.btn--assistant:hover {
-		background: var(--md-sys-color-surface-container-highest);
-		text-decoration: none;
-	}
-
-	.btn--assistant:active {
-		background: var(--md-sys-color-surface-container-high);
-		transform: translateY(1px);
-	}
-
-	.btn--assistant:focus-visible {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 2px;
-	}
-
-	.assistant-icon {
-		width: 20px;
-		height: 20px;
-		flex: none;
 	}
 
 	.menu {

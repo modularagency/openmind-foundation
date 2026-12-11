@@ -64,8 +64,8 @@ for (const route of routes) {
 const home = await get("/");
 const homeChecks = [
 	["header logo", "/images/openmind-foundation-logo.png"],
-	["ask andromeda pill", 'class="btn btn--assistant"'],
-	["ask andromeda href", 'href="/ask-andromeda"'],
+	["header book action", 'class="btn btn--filled" href="/book"'],
+	["header login action", 'href="/_emdash/admin/"'],
 	["chat widget trigger", "data-chat-trigger"],
 	["chat starter prompts", "complete beginner"],
 	["forum nav link", 'href="/forum"'],
@@ -101,6 +101,10 @@ const homeChecks = [
 for (const [label, needle] of homeChecks) {
 	home.body.includes(needle) ? pass(`home: ${label}`) : fail(`home: missing ${label}`);
 }
+
+home.body.includes("btn--assistant") === false
+	? pass("header: Ask Andromeda pill removed")
+	: fail("header: Ask Andromeda pill still present");
 
 for (const route of ["/courses/nope", "/news/nope"]) {
 	const { status } = await get(route);
