@@ -97,7 +97,7 @@ export const megaMenus: MegaMenu[] = [
 			{
 				title: "Book a class",
 				description: "Free sessions for your group or workplace.",
-				href: "/book-a-class",
+				href: "/book",
 			},
 			{
 				title: "Contact",

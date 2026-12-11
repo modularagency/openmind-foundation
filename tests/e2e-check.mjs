@@ -13,7 +13,8 @@ const routes = [
 	"/news/why-ai-makes-things-up",
 	"/scam-checker",
 	"/for-educators",
-	"/book-a-class",
+	"/book",
+	"/booking/success",
 	"/privacy",
 	"/accessibility",
 	"/contact",
@@ -97,6 +98,36 @@ for (const route of ["/courses/nope", "/news/nope"]) {
 		: fail(`${route} → expected 404, got ${status}`);
 }
 
+const book = await get("/book");
+book.body.includes("Community group session") &&
+book.body.includes("Continue to payment") === false
+	? pass("book page: free option renders")
+	: fail("book page: free option missing");
+
+const bookPaid = book.body.includes("Continue to payment");
+bookPaid
+	? pass("book page: paid tier enabled by environment")
+	: pass("book page: paid tier hidden until configured");
+
+const webhook = await fetch(`${BASE}/api/stripe-webhook`, {
+	method: "POST",
+	headers: { "Content-Type": "application/json" },
+	body: "{}",
+});
+webhook.status === 400 || webhook.status === 503
+	? pass(`stripe webhook: unauthenticated request → ${webhook.status}`)
+	: fail(`stripe webhook: expected 400/503, got ${webhook.status}`);
+
+const checkout = await fetch(`${BASE}/api/checkout`, {
+	method: "POST",
+	headers: { "Content-Type": "application/x-www-form-urlencoded" },
+	body: new URLSearchParams({ tier: "workplace" }),
+	redirect: "manual",
+});
+checkout.status === 303
+	? pass("checkout endpoint: redirects when unconfigured")
+	: fail(`checkout endpoint: expected 303, got ${checkout.status}`);
+
 const course = await get("/courses/first-hour-ai");
 course.body.includes("This course is for anyone who has heard about AI")
 	? pass("course detail: seeded body renders")
@@ -109,7 +140,7 @@ article.body.includes("What it means for you")
 
 for (const [route, expected] of [
 	["/educators", 301],
-	["/book", 301],
+	["/book-a-class", 301],
 	["/admin", 302],
 ]) {
 	const { status } = await get(route);

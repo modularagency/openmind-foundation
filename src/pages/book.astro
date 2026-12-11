@@ -1,3 +1,238 @@
 ---
-return Astro.redirect("/book-a-class", 301);
+import Base from "../layouts/Base.astro";
+import { listPaidTiers, mergeEnv } from "../lib/payments";
+import { workerBindings } from "../lib/worker-env";
+
+const tiers = listPaidTiers(mergeEnv(workerBindings));
+const params = Astro.url.searchParams;
+const cancelled = params.has("cancelled");
+const errored = params.get("error") === "1";
+const unavailable = params.get("unavailable") === "1";
+
+const mailto =
+	"mailto:hello@openmind.foundation?subject=Class%20booking%20enquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20book%20a%20class.%0A%0AGroup%20or%20organisation%3A%0AApproximate%20number%20of%20people%3A%0APreferred%20dates%3A%0AIn%20person%20or%20online%3A%0AAnything%20we%20should%20know%3A%0A";
+
+const formatPrice = (pence: number) =>
+	new Intl.NumberFormat("en-GB", {
+		style: "currency",
+		currency: "GBP",
+		maximumFractionDigits: pence % 100 === 0 ? 0 : 2,
+	}).format(pence / 100);
 ---
+
+<Base
+	title="Book a Class"
+	description="Book an AI and digital safety class for your community group or workplace. Community sessions are free; workplace workshops can be paid online by card."
+>
+	<section class="section">
+		<div class="container narrow">
+			<span class="eyebrow">Book a class</span>
+			<h1>Bring a class to your group</h1>
+			<p class="lead">
+				Community sessions are free.{" "}
+				{tiers.length > 0
+					? "Workplace workshops can be booked and paid online, and the fee funds the free sessions."
+					: "Workplace workshop payment is being switched on; email us and we will invoice you."}{" "}
+				Either way, we start from where your group is.
+			</p>
+
+			{
+				cancelled && (
+					<p class="notice">
+						Payment cancelled — nothing has been charged. You can try again
+						below, or email us and we will sort it out.
+					</p>
+				)
+			}
+			{
+				errored && (
+					<p class="notice">
+						We could not open the payment page. Nothing has been charged.
+						Please try again, or email{" "}
+						<a href="mailto:hello@openmind.foundation">
+							hello@openmind.foundation
+						</a>.
+					</p>
+				)
+			}
+			{
+				unavailable && (
+					<p class="notice">
+						Online payment is not switched on yet. Email us and we will book
+						you in the old-fashioned way.
+					</p>
+				)
+			}
+
+			<div class="options">
+				<article class="option">
+					<span class="badge">Free</span>
+					<h2>Community group session</h2>
+					<p class="muted">
+						For libraries, community centres, unions, charities and classrooms.
+						An hour, or three sessions if you want the full programme.
+					</p>
+					<a class="btn btn--tonal" href={mailto}>Email to book</a>
+				</article>
+
+				{tiers.map((tier) => (
+					<article class="option">
+						<span class="badge badge--secondary">Paid workshop</span>
+						<h2>{tier.name}</h2>
+						<p class="muted">{tier.description}</p>
+						<p class="option__price">
+							{tier.amount ? formatPrice(tier.amount) : "Secure payment"}
+						</p>
+						<form method="POST" action="/api/checkout">
+							<input type="hidden" name="tier" value={tier.id} />
+							<button class="btn btn--filled" type="submit">
+								Continue to payment
+							</button>
+						</form>
+					</article>
+				))}
+			</div>
+
+			{
+				tiers.length > 0 && (
+					<p class="payment-note">
+						Card and wallet payments are handled by Stripe on their secure
+						checkout page. We never see or store your card details. Stripe
+						emails your receipt.
+					</p>
+				)
+			}
+
+			<ol class="steps">
+				<li>
+					<span class="steps__num">1</span>
+					<div>
+						<h2>Tell us who is coming</h2>
+						<p class="muted">
+							Group, approximate numbers, preferred dates, and whether you
+							would like it in person or online. A sentence is enough.
+						</p>
+					</div>
+				</li>
+				<li>
+					<span class="steps__num">2</span>
+					<div>
+						<h2>We suggest a format</h2>
+						<p class="muted">
+							Usually within two working days. If a single hour will not cover
+							what you need, we will say so.
+						</p>
+					</div>
+				</li>
+				<li>
+					<span class="steps__num">3</span>
+					<div>
+						<h2>We run the session</h2>
+						<p class="muted">
+							You provide a room or a video link and a screen. We bring
+							everything else, including handouts.
+						</p>
+					</div>
+				</li>
+			</ol>
+
+			<p class="muted">
+				Questions first? Email{" "}
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+				or read more <a href="/for-educators">for educators</a>.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 860px;
+	}
+
+	.notice {
+		margin-top: var(--space-6);
+		padding: var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+	}
+
+	.options {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: var(--grid-gap);
+		margin-block: var(--space-8);
+	}
+
+	.option {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.option h2 {
+		font-size: var(--text-h3);
+	}
+
+	.option p {
+		max-width: 42ch;
+	}
+
+	.option__price {
+		font-size: var(--text-h3);
+		font-weight: 600;
+		color: var(--md-sys-color-on-surface);
+		margin-top: auto;
+	}
+
+	.option form {
+		margin-top: var(--space-2);
+	}
+
+	.payment-note {
+		font-size: var(--text-small);
+		color: var(--md-sys-color-on-surface-variant);
+		padding: var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-lowest);
+	}
+
+	.steps {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--space-6);
+		margin-block: var(--space-8);
+	}
+
+	.steps li {
+		display: grid;
+		grid-template-columns: 40px 1fr;
+		gap: var(--space-4);
+	}
+
+	.steps__num {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		font-weight: 600;
+	}
+
+	.steps h2 {
+		font-size: var(--text-h3);
+		margin-bottom: var(--space-1);
+	}
+
+
+</style>

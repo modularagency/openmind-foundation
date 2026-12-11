@@ -43,6 +43,7 @@ why the site works before setup.
 ## First deploy
 
 Full checklist with the exact commands: [docs/deploy.md](docs/deploy.md).
+Payments and Stripe setup: [docs/payments.md](docs/payments.md).
 
 
 The Worker, D1 and R2 bindings are configured in `wrangler.jsonc`

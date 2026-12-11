@@ -1,0 +1,79 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const sessionId = Astro.url.searchParams.get("session_id");
+const reference = sessionId ? sessionId.slice(-12) : null;
+---
+
+<Base
+	title="Booking confirmed"
+	description="Your booking payment was received. Here is what happens next."
+>
+	<section class="section">
+		<div class="container narrow">
+			<span class="eyebrow">Booking</span>
+			<h1>Thank you — your booking is in</h1>
+			<p class="lead">
+				Stripe has emailed your receipt. We will be in touch within two working
+				days to agree a date and format.
+			</p>
+
+			<div class="panel">
+				<h2>What happens next</h2>
+				<ol class="stack" style="padding-left: 1.2em">
+					<li>We check the details and suggest a date.</li>
+					<li>You confirm the room or video link.</li>
+					<li>We run the session and send the handouts afterwards.</li>
+				</ol>
+				{
+					reference && (
+						<p class="muted reference">
+							Payment reference ending <strong>{reference}</strong>.
+						</p>
+					)
+				}
+			</div>
+
+			<div class="actions">
+				<a class="btn btn--filled" href="/courses">Browse the courses</a>
+				<a class="btn btn--outlined" href="/contact">Contact us</a>
+			</div>
+
+			<p class="muted">
+				If the payment did not go through, nothing is booked and nothing has
+				been charged. You can <a href="/book">try again</a>.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 680px;
+	}
+
+	.panel {
+		display: grid;
+		gap: var(--space-4);
+		margin-block: var(--space-8);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.panel h2 {
+		font-size: var(--text-h3);
+	}
+
+	.reference {
+		font-size: var(--text-small);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+	}
+</style>
