@@ -79,6 +79,7 @@ function initMotion() {
 			".feature-post",
 			".post-row",
 			".discover",
+			".building-band",
 		].join(", "),
 	);
 

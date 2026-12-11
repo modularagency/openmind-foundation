@@ -19,12 +19,18 @@ const cards = [
 		body: "Find helpful tools for everyday tasks and clearer workflows",
 		href: "/tools",
 		variant: "tools" as const,
+		image: "/images/home/work-and-time.avif",
+		imageAlt:
+			"A person in a bright blue and pink tracksuit holding a compact camera against a yellow backdrop, illustrating practical tools for work and time.",
 	},
 	{
 		title: "For teaching & communities",
 		body: "Run local sessions and share trusted guides with others",
 		href: "/educators",
 		variant: "groups" as const,
+		image: "/images/home/community-workshops.avif",
+		imageAlt:
+			"A person in a red outfit sitting on a stool and holding yellow glasses against a teal backdrop, illustrating a community learning session.",
 	},
 ];
 ---
@@ -37,6 +43,8 @@ const cards = [
 				body={card.body}
 				href={card.href}
 				variant={card.variant}
+				image={card.image}
+				imageAlt={card.imageAlt}
 			/>
 		))
 	}

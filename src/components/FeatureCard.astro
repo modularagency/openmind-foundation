@@ -5,9 +5,19 @@ interface Props {
 	href: string;
 	cta?: string;
 	variant: "lessons" | "safety" | "tools" | "groups";
+	image?: string;
+	imageAlt?: string;
 }
 
-const { title, body, href, cta = "Learn more", variant } = Astro.props;
+const {
+	title,
+	body,
+	href,
+	cta = "Learn more",
+	variant,
+	image,
+	imageAlt,
+} = Astro.props;
 ---
 
 <article class="feature-card">
@@ -16,9 +26,29 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		<p>{body}</p>
 	</div>
 
-	<div class="feature-card__visual" aria-hidden="true">
+	<div
+		class:list={[
+			"feature-card__visual",
+			image && "feature-card__visual--image",
+		]}
+		aria-hidden={image ? undefined : "true"}
+	>
 		{
-			variant === "lessons" && (
+			image && (
+				<img
+					class="feature-card__image"
+					src={image}
+					alt={imageAlt ?? ""}
+					width="2688"
+					height="1512"
+					loading="lazy"
+					decoding="async"
+				/>
+			)
+		}
+
+		{
+			!image && variant === "lessons" && (
 				<div class="v-lessons">
 					<p class="v-label">Your first hour</p>
 					<div class="v-row">
@@ -44,7 +74,7 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		}
 
 		{
-			variant === "safety" && (
+			!image && variant === "safety" && (
 				<div class="v-safety">
 					<div class="v-safety__head">
 						<span>Unknown sender</span>
@@ -63,7 +93,7 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		}
 
 		{
-			variant === "tools" && (
+			!image && variant === "tools" && (
 				<div class="v-tools">
 					<div class="v-toolbar">
 						<span class="v-tool">C</span>
@@ -85,7 +115,7 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		}
 
 		{
-			variant === "groups" && (
+			!image && variant === "groups" && (
 				<div class="v-groups">
 					<div class="v-avatars">
 						<span>J</span>
@@ -151,6 +181,27 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 		padding: var(--space-6);
 		background: var(--md-sys-color-surface-container-lowest);
 		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.feature-card__visual--image {
+		padding: 0;
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.feature-card__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border-radius: inherit;
+		transition: transform var(--md-sys-motion-duration-400)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.feature-card:hover .feature-card__image {
+		transform: scale(1.02);
 	}
 
 	.feature-card__foot {
@@ -423,6 +474,12 @@ const { title, body, href, cta = "Learn more", variant } = Astro.props;
 	@media (prefers-reduced-motion: reduce) {
 		.feature-card__foot .btn {
 			transition: none;
+		}
+
+		.feature-card__image,
+		.feature-card:hover .feature-card__image {
+			transition: none;
+			transform: none;
 		}
 	}
 </style>

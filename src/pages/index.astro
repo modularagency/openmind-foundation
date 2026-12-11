@@ -31,6 +31,18 @@ const lessonPreview = [
 	<section class="hero">
 		<div class="container">
 			<div class="hero__shell">
+				<img
+					class="hero__media"
+					src="/images/home/hero-ai-training.avif"
+					alt="A person walking up bright blue stairs between purple arches on a vivid orange set, illustrating a welcoming first step into AI training."
+					width="2688"
+					height="1512"
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+				<span class="hero__scrim" aria-hidden="true"></span>
+
 				<div class="hero__copy">
 					<h1>AI Training for everyone.</h1>
 					<p class="hero__lead">
@@ -115,6 +127,15 @@ const lessonPreview = [
 	<section class="section" id="scam-checker">
 		<div class="container scam-section">
 			<div class="scam-section__copy">
+				<img
+					class="scam-section__media"
+					src="/images/home/scams-safety.avif"
+					alt="A glossy orange robot bird with yellow feet on a deep blue background, illustrating the AI-generated messages used in the scam check."
+					width="2688"
+					height="1512"
+					loading="lazy"
+					decoding="async"
+				/>
 				<span class="eyebrow">Safety check</span>
 				<h2>Would you spot it?</h2>
 				<p class="lead">
@@ -145,6 +166,31 @@ const lessonPreview = [
 			/>
 			<div class="card-rail edge-bleed" aria-label="Latest news">
 				{news.map((post) => <NewsCard post={post} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="building-for-everyone">
+		<div class="container building-band">
+			<figure class="building-band__media">
+				<img
+					src="/images/home/building-for-everyone.avif"
+					alt="Colourful translucent spheres scattered across a magenta background, illustrating many perspectives in AI design."
+					width="1920"
+					height="1080"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+			<div class="building-band__copy">
+				<span class="eyebrow">Building for everyone</span>
+				<h2>Built with communities, not just for them</h2>
+				<p>
+					Every course and session starts with the questions people actually
+					ask. We test the wording with beginners, rewrite what does not land,
+					and share the result openly.
+				</p>
+				<a class="btn btn--tonal" href="/about">Read about our approach</a>
 			</div>
 		</div>
 	</section>
@@ -182,36 +228,36 @@ const lessonPreview = [
 		isolation: isolate;
 	}
 
-	.hero__shell::before,
-	.hero__shell::after {
-		content: "";
+	.hero__media {
 		position: absolute;
+		inset: 0;
+		z-index: -2;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.hero__scrim {
+		position: absolute;
+		inset: 0;
 		z-index: -1;
-		width: 520px;
-		height: 520px;
-		border-radius: 50%;
-		pointer-events: none;
-		filter: blur(20px);
-	}
-
-	.hero__shell::before {
-		top: -240px;
-		left: -180px;
-		background: radial-gradient(
-			circle,
-			rgb(167 139 250 / 0.34),
-			transparent 68%
+		background: linear-gradient(
+			90deg,
+			rgb(0 0 0 / 0.9) 0%,
+			rgb(0 0 0 / 0.84) 50%,
+			rgb(0 0 0 / 0.34) 72%,
+			rgb(0 0 0 / 0.2) 100%
 		);
 	}
 
-	.hero__shell::after {
-		right: -200px;
-		bottom: -260px;
-		background: radial-gradient(
-			circle,
-			rgb(246 193 119 / 0.22),
-			transparent 66%
-		);
+	@media (max-width: 959px) {
+		.hero__scrim {
+			background: linear-gradient(
+				180deg,
+				rgb(0 0 0 / 0.9),
+				rgb(0 0 0 / 0.82)
+			);
+		}
 	}
 
 	.hero__copy,
@@ -324,13 +370,58 @@ const lessonPreview = [
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: clamp(32px, 5vw, 64px);
-		align-items: center;
+		align-items: start;
 	}
 
 	.scam-section__copy {
 		display: grid;
 		justify-items: start;
 		gap: var(--space-3);
+	}
+
+	.scam-section__media {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+		margin-bottom: var(--space-2);
+	}
+
+	.building-band {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-12);
+		align-items: center;
+	}
+
+	.building-band__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.building-band__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.building-band__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+	}
+
+	.building-band__copy h2 {
+		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		max-width: 22ch;
+	}
+
+	.building-band__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+		max-width: 52ch;
 	}
 
 	.closing__inner {
@@ -370,7 +461,8 @@ const lessonPreview = [
 
 	@media (max-width: 959px) {
 		.hero__shell,
-		.scam-section {
+		.scam-section,
+		.building-band {
 			grid-template-columns: 1fr;
 		}
 	}
