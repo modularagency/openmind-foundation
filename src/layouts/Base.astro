@@ -3,6 +3,7 @@ import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import ChatWidget from "../components/ChatWidget.astro";
 import { loadSiteIdentity } from "../lib/site-info";
 import { absoluteUrl, publicOrigin } from "../lib/site";
 import "../styles/tokens.css";
@@ -71,6 +72,7 @@ const pageCtx = createPublicPageContext({
 			<slot />
 		</main>
 		<SiteFooter />
+		<ChatWidget />
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>

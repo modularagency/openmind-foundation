@@ -58,6 +58,8 @@ const homeChecks = [
 	["header logo", "/images/openmind-foundation-logo.png"],
 	["ask andromeda pill", 'class="btn btn--assistant"'],
 	["ask andromeda href", 'href="/ask-andromeda"'],
+	["chat widget trigger", "data-chat-trigger"],
+	["chat starter prompts", "complete beginner"],
 	["mega trigger learning", 'aria-controls="mega-learning"'],
 	["mega trigger tools", 'aria-controls="mega-tools-safety"'],
 	["mega trigger foundation", 'aria-controls="mega-foundation"'],
@@ -127,6 +129,18 @@ const checkout = await fetch(`${BASE}/api/checkout`, {
 checkout.status === 303
 	? pass("checkout endpoint: redirects when unconfigured")
 	: fail(`checkout endpoint: expected 303, got ${checkout.status}`);
+
+const chat = await fetch(`${BASE}/api/chat`, {
+	method: "POST",
+	headers: { "Content-Type": "application/json" },
+	body: JSON.stringify({
+		messages: [{ role: "user", content: "I am a complete beginner" }],
+	}),
+});
+const chatData = await chat.json().catch(() => ({}));
+chat.status === 200 && typeof chatData.reply === "string" && chatData.reply.length > 20
+	? pass(`chat endpoint: ${chatData.source ?? "reply"} answer`)
+	: fail(`chat endpoint: expected a reply, got ${chat.status}`);
 
 const course = await get("/courses/first-hour-ai");
 course.body.includes("This course is for anyone who has heard about AI")

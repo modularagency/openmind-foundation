@@ -44,6 +44,7 @@ why the site works before setup.
 
 Full checklist with the exact commands: [docs/deploy.md](docs/deploy.md).
 Payments and Stripe setup: [docs/payments.md](docs/payments.md).
+Helper chat setup: [docs/chat.md](docs/chat.md).
 
 
 The Worker, D1 and R2 bindings are configured in `wrangler.jsonc`

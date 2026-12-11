@@ -1,16 +1,67 @@
 ---
-import SectionPreview from "../components/SectionPreview.astro";
+import Base from "../layouts/Base.astro";
 ---
 
-<SectionPreview
-	eyebrow="Ask Andromeda"
-	title="A calm assistant for plain-English questions"
-	intro="Andromeda is being connected now. It will answer everyday questions about AI and online safety in the same tone as the courses — short, honest, and never salesy."
-	items={[
-		"Is this message a scam?",
-		"What does this AI term actually mean?",
-		"Which tool should I use for a simple task?",
-		"How do I keep my details private?",
-	]}
-	mailSubject="Tell me when Ask Andromeda is ready"
-/>
+<Base
+	title="Ask Andromeda"
+	description="Andromeda is the friendly helper in the corner of every page. Ask about courses, sessions, scams or booking."
+>
+	<section class="section">
+		<div class="container narrow">
+			<span class="eyebrow">Ask Andromeda</span>
+			<h1>A calm helper, in the corner of every page</h1>
+			<p class="lead">
+				Andromeda is the small chat button at the bottom right. It answers
+				common questions about courses, sessions, scams and booking in plain
+				English — no jargon, no pressure, and no such thing as a silly question.
+			</p>
+
+			<div class="panel">
+				<h2>Good things to ask</h2>
+				<ul>
+					<li>I'm a complete beginner — where do I start?</li>
+					<li>When is the next in-person session?</li>
+					<li>How do I spot AI scams or dodgy links?</li>
+					<li>How do I book a class or ask a question?</li>
+				</ul>
+				<p class="muted">
+					Look for the green “Ask Andromeda” button at the bottom right of
+					any page.
+				</p>
+			</div>
+
+			<p class="muted">
+				If your question needs a person, email
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
+				or <a href="/book">book a class</a>.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 720px;
+	}
+
+	.panel {
+		display: grid;
+		gap: var(--space-3);
+		margin-block: var(--space-8);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.panel h2 {
+		font-size: var(--text-h3);
+	}
+
+	.panel ul {
+		display: grid;
+		gap: var(--space-2);
+		padding-left: 1.2em;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+</style>

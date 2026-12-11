@@ -1,0 +1,548 @@
+---
+import { STARTER_PROMPTS } from "../lib/chat-knowledge";
+---
+
+<div class="chat-widget" data-chat>
+	<button
+		type="button"
+		class="chat-trigger"
+		aria-expanded="false"
+		aria-controls="chat-panel"
+		data-chat-trigger
+	>
+		<svg
+			width="20"
+			height="20"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" />
+			<path d="M8 11h.01M12 11h.01M16 11h.01" />
+		</svg>
+		<span>Ask Andromeda</span>
+	</button>
+
+	<section
+		class="chat-panel"
+		id="chat-panel"
+		role="dialog"
+		aria-modal="false"
+		aria-labelledby="chat-title"
+		data-chat-panel
+		hidden
+	>
+		<header class="chat-head">
+			<div>
+				<h2 id="chat-title">Ask Andromeda</h2>
+				<p>Friendly help, no jargon, no pressure</p>
+			</div>
+			<button
+				type="button"
+				class="chat-close"
+				aria-label="Close chat"
+				data-chat-close
+			>
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					aria-hidden="true"
+				>
+					<path d="m6 6 12 12M18 6 6 18" />
+				</svg>
+			</button>
+		</header>
+
+		<div class="chat-log" data-chat-log aria-live="polite" aria-relevant="additions">
+			<div class="chat-msg chat-msg--assistant">
+				Hello — I'm Andromeda. There is no such thing as a silly question here.
+				Ask me about starting a course, spotting a scam, or booking a class.
+			</div>
+
+			<div class="chat-starters" data-chat-starters>
+				{
+					STARTER_PROMPTS.map((prompt) => (
+						<button type="button" class="chip chat-starter" data-chat-starter>
+							{prompt}
+						</button>
+					))
+				}
+			</div>
+		</div>
+
+		<form class="chat-form" data-chat-form>
+			<label class="visually-hidden" for="chat-input">Your question</label>
+			<input
+				id="chat-input"
+				name="message"
+				type="text"
+				autocomplete="off"
+				maxlength="500"
+				placeholder="Ask a simple question"
+				data-chat-input
+			/>
+			<button type="submit" class="btn btn--filled chat-send" data-chat-send>
+				Send
+			</button>
+		</form>
+
+		<p class="chat-fallback">
+			Need a person? Email{" "}
+			<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+			or <a href="/book">book a class</a>.
+		</p>
+	</section>
+</div>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-chat]");
+
+	if (root) {
+		const trigger = root.querySelector<HTMLButtonElement>("[data-chat-trigger]");
+		const panel = root.querySelector<HTMLElement>("[data-chat-panel]");
+		const closeButton = root.querySelector<HTMLButtonElement>("[data-chat-close]");
+		const form = root.querySelector<HTMLFormElement>("[data-chat-form]");
+		const input = root.querySelector<HTMLInputElement>("[data-chat-input]");
+		const sendButton = root.querySelector<HTMLButtonElement>("[data-chat-send]");
+		const log = root.querySelector<HTMLElement>("[data-chat-log]");
+		const starters = root.querySelector<HTMLElement>("[data-chat-starters]");
+
+		if (
+			trigger &&
+			panel &&
+			closeButton &&
+			form &&
+			input &&
+			sendButton &&
+			log
+		) {
+			const history: Array<{ role: "user" | "assistant"; content: string }> =
+				[];
+			let returnFocus: HTMLElement | null = null;
+			let pending: HTMLElement | null = null;
+
+			const scrollLog = () => {
+				log.scrollTop = log.scrollHeight;
+			};
+
+			const setOpen = (open: boolean) => {
+				panel.hidden = !open;
+				trigger.setAttribute("aria-expanded", String(open));
+				root.classList.toggle("is-open", open);
+
+				if (open) {
+					returnFocus =
+						document.activeElement instanceof HTMLElement
+							? document.activeElement
+							: trigger;
+					input.focus();
+					scrollLog();
+				} else {
+					(returnFocus ?? trigger).focus();
+				}
+			};
+
+			trigger.addEventListener("click", () => setOpen(panel.hidden));
+
+			closeButton.addEventListener("click", () => setOpen(false));
+
+			document.addEventListener("keydown", (event) => {
+				if (event.key === "Escape" && !panel.hidden) {
+					event.preventDefault();
+					setOpen(false);
+				}
+			});
+
+			document.addEventListener("pointerdown", (event) => {
+				const target = event.target;
+				if (
+					!panel.hidden &&
+					target instanceof Node &&
+					!root.contains(target)
+				) {
+					setOpen(false);
+				}
+			});
+
+			const addBubble = (
+				role: "user" | "assistant",
+				text: string,
+			): HTMLElement => {
+				const bubble = document.createElement("div");
+				bubble.className = `chat-msg chat-msg--${role}`;
+				bubble.textContent = text;
+				log.append(bubble);
+				scrollLog();
+				return bubble;
+			};
+
+			const safeHref = (href: string) =>
+				href.startsWith("/") ||
+				href.startsWith("mailto:") ||
+				href.startsWith("https://openmind.foundation");
+
+			const addLinks = (links: unknown) => {
+				if (!Array.isArray(links) || links.length === 0) return;
+				const row = document.createElement("div");
+				row.className = "chat-links";
+
+				for (const link of links) {
+					if (
+						typeof link !== "object" ||
+						link === null ||
+						typeof (link as { href?: unknown }).href !== "string" ||
+						typeof (link as { label?: unknown }).label !== "string"
+					) {
+						continue;
+					}
+					const { href, label } = link as { href: string; label: string };
+					if (!safeHref(href)) continue;
+
+					const anchor = document.createElement("a");
+					anchor.className = "chip";
+					anchor.href = href;
+					anchor.textContent = label;
+					if (href.startsWith("http")) {
+						anchor.target = "_blank";
+						anchor.rel = "noopener noreferrer";
+					}
+					row.append(anchor);
+				}
+
+				if (row.childElementCount > 0) log.append(row);
+			};
+
+			const setBusy = (busy: boolean) => {
+				input.disabled = busy;
+				sendButton.disabled = busy;
+				log.setAttribute("aria-busy", String(busy));
+			};
+
+			const send = async (raw: string) => {
+				const message = raw.trim();
+				if (!message || input.disabled) return;
+
+				addBubble("user", message);
+				history.push({ role: "user", content: message });
+				input.value = "";
+				starters?.remove();
+				setBusy(true);
+
+				pending = addBubble("assistant", "One moment…");
+				pending.dataset.pending = "true";
+
+				try {
+					const response = await fetch("/api/chat", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ messages: history }),
+					});
+					if (!response.ok) throw new Error(`status ${response.status}`);
+
+					const data = (await response.json()) as {
+						reply?: unknown;
+						links?: unknown;
+					};
+					const reply = typeof data.reply === "string" ? data.reply : "";
+					if (!reply.trim()) throw new Error("empty reply");
+
+					pending.textContent = reply.trim();
+					addLinks(data.links);
+					history.push({ role: "assistant", content: reply.trim() });
+				} catch {
+					pending.textContent =
+						"Sorry — I could not reach the helper just now. You can email hello@openmind.foundation or book a class, and a person will help.";
+					addLinks([
+						{
+							label: "Email hello@openmind.foundation",
+							href: "mailto:hello@openmind.foundation",
+						},
+						{ label: "Book a class", href: "/book" },
+					]);
+				} finally {
+					delete pending.dataset.pending;
+					pending = null;
+					setBusy(false);
+					scrollLog();
+					input.focus();
+				}
+			};
+
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				void send(input.value);
+			});
+
+			starters?.addEventListener("click", (event) => {
+				const target = event.target;
+				if (!(target instanceof Element)) return;
+				const button = target.closest<HTMLButtonElement>("[data-chat-starter]");
+				if (!button) return;
+				void send(button.textContent ?? "");
+			});
+		}
+	}
+</script>
+
+<style is:global>
+	.chat-trigger {
+		position: fixed;
+		right: var(--space-6);
+		bottom: var(--space-6);
+		z-index: 60;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		height: 52px;
+		padding: 0 var(--space-5);
+		border: 1px solid transparent;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: var(--leading-ui);
+		white-space: nowrap;
+		box-shadow: var(--md-sys-elevation-2);
+		cursor: pointer;
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard), box-shadow
+			var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
+			transform var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.chat-trigger:hover {
+		background: color-mix(
+			in srgb,
+			var(--md-sys-color-primary) 88%,
+			var(--md-sys-color-scrim)
+		);
+		box-shadow: var(--md-sys-elevation-3);
+	}
+
+	.chat-trigger:active {
+		transform: translateY(1px);
+	}
+
+	.chat-trigger:focus-visible {
+		outline: 2px solid var(--md-sys-color-secondary);
+		outline-offset: 2px;
+	}
+
+	.chat-panel {
+		position: fixed;
+		right: var(--space-6);
+		bottom: calc(52px + var(--space-6) + var(--space-4));
+		z-index: 60;
+		display: flex;
+		flex-direction: column;
+		width: 384px;
+		max-width: calc(100vw - var(--space-8));
+		max-height: min(560px, calc(100dvh - 120px));
+		background: var(--md-sys-color-surface-container-lowest);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-xl);
+		box-shadow: var(--md-sys-elevation-menu);
+		overflow: hidden;
+		animation: chat-in var(--md-sys-motion-duration-200)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.chat-panel[hidden] {
+		display: none;
+	}
+
+	@keyframes chat-in {
+		from {
+			opacity: 0;
+			transform: translateY(8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.chat-head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding: var(--space-4) var(--space-5);
+		background: var(--md-sys-color-surface-container-lowest);
+		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.chat-head h2 {
+		font-size: var(--text-h4);
+		line-height: 1.3;
+		margin-bottom: var(--space-1);
+	}
+
+	.chat-head p {
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.chat-close {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		flex: none;
+		border: 0;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		cursor: pointer;
+	}
+
+	.chat-close:hover {
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.chat-log {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		flex: 1;
+		min-height: 160px;
+		padding: var(--space-5);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--md-sys-color-surface-container-lowest);
+	}
+
+	.chat-msg {
+		max-width: 88%;
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		font-size: var(--text-small);
+		line-height: 1.6;
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+	}
+
+	.chat-msg--assistant {
+		align-self: flex-start;
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+		border-bottom-left-radius: var(--md-sys-shape-corner-xs);
+	}
+
+	.chat-msg--user {
+		align-self: flex-end;
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		border-bottom-right-radius: var(--md-sys-shape-corner-xs);
+	}
+
+	.chat-msg[data-pending] {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.chat-starters {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-1);
+	}
+
+	.chat-starter {
+		justify-content: flex-start;
+		height: auto;
+		min-height: 40px;
+		padding: var(--space-2) var(--space-4);
+		white-space: normal;
+		text-align: left;
+		line-height: 1.4;
+	}
+
+	.chat-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		align-self: flex-start;
+	}
+
+	.chat-links .chip {
+		font-size: var(--text-caption);
+	}
+
+	.chat-form {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: var(--space-4) var(--space-5);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container-lowest);
+	}
+
+	.chat-form input {
+		flex: 1;
+		min-width: 0;
+		height: var(--control-height);
+		padding: 0 var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-surface-container-lowest);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-small);
+	}
+
+	.chat-form input:focus-visible {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 1px;
+	}
+
+	.chat-send {
+		flex: none;
+		padding-inline: var(--space-5);
+	}
+
+	.chat-fallback {
+		padding: 0 var(--space-5) var(--space-4);
+		background: var(--md-sys-color-surface-container-lowest);
+		font-size: var(--text-caption);
+		line-height: 1.5;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	@media (max-width: 520px) {
+		.chat-trigger {
+			right: var(--space-4);
+			bottom: var(--space-4);
+		}
+
+		.chat-panel {
+			right: var(--space-4);
+			left: var(--space-4);
+			bottom: calc(52px + var(--space-4) + var(--space-4));
+			width: auto;
+			max-width: none;
+			max-height: calc(100dvh - 104px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chat-panel {
+			animation: none;
+		}
+
+		.chat-trigger {
+			transition: none;
+		}
+	}
+</style>
