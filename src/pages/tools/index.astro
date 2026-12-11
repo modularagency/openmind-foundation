@@ -1,0 +1,54 @@
+---
+import Base from "../../layouts/Base.astro";
+import ToolDirectory from "../../components/ToolDirectory";
+import { STARTER_TOOLS } from "../../data/starter-content";
+
+const tools = STARTER_TOOLS;
+---
+
+<Base
+	title="AI Tool Directory"
+	description="Plain-English notes on the AI tools worth knowing, what they cost, and what to keep private."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Tool directory</span>
+			<h1>AI tools, explained like a person would</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Every tool here has been looked at by a human. We say what it does,
+				what it costs and what you should not put into it. Nobody pays to be
+				listed.
+			</p>
+			<p class="muted" style="margin-top: var(--space-3); max-width: 62ch">
+				Not sure where to start? DuckDuckGo AI Chat needs no account, and
+				NotebookLM is the gentlest way to ask questions about your own notes.
+			</p>
+		</div>
+	</section>
+
+	<section class="section" style="padding-top: 0">
+		<div class="container">
+			<ToolDirectory client:load tools={tools} />
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<div class="card" style="max-width: 760px">
+				<h2 style="font-size: var(--text-h3)">
+					Before you sign up for anything
+				</h2>
+				<p>
+					Read the terms, check what the free tier actually includes, and
+					remember that anything you paste into a chat leaves your device. If
+					you would not put it on a postcard, do not put it in a prompt.
+				</p>
+				<p>
+					Spotted something out of date? Email
+					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
+					and we will check it.
+				</p>
+			</div>
+		</div>
+	</section>
+</Base>
