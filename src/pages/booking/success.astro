@@ -1,21 +1,33 @@
 ---
 import Base from "../../layouts/Base.astro";
 
-const sessionId = Astro.url.searchParams.get("session_id");
-const reference = sessionId ? sessionId.slice(-12) : null;
+const params = Astro.url.searchParams;
+const requestRef = params.get("ref");
+const sessionId = params.get("session_id");
+const isRequest = Boolean(requestRef);
+const reference = requestRef ?? (sessionId ? sessionId.slice(-12) : null);
 ---
 
 <Base
-	title="Booking confirmed"
-	description="Your booking payment was received. Here is what happens next."
+	title={isRequest ? "Booking request received" : "Booking confirmed"}
+	description={
+		isRequest
+			? "Your booking request is with us. We will confirm a date by email."
+			: "Your booking payment was received. Here is what happens next."
+	}
 >
 	<section class="section">
 		<div class="container narrow">
 			<span class="eyebrow">Booking</span>
-			<h1>Thank you — your booking is in</h1>
+			<h1>
+				{isRequest
+					? "Your request is with us"
+					: "Thank you — your booking is in"}
+			</h1>
 			<p class="lead">
-				Stripe has emailed your receipt. We will be in touch within two working
-				days to agree a date and format.
+				{isRequest
+					? "We will confirm a date and format by email within two working days. Nothing has been charged."
+					: "Stripe has emailed your receipt. We will be in touch within two working days to agree a date and format."}
 			</p>
 
 			<div class="panel">
@@ -28,7 +40,8 @@ const reference = sessionId ? sessionId.slice(-12) : null;
 				{
 					reference && (
 						<p class="muted reference">
-							Payment reference ending <strong>{reference}</strong>.
+							{isRequest ? "Request reference" : "Payment reference ending"}{" "}
+							<strong>{reference}</strong>.
 						</p>
 					)
 				}
@@ -40,8 +53,10 @@ const reference = sessionId ? sessionId.slice(-12) : null;
 			</div>
 
 			<p class="muted">
-				If the payment did not go through, nothing is booked and nothing has
-				been charged. You can <a href="/book">try again</a>.
+				{isRequest
+					? "Need to change something? Email hello@openmind.foundation or send another request."
+					: "If the payment did not go through, nothing is booked and nothing has been charged."}{" "}
+				You can <a href="/book">go back to booking</a>.
 			</p>
 		</div>
 	</section>

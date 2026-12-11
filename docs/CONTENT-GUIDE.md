@@ -31,13 +31,23 @@ there is no separate "update the homepage" step.
 3. Choose **Level** (beginner, getting confident, for teachers) and
    **Pathway** (everyday, work, community). These power the filters, so pick
    from the list rather than typing.
-4. Add **Duration** ("4 short lessons"), **Format** and **Number of lessons**.
-5. Write the **Course content** in the editor. Use headings for sections, and
+4. Add **Duration** ("4 short lessons"), **Format** (self-paced, online or in
+   person) and **Number of lessons**.
+5. Add **Session dates and notes** — one or two sentences, for example "Runs on
+   request for groups. Dates are arranged by email."
+6. Fill in **Learning outcomes**: three short sentences starting with a verb
+   ("Describe…", "Try…", "Check…").
+7. Add the **Syllabus** as one row per module: a module title and a sentence on
+   what it covers.
+8. Write the **Course content** in the editor. Use headings for sections, and
    keep paragraphs short.
-6. Leave **Cover image** empty for now. Cards use a coloured tile with the
+9. Leave **Cover image** empty for now. Cards use a coloured tile with the
    course initials, and cover images are not switched on yet.
-7. Tick **Feature on homepage** to put it first in the homepage row.
-8. Press **Publish**.
+10. Optional: add a **Stripe payment link** and **Stripe checkout reference**.
+    With a link, "Book a Session" goes straight to Stripe. Without one, it goes
+    to `/book?course=<slug>` and the request form.
+11. Tick **Feature on homepage** to put it first in the homepage row.
+12. Press **Publish**.
 
 The course appears at `/courses/<the-slug>` straight away.
 
@@ -69,11 +79,25 @@ product.
 
 1. Go to **News → New news post**.
 2. **Title** and **Standfirst** (the line under the title).
-3. Choose a **Topic**, add a **Read time** ("3 min read").
-4. Write the **Article**.
-5. Fill in **What it means for you** — one or two sentences in a highlighted
-   box. This is the bit people remember.
-6. **Publish**.
+3. Choose a **Topic** (Safety & Scams, Everyday Tools, Work & Skills, Policy &
+   Society) and add a **Read time** ("3 min read").
+4. Fill in **What happened** — two or three sentences on the facts.
+5. Write the **Article** for the detail behind the summary.
+6. Fill in **Why it matters in plain English** — what changes for a normal
+   person.
+7. Fill in **Practical takeaway** — one thing the reader can do today. This is
+   the highlighted box at the end.
+8. Tick **Feature on homepage** for the lead story at the top of `/news`.
+9. **Publish**.
+
+---
+
+## The community forum
+
+The forum at `/forum` is read-only for now: four categories, seeded threads, and
+a "posting is being switched on" note with a mailto link. There is no admin
+screen for it yet. To add or change a thread, ask a developer (the content lives
+in `src/data/forum.ts`).
 
 ---
 

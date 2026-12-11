@@ -1,10 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
+import { loadCourses } from "../lib/content";
 import { listPaidTiers, mergeEnv } from "../lib/payments";
 import { workerBindings } from "../lib/worker-env";
 
 const tiers = listPaidTiers(mergeEnv(workerBindings));
+const courses = await loadCourses();
 const params = Astro.url.searchParams;
+const selectedCourse = params.get("course") ?? "";
+const selectedSession = params.get("session") ?? "";
 const cancelled = params.has("cancelled");
 const errored = params.get("error") === "1";
 const unavailable = params.get("unavailable") === "1";
@@ -92,6 +96,87 @@ const formatPrice = (pence: number) =>
 					</article>
 				))}
 			</div>
+
+			<section class="request">
+				<h2>Request a place</h2>
+				<p class="muted">
+					Tell us which course or workshop you are interested in and roughly
+					when. We will confirm a date by email.
+				</p>
+				<form method="POST" action="/api/booking" class="booking-form" data-booking-form>
+					<div class="field">
+						<label for="booking-course">Course or workshop</label>
+						<select id="booking-course" name="course" required>
+							<option value="">Choose one</option>
+							{
+								courses.map((course) => (
+									<option
+										value={course.slug}
+										selected={course.slug === selectedCourse}
+									>
+										{course.title}
+									</option>
+								))
+							}
+						</select>
+					</div>
+
+					<div class="field-grid">
+						<div class="field">
+							<label for="booking-session">Session type</label>
+							<select id="booking-session" name="session_type" required>
+								<option value="in-person" selected={selectedSession !== "online"}>
+									In person
+								</option>
+								<option value="online" selected={selectedSession === "online"}>
+									Online
+								</option>
+								<option value="self-paced">Self-paced</option>
+							</select>
+						</div>
+						<div class="field">
+							<label for="booking-date">Preferred date</label>
+							<input id="booking-date" name="preferred_date" type="date" />
+						</div>
+						<div class="field">
+							<label for="booking-time">Preferred time</label>
+							<select id="booking-time" name="preferred_time">
+								<option value="Flexible">Flexible</option>
+								<option value="Morning">Morning</option>
+								<option value="Afternoon">Afternoon</option>
+								<option value="Evening">Evening</option>
+							</select>
+						</div>
+					</div>
+
+					<div class="field-grid">
+						<div class="field">
+							<label for="booking-name">Your name</label>
+							<input id="booking-name" name="name" type="text" autocomplete="name" required maxlength="120" />
+						</div>
+						<div class="field">
+							<label for="booking-email">Email</label>
+							<input id="booking-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+						</div>
+					</div>
+
+					<div class="field">
+						<label for="booking-notes">Anything we should know? (optional)</label>
+						<textarea id="booking-notes" name="notes" rows="3" maxlength="1000"></textarea>
+					</div>
+
+					<aside class="booking-summary" aria-live="polite" data-booking-summary>
+						Choose a course to see a summary here.
+					</aside>
+
+					<div class="booking-actions">
+						<button class="btn btn--filled" type="submit">Request this place</button>
+						<span class="muted small">
+							Free for community groups. No payment is taken now.
+						</span>
+					</div>
+				</form>
+			</section>
 
 			{
 				tiers.length > 0 && (
@@ -195,6 +280,81 @@ const formatPrice = (pence: number) =>
 		margin-top: var(--space-2);
 	}
 
+	.request {
+		margin-block: var(--space-8);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-surface-container-lowest);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.request h2 {
+		font-size: var(--text-h3);
+		margin-bottom: var(--space-2);
+	}
+
+	.booking-form {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+	}
+
+	.field,
+	.field-grid {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.field-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-3);
+	}
+
+	.field label {
+		font-size: var(--text-label);
+		font-weight: 600;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		min-height: var(--control-height);
+		padding: var(--space-2) var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-lowest);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-small);
+	}
+
+	.field textarea {
+		padding-block: var(--space-3);
+		resize: vertical;
+	}
+
+	.booking-summary {
+		padding: var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+		font-size: var(--text-small);
+		line-height: 1.55;
+	}
+
+	.booking-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.small {
+		font-size: var(--text-caption);
+	}
+
 	.payment-note {
 		font-size: var(--text-small);
 		color: var(--md-sys-color-on-surface-variant);
@@ -236,3 +396,34 @@ const formatPrice = (pence: number) =>
 
 
 </style>
+
+<script>
+	const bookingForm = document.querySelector<HTMLFormElement>("[data-booking-form]");
+	const summary = document.querySelector<HTMLElement>("[data-booking-summary]");
+
+	if (bookingForm && summary) {
+		const update = () => {
+			const course = bookingForm.querySelector("#booking-course") as HTMLSelectElement | null;
+			const session = bookingForm.querySelector("#booking-session") as HTMLSelectElement | null;
+			const date = bookingForm.querySelector("#booking-date") as HTMLInputElement | null;
+			const time = bookingForm.querySelector("#booking-time") as HTMLSelectElement | null;
+
+			const courseLabel = course?.selectedOptions[0]?.textContent?.trim();
+			if (!courseLabel || course?.value === "") {
+				summary.textContent = "Choose a course to see a summary here.";
+				return;
+			}
+
+			const parts = [`You are requesting a place on ${courseLabel}`];
+			if (session?.value === "online") parts.push("online");
+			if (session?.value === "in-person") parts.push("in person");
+			if (date?.value) parts.push(`on ${date.value}`);
+			if (time?.value && time.value !== "Flexible") parts.push(`in the ${time.value.toLowerCase()}`);
+			summary.textContent = `${parts.join(" ")}. We will confirm by email.`;
+		};
+
+		bookingForm.addEventListener("change", update);
+		bookingForm.addEventListener("input", update);
+		update();
+	}
+</script>

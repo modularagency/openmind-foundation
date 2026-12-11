@@ -76,25 +76,36 @@ const others = (await loadNews())
 			</header>
 
 			{
-				post.body && post.body.length > 0 ? (
+				post.whatHappened && (
+					<section class="news-section">
+						<h2>What happened</h2>
+						<p>{post.whatHappened}</p>
+					</section>
+				)
+			}
+
+			{
+				post.body && post.body.length > 0 && (
 					<div class="prose">
 						<PortableText value={post.body as never} />
-					</div>
-				) : (
-					<div class="prose">
-						<p>
-							The full article is being written up. The summary above is the
-							honest version in the meantime.
-						</p>
 					</div>
 				)
 			}
 
 			{
-				post.whatItMeans && (
+				post.whyItMatters && (
+					<section class="news-section">
+						<h2>Why it matters in plain English</h2>
+						<p>{post.whyItMatters}</p>
+					</section>
+				)
+			}
+
+			{
+				post.takeaway && (
 					<aside class="takeaway">
-						<h2>What it means for you</h2>
-						<p>{post.whatItMeans}</p>
+						<h2>Practical takeaway</h2>
+						<p>{post.takeaway}</p>
 					</aside>
 				)
 			}
@@ -136,6 +147,23 @@ const others = (await loadNews())
 
 	.article__meta {
 		font-size: var(--text-label);
+	}
+
+	.news-section {
+		margin-top: var(--space-8);
+	}
+
+	.news-section h2 {
+		font-size: var(--text-h3);
+		margin-bottom: var(--space-2);
+	}
+
+	.news-section p {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.article .prose {
+		margin-top: var(--space-6);
 	}
 
 	.takeaway {

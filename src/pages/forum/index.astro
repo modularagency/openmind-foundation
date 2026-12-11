@@ -1,0 +1,179 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+	forumCategories,
+	getForumCategory,
+	replyCount,
+	threadsForCategory,
+	forumThreads,
+} from "../../data/forum";
+
+const params = Astro.url.searchParams;
+const active = params.get("category") ?? "all";
+const activeCategory = getForumCategory(active);
+const threads = activeCategory
+	? threadsForCategory(activeCategory.slug)
+	: forumThreads;
+---
+
+<Base
+	title="Community forum"
+	description="A calm place to ask beginner questions about AI and online safety, share what worked, and talk about the courses."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Community</span>
+			<h1>A calm place to ask</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Everyone here started somewhere. Ask the question you think is too
+				basic, share a suspicious message, or tell us what worked.
+			</p>
+
+			<div class="guidelines">
+				<h2>House rules, briefly</h2>
+				<ul>
+					<li>Be kind. Nobody is born knowing this.</li>
+					<li>No personal details, passwords or screenshots with names.</li>
+					<li>No selling, no affiliate links, no politics.</li>
+					<li>Plain English welcome. Jargon optional.</li>
+				</ul>
+			</div>
+
+			<div class="categories">
+				{
+					forumCategories.map((category) => (
+						<a class="card category" href={`/forum?category=${category.slug}`}>
+							<h2>{category.title}</h2>
+							<p>{category.description}</p>
+							<span class="category__meta">
+								{threadsForCategory(category.slug).length} threads
+							</span>
+						</a>
+					))
+				}
+			</div>
+
+			<nav class="chips" aria-label="Filter threads by category">
+				<a class="chip" href="/forum" aria-current={active === "all" ? "page" : undefined}>
+					All
+				</a>
+				{
+					forumCategories.map((category) => (
+						<a
+							class="chip"
+							href={`/forum?category=${category.slug}`}
+							aria-current={active === category.slug ? "page" : undefined}
+						>
+							{category.title}
+						</a>
+					))
+				}
+			</nav>
+
+			<div class="threads">
+				{
+					threads.map((thread) => (
+						<article class="card thread">
+							<span class="badge badge--quiet">
+								{getForumCategory(thread.category)?.title}
+							</span>
+							<h3>
+								<a href={`/forum/thread/${thread.slug}`}>{thread.title}</a>
+							</h3>
+							<p>{thread.excerpt}</p>
+							<span class="card__footer">
+								<span>{thread.author}</span>
+								<span>
+									{replyCount(thread)} {replyCount(thread) === 1 ? "reply" : "replies"}
+								</span>
+								<span>{thread.lastActivity}</span>
+							</span>
+						</article>
+					))
+				}
+			</div>
+
+			<p class="muted forum-note">
+				Posting is being switched on. In the meantime, email{" "}
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+				if you would like a question added.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.guidelines {
+		display: grid;
+		gap: var(--space-3);
+		margin-block: var(--space-8);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.guidelines h2 {
+		font-size: var(--text-h3);
+	}
+
+	.guidelines ul {
+		display: grid;
+		gap: var(--space-2);
+		padding-left: 1.2em;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.categories {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--grid-gap);
+		margin-bottom: var(--space-8);
+	}
+
+	.category h2 {
+		font-size: var(--text-h4);
+	}
+
+	.category__meta {
+		margin-top: auto;
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-block: var(--space-6) var(--space-6);
+	}
+
+	.threads {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.thread h3 {
+		font-size: var(--text-h4);
+	}
+
+	.thread h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.thread h3 a:hover {
+		color: var(--md-sys-color-primary);
+	}
+
+	.forum-note {
+		margin-top: var(--space-6);
+		font-size: var(--text-small);
+	}
+
+	@media (max-width: 760px) {
+		.categories {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

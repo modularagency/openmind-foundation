@@ -95,6 +95,11 @@ export const megaMenus: MegaMenu[] = [
 				href: "/news",
 			},
 			{
+				title: "Community forum",
+				description: "Ask a beginner question, or share what worked.",
+				href: "/forum",
+			},
+			{
 				title: "Book a class",
 				description: "Free sessions for your group or workplace.",
 				href: "/book",

@@ -284,6 +284,11 @@ section[id] {
 }
 
 /* Badges */
+/* Cards are flex columns, so a badge would otherwise stretch to full width. */
+.card > .badge {
+	align-self: flex-start;
+}
+
 .badge {
 	display: inline-flex;
 	align-items: center;

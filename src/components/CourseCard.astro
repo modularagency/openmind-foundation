@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { course } = Astro.props;
+const bookHref = course.stripeLink ?? `/book?course=${course.slug}`;
 
 const initials = course.title
 	.split(/\s+/)
@@ -19,12 +20,16 @@ const initials = course.title
 	.join("");
 ---
 
-<a class="card course-card" href={`/courses/${course.slug}`}>
+<article class="card course-card">
 	<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
 		{initials}
 	</span>
 	<span class="badge badge--quiet">{PATHWAY_LABELS[course.pathway]}</span>
-	<h3>{course.title}</h3>
+	<h3>
+		<a class="course-card__title" href={`/courses/${course.slug}`}>
+			{course.title}
+		</a>
+	</h3>
 	<p>{course.summary}</p>
 	<span class="card__footer">
 		{course.duration && <span>{course.duration}</span>}
@@ -34,8 +39,16 @@ const initials = course.title
 			</span>
 		)}
 		<span>{COURSE_LEVEL_LABELS[course.level]}</span>
+		<a
+			class="course-card__book"
+			href={bookHref}
+			target={course.stripeLink ? "_blank" : undefined}
+			rel={course.stripeLink ? "noopener noreferrer" : undefined}
+		>
+			Book a session
+		</a>
 	</span>
-</a>
+</article>
 
 <style>
 	.course-card__mark {
@@ -71,5 +84,21 @@ const initials = course.title
 
 	.course-card h3 {
 		margin-top: var(--space-1);
+	}
+
+	.course-card__title {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.course-card__title:hover {
+		color: var(--md-sys-color-primary);
+	}
+
+	.course-card__book {
+		margin-left: auto;
+		font-weight: 600;
+		color: var(--md-sys-color-primary);
+		white-space: nowrap;
 	}
 </style>

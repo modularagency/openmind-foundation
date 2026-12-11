@@ -20,6 +20,14 @@ const routes = [
 	"/contact",
 	"/about",
 	"/ask-andromeda",
+	"/forum",
+	"/forum/getting-started",
+	"/forum/scams-safety",
+	"/forum/everyday",
+	"/forum/course-discussions",
+	"/forum/thread/where-do-i-actually-start",
+	"/news/ai-at-work-boundaries",
+	"/news/policy-plain-english",
 	"/pathways",
 	"/prompts",
 	"/glossary",
@@ -60,6 +68,7 @@ const homeChecks = [
 	["ask andromeda href", 'href="/ask-andromeda"'],
 	["chat widget trigger", "data-chat-trigger"],
 	["chat starter prompts", "complete beginner"],
+	["forum nav link", 'href="/forum"'],
 	["mega trigger learning", 'aria-controls="mega-learning"'],
 	["mega trigger tools", 'aria-controls="mega-tools-safety"'],
 	["mega trigger foundation", 'aria-controls="mega-foundation"'],
@@ -85,7 +94,7 @@ const homeChecks = [
 	["footer mission", "Plain-English AI skills and digital safety for everyone"],
 	["footer learning column", "Step-by-step courses and everyday guides"],
 	["footer tools column", "Find helpful tools and spot online scams"],
-	["footer news column", "Plain-English updates and local teaching"],
+	["footer news column", "Plain-English updates and a calm place to ask"],
 	["footer foundation column", "Open, transparent, and built for trust"],
 ];
 
@@ -142,13 +151,63 @@ chat.status === 200 && typeof chatData.reply === "string" && chatData.reply.leng
 	? pass(`chat endpoint: ${chatData.source ?? "reply"} answer`)
 	: fail(`chat endpoint: expected a reply, got ${chat.status}`);
 
+const booking = await fetch(`${BASE}/api/booking`, {
+	method: "POST",
+	headers: { "Content-Type": "application/x-www-form-urlencoded" },
+	body: new URLSearchParams({
+		course: "first-hour-ai",
+		name: "Audit Check",
+		email: "audit@example.com",
+		session_type: "online",
+		preferred_date: "2027-01-15",
+		preferred_time: "Morning",
+		notes: "Automated check",
+	}),
+	redirect: "manual",
+});
+const bookingLocation = booking.headers.get("location") ?? "";
+if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF-")) {
+	pass("booking request endpoint: stored and redirected");
+	const success = await fetch(bookingLocation);
+	success.status === 200 && (await success.text()).includes("Your request is with us")
+		? pass("booking request success page")
+		: fail("booking request success page missing confirmation");
+} else {
+	fail(`booking request endpoint: ${booking.status} ${bookingLocation}`);
+}
+
+const forum = await get("/forum");
+forum.body.includes("Nervous Questions") && forum.body.includes("House rules")
+	? pass("forum: categories and guidelines")
+	: fail("forum: categories missing");
+
+const forumThread = await get("/forum/thread/where-do-i-actually-start");
+forumThread.body.includes("Posting is being switched on")
+	? pass("forum: thread view")
+	: fail("forum: thread view missing");
+
+const newsPage = await get("/news");
+newsPage.body.includes("Read the story") && newsPage.body.includes("data-news-filter")
+	? pass("news: lead story and filters")
+	: fail("news: lead or filters missing");
+
+const newsArticle = await get("/news/why-ai-makes-things-up");
+newsArticle.body.includes("What happened") &&
+newsArticle.body.includes("Why it matters in plain English") &&
+newsArticle.body.includes("Practical takeaway")
+	? pass("news: structured article sections")
+	: fail("news: article sections missing");
+
 const course = await get("/courses/first-hour-ai");
+course.body.includes("Book a Session") && course.body.includes("Syllabus")
+	? pass("course detail: booking CTA and syllabus")
+	: fail("course detail: booking CTA or syllabus missing");
 course.body.includes("This course is for anyone who has heard about AI")
 	? pass("course detail: seeded body renders")
 	: fail("course detail: seeded body missing");
 
 const article = await get("/news/why-ai-makes-things-up");
-article.body.includes("What it means for you")
+article.body.includes("Practical takeaway")
 	? pass("news detail: takeaway renders")
 	: fail("news detail: takeaway missing");
 

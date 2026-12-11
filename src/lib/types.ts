@@ -7,8 +7,12 @@ export type ToolCategory =
 	| "research-study"
 	| "work-productivity"
 	| "safety-privacy";
-export type NewsTopic = "policy" | "safety" | "tools" | "research";
-export type CourseFormat = "self-paced" | "live-online" | "in-person";
+export type NewsTopic =
+	| "safety-scams"
+	| "everyday-tools"
+	| "work-skills"
+	| "policy-society";
+export type CourseFormat = "self-paced" | "online" | "in-person";
 export type ToolPricing = "free" | "freemium" | "paid";
 
 export interface CourseView {
@@ -20,6 +24,11 @@ export interface CourseView {
 	duration: string;
 	format: CourseFormat;
 	lessonCount: number;
+	sessionDates?: string;
+	outcomes?: unknown[];
+	modules?: Array<{ title: string; summary?: string }>;
+	stripeLink?: string;
+	stripeRef?: string;
 	body?: unknown[];
 }
 
@@ -42,7 +51,10 @@ export interface NewsView {
 	readTime?: string;
 	publishedAt?: string;
 	body?: unknown[];
-	whatItMeans?: string;
+	whatHappened?: string;
+	whyItMatters?: string;
+	takeaway?: string;
+	featured?: boolean;
 }
 
 export const PATHWAY_LABELS: Record<Pathway, string> = {
@@ -59,7 +71,7 @@ export const COURSE_LEVEL_LABELS: Record<CourseLevel, string> = {
 
 export const COURSE_FORMAT_LABELS: Record<CourseFormat, string> = {
 	"self-paced": "Self-paced",
-	"live-online": "Live online",
+	online: "Online",
 	"in-person": "In person",
 };
 
@@ -82,11 +94,18 @@ export const TOOL_CATEGORY_LABELS: Record<ToolCategory, string> = {
 };
 
 export const NEWS_TOPIC_LABELS: Record<NewsTopic, string> = {
-	policy: "Policy",
-	safety: "Safety",
-	tools: "Tools",
-	research: "Research",
+	"safety-scams": "Safety & Scams",
+	"everyday-tools": "Everyday Tools",
+	"work-skills": "Work & Skills",
+	"policy-society": "Policy & Society",
 };
+
+export const NEWS_TOPICS: NewsTopic[] = [
+	"safety-scams",
+	"everyday-tools",
+	"work-skills",
+	"policy-society",
+];
 
 export const PRICING_LABELS: Record<ToolPricing, string> = {
 	free: "Free",

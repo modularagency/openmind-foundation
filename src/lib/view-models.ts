@@ -24,6 +24,24 @@ const asNumber = (value: unknown): number =>
 const asBlocks = (value: unknown): unknown[] | undefined =>
 	Array.isArray(value) && value.length > 0 ? value : undefined;
 
+const asModules = (
+	value: unknown,
+): Array<{ title: string; summary?: string }> | undefined => {
+	if (!Array.isArray(value) || value.length === 0) return undefined;
+	const modules = value
+		.map((item) => {
+			if (typeof item !== "object" || item === null) return null;
+			const title = asString((item as Record<string, unknown>).title);
+			if (!title) return null;
+			const summary = asOptionalString(
+				(item as Record<string, unknown>).summary,
+			);
+			return { title, ...(summary ? { summary } : {}) };
+		})
+		.filter((item): item is { title: string; summary?: string } => item !== null);
+	return modules.length > 0 ? modules : undefined;
+};
+
 const oneOf = <T extends string>(
 	value: unknown,
 	allowed: readonly T[],
@@ -38,7 +56,7 @@ const COURSE_LEVELS: readonly CourseLevel[] = [
 const PATHWAYS: readonly Pathway[] = ["everyday", "work", "community"];
 const COURSE_FORMATS: readonly CourseFormat[] = [
 	"self-paced",
-	"live-online",
+	"online",
 	"in-person",
 ];
 const TOOL_CATEGORIES: readonly ToolCategory[] = [
@@ -51,10 +69,10 @@ const TOOL_CATEGORIES: readonly ToolCategory[] = [
 ];
 const PRICING: readonly ToolPricing[] = ["free", "freemium", "paid"];
 const NEWS_TOPICS: readonly NewsTopic[] = [
-	"policy",
-	"safety",
-	"tools",
-	"research",
+	"safety-scams",
+	"everyday-tools",
+	"work-skills",
+	"policy-society",
 ];
 
 function toIsoDate(value: unknown): string | undefined {
@@ -74,6 +92,11 @@ export function toCourseView(entry: EntryLike): CourseView {
 		duration: asString(entry.data.duration),
 		format: oneOf(entry.data.format, COURSE_FORMATS, "self-paced"),
 		lessonCount: asNumber(entry.data.lesson_count),
+		sessionDates: asOptionalString(entry.data.session_dates),
+		outcomes: asBlocks(entry.data.learning_outcomes),
+		modules: asModules(entry.data.modules),
+		stripeLink: asOptionalString(entry.data.stripe_payment_link),
+		stripeRef: asOptionalString(entry.data.stripe_checkout_reference),
 		body: asBlocks(entry.data.body),
 	};
 }
@@ -96,10 +119,13 @@ export function toNewsView(entry: EntryLike): NewsView {
 		slug: entry.id,
 		title: asString(entry.data.title),
 		standfirst: asString(entry.data.standfirst),
-		topic: oneOf(entry.data.topic, NEWS_TOPICS, "policy"),
+		topic: oneOf(entry.data.topic, NEWS_TOPICS, "policy-society"),
 		readTime: asOptionalString(entry.data.read_time),
 		publishedAt: toIsoDate(entry.data.publishedAt),
 		body: asBlocks(entry.data.body),
-		whatItMeans: asOptionalString(entry.data.what_it_means),
+		whatHappened: asOptionalString(entry.data.what_happened),
+		whyItMatters: asOptionalString(entry.data.why_it_matters),
+		takeaway: asOptionalString(entry.data.practical_takeaway),
+		featured: entry.data.featured === true,
 	};
 }

@@ -1,0 +1,163 @@
+---
+import Base from "../../../layouts/Base.astro";
+import {
+	getForumCategory,
+	getForumThread,
+	replyCount,
+} from "../../../data/forum";
+
+const slug = Astro.params.slug;
+const thread = slug ? getForumThread(slug) : undefined;
+
+if (!thread) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const category = getForumCategory(thread.category);
+---
+
+<Base
+	title={`${thread.title} — Community forum`}
+	description={thread.excerpt}
+>
+	<section class="section">
+		<div class="container narrow">
+			<a class="back" href={category ? `/forum/${category.slug}` : "/forum"}>
+				← {category ? category.title : "Community forum"}
+			</a>
+
+			<header class="thread-head">
+				{category && <span class="badge badge--quiet">{category.title}</span>}
+				<h1>{thread.title}</h1>
+				<p class="lead">{thread.excerpt}</p>
+				<p class="muted thread-meta">
+					Started by {thread.author} · {replyCount(thread)}{" "}
+					{replyCount(thread) === 1 ? "reply" : "replies"} ·{" "}
+					{thread.lastActivity}
+				</p>
+			</header>
+
+			<div class="posts">
+				{
+					thread.posts.map((post, index) => (
+						<article class={`post ${index === 0 ? "post--first" : ""}`}>
+							<header>
+								<span class="post__author">{post.author}</span>
+								<span class="post__time">{post.time}</span>
+							</header>
+							<p>{post.content}</p>
+						</article>
+					))
+				}
+			</div>
+
+			<aside class="reply">
+				<h2>Posting is being switched on</h2>
+				<p class="muted">
+					We are keeping the forum read-only while we finish moderation. If you
+					would like to reply or add a thread, email{" "}
+					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+					and we will add it for you.
+				</p>
+				<a class="btn btn--tonal" href="mailto:hello@openmind.foundation">
+					Email a reply
+				</a>
+			</aside>
+
+			<p class="muted small">
+				House rules: be kind, keep personal details out, no selling, and no
+				politics.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 820px;
+	}
+
+	.back {
+		display: inline-block;
+		margin-bottom: var(--space-6);
+		font-size: var(--text-small);
+	}
+
+	.thread-head {
+		display: grid;
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
+	}
+
+	.thread-head .badge {
+		justify-self: start;
+	}
+
+	.thread-meta {
+		font-size: var(--text-label);
+	}
+
+	.posts {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.post {
+		padding: var(--space-5);
+		background: var(--md-sys-color-surface-container-lowest);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+	}
+
+	.post--first {
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.post header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-2);
+	}
+
+	.post__author {
+		font-weight: 600;
+	}
+
+	.post__time {
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.post p {
+		color: var(--md-sys-color-on-surface);
+		line-height: 1.65;
+	}
+
+	.reply {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		margin-top: var(--space-8);
+		padding: var(--card-padding-featured);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.reply h2 {
+		font-size: var(--text-h4);
+	}
+
+	.reply p {
+		color: var(--md-sys-color-on-secondary-container);
+	}
+
+	.small {
+		font-size: var(--text-caption);
+		margin-top: var(--space-6);
+	}
+</style>

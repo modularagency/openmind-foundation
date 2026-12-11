@@ -102,7 +102,9 @@ https://openmind.foundation/_emdash/admin/
   `https://openmind.foundation` in `astro.config.mjs` for production builds.
 
 D1 migrations apply on the first request after deploy. The first load can take
-a moment; a 503 during a large migration is expected and temporary.
+a moment; a 503 during a large migration is expected and temporary. The
+`bookings` table is created (or extended) automatically the first time a booking
+request or Stripe webhook arrives, so there is no extra migration step.
 
 ## 6. www.openmind.foundation
 

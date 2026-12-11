@@ -20,11 +20,20 @@
 			"description": "Short, beginner-friendly lessons",
 			"icon": "graduation-cap",
 			"urlPattern": "/courses/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"titleField": "title",
 			"dateField": "publishedAt",
 			"admin": {
-				"listColumns": ["level", "pathway"]
+				"listColumns": [
+					"level",
+					"pathway"
+				]
 			},
 			"fields": [
 				{
@@ -46,7 +55,11 @@
 					"label": "Level",
 					"type": "select",
 					"validation": {
-						"options": ["beginner", "confident", "teaching"]
+						"options": [
+							"beginner",
+							"confident",
+							"teaching"
+						]
 					}
 				},
 				{
@@ -54,7 +67,11 @@
 					"label": "Pathway",
 					"type": "select",
 					"validation": {
-						"options": ["everyday", "work", "community"]
+						"options": [
+							"everyday",
+							"work",
+							"community"
+						]
 					}
 				},
 				{
@@ -67,7 +84,11 @@
 					"label": "Format",
 					"type": "select",
 					"validation": {
-						"options": ["self-paced", "live-online", "in-person"]
+						"options": [
+							"self-paced",
+							"online",
+							"in-person"
+						]
 					}
 				},
 				{
@@ -79,6 +100,47 @@
 					"slug": "cover",
 					"label": "Cover image",
 					"type": "image"
+				},
+				{
+					"slug": "session_dates",
+					"label": "Session dates and notes",
+					"type": "text"
+				},
+				{
+					"slug": "learning_outcomes",
+					"label": "Learning outcomes",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "modules",
+					"label": "Syllabus / modules",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{
+								"slug": "title",
+								"label": "Module title",
+								"type": "string",
+								"required": true
+							},
+							{
+								"slug": "summary",
+								"label": "What it covers",
+								"type": "text"
+							}
+						]
+					}
+				},
+				{
+					"slug": "stripe_payment_link",
+					"label": "Stripe payment link",
+					"type": "url"
+				},
+				{
+					"slug": "stripe_checkout_reference",
+					"label": "Stripe checkout reference",
+					"type": "string"
 				},
 				{
 					"slug": "body",
@@ -101,11 +163,18 @@
 			"description": "The plain-English AI tool directory",
 			"icon": "wrench",
 			"routable": false,
-			"supports": ["drafts", "revisions", "search"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"search"
+			],
 			"titleField": "name",
 			"dateField": "updatedAt",
 			"admin": {
-				"listColumns": ["category", "pricing"]
+				"listColumns": [
+					"category",
+					"pricing"
+				]
 			},
 			"fields": [
 				{
@@ -148,7 +217,11 @@
 					"label": "Pricing",
 					"type": "select",
 					"validation": {
-						"options": ["free", "freemium", "paid"]
+						"options": [
+							"free",
+							"freemium",
+							"paid"
+						]
 					}
 				},
 				{
@@ -181,11 +254,20 @@
 			"description": "Plain-English AI news and explainers",
 			"icon": "newspaper",
 			"urlPattern": "/news/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"titleField": "title",
 			"dateField": "publishedAt",
 			"admin": {
-				"listColumns": ["topic", "read_time"]
+				"listColumns": [
+					"topic",
+					"read_time"
+				]
 			},
 			"fields": [
 				{
@@ -207,7 +289,12 @@
 					"label": "Topic",
 					"type": "select",
 					"validation": {
-						"options": ["policy", "safety", "tools", "research"]
+						"options": [
+							"safety-scams",
+							"everyday-tools",
+							"work-skills",
+							"policy-society"
+						]
 					}
 				},
 				{
@@ -222,8 +309,19 @@
 					"searchable": true
 				},
 				{
-					"slug": "what_it_means",
-					"label": "What it means for you",
+					"slug": "what_happened",
+					"label": "What happened",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "why_it_matters",
+					"label": "Why it matters in plain English",
+					"type": "text"
+				},
+				{
+					"slug": "practical_takeaway",
+					"label": "Practical takeaway",
 					"type": "text"
 				},
 				{
@@ -240,16 +338,36 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "Home", "url": "/" },
-				{ "type": "custom", "label": "Courses", "url": "/courses" },
+				{
+					"type": "custom",
+					"label": "Home",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Courses",
+					"url": "/courses"
+				},
 				{
 					"type": "custom",
 					"label": "AI Tool Directory",
 					"url": "/tools"
 				},
-				{ "type": "custom", "label": "Scam Checker", "url": "/scam-checker" },
-				{ "type": "custom", "label": "News", "url": "/news" },
-				{ "type": "custom", "label": "For Educators", "url": "/for-educators" }
+				{
+					"type": "custom",
+					"label": "Scam Checker",
+					"url": "/scam-checker"
+				},
+				{
+					"type": "custom",
+					"label": "News",
+					"url": "/news"
+				},
+				{
+					"type": "custom",
+					"label": "For Educators",
+					"url": "/for-educators"
+				}
 			]
 		}
 	],
@@ -285,7 +403,11 @@
 							"_type": "block",
 							"style": "h2",
 							"children": [
-								{ "_type": "span", "text": "What you will do", "_key": "k3" }
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "k3"
+								}
 							],
 							"_key": "k2"
 						},
@@ -325,6 +447,59 @@
 							],
 							"_key": "k8"
 						}
+					],
+					"session_dates": "Runs on request for groups and individuals. Next open session dates are arranged by email.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Describe what AI does, and what it does not do, in one sentence.",
+									"_key": "k0b"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Try a chatbot with a harmless question, without sharing personal details.",
+									"_key": "k1b"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use a simple check before trusting an answer or a message.",
+									"_key": "k2b"
+								}
+							],
+							"_key": "k2"
+						}
+					],
+					"modules": [
+						{
+							"title": "What AI actually is",
+							"summary": "A plain-English explanation, with no science fiction."
+						},
+						{
+							"title": "Trying it safely",
+							"summary": "A harmless first prompt, and what happens to your words."
+						},
+						{
+							"title": "Spotting a fake",
+							"summary": "Three checks before you trust a message or an answer."
+						}
 					]
 				}
 			},
@@ -334,7 +509,7 @@
 				"status": "published",
 				"data": {
 					"title": "AI at Work, Without the Hype",
-					"summary": "Drafting, summarising and tidying up dull admin — plus when to keep a human firmly in the loop.",
+					"summary": "Drafting, summarising and tidying up dull admin \u2014 plus when to keep a human firmly in the loop.",
 					"level": "beginner",
 					"pathway": "work",
 					"duration": "About 40 minutes",
@@ -360,7 +535,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "You will draft an email, summarise a long document and tidy up a messy set of notes — with a simple rule for checking the output before you send it.",
+									"text": "You will draft an email, summarise a long document and tidy up a messy set of notes \u2014 with a simple rule for checking the output before you send it.",
 									"_key": "k3"
 								}
 							],
@@ -378,6 +553,59 @@
 							],
 							"_key": "k4"
 						}
+					],
+					"session_dates": "Delivered online for teams. Dates agreed with your organisation.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Describe what AI does, and what it does not do, in one sentence.",
+									"_key": "k0b"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Try a chatbot with a harmless question, without sharing personal details.",
+									"_key": "k1b"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use a simple check before trusting an answer or a message.",
+									"_key": "k2b"
+								}
+							],
+							"_key": "k2"
+						}
+					],
+					"modules": [
+						{
+							"title": "Drafting and summarising",
+							"summary": "Where AI saves real time, and where it quietly costs you."
+						},
+						{
+							"title": "Checking the output",
+							"summary": "A simple rule for accuracy before anything is sent."
+						},
+						{
+							"title": "Confidentiality",
+							"summary": "What not to paste, and what to ask before you do."
+						}
 					]
 				}
 			},
@@ -390,8 +618,8 @@
 					"summary": "A ready-to-use session plan for libraries, community centres, unions and classrooms.",
 					"level": "teaching",
 					"pathway": "community",
-					"duration": "3 × 1 hour",
-					"format": "live-online",
+					"duration": "3 \u00d7 1 hour",
+					"format": "online",
 					"lesson_count": 3,
 					"featured": true,
 					"body": [
@@ -430,6 +658,59 @@
 								}
 							],
 							"_key": "k4"
+						}
+					],
+					"session_dates": "Three live online sessions. Dates arranged with your group.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Describe what AI does, and what it does not do, in one sentence.",
+									"_key": "k0b"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Try a chatbot with a harmless question, without sharing personal details.",
+									"_key": "k1b"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use a simple check before trusting an answer or a message.",
+									"_key": "k2b"
+								}
+							],
+							"_key": "k2"
+						}
+					],
+					"modules": [
+						{
+							"title": "Session one: what AI is",
+							"summary": "A short explanation and a group exercise."
+						},
+						{
+							"title": "Session two: spotting scams",
+							"summary": "The three-question check, practised together."
+						},
+						{
+							"title": "Session three: deciding together",
+							"summary": "What the group is comfortable using, and where to get help."
 						}
 					]
 				}
@@ -553,10 +834,9 @@
 				"data": {
 					"title": "What 'AI-generated' labels actually tell you",
 					"standfirst": "A label is a start, not a guarantee. Here is what the common ones mean and where they stop being useful.",
-					"topic": "tools",
+					"topic": "everyday-tools",
 					"read_time": "3 min read",
 					"featured": true,
-					"what_it_means": "Treat labels as a helpful hint. Check the source before you share, and never treat a label as proof of accuracy or intent.",
 					"body": [
 						{
 							"_type": "block",
@@ -594,7 +874,10 @@
 							],
 							"_key": "k4"
 						}
-					]
+					],
+					"what_happened": "More files and messages now carry a small \u201cmade with AI\u201d label. The labels come from different places and mean different things.",
+					"why_it_matters": "A label is a hint about how something was made, not a guarantee that it is accurate, honest or safe.",
+					"practical_takeaway": "Check who published it and whether the claim can be traced. Treat the label as a prompt to look, not a verdict."
 				}
 			},
 			{
@@ -604,10 +887,9 @@
 				"data": {
 					"title": "Five phone settings worth changing this week",
 					"standfirst": "Small switches that make scams harder: message filtering, two-step verification, and the one about app permissions nobody reads.",
-					"topic": "safety",
+					"topic": "safety-scams",
 					"read_time": "4 min read",
 					"featured": true,
-					"what_it_means": "Do one setting today. Two-step verification on your email is the single highest-value change.",
 					"body": [
 						{
 							"_type": "block",
@@ -645,7 +927,10 @@
 							],
 							"_key": "k4"
 						}
-					]
+					],
+					"what_happened": "A handful of phone settings remove the easiest routes used by text-message and app scams.",
+					"why_it_matters": "Most scams rely on speed and a small amount of information. A few switches make both harder.",
+					"practical_takeaway": "Do one setting today. Two-step verification on your email is the highest-value change."
 				}
 			},
 			{
@@ -655,9 +940,8 @@
 				"data": {
 					"title": "Why AI makes things up (and how to spot it)",
 					"standfirst": "Chatbots are built to produce plausible sentences, not verified facts. That explains a lot.",
-					"topic": "research",
+					"topic": "everyday-tools",
 					"read_time": "3 min read",
-					"what_it_means": "Use AI for drafts and explanations, not for facts you would bet money on. Open the link.",
 					"body": [
 						{
 							"_type": "block",
@@ -694,6 +978,115 @@
 								}
 							],
 							"_key": "k4"
+						}
+					],
+					"what_happened": "More people now ask chatbots for study help, work drafts and health questions. The replies arrive in confident, fluent sentences.",
+					"why_it_matters": "If you use AI for study, work or health questions, a plausible sentence is not the same as a checked fact.",
+					"practical_takeaway": "Ask for a source, then open the source. If there is no source, do not repeat the claim."
+				}
+			},
+			{
+				"id": "ai-at-work-boundaries",
+				"slug": "ai-at-work-boundaries",
+				"status": "published",
+				"data": {
+					"title": "AI at work: where the boundaries are",
+					"standfirst": "What you can reasonably use AI for at work, and the questions to ask before you paste anything in.",
+					"topic": "work-skills",
+					"read_time": "4 min read",
+					"featured": false,
+					"what_happened": "More workplaces are adding AI helpers to email, documents and meeting notes, often without a clear policy.",
+					"why_it_matters": "Work documents can contain other people's data. A quick summary can quietly move confidential information into a tool your employer has not approved.",
+					"practical_takeaway": "Ask three questions first: is this tool approved, does this document contain personal data, and would I be comfortable if the output were forwarded?",
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "AI is turning up in ordinary work tools whether or not anyone asked for it. That is not automatically a problem, but it does need a boundary.",
+									"_key": "k0b"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The safest default is to use AI on material you could safely put on a postcard. If a document contains names, addresses, health details or anything a colleague would call confidential, leave it out until you have permission.",
+									"_key": "k1b"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A short written policy is better than a long argument. Ask your employer which tools are approved, where the data goes, and who checks the output before it is sent.",
+									"_key": "k2b"
+								}
+							],
+							"_key": "k2"
+						}
+					]
+				}
+			},
+			{
+				"id": "policy-plain-english",
+				"slug": "policy-plain-english",
+				"status": "published",
+				"data": {
+					"title": "AI policy, translated into everyday life",
+					"standfirst": "Rules and guidance are arriving slowly. Here is what actually changes for a normal person using a chatbot.",
+					"topic": "policy-society",
+					"read_time": "3 min read",
+					"featured": false,
+					"what_happened": "Governments and regulators are publishing guidance for AI tools, with different rules for different services and countries.",
+					"why_it_matters": "Most of it will not change your day tomorrow. The useful parts are about transparency, what companies must tell you, and how to complain when something goes wrong.",
+					"practical_takeaway": "Look for a clear privacy page, a way to contact a human, and a statement about where your data goes. If a tool has none of those, be cautious.",
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Policy language is rarely written for the person using a chatbot to plan a trip or check a letter. The practical question is simpler: what does this service have to tell me, and what can I do if it goes wrong?",
+									"_key": "k0b"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "In the UK, existing consumer and data protection law still applies to AI services. Newer guidance adds expectations about transparency and safety, but enforcement and detail vary.",
+									"_key": "k1b"
+								}
+							],
+							"_key": "k1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You do not need to memorise the rules. You need three things from any tool: a readable privacy page, a contact route for a person, and a clear answer about where your data is stored.",
+									"_key": "k2b"
+								}
+							],
+							"_key": "k2"
 						}
 					]
 				}

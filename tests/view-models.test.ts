@@ -85,9 +85,11 @@ describe("toNewsView", () => {
 			data: { title: "Bare", standfirst: "Just the top." },
 		});
 
-		expect(view.topic).toBe("policy");
+		expect(view.topic).toBe("policy-society");
 		expect(view.body).toBeUndefined();
 		expect(view.publishedAt).toBeUndefined();
-		expect(view.whatItMeans).toBeUndefined();
+		expect(view.whatHappened).toBeUndefined();
+		expect(view.whyItMatters).toBeUndefined();
+		expect(view.takeaway).toBeUndefined();
 	});
 });
