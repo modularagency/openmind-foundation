@@ -23,8 +23,9 @@ npx wrangler d1 create openmind-foundation-db
 npx wrangler r2 bucket create openmind-foundation-media
 ```
 
-The D1 command prints a `database_id`. Add it to the existing entry in
-`wrangler.jsonc`:
+The D1 command prints a `database_id`. `wrangler.jsonc` already carries it
+(`f5a59eed-16a8-4632-8915-76d1b41a0dfb` for the production database). If you
+recreate the database, paste the new UUID into the `DB` entry:
 
 ```jsonc
 "d1_databases": [
@@ -52,7 +53,8 @@ npx wrangler deploy --dry-run
 ```
 
 A healthy dry-run lists `DB`, `MEDIA`, `EMDASH_ROOMS`, `SESSION`, `IMAGES` and
-`ASSETS`. Missing IDs are only a problem at real deploy time.
+`ASSETS`. The production database and bucket already exist and are bound, so a
+dry-run should show no missing IDs.
 
 ## 3. Deploy
 
@@ -108,21 +110,17 @@ request or Stripe webhook arrives, so there is no extra migration step.
 
 ## 6. www.openmind.foundation
 
-Recommended: redirect `www` to the apex, so there is one canonical host.
+`wrangler.jsonc` attaches `www.openmind.foundation` as a second custom domain,
+and `src/middleware.ts` answers every `www` request with a 301 to the same path
+and query string on the apex. Wrangler creates the `www` DNS record on deploy.
 
-In the Cloudflare dashboard for the `openmind.foundation` zone:
+```bash
+curl -sI https://www.openmind.foundation/forum | head -3
+# HTTP/2 301, location: https://openmind.foundation/forum
+```
 
-1. **DNS** → ensure a proxied record exists for `www` (a proxied CNAME to
-   `openmind.foundation` is fine).
-2. **Rules → Redirect Rules → Create rule**.
-3. Name: `www to apex`. When incoming requests match: **Custom filter
-   expression**, field **Hostname** equals `www.openmind.foundation`.
-4. Then: **Dynamic redirect** to
-   `concat("https://openmind.foundation", http.request.uri.path)`, status
-   **301**, preserve query string on.
-
-Do not attach `www` as a second custom domain unless you want both hosts to
-serve the site; canonical tags point at the apex, but a redirect is cleaner.
+Do not add a separate Cloudflare Redirect Rule for `www`: two redirects in the
+chain would be confusing to debug.
 
 ## 7. Post-launch checks
 
