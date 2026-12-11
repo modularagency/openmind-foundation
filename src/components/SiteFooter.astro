@@ -2,50 +2,114 @@
 import Logo from "./Logo.astro";
 
 const year = new Date().getFullYear();
+
+const columns = [
+	{
+		heading: "Learning",
+		subtitle: "Step-by-step courses and everyday guides",
+		links: [
+			{ label: "Courses", href: "/courses" },
+			{ label: "Pathways", href: "/pathways" },
+			{ label: "Prompts", href: "/prompts" },
+			{ label: "Glossary", href: "/glossary" },
+		],
+	},
+	{
+		heading: "Tools & Safety",
+		subtitle: "Find helpful tools and spot online scams",
+		links: [
+			{ label: "AI Tool Directory", href: "/tools" },
+			{ label: "Scam Checker", href: "/scam-checker" },
+			{ label: "Cheat sheets", href: "/cheat-sheets" },
+		],
+	},
+	{
+		heading: "News & Educators",
+		subtitle: "Plain-English updates and local teaching",
+		links: [
+			{ label: "News", href: "/news" },
+			{ label: "Knowledge base", href: "/knowledge-base" },
+			{ label: "For educators", href: "/educators" },
+			{ label: "Book a class", href: "/book" },
+		],
+	},
+	{
+		heading: "Foundation",
+		subtitle: "Open, transparent, and built for trust",
+		links: [
+			{ label: "About", href: "/about" },
+			{ label: "Privacy", href: "/privacy" },
+			{ label: "Accessibility", href: "/accessibility" },
+			{ label: "Contact", href: "/contact" },
+			{ label: "Admin", href: "/admin" },
+		],
+	},
+];
 ---
 
 <footer class="site-footer">
 	<div class="container">
-		<div class="site-footer__grid">
-			<div class="site-footer__brand">
-				<a class="brand" href="/">
-					<Logo size={36} />
+		<div class="footer-top">
+			<div class="footer-brand">
+				<a class="footer-brand__mark" href="/" aria-label="Open Mind Foundation home">
+					<Logo size={40} />
 					<span>Open Mind Foundation</span>
 				</a>
-				<p class="muted">
-					Plain-English AI and digital safety training for everyday life
-					and work.
+
+				<p class="footer-brand__mission">
+					Plain-English AI skills and digital safety for everyone
 				</p>
-				<a class="site-footer__mail" href="mailto:hello@openmind.foundation">
+
+				<a class="footer-brand__contact" href="mailto:hello@openmind.foundation">
+					<svg
+						width="20"
+						height="20"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<rect x="3" y="5" width="18" height="14" rx="3"></rect>
+						<path d="m4 7 8 6 8-6"></path>
+					</svg>
 					hello@openmind.foundation
 				</a>
 			</div>
 
-			<nav aria-label="Learn">
-				<h2>Learn</h2>
-				<ul>
-					<li><a href="/courses">Courses</a></li>
-					<li><a href="/tools">AI Tool Directory</a></li>
-					<li><a href="/scam-checker">Scam Checker</a></li>
-					<li><a href="/news">News</a></li>
-				</ul>
-			</nav>
-
-			<nav aria-label="About">
-				<h2>About</h2>
-				<ul>
-					<li><a href="/for-educators">For Educators</a></li>
-					<li><a href="/book-a-class">Book a Class</a></li>
-					<li><a href="/contact">Contact</a></li>
-					<li><a href="/privacy">Privacy</a></li>
-					<li><a href="/accessibility">Accessibility</a></li>
-				</ul>
+			<nav class="footer-nav" aria-label="Footer">
+				{
+					columns.map((column) => (
+						<div class="footer-nav__column">
+							<h2>{column.heading}</h2>
+							<p class="footer-nav__subtitle">{column.subtitle}</p>
+							<ul>
+								{column.links.map((link) => (
+									<li>
+										<a href={link.href}>{link.label}</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					))
+				}
 			</nav>
 		</div>
 
-		<div class="site-footer__bottom">
-			<p>© {year} Open Mind Foundation</p>
-			<p>John Douglas MacKay trading as Open Mind Foundation</p>
+		<div class="footer-bottom">
+			<nav class="footer-legal" aria-label="Legal">
+				<a href="/privacy">Privacy</a>
+				<span aria-hidden="true">·</span>
+				<a href="/accessibility">Accessibility</a>
+				<span aria-hidden="true">·</span>
+				<a href="/contact">Contact</a>
+			</nav>
+			<p class="footer-disclosure">
+				John Douglas MacKay trading as Open Mind Foundation
+			</p>
+			<p class="footer-copy">© {year} Open Mind Foundation</p>
 		</div>
 	</div>
 </footer>
@@ -53,85 +117,193 @@ const year = new Date().getFullYear();
 <style>
 	.site-footer {
 		margin-top: var(--space-16);
-		padding-block: var(--space-12) var(--space-8);
+		padding-block: var(--space-16) var(--space-10);
 		background: var(--md-sys-color-surface-container-low);
-		border-top: 1px solid var(--md-sys-color-outline-variant);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		font-size: var(--text-small);
+		line-height: var(--leading-ui);
 	}
 
-	.site-footer__grid {
+	.footer-top {
 		display: grid;
-		grid-template-columns: minmax(240px, 1.6fr) 1fr 1fr;
-		gap: var(--space-8);
-		padding-bottom: var(--space-8);
+		grid-template-columns: minmax(240px, 1fr) minmax(0, 2.4fr);
+		gap: var(--space-10) var(--space-12);
+		padding-bottom: var(--space-12);
 	}
 
-	.site-footer__brand {
+	.footer-brand {
 		display: grid;
-		gap: var(--space-3);
 		align-content: start;
-		max-width: 38ch;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 34ch;
 	}
 
-	.brand {
+	.footer-brand__mark {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-3);
 		color: var(--md-sys-color-on-surface);
-		font-weight: 800;
-		letter-spacing: -0.02em;
+		font-size: var(--text-ui);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: var(--leading-ui);
 		text-decoration: none;
 	}
 
-	.site-footer__mail {
-		font-weight: 600;
-		font-size: var(--text-small);
+	.footer-brand__mission {
+		font-size: var(--text-body-lg);
+		line-height: 1.5;
+		color: var(--md-sys-color-on-surface);
+		text-wrap: pretty;
 	}
 
-	.site-footer h2 {
-		font-size: var(--text-label);
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--md-sys-color-on-surface-variant);
-		margin-bottom: var(--space-3);
+	.footer-brand__contact {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--control-height-compact);
+		padding: var(--space-2) var(--space-4);
+		margin-left: calc(-1 * var(--space-4));
+		border-radius: var(--md-sys-shape-corner-full);
+		color: var(--md-sys-color-primary);
+		font-weight: 500;
+		text-decoration: none;
+		transition: background-color var(--duration-short) var(--easing-standard);
 	}
 
-	.site-footer ul {
-		list-style: none;
-		padding: 0;
+	.footer-brand__contact:hover {
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		text-decoration: none;
+	}
+
+	.footer-nav {
 		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--space-8) var(--space-6);
+	}
+
+	.footer-nav__column {
+		display: grid;
+		align-content: start;
 		gap: var(--space-2);
 	}
 
-	.site-footer ul a {
+	.footer-nav h2 {
+		font-size: var(--text-label);
+		font-weight: 600;
+		line-height: var(--leading-ui);
+		letter-spacing: 0;
 		color: var(--md-sys-color-on-surface);
-		font-size: var(--text-small);
-		text-decoration: none;
 	}
 
-	.site-footer ul a:hover {
+	.footer-nav__subtitle {
+		font-size: var(--text-caption);
+		line-height: 1.45;
+		color: var(--md-sys-color-on-surface-variant);
+		min-height: calc(var(--space-5) * 2);
+	}
+
+	.footer-nav ul {
+		list-style: none;
+		padding: 0;
+		margin-top: var(--space-2);
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.footer-nav li a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--space-8);
+		padding-block: var(--space-1);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		text-decoration: none;
+		border-radius: var(--md-sys-shape-corner-extra-small);
+		transition: color var(--duration-short) var(--easing-standard);
+	}
+
+	.footer-nav a:hover {
+		color: var(--md-sys-color-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3) var(--space-8);
+		padding-top: var(--space-6);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-caption);
+		line-height: var(--leading-ui);
+	}
+
+	.footer-legal {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.footer-legal a {
+		color: var(--md-sys-color-on-surface-variant);
+		text-decoration: none;
+		padding-block: var(--space-1);
+	}
+
+	.footer-legal a:hover {
 		color: var(--md-sys-color-primary);
 		text-decoration: underline;
 	}
 
-	.site-footer__bottom {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--space-2) var(--space-6);
-		padding-top: var(--space-6);
-		border-top: 1px solid var(--md-sys-color-outline-variant);
-		font-size: var(--text-label);
-		color: var(--md-sys-color-on-surface-variant);
+	.footer-disclosure {
+		flex: 1 1 260px;
+		text-align: center;
 	}
 
-	@media (max-width: 760px) {
-		.site-footer__grid {
-			grid-template-columns: 1fr 1fr;
+	.footer-copy {
+		text-align: right;
+	}
+
+	@media (min-width: 1024px) {
+		.site-footer {
+			padding-block: var(--space-20) var(--space-16);
+		}
+	}
+
+	@media (max-width: 1023px) {
+		.footer-top {
+			grid-template-columns: 1fr;
 		}
 
-		.site-footer__brand {
-			grid-column: 1 / -1;
+		.footer-brand {
+			max-width: 44ch;
+		}
+
+		.footer-nav {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-8);
+		}
+
+		.footer-nav__subtitle {
+			min-height: 0;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.footer-bottom {
+			justify-content: flex-start;
+		}
+
+		.footer-disclosure,
+		.footer-copy {
+			text-align: left;
 		}
 	}
 </style>

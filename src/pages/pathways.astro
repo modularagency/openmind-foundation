@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+
+const pathways = [
+	{
+		title: "Everyday Basics & Online Safety",
+		body: "What AI is, how to try it without giving yourself away, and how to spot a scam that sounds human.",
+		href: "/courses?pathway=everyday",
+	},
+	{
+		title: "Practical Skills for Work",
+		body: "Drafting, summarising and taming admin — with a clear line between helpful and risky.",
+		href: "/courses?pathway=work",
+	},
+	{
+		title: "Teaching & Community Groups",
+		body: "Ready-to-run sessions for libraries, community centres, unions and classrooms.",
+		href: "/for-educators",
+	},
+];
+---
+
+<Base
+	title="Pathways"
+	description="Three routes through the courses: everyday basics, practical work skills, and teaching community groups."
+>
+	<section class="section">
+		<div class="container">
+			<span class="eyebrow">Pathways</span>
+			<h1>Choose the route that fits your week</h1>
+			<p class="lead" style="margin-top: var(--space-4)">
+				Each pathway groups courses by what you actually want to do, not by how
+				technical it sounds. You can switch at any time.
+			</p>
+
+			<div class="pathways">
+				{
+					pathways.map((pathway, index) => (
+						<a class="card pathway" href={pathway.href}>
+							<span class="badge badge--quiet">Pathway {index + 1}</span>
+							<h2>{pathway.title}</h2>
+							<p>{pathway.body}</p>
+							<span class="pathway__link">Start here →</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pathways {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--grid-gap);
+		margin-top: var(--space-8);
+	}
+
+	.pathway h2 {
+		font-size: var(--text-h4);
+	}
+
+	.pathway__link {
+		margin-top: auto;
+		padding-top: var(--space-2);
+		font-size: var(--text-small);
+		font-weight: 600;
+		color: var(--md-sys-color-primary);
+	}
+
+	@media (max-width: 900px) {
+		.pathways {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

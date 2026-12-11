@@ -17,6 +17,12 @@ const routes = [
 	"/privacy",
 	"/accessibility",
 	"/contact",
+	"/about",
+	"/pathways",
+	"/prompts",
+	"/glossary",
+	"/cheat-sheets",
+	"/knowledge-base",
 ];
 
 const checks = [];
@@ -57,6 +63,11 @@ const homeChecks = [
 	["news", "happening, without the waffle"],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
 	["contact address", "hello@openmind.foundation"],
+	["footer mission", "Plain-English AI skills and digital safety for everyone"],
+	["footer learning column", "Step-by-step courses and everyday guides"],
+	["footer tools column", "Find helpful tools and spot online scams"],
+	["footer news column", "Plain-English updates and local teaching"],
+	["footer foundation column", "Open, transparent, and built for trust"],
 ];
 
 for (const [label, needle] of homeChecks) {
@@ -79,6 +90,22 @@ const article = await get("/news/why-ai-makes-things-up");
 article.body.includes("What it means for you")
 	? pass("news detail: takeaway renders")
 	: fail("news detail: takeaway missing");
+
+for (const [route, expected] of [
+	["/educators", 301],
+	["/book", 301],
+	["/admin", 302],
+]) {
+	const { status } = await get(route);
+	status === expected
+		? pass(`${route} → ${expected}`)
+		: fail(`${route} → expected ${expected}, got ${status}`);
+}
+
+const fontCss = await get("/");
+fontCss.body.includes("Google+Sans+Flex") || fontCss.body.includes("Google Sans Flex")
+	? pass("Google Sans Flex stylesheet linked")
+	: fail("Google Sans Flex stylesheet missing");
 
 const failures = checks.filter((check) => !check.ok);
 for (const check of checks) {

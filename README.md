@@ -86,7 +86,7 @@ it). Cloudflare's Free plan caps Worker size at 3 MB, so deploy this on the
 - "Student Login" points at the EmDash admin sign-in. There is no separate
   learner account system yet.
 - No analytics or tracking cookies are used. See `/privacy`.
-- Design tokens: `src/styles/m3-tokens.css`; shared primitives:
+- Design tokens: `src/styles/tokens.css`; shared primitives:
   `src/styles/global.css`.
 
 ## Troubleshooting

@@ -23,7 +23,7 @@ npx wrangler deploy --dry-run
 | `src/lib/content.ts` | EmDash queries with starter-content fallback |
 | `src/data/starter-content.ts` | Typed fallback data (mirrors the seed) |
 | `src/lib/view-models.ts` | Entry → view mapping |
-| `src/styles/m3-tokens.css` | Light M3 tokens (the only colour source) |
+| `src/styles/tokens.css` | Light M3 tokens, 4px grid, type scale (the only colour source) |
 | `src/styles/global.css` | Primitives: `.btn`, `.chip`, `.badge`, `.card` |
 | `src/components/` | Header, footer, cards, ToolDirectory.tsx, ScamChecker.tsx |
 | `src/pages/` | All routes, server-rendered |
@@ -38,7 +38,8 @@ npx wrangler deploy --dry-run
 - Keep view-model mapping in `view-models.ts`; components take `CourseView`,
   `ToolView`, `NewsView`, not raw entries.
 - Seed field slugs are stable once deployed. Add new fields; do not rename.
-- Colours come from the M3 tokens. Do not hard-code hex values in components.
+- Colours come from `tokens.css`. Do not hard-code hex values in components.
+- Spacing uses the 4px scale (`--space-*`, `--grid-gap`, `--card-padding`); no ad-hoc rem values.
 - Buttons, badges and chips are pills (`border-radius: 9999px`).
 - British English in visible copy. Never invent prices, accreditation or
   partner claims.

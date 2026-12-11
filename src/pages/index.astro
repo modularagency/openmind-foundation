@@ -203,7 +203,8 @@ const lessonPreview = [
 	}
 
 	.hero h1 {
-		font-size: var(--text-display);
+		font-size: clamp(40px, 4vw + 16px, 56px);
+		line-height: var(--leading-display);
 		margin-bottom: var(--space-4);
 	}
 
@@ -311,7 +312,7 @@ const lessonPreview = [
 	.pathways__grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-4);
+		gap: var(--grid-gap);
 	}
 
 	.pathway {
@@ -352,7 +353,7 @@ const lessonPreview = [
 	.grid-3 {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-4);
+		gap: var(--grid-gap);
 	}
 
 	.scam-section {
@@ -373,8 +374,8 @@ const lessonPreview = [
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-6);
-		padding: var(--space-8);
+		gap: var(--space-8);
+		padding: var(--space-10);
 		background: var(--md-sys-color-primary-container);
 		border-radius: var(--md-sys-shape-corner-large);
 	}

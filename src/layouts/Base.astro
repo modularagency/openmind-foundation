@@ -4,6 +4,7 @@ import { createPublicPageContext } from "emdash/page";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { loadSiteIdentity } from "../lib/site-info";
+import "../styles/tokens.css";
 import "../styles/global.css";
 
 interface Props {
@@ -53,7 +54,7 @@ const pageCtx = createPublicPageContext({
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,GRAD,ROND@6..144,-10..0,25..151,100..1000,0..100,0..100&display=swap"
 		/>
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
