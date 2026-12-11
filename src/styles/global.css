@@ -188,8 +188,8 @@ section[id] {
 	white-space: nowrap;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color 160ms ease, color 160ms ease,
-		border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+	transition: background-color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard), color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard), box-shadow var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard), transform var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
 
 .btn--filled {
@@ -265,8 +265,8 @@ section[id] {
 	white-space: nowrap;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color 160ms ease, border-color 160ms ease,
-		color 160ms ease;
+	transition: background-color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard), border-color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard),
+		color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
 
 .chip:hover {
@@ -321,8 +321,8 @@ section[id] {
 	box-shadow: var(--md-sys-elevation-1);
 	color: inherit;
 	text-decoration: none;
-	transition: box-shadow 180ms ease, transform 180ms ease,
-		border-color 180ms ease;
+	transition: box-shadow var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard), transform var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard);
 }
 
 a.card:hover {
@@ -374,7 +374,7 @@ a.card:hover {
 	background: var(--md-sys-color-surface-container-lowest);
 	font-size: 1rem;
 	color: var(--md-sys-color-on-surface);
-	transition: border-color 160ms ease, box-shadow 160ms ease;
+	transition: border-color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard), box-shadow var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
 
 .directory__search input::placeholder {
@@ -628,7 +628,7 @@ a.card:hover {
 	border-radius: var(--md-sys-shape-corner-full);
 	font-weight: 600;
 	text-decoration: none;
-	transition: top 140ms ease;
+	transition: top var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
 
 .skip-link:focus {
