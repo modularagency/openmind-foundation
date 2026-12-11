@@ -14,7 +14,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 ---
 
 <header class="site-header">
-	<div class="container site-header__inner">
+	<div class="site-header__inner">
 		<a class="brand" href="/" aria-label="Open Mind Foundation home">
 			<img
 				src="/images/openmind-foundation-logo.png"
@@ -282,7 +282,33 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		display: flex;
 		align-items: center;
 		gap: var(--space-4);
+		width: 100%;
 		min-height: var(--header-height);
+		padding-inline: var(--space-4);
+	}
+
+	@media (min-width: 768px) {
+		.site-header__inner {
+			padding-inline: var(--space-8);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.menu__panel {
+			padding-inline: var(--space-8);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.site-header__inner {
+			padding-inline: var(--space-12);
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.site-header__inner {
+			padding-inline: var(--space-20);
+		}
 	}
 
 	.brand {
@@ -376,7 +402,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 
 	.mega__panel {
 		pointer-events: auto;
-		width: min(1120px, calc(100vw - var(--space-12)));
+		width: min(1120px, calc(100vw - 2 * var(--space-12)));
 		padding: var(--space-8);
 		background: rgb(10 10 10 / 0.95);
 		-webkit-backdrop-filter: blur(24px);
@@ -521,7 +547,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		max-height: calc(100dvh - var(--header-height));
 		overflow-y: auto;
 		overscroll-behavior: contain;
-		padding: var(--space-4) clamp(20px, 5vw, 40px) var(--space-6);
+		padding: var(--space-4) var(--space-4) var(--space-6);
 		background: #0a0a0a;
 		box-shadow: var(--md-sys-elevation-2);
 	}
@@ -591,6 +617,12 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	@media (min-width: 1024px) {
 		.mega__panel {
 			padding: var(--space-10);
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.mega__panel {
+			width: min(1120px, calc(100vw - 2 * var(--space-20)));
 		}
 	}
 
