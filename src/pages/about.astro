@@ -1,64 +1,769 @@
 ---
 import Base from "../layouts/Base.astro";
+
+const slides = [
+	{
+		title: "Guided, not gatekept",
+		body: "Captions, plain language and a phone-first layout. Every page works without an account, and the scam checker runs entirely in your browser.",
+		image: "/images/about/slide-accessibility.jpg",
+		alt: "Abstract violet artwork with soft arcs",
+		href: "/accessibility",
+		label: "How we build for access",
+	},
+	{
+		title: "Built with community groups",
+		body: "Sessions begin with the group's own questions. We bring the structure; the room brings the examples that matter, from parcel texts to work email.",
+		image: "/images/about/slide-community.jpg",
+		alt: "Abstract coral and violet artwork",
+		href: "/for-educators",
+		label: "Run a session with us",
+	},
+	{
+		title: "Principles before products",
+		body: "No trackers, no cookie banner, no sold data. Every tool listing says what it costs and what not to paste into it.",
+		image: "/images/about/slide-principles.jpg",
+		alt: "Abstract amber and coral artwork",
+		href: "/privacy",
+		label: "Read our privacy note",
+	},
+];
 ---
 
 <Base
 	title="About"
-	description="Who runs Open Mind Foundation, why it exists, and how it is funded."
+	description="How Open Mind Foundation works with communities to build plain-English AI training for everyone."
 >
-	<section class="section">
-		<div class="container narrow prose">
-			<span class="eyebrow">About</span>
-			<h1>Open, transparent, and built for trust</h1>
-			<p class="lead">
-				Open Mind Foundation is a small, independent UK training project. We
-				teach people how AI works and how to stay safe online, in plain English,
-				without selling anything.
-			</p>
+	<section class="section about-hero">
+		<div class="container about-hero__grid">
+			<div class="about-hero__copy">
+				<span class="eyebrow">Building for everyone</span>
+				<h1>Working together to build AI for everyone</h1>
+				<div class="about-hero__intro">
+					<p>
+						Open Mind Foundation is an independent UK training project. We teach
+						plain-English AI skills and online safety to people who were never
+						taught any of it, and we do it without selling anything.
+					</p>
+					<p>
+						We design with the people in the room: library staff, community
+						workers, union representatives, carers and neighbours. Their
+						questions shape every lesson, handout and session.
+					</p>
+					<p>
+						What we learn is shared openly, so other groups can reuse it. There
+						is no account to create, and nobody pays to be listed.
+					</p>
+				</div>
+			</div>
 
-			<h2>Who we are</h2>
-			<p>
-				Open Mind Foundation is run by John Douglas MacKay, a sole trader based
-				in the UK. The legal name on invoices and this site is
-				<strong>John Douglas MacKay trading as Open Mind Foundation</strong>.
-			</p>
+			<figure class="media media--hero">
+				<img
+					src="/images/about/hero.jpg"
+					alt="Abstract artwork in violet and amber, suggesting a shared learning space"
+					width="1600"
+					height="1200"
+					loading="eager"
+					decoding="async"
+				/>
+				<figcaption>
+					Illustration: the Open Mind Foundation palette, used across our
+					course artwork.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
 
-			<h2>Why it exists</h2>
-			<p>
-				Most AI writing assumes you already work in tech. Most safety advice
-				assumes you have an IT department. Neither is true for the people who
-				need help most: parents, carers, small business owners, library staff
-				and community groups.
-			</p>
-			<p>
-				We write for the person who has been told they should care about AI and
-				would like to understand it without a sales pitch. No jargon, no hype,
-				nothing sold to you.
-			</p>
+	<section class="section story">
+		<div class="container">
+			<figure class="media media--wide">
+				<img
+					src="/images/about/community-wide.jpg"
+					alt="Wide abstract artwork in coral, amber and violet"
+					width="2000"
+					height="900"
+					loading="lazy"
+					decoding="async"
+				/>
+				<figcaption>
+					Illustration: shared learning in a community group, drawn from the
+					questions people bring to a first session.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
 
-			<h2>How it is funded</h2>
-			<p>
-				Classes for community groups are free. The site carries no advertising
-				and no tracking. If that changes, it will be stated here before it
-				happens.
-			</p>
+	<section class="section band">
+		<div class="container band__grid">
+			<h2>Building teams where everyone can collaborate and innovate</h2>
+			<div class="band__body">
+				<p>
+					Good training is not a lecture. We build each session with the host
+					group, test the wording with beginners, and change what does not land.
+					The people who will use the material help write it.
+				</p>
+				<p>
+					That means fewer slides, more practice, and a clear line between what
+					we know and what we are still checking.
+				</p>
+				<a class="btn btn--tonal" href="/for-educators">Learn more</a>
+			</div>
+		</div>
+	</section>
 
-			<h2>Get in touch</h2>
-			<p>
-				Email <a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
-				or read the <a href="/privacy">privacy policy</a>.
+	<section class="section story">
+		<div class="container">
+			<figure class="media media--wide">
+				<img
+					src="/images/about/testing.jpg"
+					alt="Abstract violet and coral artwork with soft circular lines"
+					width="1600"
+					height="1050"
+					loading="lazy"
+					decoding="async"
+				/>
+				<figcaption>
+					Illustration: testing a lesson with a group, then rewriting the part
+					that caused a pause.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="section section--tint band-section">
+		<div class="container band__grid">
+			<h2>Championing universal testing through community contributions</h2>
+			<div class="band__body">
+				<p>
+					Every lesson is tried with a real group before it is published. We
+					watch where people pause, which words need replacing, and what they
+					ask next. Those notes become the next version.
+				</p>
+				<p>
+					The community forum is where the notes live. It is read-only while
+					moderation is finished, but the questions already there show the shape
+					of the work.
+				</p>
+				<a class="btn btn--tonal" href="/forum">Learn more</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section carousel-section">
+		<div class="container">
+			<div class="carousel__head">
+				<div class="rail">
+					<span class="eyebrow">Showcase</span>
+					<h2>Three ways we build in the open</h2>
+				</div>
+				<div class="carousel__controls">
+					<p class="carousel__status" data-carousel-status aria-live="polite">
+						Slide 1 of 3
+					</p>
+					<button
+						class="carousel__button"
+						type="button"
+						data-carousel-prev
+						aria-label="Previous slide"
+						disabled
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 18l-6-6 6-6"></path>
+						</svg>
+					</button>
+					<button
+						class="carousel__button"
+						type="button"
+						data-carousel-next
+						aria-label="Next slide"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M9 6l6 6-6 6"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<div
+				class="carousel"
+				data-carousel
+				role="group"
+				aria-roledescription="carousel"
+				aria-label="Ways we build in the open"
+			>
+				<div class="carousel__viewport">
+					<div class="carousel__track" data-carousel-track>
+						{
+							slides.map((slide) => (
+								<article class="carousel__slide">
+									<img
+										src={slide.image}
+										alt={slide.alt}
+										width="1200"
+										height="800"
+										loading="lazy"
+										decoding="async"
+									/>
+									<div class="carousel__body">
+										<h3>{slide.title}</h3>
+										<p>{slide.body}</p>
+										<a class="btn btn--tonal" href={slide.href}>
+											{slide.label}
+										</a>
+									</div>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--tint quote">
+		<div class="container quote__inner">
+			<blockquote>
+				“AI training should feel like a conversation, not a test.”
+			</blockquote>
+			<p class="quote__attribution">
+				Open Mind Foundation
+				<span>Our teaching principle</span>
+			</p>
+		</div>
+	</section>
+
+	<section class="section video-section">
+		<div class="container video__grid">
+			<div class="video__copy">
+				<span class="eyebrow">Inside a session</span>
+				<h2>Ten minutes, one idea</h2>
+				<p class="lead">
+					Each lesson fits a tea break: one idea, one safe thing to try, and a
+					tip you can keep. The loop here is a short brand animation, not a
+					recording of a session.
+				</p>
+
+				<div class="video__examples">
+					<div>
+						<h3>Short lessons</h3>
+						<p>About ten minutes each, with nothing to install.</p>
+					</div>
+					<div>
+						<h3>Plain-English handouts</h3>
+						<p>One page per session, written to be re-read later.</p>
+					</div>
+					<div>
+						<h3>No account needed</h3>
+						<p>Read the courses and use the checks without signing in.</p>
+					</div>
+				</div>
+			</div>
+
+			<figure class="video">
+				<div class="video__frame">
+					<video
+						data-about-video
+						poster="/images/about/video-poster.jpg"
+						preload="metadata"
+						muted
+						loop
+						playsinline
+						aria-label="Short abstract brand animation in the Open Mind Foundation palette, no audio"
+					>
+						<source src="/images/about/session.mp4" type="video/mp4" />
+					</video>
+					<button
+						class="video__toggle"
+						type="button"
+						data-video-toggle
+						aria-label="Play video"
+					>
+						<svg class="video__icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<path d="M8 5v14l11-7z"></path>
+						</svg>
+						<svg class="video__icon-pause is-hidden" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+							<rect x="6" y="5" width="4" height="14" rx="1"></rect>
+							<rect x="14" y="5" width="4" height="14" rx="1"></rect>
+						</svg>
+					</button>
+					<span class="video__time" data-video-time>0:00 / 0:08</span>
+				</div>
+				<figcaption>
+					A short brand loop in the Open Mind Foundation palette. It has no
+					audio and no recording of participants.
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="section legal-note">
+		<div class="container">
+			<p class="muted">
+				Open Mind Foundation is the trading name of John Douglas MacKay, a sole
+				trader in the UK. You can reach us at
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>.
 			</p>
 		</div>
 	</section>
 </Base>
 
-<style>
-	.narrow {
-		max-width: 720px;
+<script>
+	const carousel = document.querySelector<HTMLElement>("[data-carousel]");
+
+	if (carousel) {
+		const track = carousel.querySelector<HTMLElement>("[data-carousel-track]");
+		const slides = Array.from(
+			carousel.querySelectorAll<HTMLElement>(".carousel__slide"),
+		);
+		const prev = document.querySelector<HTMLButtonElement>("[data-carousel-prev]");
+		const next = document.querySelector<HTMLButtonElement>("[data-carousel-next]");
+		const status = document.querySelector<HTMLElement>("[data-carousel-status]");
+		let index = 0;
+		let startX = 0;
+
+		const go = (target: number) => {
+			index = Math.max(0, Math.min(slides.length - 1, target));
+			if (track) track.style.transform = `translateX(-${index * 100}%)`;
+			if (status) status.textContent = `Slide ${index + 1} of ${slides.length}`;
+			if (prev) prev.disabled = index === 0;
+			if (next) next.disabled = index === slides.length - 1;
+
+			slides.forEach((slide, slideIndex) => {
+				const current = slideIndex === index;
+				slide.toggleAttribute("inert", !current);
+				slide.setAttribute("aria-hidden", current ? "false" : "true");
+			});
+		};
+
+		prev?.addEventListener("click", () => go(index - 1));
+		next?.addEventListener("click", () => go(index + 1));
+
+		carousel.addEventListener("touchstart", (event) => {
+			startX = event.changedTouches[0]?.clientX ?? 0;
+		});
+		carousel.addEventListener("touchend", (event) => {
+			const endX = event.changedTouches[0]?.clientX ?? startX;
+			const delta = endX - startX;
+			if (Math.abs(delta) > 40) go(index + (delta < 0 ? 1 : -1));
+		});
+
+		go(0);
 	}
 
-	.narrow h2 {
-		margin-top: var(--space-8);
-		font-size: var(--text-h3);
+	const video = document.querySelector<HTMLVideoElement>("[data-about-video]");
+	const toggle = document.querySelector<HTMLButtonElement>("[data-video-toggle]");
+	const time = document.querySelector<HTMLElement>("[data-video-time]");
+
+	if (video && toggle) {
+		const playIcon = toggle.querySelector<SVGElement>(".video__icon-play");
+		const pauseIcon = toggle.querySelector<SVGElement>(".video__icon-pause");
+
+		const format = (value: number) => {
+			if (!Number.isFinite(value)) return "0:00";
+			const minutes = Math.floor(value / 60);
+			const seconds = Math.floor(value % 60).toString().padStart(2, "0");
+			return `${minutes}:${seconds}`;
+		};
+
+		const update = () => {
+			const playing = !video.paused;
+			toggle.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+			playIcon?.classList.toggle("is-hidden", playing);
+			pauseIcon?.classList.toggle("is-hidden", !playing);
+			if (time) {
+				time.textContent = `${format(video.currentTime)} / ${format(video.duration)}`;
+			}
+		};
+
+		toggle.addEventListener("click", () => {
+			if (video.paused) {
+				void video.play();
+			} else {
+				video.pause();
+			}
+		});
+
+		video.addEventListener("play", update);
+		video.addEventListener("pause", update);
+		video.addEventListener("timeupdate", update);
+		video.addEventListener("loadedmetadata", update);
+		update();
+	}
+</script>
+
+<style>
+	.about-hero {
+		padding-block: var(--space-16) var(--space-16);
+	}
+
+	.about-hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+		gap: var(--space-12);
+		align-items: center;
+	}
+
+	.about-hero__copy {
+		display: grid;
+		justify-items: start;
+	}
+
+	.about-hero h1 {
+		font-size: clamp(40px, 3.2vw + 14px, 56px);
+		margin-bottom: var(--space-6);
+	}
+
+	.about-hero__intro {
+		display: grid;
+		gap: var(--space-4);
+		max-width: var(--rail-text-max);
+	}
+
+	.about-hero__intro p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.65;
+	}
+
+	.media {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	.media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.media--hero img {
+		aspect-ratio: 4 / 3;
+	}
+
+	.media--wide img {
+		aspect-ratio: 20 / 9;
+		border-radius: var(--radius-hero);
+	}
+
+	.media figcaption {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+		max-width: 70ch;
+	}
+
+	.story {
+		padding-block: 0;
+	}
+
+	.band {
+		padding-block: var(--section-gap-lg);
+	}
+
+	.band-section {
+		padding-block: var(--section-gap-lg);
+	}
+
+	.band__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: var(--space-12);
+		align-items: start;
+	}
+
+	.band__grid h2 {
+		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		line-height: 1.15;
+		max-width: 24ch;
+	}
+
+	.band__body {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 62ch;
+	}
+
+	.band__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.band__body .btn {
+		margin-top: var(--space-2);
+	}
+
+	.carousel__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-4) var(--space-8);
+		margin-bottom: var(--space-8);
+	}
+
+	.carousel__head h2 {
+		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		max-width: 24ch;
+	}
+
+	.carousel__controls {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.carousel__status {
+		margin-right: var(--space-2);
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.carousel__button {
+		display: grid;
+		place-items: center;
+		width: var(--control-height);
+		height: var(--control-height);
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		cursor: pointer;
+	}
+
+	.carousel__button:hover:not(:disabled) {
+		background: var(--md-sys-color-surface-container-highest);
+	}
+
+	.carousel__button:disabled {
+		opacity: 0.35;
+		cursor: not-allowed;
+	}
+
+	.carousel {
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.carousel__track {
+		display: flex;
+		transition: transform var(--md-sys-motion-duration-400)
+			var(--md-sys-motion-easing-emphasized);
+	}
+
+	.carousel__slide {
+		display: grid;
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+		min-width: 100%;
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.carousel__slide img {
+		width: 100%;
+		height: 100%;
+		min-height: 380px;
+		object-fit: cover;
+	}
+
+	.carousel__body {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: var(--space-4);
+		padding: clamp(28px, 4vw, 56px);
+	}
+
+	.carousel__body h3 {
+		font-size: clamp(24px, 2vw + 10px, 32px);
+	}
+
+	.carousel__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+		max-width: 44ch;
+	}
+
+	.quote__inner {
+		display: grid;
+		gap: var(--space-8);
+		max-width: 1000px;
+	}
+
+	.quote blockquote {
+		font-size: clamp(28px, 3vw + 10px, 44px);
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		font-weight: 500;
+		margin: 0;
+		max-width: 26ch;
+	}
+
+	.quote__attribution {
+		display: grid;
+		gap: var(--space-1);
+		font-size: var(--text-body);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.quote__attribution span {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.video__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		gap: var(--space-12);
+		align-items: start;
+	}
+
+	.video__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+	}
+
+	.video__copy h2 {
+		font-size: clamp(28px, 2.4vw + 12px, 40px);
+	}
+
+	.video__copy .lead {
+		max-width: 48ch;
+	}
+
+	.video__examples {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-3);
+		margin-top: var(--space-4);
+	}
+
+	.video__examples div {
+		padding: var(--space-5);
+		background: var(--md-sys-color-surface-container);
+		border-radius: var(--radius-card);
+	}
+
+	.video__examples h3 {
+		font-size: var(--text-body-lg);
+		margin-bottom: var(--space-2);
+	}
+
+	.video__examples p {
+		font-size: var(--text-small);
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+	}
+
+	.video {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	.video__frame {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+		aspect-ratio: 16 / 9;
+	}
+
+	.video__frame video {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.is-hidden {
+		display: none;
+	}
+
+	.video__toggle {
+		position: absolute;
+		left: var(--space-4);
+		bottom: var(--space-4);
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: rgb(255 255 255 / 0.92);
+		color: #000000;
+		cursor: pointer;
+	}
+
+	.video__toggle:hover {
+		background: #ffffff;
+	}
+
+	.video__time {
+		position: absolute;
+		right: var(--space-4);
+		bottom: var(--space-4);
+		padding: var(--space-1) var(--space-3);
+		border-radius: var(--radius-pill);
+		background: rgb(0 0 0 / 0.6);
+		color: #ffffff;
+		font-size: var(--text-caption);
+	}
+
+	.video figcaption {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.legal-note {
+		padding-block: 0 var(--space-12);
+	}
+
+	.legal-note p {
+		max-width: 70ch;
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	@media (max-width: 960px) {
+		.about-hero__grid,
+		.band__grid,
+		.video__grid {
+			grid-template-columns: 1fr;
+			gap: var(--space-8);
+		}
+
+		.about-hero {
+			padding-block: var(--space-8) var(--space-10);
+		}
+
+		.carousel__slide {
+			grid-template-columns: 1fr;
+		}
+
+		.carousel__slide img {
+			min-height: 260px;
+			aspect-ratio: 16 / 10;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.video__examples {
+			grid-template-columns: 1fr;
+		}
+
+		.carousel__head {
+			align-items: flex-start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.carousel__track {
+			transition: none;
+		}
 	}
 </style>

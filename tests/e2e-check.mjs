@@ -112,6 +112,18 @@ for (const route of ["/courses/nope", "/news/nope"]) {
 		: fail(`${route} → expected 404, got ${status}`);
 }
 
+const about = await get("/about");
+about.body.includes("Working together to build AI for everyone") &&
+about.body.includes("Slide 1 of 3") &&
+about.body.includes("data-carousel-track") &&
+about.body.includes("data-video-toggle") &&
+about.body.includes("Ten minutes, one idea")
+	? pass("about: hero, carousel, quote and video sections")
+	: fail("about: missing a required section");
+about.body.match(/carousel__slide/g)?.length >= 3
+	? pass("about: three showcase slides")
+	: fail("about: showcase slides missing");
+
 const book = await get("/book");
 book.body.includes("Community group session") &&
 book.body.includes("Continue to payment") === false
