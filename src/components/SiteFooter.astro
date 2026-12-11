@@ -1,0 +1,137 @@
+---
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<a class="brand" href="/">
+					<Logo size={36} />
+					<span>Open Mind Foundation</span>
+				</a>
+				<p class="muted">
+					Plain-English AI and digital safety training for everyday life
+					and work.
+				</p>
+				<a class="site-footer__mail" href="mailto:hello@openmind.foundation">
+					hello@openmind.foundation
+				</a>
+			</div>
+
+			<nav aria-label="Learn">
+				<h2>Learn</h2>
+				<ul>
+					<li><a href="/courses">Courses</a></li>
+					<li><a href="/tools">AI Tool Directory</a></li>
+					<li><a href="/scam-checker">Scam Checker</a></li>
+					<li><a href="/news">News</a></li>
+				</ul>
+			</nav>
+
+			<nav aria-label="About">
+				<h2>About</h2>
+				<ul>
+					<li><a href="/for-educators">For Educators</a></li>
+					<li><a href="/book-a-class">Book a Class</a></li>
+					<li><a href="/contact">Contact</a></li>
+					<li><a href="/privacy">Privacy</a></li>
+					<li><a href="/accessibility">Accessibility</a></li>
+				</ul>
+			</nav>
+		</div>
+
+		<div class="site-footer__bottom">
+			<p>© {year} Open Mind Foundation</p>
+			<p>John Douglas MacKay trading as Open Mind Foundation</p>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		margin-top: var(--space-16);
+		padding-block: var(--space-12) var(--space-8);
+		background: var(--md-sys-color-surface-container-low);
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+	}
+
+	.site-footer__grid {
+		display: grid;
+		grid-template-columns: minmax(240px, 1.6fr) 1fr 1fr;
+		gap: var(--space-8);
+		padding-bottom: var(--space-8);
+	}
+
+	.site-footer__brand {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		max-width: 38ch;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		color: var(--md-sys-color-on-surface);
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+	}
+
+	.site-footer__mail {
+		font-weight: 600;
+		font-size: var(--text-small);
+	}
+
+	.site-footer h2 {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--md-sys-color-on-surface-variant);
+		margin-bottom: var(--space-3);
+	}
+
+	.site-footer ul {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.site-footer ul a {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		text-decoration: none;
+	}
+
+	.site-footer ul a:hover {
+		color: var(--md-sys-color-primary);
+		text-decoration: underline;
+	}
+
+	.site-footer__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--space-2) var(--space-6);
+		padding-top: var(--space-6);
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	@media (max-width: 760px) {
+		.site-footer__grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.site-footer__brand {
+			grid-column: 1 / -1;
+		}
+	}
+</style>
