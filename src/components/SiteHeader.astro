@@ -82,8 +82,8 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		</nav>
 
 		<div class="actions">
-			<a class="btn btn--filled" href="/book">Book a Class</a>
-			<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
+			<a class="header-login" href="/_emdash/admin/">Student Login</a>
+			<a class="btn btn--header" href="/book">Book a Class</a>
 		</div>
 
 		<details class="menu" data-menu>
@@ -110,8 +110,8 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 					))
 				}
 				<div class="menu__actions">
-					<a class="btn btn--filled" href="/book">Book a Class</a>
-					<a class="btn btn--outlined" href="/_emdash/admin/">Student Login</a>
+					<a class="btn btn--header" href="/book">Book a Class</a>
+					<a class="header-login" href="/_emdash/admin/">Student Login</a>
 				</div>
 			</div>
 		</details>
@@ -305,7 +305,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	.nav {
 		display: flex;
 		align-items: center;
-		gap: var(--space-1);
+		gap: var(--space-6);
 		margin-inline: auto;
 	}
 
@@ -317,9 +317,9 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-1);
-		padding: var(--space-2);
+		padding: var(--space-2) 0;
 		border: 0;
-		border-radius: var(--md-sys-shape-corner-full);
+		border-radius: 0;
 		background: transparent;
 		color: var(--md-sys-color-on-surface-variant);
 		font-family: var(--font-sans);
@@ -334,22 +334,16 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.nav__trigger:hover {
-		background: var(--md-sys-color-surface-container-low);
 		color: var(--md-sys-color-on-surface);
 	}
 
-	.nav__trigger[aria-current="page"]:not([aria-expanded="true"]) {
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
-	}
-
+	.nav__trigger[aria-current="page"],
 	.nav__trigger[aria-expanded="true"] {
-		background: var(--md-sys-color-primary);
-		color: var(--md-sys-color-on-primary);
-	}
-
-	.nav__trigger[aria-expanded="true"]:focus-visible {
-		outline-color: var(--md-sys-color-on-primary);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 6px;
+		text-decoration-color: var(--md-sys-color-outline);
 	}
 
 	.nav__chevron {
@@ -467,8 +461,35 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		gap: var(--space-3);
 	}
 
-	.actions .btn {
+	.btn--header {
 		padding-inline: var(--space-5);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+	}
+
+	.btn--header:hover {
+		background: var(--md-sys-color-surface-container-highest);
+		text-decoration: none;
+	}
+
+	.header-login {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height);
+		padding-inline: var(--space-2);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+		font-weight: 500;
+		text-decoration: none;
+		transition: color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.header-login:hover {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: underline;
+		text-underline-offset: 4px;
 	}
 
 	.menu {
@@ -529,22 +550,28 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 	}
 
 	.menu__panel nav a {
-		padding: var(--space-3) var(--space-2);
-		border-radius: var(--md-sys-shape-corner-xs);
+		padding: var(--space-3) 0;
 		color: var(--md-sys-color-on-surface);
-		font-weight: 600;
+		font-weight: 500;
 		text-decoration: none;
 	}
 
 	.menu__panel nav a:hover,
 	.menu__panel nav a[aria-current="page"] {
-		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--md-sys-color-outline);
 	}
 
 	.menu__actions {
 		display: grid;
 		gap: var(--space-3);
 		margin-top: var(--space-4);
+	}
+
+	.menu__actions .header-login {
+		justify-content: center;
 	}
 
 	@supports not (
@@ -583,7 +610,7 @@ const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
 		}
 	}
 
-	@media (max-width: 1279px) {
+	@media (max-width: 1023px) {
 		.nav,
 		.actions {
 			display: none;

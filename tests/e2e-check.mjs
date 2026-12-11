@@ -64,7 +64,7 @@ for (const route of routes) {
 const home = await get("/");
 const homeChecks = [
 	["header logo", "/images/openmind-foundation-logo.png"],
-	["header book action", 'class="btn btn--filled" href="/book"'],
+	["header book action", 'class="btn btn--header" href="/book"'],
 	["header login action", 'href="/_emdash/admin/"'],
 	["chat widget trigger", "data-chat-trigger"],
 	["chat starter prompts", "complete beginner"],
