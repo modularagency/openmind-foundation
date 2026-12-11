@@ -80,8 +80,10 @@ card as borderless pills on `surface-container-highest`, with white labels.
 ## Glass menus
 
 Dropdown glass is near-solid so underlying page text cannot ghost through:
-`--glass-surface` rgb(11 11 12 / 0.99) with `--glass-blur` 32px, a 1px
-`--glass-border` highlight and an inset top highlight. The mobile drawer uses
+`--glass-surface` rgb(11 11 12 / 0.996) with `--glass-blur` 32px, a 1px
+`--glass-border` hairline (rgb(255 255 255 / 0.12)) on all sides and an inset
+top highlight. The fill is painted on a pseudo-element above the blurred
+backdrop so Chromium cannot composite page text over the panel. The mobile drawer uses
 `--glass-surface-mobile` at the same opacity. White titles and #c4c7c5
 descriptions stay above 12:1 on the panel, and hover uses #1b1b1d.
 
