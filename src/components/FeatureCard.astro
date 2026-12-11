@@ -1,0 +1,443 @@
+---
+interface Props {
+	title: string;
+	body: string;
+	href: string;
+	cta?: string;
+	variant: "lessons" | "safety" | "tools" | "groups";
+}
+
+const { title, body, href, cta = "Learn more", variant } = Astro.props;
+---
+
+<article class="feature-card">
+	<div class="feature-card__head">
+		<h3>{title}</h3>
+		<p>{body}</p>
+	</div>
+
+	<div class="feature-card__visual" aria-hidden="true">
+		{
+			variant === "lessons" && (
+				<div class="v-lessons">
+					<p class="v-label">Your first hour</p>
+					<div class="v-row">
+						<span class="v-num">1</span>
+						<span class="v-row__text">What AI actually is</span>
+						<span class="v-row__meta">10 min</span>
+					</div>
+					<div class="v-row">
+						<span class="v-num">2</span>
+						<span class="v-row__text">Trying it safely</span>
+						<span class="v-row__meta">12 min</span>
+					</div>
+					<div class="v-row">
+						<span class="v-num">3</span>
+						<span class="v-row__text">Spotting a fake</span>
+						<span class="v-row__meta">8 min</span>
+					</div>
+					<div class="v-meter">
+						<span style="width: 62%"></span>
+					</div>
+				</div>
+			)
+		}
+
+		{
+			variant === "safety" && (
+				<div class="v-safety">
+					<div class="v-safety__head">
+						<span>Unknown sender</span>
+						<span class="v-safety__dot" />
+					</div>
+					<p class="v-safety__msg">
+						Your parcel is held. Pay £1.45 within 12 hours or it will be
+						returned.
+					</p>
+					<div class="v-tags">
+						<span>Urgency</span>
+						<span>Unfamiliar link</span>
+					</div>
+					<p class="v-verdict">Likely a scam</p>
+				</div>
+			)
+		}
+
+		{
+			variant === "tools" && (
+				<div class="v-tools">
+					<div class="v-toolbar">
+						<span class="v-tool">C</span>
+						<span class="v-tool">G</span>
+						<span class="v-tool">P</span>
+						<span class="v-toolbar__note">3 tools picked</span>
+					</div>
+					<div class="v-task">
+						<span>Draft a short email</span>
+						<span class="v-task__done">Done</span>
+					</div>
+					<div class="v-task">
+						<span>Summarise meeting notes</span>
+						<span class="v-task__done">Done</span>
+					</div>
+					<p class="v-saved">Saved about 40 minutes</p>
+				</div>
+			)
+		}
+
+		{
+			variant === "groups" && (
+				<div class="v-groups">
+					<div class="v-avatars">
+						<span>J</span>
+						<span>M</span>
+						<span>A</span>
+						<span class="v-avatars__more">+6</span>
+					</div>
+					<div class="v-agenda">
+						<p><span>1</span> What AI is and is not</p>
+						<p><span>2</span> Spot the scam, together</p>
+						<p><span>3</span> Decide what to use</p>
+					</div>
+					<p class="v-handout">Handouts included</p>
+				</div>
+			)
+		}
+	</div>
+
+	<div class="feature-card__foot">
+		<a class="btn btn--outlined" href={href}>
+			{cta}
+			<span aria-hidden="true">→</span>
+		</a>
+	</div>
+</article>
+
+<style>
+	.feature-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-6);
+		height: 100%;
+		padding: var(--card-padding);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.feature-card:nth-child(even) {
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.feature-card__head {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.feature-card__head h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+		font-variation-settings: "opsz" 24, "ROND" 24;
+	}
+
+	.feature-card__head p {
+		font-size: var(--text-body);
+		line-height: 1.55;
+		color: var(--md-sys-color-on-surface-variant);
+		max-width: 44ch;
+	}
+
+	.feature-card__visual {
+		display: grid;
+		align-content: center;
+		min-height: 224px;
+		padding: var(--space-5);
+		background: var(--md-sys-color-surface-container-lowest);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-medium);
+	}
+
+	.feature-card__foot {
+		display: flex;
+		margin-top: auto;
+	}
+
+	.feature-card__foot .btn {
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+	}
+
+	/* ---------- Lessons visual ---------- */
+	.v-lessons {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.v-label {
+		font-size: var(--text-caption);
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--md-sys-color-on-surface-variant);
+		margin-bottom: var(--space-1);
+	}
+
+	.v-row {
+		display: grid;
+		grid-template-columns: 28px 1fr auto;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--md-sys-color-surface-container-low);
+		font-size: var(--text-small);
+	}
+
+	.v-num {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.v-row__text {
+		color: var(--md-sys-color-on-surface);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.v-row__meta {
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.v-meter {
+		height: 8px;
+		margin-top: var(--space-2);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-surface-container);
+		overflow: hidden;
+	}
+
+	.v-meter span {
+		display: block;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--md-sys-color-primary);
+	}
+
+	/* ---------- Safety visual ---------- */
+	.v-safety {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border-radius: var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium)
+			var(--md-sys-shape-corner-medium) var(--space-1);
+		background: var(--md-sys-color-surface-container-low);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.v-safety__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		font-size: var(--text-caption);
+		font-weight: 600;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.v-safety__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--md-sys-color-secondary);
+	}
+
+	.v-safety__msg {
+		font-size: var(--text-small);
+		line-height: 1.5;
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.v-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.v-tags span {
+		padding: var(--space-1) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-full);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container-lowest);
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.v-verdict {
+		justify-self: start;
+		padding: var(--space-1) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	/* ---------- Tools visual ---------- */
+	.v-tools {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.v-toolbar {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+	}
+
+	.v-tool {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--md-sys-color-surface-container);
+		font-size: var(--text-small);
+		font-weight: 600;
+	}
+
+	.v-toolbar__note {
+		margin-left: auto;
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.v-task {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-small);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		background: var(--md-sys-color-surface-container-lowest);
+		font-size: var(--text-small);
+	}
+
+	.v-task__done {
+		padding: var(--space-1) var(--space-2);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		font-size: 13px;
+		font-weight: 600;
+	}
+
+	.v-saved {
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	/* ---------- Groups visual ---------- */
+	.v-groups {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.v-avatars {
+		display: flex;
+		align-items: center;
+	}
+
+	.v-avatars span {
+		display: grid;
+		place-items: center;
+		width: 40px;
+		height: 40px;
+		margin-right: calc(-1 * var(--space-2));
+		border-radius: 50%;
+		border: 2px solid var(--md-sys-color-surface-container-lowest);
+		background: var(--md-sys-color-secondary-container);
+		color: var(--md-sys-color-on-secondary-container);
+		font-size: var(--text-small);
+		font-weight: 600;
+	}
+
+	.v-avatars span:nth-child(2) {
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+	}
+
+	.v-avatars span:nth-child(3) {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.v-avatars .v-avatars__more {
+		margin-right: 0;
+		background: var(--md-sys-color-surface-container-lowest);
+		border-color: var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 13px;
+	}
+
+	.v-agenda {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.v-agenda p {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--md-sys-color-surface-container-low);
+		font-size: var(--text-small);
+	}
+
+	.v-agenda span {
+		display: grid;
+		place-items: center;
+		width: 24px;
+		height: 24px;
+		border-radius: 50%;
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		font-size: 12px;
+		font-weight: 600;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.v-handout {
+		font-size: var(--text-caption);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	@media (min-width: 900px) {
+		.feature-card__head {
+			min-height: 88px;
+			align-content: start;
+		}
+
+		.feature-card {
+			gap: var(--space-8);
+			padding: var(--card-padding-featured);
+			border-radius: var(--md-sys-shape-corner-xl);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.feature-card__foot .btn {
+			transition: none;
+		}
+	}
+</style>

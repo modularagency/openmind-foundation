@@ -307,3 +307,7 @@ Recorded so the document matches what shipped:
   admin field is described accurately in the content guide.
 - **Cover images are stored but not rendered yet.** Cards use the pathway
   monogram tile; the content guide says so.
+- **The homepage pathway selector became a four-card feature grid.** The three
+  audience pathways are still covered (everyday, work, community) and safety
+  is added as a fourth route, with a visual preview in each card. The old
+  three-card block was removed rather than duplicated.

@@ -1,0 +1,58 @@
+---
+import FeatureCard from "./FeatureCard.astro";
+
+const cards = [
+	{
+		title: "For everyday confidence",
+		body: "Build calm, practical AI habits with zero jargon",
+		href: "/courses",
+		variant: "lessons" as const,
+	},
+	{
+		title: "For online safety",
+		body: "Spot scams, deepfakes, and risky links before they catch you out",
+		href: "/scam-checker",
+		variant: "safety" as const,
+	},
+	{
+		title: "For work & time",
+		body: "Find helpful tools for everyday tasks and clearer workflows",
+		href: "/tools",
+		variant: "tools" as const,
+	},
+	{
+		title: "For teaching & communities",
+		body: "Run local sessions and share trusted guides with others",
+		href: "/educators",
+		variant: "groups" as const,
+	},
+];
+---
+
+<div class="feature-grid">
+	{
+		cards.map((card) => (
+			<FeatureCard
+				title={card.title}
+				body={card.body}
+				href={card.href}
+				variant={card.variant}
+			/>
+		))
+	}
+</div>
+
+<style>
+	.feature-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+	}
+
+	@media (min-width: 900px) {
+		.feature-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--grid-gap-loose);
+		}
+	}
+</style>

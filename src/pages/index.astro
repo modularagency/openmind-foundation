@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import FeatureCards from "../components/FeatureCards.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
 import ToolDirectory from "../components/ToolDirectory";
@@ -12,27 +13,6 @@ const [courses, tools, news] = await Promise.all([
 	loadTools(),
 	loadNews(3),
 ]);
-
-const pathways = [
-	{
-		title: "Everyday Basics & Online Safety",
-		body: "What AI is, how to try it without giving yourself away, and how to spot a scam that sounds human.",
-		href: "/courses?pathway=everyday",
-		tone: "everyday",
-	},
-	{
-		title: "Practical Skills for Work",
-		body: "Drafting, summarising and taming admin — with a clear line between helpful and risky.",
-		href: "/courses?pathway=work",
-		tone: "work",
-	},
-	{
-		title: "Teaching & Community Groups",
-		body: "Ready-to-run sessions for libraries, community centres, unions and classrooms.",
-		href: "/for-educators",
-		tone: "community",
-	},
-];
 
 const lessonPreview = [
 	{ title: "What AI actually is", length: "10 min" },
@@ -93,21 +73,14 @@ const lessonPreview = [
 		</div>
 	</section>
 
-	<section class="section pathways">
+	<section class="section">
 		<div class="container">
-			<h2 class="pathways__title">Where would you like to start?</h2>
-			<div class="pathways__grid">
-				{
-					pathways.map((pathway) => (
-						<a class={`card pathway pathway--${pathway.tone}`} href={pathway.href}>
-							<span class="pathway__dot" aria-hidden="true" />
-							<h3>{pathway.title}</h3>
-							<p>{pathway.body}</p>
-							<span class="pathway__link">Start here →</span>
-						</a>
-					))
-				}
-			</div>
+			<SectionHeading
+				eyebrow="Where to start"
+				title="Four ways to get comfortable"
+				intro="Pick the one that sounds most like your week. Everything here is free to read, and nothing is sold to you."
+			/>
+			<FeatureCards />
 		</div>
 	</section>
 
@@ -305,51 +278,6 @@ const lessonPreview = [
 		background: var(--md-sys-color-primary);
 	}
 
-	.pathways__title {
-		margin-bottom: var(--space-6);
-	}
-
-	.pathways__grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--grid-gap);
-	}
-
-	.pathway {
-		padding-top: var(--space-6);
-	}
-
-	.pathway__dot {
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		margin-bottom: var(--space-3);
-	}
-
-	.pathway--everyday .pathway__dot {
-		background: var(--md-sys-color-primary);
-	}
-
-	.pathway--work .pathway__dot {
-		background: var(--md-sys-color-secondary);
-	}
-
-	.pathway--community .pathway__dot {
-		background: var(--md-sys-color-on-surface-variant);
-	}
-
-	.pathway h3 {
-		font-size: 1.25rem;
-	}
-
-	.pathway__link {
-		margin-top: auto;
-		padding-top: var(--space-2);
-		font-size: var(--text-small);
-		font-weight: 700;
-		color: var(--md-sys-color-primary);
-	}
-
 	.grid-3 {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -397,14 +325,12 @@ const lessonPreview = [
 			grid-template-columns: 1fr;
 		}
 
-		.pathways__grid,
 		.grid-3 {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
 	@media (max-width: 640px) {
-		.pathways__grid,
 		.grid-3 {
 			grid-template-columns: 1fr;
 		}
