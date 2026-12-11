@@ -2,21 +2,30 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Starter",
-		"description": "A minimal EmDash starter with posts and pages",
-		"author": "EmDash"
+		"name": "Open Mind Foundation",
+		"description": "Plain-English AI literacy and digital safety training",
+		"author": "Open Mind Foundation"
 	},
 	"settings": {
-		"title": "My Site",
-		"tagline": "Built with EmDash"
+		"title": "Open Mind Foundation",
+		"tagline": "Plain-English AI and digital safety training",
+		"timezone": "Europe/London",
+		"postsPerPage": 12
 	},
 	"collections": [
 		{
-			"slug": "posts",
-			"label": "Posts",
-			"labelSingular": "Post",
-			"urlPattern": "/posts/{slug}",
+			"slug": "courses",
+			"label": "Courses",
+			"labelSingular": "Course",
+			"description": "Short, beginner-friendly lessons",
+			"icon": "graduation-cap",
+			"urlPattern": "/courses/{slug}",
 			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"titleField": "title",
+			"dateField": "publishedAt",
+			"admin": {
+				"listColumns": ["level", "pathway"]
+			},
 			"fields": [
 				{
 					"slug": "title",
@@ -26,29 +35,158 @@
 					"searchable": true
 				},
 				{
-					"slug": "featured_image",
-					"label": "Featured Image",
+					"slug": "summary",
+					"label": "Summary",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "level",
+					"label": "Level",
+					"type": "select",
+					"validation": {
+						"options": ["beginner", "confident", "teaching"]
+					}
+				},
+				{
+					"slug": "pathway",
+					"label": "Pathway",
+					"type": "select",
+					"validation": {
+						"options": ["everyday", "work", "community"]
+					}
+				},
+				{
+					"slug": "duration",
+					"label": "Duration",
+					"type": "string"
+				},
+				{
+					"slug": "format",
+					"label": "Format",
+					"type": "select",
+					"validation": {
+						"options": ["self-paced", "live-online", "in-person"]
+					}
+				},
+				{
+					"slug": "lesson_count",
+					"label": "Number of lessons",
+					"type": "integer"
+				},
+				{
+					"slug": "cover",
+					"label": "Cover image",
 					"type": "image"
 				},
 				{
-					"slug": "content",
-					"label": "Content",
+					"slug": "body",
+					"label": "Course content",
 					"type": "portableText",
 					"searchable": true
 				},
 				{
-					"slug": "excerpt",
-					"label": "Excerpt",
-					"type": "text"
+					"slug": "featured",
+					"label": "Feature on homepage",
+					"type": "boolean",
+					"indexed": true
 				}
 			]
 		},
 		{
-			"slug": "pages",
-			"label": "Pages",
-			"labelSingular": "Page",
-			"urlPattern": "/{slug}",
+			"slug": "ai_tools",
+			"label": "AI Tools",
+			"labelSingular": "AI Tool",
+			"description": "The plain-English AI tool directory",
+			"icon": "wrench",
+			"routable": false,
+			"supports": ["drafts", "revisions", "search"],
+			"titleField": "name",
+			"dateField": "updatedAt",
+			"admin": {
+				"listColumns": ["category", "pricing"]
+			},
+			"fields": [
+				{
+					"slug": "name",
+					"label": "Name",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "summary",
+					"label": "What it does",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "category",
+					"label": "Category",
+					"type": "select",
+					"validation": {
+						"options": [
+							"everyday-help",
+							"writing",
+							"images-design",
+							"research-study",
+							"work-productivity",
+							"safety-privacy"
+						]
+					}
+				},
+				{
+					"slug": "url",
+					"label": "Website",
+					"type": "url",
+					"required": true
+				},
+				{
+					"slug": "pricing",
+					"label": "Pricing",
+					"type": "select",
+					"validation": {
+						"options": ["free", "freemium", "paid"]
+					}
+				},
+				{
+					"slug": "cost_note",
+					"label": "Cost note",
+					"type": "string"
+				},
+				{
+					"slug": "safety_note",
+					"label": "Safety note",
+					"type": "text"
+				},
+				{
+					"slug": "logo",
+					"label": "Logo",
+					"type": "image"
+				},
+				{
+					"slug": "featured",
+					"label": "Feature on homepage",
+					"type": "boolean",
+					"indexed": true
+				}
+			]
+		},
+		{
+			"slug": "news_posts",
+			"label": "News",
+			"labelSingular": "News post",
+			"description": "Plain-English AI news and explainers",
+			"icon": "newspaper",
+			"urlPattern": "/news/{slug}",
 			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"titleField": "title",
+			"dateField": "publishedAt",
+			"admin": {
+				"listColumns": ["topic", "read_time"]
+			},
 			"fields": [
 				{
 					"slug": "title",
@@ -58,46 +196,41 @@
 					"searchable": true
 				},
 				{
-					"slug": "content",
-					"label": "Content",
+					"slug": "standfirst",
+					"label": "Standfirst",
+					"type": "text",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "topic",
+					"label": "Topic",
+					"type": "select",
+					"validation": {
+						"options": ["policy", "safety", "tools", "research"]
+					}
+				},
+				{
+					"slug": "read_time",
+					"label": "Read time",
+					"type": "string"
+				},
+				{
+					"slug": "body",
+					"label": "Article",
 					"type": "portableText",
 					"searchable": true
-				}
-			]
-		}
-	],
-	"taxonomies": [
-		{
-			"name": "category",
-			"label": "Categories",
-			"labelSingular": "Category",
-			"hierarchical": true,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "general",
-					"label": "General"
 				},
 				{
-					"slug": "updates",
-					"label": "Updates"
-				}
-			]
-		},
-		{
-			"name": "tag",
-			"label": "Tags",
-			"labelSingular": "Tag",
-			"hierarchical": false,
-			"collections": ["posts"],
-			"terms": [
-				{
-					"slug": "starter",
-					"label": "Starter"
+					"slug": "what_it_means",
+					"label": "What it means for you",
+					"type": "text"
 				},
 				{
-					"slug": "example",
-					"label": "Example"
+					"slug": "featured",
+					"label": "Feature on homepage",
+					"type": "boolean",
+					"indexed": true
 				}
 			]
 		}
@@ -107,92 +240,42 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
+				{ "type": "custom", "label": "Home", "url": "/" },
+				{ "type": "custom", "label": "Courses", "url": "/courses" },
 				{
 					"type": "custom",
-					"label": "Home",
-					"url": "/"
+					"label": "AI Tool Directory",
+					"url": "/tools"
 				},
-				{
-					"type": "custom",
-					"label": "Posts",
-					"url": "/posts"
-				},
-				{
-					"type": "custom",
-					"label": "About",
-					"url": "/about"
-				}
-			]
-		}
-	],
-	"widgetAreas": [
-		{
-			"name": "sidebar",
-			"label": "Sidebar",
-			"description": "Sidebar widget area",
-			"widgets": [
-				{
-					"type": "component",
-					"componentId": "core:search",
-					"title": "Search"
-				},
-				{
-					"type": "component",
-					"componentId": "core:categories",
-					"title": "Categories"
-				},
-				{
-					"type": "component",
-					"componentId": "core:recent-posts",
-					"title": "Recent Posts",
-					"props": {
-						"count": 5
-					}
-				}
+				{ "type": "custom", "label": "Scam Checker", "url": "/scam-checker" },
+				{ "type": "custom", "label": "News", "url": "/news" },
+				{ "type": "custom", "label": "For Educators", "url": "/for-educators" }
 			]
 		}
 	],
 	"content": {
-		"pages": [
+		"courses": [
 			{
-				"id": "about",
-				"slug": "about",
+				"id": "first-hour-ai",
+				"slug": "first-hour-ai",
 				"status": "published",
 				"data": {
-					"title": "About",
-					"content": [
+					"title": "Your First Hour with AI",
+					"summary": "What AI actually is, what it is not, and three ways to try it without giving away your personal details.",
+					"level": "beginner",
+					"pathway": "everyday",
+					"duration": "5 short lessons",
+					"format": "self-paced",
+					"lesson_count": 5,
+					"featured": true,
+					"body": [
 						{
 							"_type": "block",
 							"style": "normal",
 							"children": [
 								{
 									"_type": "span",
-									"text": "This is the about page. Edit it in the admin panel or replace this template with your own design.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						}
-					]
-				}
-			}
-		],
-		"posts": [
-			{
-				"id": "post-1",
-				"slug": "welcome",
-				"status": "published",
-				"data": {
-					"title": "Welcome",
-					"excerpt": "Your first post. Replace this with your own content.",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is a starter post. The templates in this project show the basic patterns for querying and rendering EmDash content. Replace them with your own design.",
+									"text": "This course is for anyone who has heard about AI, been told they should care about it, and would like to understand it without a sales pitch.",
 									"_key": "k1"
 								}
 							],
@@ -202,9 +285,82 @@
 							"_type": "block",
 							"style": "h2",
 							"children": [
+								{ "_type": "span", "text": "What you will do", "_key": "k3" }
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
 								{
 									"_type": "span",
-									"text": "What to do next",
+									"text": "Five short lessons, each about ten minutes. You will try a chatbot with a harmless question, learn what it does with your words, and practise the one habit that matters: keeping personal details out of the chat.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "k7"
+								}
+							],
+							"_key": "k6"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No account, no subscription, no technical background. A phone or a laptop and a cup of tea are enough.",
+									"_key": "k9"
+								}
+							],
+							"_key": "k8"
+						}
+					]
+				}
+			},
+			{
+				"id": "ai-at-work",
+				"slug": "ai-at-work",
+				"status": "published",
+				"data": {
+					"title": "AI at Work, Without the Hype",
+					"summary": "Drafting, summarising and tidying up dull admin — plus when to keep a human firmly in the loop.",
+					"level": "beginner",
+					"pathway": "work",
+					"duration": "4 short lessons",
+					"format": "self-paced",
+					"lesson_count": 4,
+					"featured": true,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "AI is turning up in email, spreadsheets and meeting notes whether or not anyone asked for it. This course is about using it where it genuinely saves time, and leaving it alone where it does not.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You will draft an email, summarise a long document and tidy up a messy set of notes — with a simple rule for checking the output before you send it.",
 									"_key": "k3"
 								}
 							],
@@ -216,17 +372,330 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Open the admin panel to add content, or edit the Astro pages in src/pages to change how content is displayed.",
+									"text": "The last lesson covers the awkward bits: confidentiality, accuracy, and what to say when your boss assumes the AI did more than it did.",
 									"_key": "k5"
 								}
 							],
 							"_key": "k4"
 						}
 					]
-				},
-				"taxonomies": {
-					"category": ["general"],
-					"tag": ["starter", "example"]
+				}
+			},
+			{
+				"id": "teaching-ai-safety",
+				"slug": "teaching-ai-safety",
+				"status": "published",
+				"data": {
+					"title": "Teaching AI Safety in Your Community",
+					"summary": "A ready-to-use session plan for libraries, community centres, unions and classrooms.",
+					"level": "teaching",
+					"pathway": "community",
+					"duration": "3 sessions",
+					"format": "live-online",
+					"lesson_count": 3,
+					"featured": true,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A session plan you can run in a library, community centre, union branch or classroom. It assumes no technical knowledge from you or the group.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Three sessions of about an hour. Each one has a short explanation, a group exercise and a handout you can photocopy.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Session one is what AI is and is not. Session two is spotting a scam. Session three is helping people decide what they are comfortable using.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
+				}
+			}
+		],
+		"ai_tools": [
+			{
+				"id": "chatgpt",
+				"status": "published",
+				"data": {
+					"name": "ChatGPT",
+					"summary": "A general assistant for drafting, explaining and thinking out loud. Good for a first taste, if you keep personal details out of it.",
+					"category": "work-productivity",
+					"url": "https://chatgpt.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; paid plans add newer models and more use.",
+					"safety_note": "Never paste passwords, addresses, medical details or confidential work documents into a chat.",
+					"featured": true
+				}
+			},
+			{
+				"id": "google-gemini",
+				"status": "published",
+				"data": {
+					"name": "Google Gemini",
+					"summary": "Google's assistant, built into Search and Workspace. Handy for everyday questions and summarising long emails.",
+					"category": "everyday-help",
+					"url": "https://gemini.google.com/",
+					"pricing": "freemium",
+					"cost_note": "A free tier is available; extra features come with a Google plan.",
+					"safety_note": "Check the settings for activity history before you use it for anything personal."
+				}
+			},
+			{
+				"id": "microsoft-copilot",
+				"status": "published",
+				"data": {
+					"name": "Microsoft Copilot",
+					"summary": "Microsoft's assistant, available in Windows, Edge and Office. Most useful for meeting notes and long documents.",
+					"category": "work-productivity",
+					"url": "https://copilot.microsoft.com/",
+					"pricing": "freemium",
+					"cost_note": "Free for basic use; the work features need a Microsoft 365 plan.",
+					"safety_note": "Work documents can contain other people's data. Ask before you summarise them."
+				}
+			},
+			{
+				"id": "canva-magic-studio",
+				"status": "published",
+				"data": {
+					"name": "Canva Magic Studio",
+					"summary": "Design tools with AI helpers for posters, slides and social posts. The templates do most of the work.",
+					"category": "images-design",
+					"url": "https://www.canva.com/magic-studio/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; some AI tools need Canva Pro.",
+					"safety_note": "Do not upload photos of other people, especially children, without permission.",
+					"featured": true
+				}
+			},
+			{
+				"id": "grammarly",
+				"status": "published",
+				"data": {
+					"name": "Grammarly",
+					"summary": "Checks spelling, grammar and tone as you type. A gentle way to get comfortable with AI in the browser.",
+					"category": "writing",
+					"url": "https://www.grammarly.com/",
+					"pricing": "freemium",
+					"cost_note": "Free checks; full suggestions need a paid plan.",
+					"safety_note": "The free browser extension reads what you type. Turn it off on banking and health sites."
+				}
+			},
+			{
+				"id": "perplexity",
+				"status": "published",
+				"data": {
+					"name": "Perplexity",
+					"summary": "A search assistant that answers in sentences and links to where the answer came from. Better than a plain chatbot for facts.",
+					"category": "research-study",
+					"url": "https://www.perplexity.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free searches; more Pro searches with a subscription.",
+					"safety_note": "Sources are listed for a reason. Open at least one before you trust the summary.",
+					"featured": true
+				}
+			},
+			{
+				"id": "notebooklm",
+				"status": "published",
+				"data": {
+					"name": "NotebookLM",
+					"summary": "Upload your own notes or documents and ask questions about them. Answers stay grounded in what you gave it.",
+					"category": "research-study",
+					"url": "https://notebooklm.google.com/",
+					"pricing": "free",
+					"cost_note": "Free with a Google account at the time of writing.",
+					"safety_note": "Uploads are stored in your Google account. Keep confidential documents out."
+				}
+			},
+			{
+				"id": "duckduckgo-ai-chat",
+				"status": "published",
+				"data": {
+					"name": "DuckDuckGo AI Chat",
+					"summary": "Chat with several well-known models without making an account. A low-commitment way to see what the fuss is about.",
+					"category": "safety-privacy",
+					"url": "https://duckduckgo.com/aichat",
+					"pricing": "free",
+					"cost_note": "Free with daily limits.",
+					"safety_note": "Chats are anonymised, but anything you type still leaves your device. Treat it as public.",
+					"featured": true
+				}
+			}
+		],
+		"news_posts": [
+			{
+				"id": "what-ai-labels-mean",
+				"slug": "what-ai-labels-mean",
+				"status": "published",
+				"data": {
+					"title": "What 'AI-generated' labels actually tell you",
+					"standfirst": "A label is a start, not a guarantee. Here is what the common ones mean and where they stop being useful.",
+					"topic": "tools",
+					"read_time": "3 min read",
+					"featured": true,
+					"what_it_means": "Treat labels as a helpful hint. Check the source before you share, and never treat a label as proof of accuracy or intent.",
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The short version: a label tells you a file or message may have been made with AI. It is not a certificate of quality, and it is not a guarantee that something without a label is human-made.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Labels usually come from the tool that made the file, a platform that detects it, or a person who chose to disclose it. Each of those has a different reliability.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The useful habit is not to hunt for labels. Ask who made this, where it was published, and whether anyone can be held to it.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
+				}
+			},
+			{
+				"id": "phone-settings-worth-changing",
+				"slug": "phone-settings-worth-changing",
+				"status": "published",
+				"data": {
+					"title": "Five phone settings worth changing this week",
+					"standfirst": "Small switches that make scams harder: message filtering, two-step verification, and the one about app permissions nobody reads.",
+					"topic": "safety",
+					"read_time": "4 min read",
+					"featured": true,
+					"what_it_means": "Do one setting today. Two-step verification on your email is the single highest-value change.",
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You do not need a new phone to be harder to scam. Five settings do most of the work.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Turn on message filtering for unknown senders. Add a screen lock with a passcode, not just a swipe. Turn on two-step verification for your email and bank. Review which apps can read your messages and photos. Switch off previews on the lock screen, so a code sent by text is not visible to whoever is holding the phone.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Each takes about two minutes. None of them makes you un-scammable, but they remove the easiest routes.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
+				}
+			},
+			{
+				"id": "why-ai-makes-things-up",
+				"slug": "why-ai-makes-things-up",
+				"status": "published",
+				"data": {
+					"title": "Why AI makes things up (and how to spot it)",
+					"standfirst": "Chatbots are built to produce plausible sentences, not verified facts. That explains a lot.",
+					"topic": "research",
+					"read_time": "3 min read",
+					"what_it_means": "Use AI for drafts and explanations, not for facts you would bet money on. Open the link.",
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A chatbot does not look up the answer. It predicts the next words in a sentence, based on patterns in a very large pile of text. Most of the time that produces something useful. Sometimes it produces something that reads perfectly and is simply wrong.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "This is not lying, and it is not a bug you can switch off. It is the same mechanism that lets the tool write a friendly email. Fluency and accuracy are separate things.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The practical check: ask for a source, then open the source. If there is no source, or the source does not say what the chatbot claimed, you have your answer.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
 				}
 			}
 		]
