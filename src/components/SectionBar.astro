@@ -122,11 +122,12 @@ const items = [
 		min-width: 0;
 		max-width: 100%;
 		padding: var(--space-2);
-		background: rgb(19 19 20 / 0.92);
-		-webkit-backdrop-filter: blur(12px);
-		backdrop-filter: blur(12px);
-		border: 0;
+		background: var(--pill-bar-surface);
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+		border: 1px solid var(--pill-bar-border);
 		border-radius: var(--md-sys-shape-corner-full);
+		box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.85);
 		overflow-x: auto;
 		scrollbar-width: none;
 		-ms-overflow-style: none;
@@ -139,7 +140,8 @@ const items = [
 	}
 
 	.section-bar.is-docked .section-bar__track {
-		box-shadow: var(--md-sys-elevation-floating);
+		box-shadow: var(--md-sys-elevation-floating),
+			0 10px 30px -18px rgb(0 0 0 / 0.85);
 	}
 
 	.section-bar__pill {
@@ -161,7 +163,7 @@ const items = [
 	}
 
 	.section-bar__pill:hover {
-		background: var(--md-sys-color-surface-container-high);
+		background: var(--pill-bar-hover);
 		color: var(--md-sys-color-on-surface);
 		text-decoration: none;
 	}
