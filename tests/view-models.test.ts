@@ -40,6 +40,41 @@ describe("toCourseView", () => {
 			duration: "",
 			format: "self-paced",
 			lessonCount: 0,
+			bundle: false,
+		});
+	});
+
+	it("maps lesson detail, reassurance copy and pricing", () => {
+		const view = toCourseView({
+			id: "first-hour-ai",
+			data: {
+				title: "Your First Hour with AI",
+				who_for: "For anyone who would rather understand it than avoid it.",
+				price_label: "Free",
+				pricing_note: "No account and no payment.",
+				next_step: "ai-at-work",
+				modules: [
+					{
+						title: "What AI actually is",
+						outcome: "Say what a chatbot does in one sentence.",
+						guide: "Read the short explainer.",
+						exercise: "Ask one harmless question.",
+						tip: "Treat the answer as a draft.",
+					},
+				],
+			},
+		});
+
+		expect(view.whoFor).toContain("rather understand it");
+		expect(view.priceLabel).toBe("Free");
+		expect(view.pricingNote).toBe("No account and no payment.");
+		expect(view.nextStep).toBe("ai-at-work");
+		expect(view.modules?.[0]).toEqual({
+			title: "What AI actually is",
+			outcome: "Say what a chatbot does in one sentence.",
+			guide: "Read the short explainer.",
+			exercise: "Ask one harmless question.",
+			tip: "Treat the answer as a draft.",
 		});
 	});
 });

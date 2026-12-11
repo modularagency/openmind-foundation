@@ -1,28 +1,54 @@
 ---
 import Base from "../../layouts/Base.astro";
 import CourseCard from "../../components/CourseCard.astro";
+import Icon from "../../components/Icon.astro";
 import { loadCourses } from "../../lib/content";
-import type { Pathway } from "../../lib/types";
+import {
+	COURSE_LEVEL_LABELS,
+	type CourseLevel,
+} from "../../lib/types";
 
-const pathwayParam = Astro.url.searchParams.get("pathway");
-const activePathway: Pathway | "all" =
-	pathwayParam === "everyday" ||
-	pathwayParam === "work" ||
-	pathwayParam === "community"
-		? pathwayParam
+const levelParam = Astro.url.searchParams.get("level");
+const activeLevel: CourseLevel | "all" =
+	levelParam === "beginner" ||
+	levelParam === "confident" ||
+	levelParam === "teaching"
+		? levelParam
 		: "all";
 
 const all = await loadCourses();
-const courses =
-	activePathway === "all"
-		? all
-		: all.filter((course) => course.pathway === activePathway);
 
-const chips: { label: string; value: Pathway | "all" }[] = [
+const groups: Array<{
+	level: CourseLevel;
+	intro: string;
+}> = [
+	{
+		level: "beginner",
+		intro: "Start here if the words are new. Short lessons, nothing assumed.",
+	},
+	{
+		level: "confident",
+		intro: "For when you can get around a chatbot and want to use it well.",
+	},
+	{
+		level: "teaching",
+		intro: "For people who will explain this to a group, calmly.",
+	},
+];
+
+const visibleGroups = groups
+	.filter((group) => activeLevel === "all" || group.level === activeLevel)
+	.map((group) => ({
+		...group,
+		courses: all.filter((course) => course.level === group.level),
+	}))
+	.filter((group) => group.courses.length > 0);
+
+const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 	{ label: "All courses", value: "all" },
-	{ label: "Everyday basics", value: "everyday" },
-	{ label: "Practical skills for work", value: "work" },
-	{ label: "Teaching and community", value: "community" },
+	{ label: "Beginner", value: "beginner" },
+	{ label: "Getting confident", value: "confident" },
+	{ label: "For teachers", value: "teaching" },
 ];
 ---
 
@@ -39,14 +65,15 @@ const chips: { label: string; value: Pathway | "all" }[] = [
 				tea. Start anywhere; nothing assumes you have done this before.
 			</p>
 
-			<nav class="chips" aria-label="Filter courses by pathway">
+			<nav class="chips" aria-label="Filter courses by confidence level">
 				{
 					chips.map((chip) => (
 						<a
-							class="chip"
-							href={chip.value === "all" ? "/courses" : `/courses?pathway=${chip.value}`}
-							aria-current={activePathway === chip.value ? "page" : undefined}
+							class="chip chip--filter"
+							href={chip.value === "all" ? "/courses" : `/courses?level=${chip.value}`}
+							aria-current={activeLevel === chip.value ? "page" : undefined}
 						>
+							<Icon name="check" size={16} />
 							{chip.label}
 						</a>
 					))
@@ -54,33 +81,47 @@ const chips: { label: string; value: Pathway | "all" }[] = [
 			</nav>
 
 			{
-				courses.length === 0 ? (
+				visibleGroups.length === 0 ? (
 					<p class="muted">
-						No courses in this pathway yet.{" "}
-						<a href="/courses">See all courses</a>.
+						No courses at this level yet. <a href="/courses">See all courses</a>.
 					</p>
 				) : (
-					<div class="grid-3">
-						{courses.map((course) => (
-							<CourseCard course={course} />
-						))}
-					</div>
+					visibleGroups.map((group) => (
+						<section class="level-group" aria-labelledby={`level-${group.level}`}>
+							<header class="level-group__head">
+								<h2 id={`level-${group.level}`}>
+									{COURSE_LEVEL_LABELS[group.level]}
+								</h2>
+								<p class="muted">{group.intro}</p>
+							</header>
+							<div class="grid-3">
+								{group.courses.map((course) => (
+									<CourseCard course={course} />
+								))}
+							</div>
+						</section>
+					))
 				)
 			}
 		</div>
 	</section>
 
-	<section class="section section--tint">
+	<section class="section section--tint" id="learn-with-people">
 		<div class="container">
-			<div class="card" style="max-width: 760px">
-				<h2 style="font-size: var(--text-h3)">Prefer to learn with people?</h2>
+			<div class="card next-steps">
+				<h2>Not sure where to start?</h2>
 				<p>
-					We run free classes for community groups, workplaces and anyone who
-					would rather ask questions out loud. No question is too basic.
+					Try the free first course, or bring a group and we will start from
+					wherever you are. No question is too basic, and nothing is sold to
+					you.
 				</p>
-				<a class="btn btn--tonal" href="/book" style="justify-self: start">
-					Book a Class
-				</a>
+				<div class="next-steps__actions">
+					<a class="btn btn--filled" href="/courses/first-hour-ai">
+						Start the free course
+						<Icon name="arrow_forward" size={20} />
+					</a>
+					<a class="btn btn--tonal" href="/book">Book a Class</a>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -94,10 +135,39 @@ const chips: { label: string; value: Pathway | "all" }[] = [
 		margin-block: var(--space-6) var(--space-8);
 	}
 
+	.level-group + .level-group {
+		margin-top: var(--space-12);
+	}
+
+	.level-group__head {
+		display: grid;
+		gap: var(--space-2);
+		margin-bottom: var(--space-6);
+	}
+
+	.level-group__head h2 {
+		font-size: var(--text-h3);
+	}
+
 	.grid-3 {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--grid-gap);
+	}
+
+	.next-steps {
+		max-width: 760px;
+	}
+
+	.next-steps h2 {
+		font-size: var(--text-h3);
+	}
+
+	.next-steps__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		justify-self: start;
 	}
 
 	@media (max-width: 960px) {

@@ -77,7 +77,7 @@ const homeChecks = [
 	["mega tools title", "Tools worth knowing, scams worth spotting"],
 	["mega foundation title", "Open, transparent and local"],
 	["header logo alt", 'alt="Open Mind Foundation"'],
-	["hero headline", "Practical AI skills and online safety for everyone"],
+	["hero headline", "AI Training for everyone."],
 	["hero pillar pills", "Everyday safety"],
 	["spotlight safety", "Spot a scam in two minutes"],
 	["spotlight courses", "Start with one short course"],
@@ -199,9 +199,31 @@ newsArticle.body.includes("Practical takeaway")
 	: fail("news: article sections missing");
 
 const course = await get("/courses/first-hour-ai");
-course.body.includes("Book a Session") && course.body.includes("Syllabus")
-	? pass("course detail: booking CTA and syllabus")
-	: fail("course detail: booking CTA or syllabus missing");
+course.body.includes("Start Course") && course.body.includes("Your lessons")
+	? pass("course detail: start CTA and lessons")
+	: fail("course detail: start CTA or lessons missing");
+course.body.includes("You will be able to") &&
+course.body.includes("Try it safely") &&
+course.body.includes("Quick tip") &&
+course.body.includes("data-course-checklist") &&
+course.body.includes('type="checkbox"')
+	? pass("course detail: lesson checklist and lesson fields")
+	: fail("course detail: lesson checklist or fields missing");
+course.body.includes("Free") && course.body.includes("For anyone who has heard about AI")
+	? pass("course detail: pricing and reassurance note")
+	: fail("course detail: pricing or reassurance note missing");
+
+const courseIndex = await get("/courses");
+courseIndex.body.includes("level-beginner") &&
+courseIndex.body.includes("level-confident") &&
+courseIndex.body.includes("See the bundle")
+	? pass("courses index: level groups and bundle")
+	: fail("courses index: level groups or bundle missing");
+
+const bundle = await get("/courses/full-programme");
+bundle.body.includes("What&#39;s included") || bundle.body.includes("What's included")
+	? pass("bundle detail: included courses")
+	: fail("bundle detail: included courses missing");
 course.body.includes("This course is for anyone who has heard about AI")
 	? pass("course detail: seeded body renders")
 	: fail("course detail: seeded body missing");

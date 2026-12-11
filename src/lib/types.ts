@@ -15,6 +15,16 @@ export type NewsTopic =
 export type CourseFormat = "self-paced" | "online" | "in-person";
 export type ToolPricing = "free" | "freemium" | "paid";
 
+/** A module doubles as a bite-sized lesson in the learner checklist. */
+export interface CourseLesson {
+	title: string;
+	summary?: string;
+	outcome?: string;
+	guide?: string;
+	exercise?: string;
+	tip?: string;
+}
+
 export interface CourseView {
 	slug: string;
 	title: string;
@@ -25,8 +35,13 @@ export interface CourseView {
 	format: CourseFormat;
 	lessonCount: number;
 	sessionDates?: string;
+	whoFor?: string;
 	outcomes?: unknown[];
-	modules?: Array<{ title: string; summary?: string }>;
+	modules?: CourseLesson[];
+	priceLabel?: string;
+	pricingNote?: string;
+	nextStep?: string;
+	bundle?: boolean;
 	stripeLink?: string;
 	stripeRef?: string;
 	body?: unknown[];

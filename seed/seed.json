@@ -120,13 +120,33 @@
 						"subFields": [
 							{
 								"slug": "title",
-								"label": "Module title",
+								"label": "Module or lesson title",
 								"type": "string",
 								"required": true
 							},
 							{
 								"slug": "summary",
 								"label": "What it covers",
+								"type": "text"
+							},
+							{
+								"slug": "outcome",
+								"label": "Plain-English outcome",
+								"type": "text"
+							},
+							{
+								"slug": "guide",
+								"label": "Read or watch guide",
+								"type": "text"
+							},
+							{
+								"slug": "exercise",
+								"label": "Safe try-it exercise",
+								"type": "text"
+							},
+							{
+								"slug": "tip",
+								"label": "Quick tip",
 								"type": "text"
 							}
 						]
@@ -141,6 +161,31 @@
 					"slug": "stripe_checkout_reference",
 					"label": "Stripe checkout reference",
 					"type": "string"
+				},
+				{
+					"slug": "who_for",
+					"label": "Who it is for / reassurance note",
+					"type": "text"
+				},
+				{
+					"slug": "price_label",
+					"label": "Price label",
+					"type": "string"
+				},
+				{
+					"slug": "pricing_note",
+					"label": "Pricing note",
+					"type": "text"
+				},
+				{
+					"slug": "next_step",
+					"label": "Next course slug",
+					"type": "string"
+				},
+				{
+					"slug": "bundle",
+					"label": "This is a bundle",
+					"type": "boolean"
 				},
 				{
 					"slug": "body",
@@ -490,17 +535,34 @@
 					"modules": [
 						{
 							"title": "What AI actually is",
-							"summary": "A plain-English explanation, with no science fiction."
+							"summary": "A plain-English explanation, with no science fiction.",
+							"outcome": "Say what a chatbot does, and what it does not do, in one sentence.",
+							"guide": "Read the short explainer. About eight minutes, with nothing to submit.",
+							"exercise": "Ask a chatbot one harmless question, such as how to cook rice, and notice how confident it sounds.",
+							"tip": "Treat the answer as a first draft, not a verdict."
 						},
 						{
 							"title": "Trying it safely",
-							"summary": "A harmless first prompt, and what happens to your words."
+							"summary": "A harmless first prompt, and what happens to your words.",
+							"outcome": "Try a chatbot without sharing anything you would not put on a postcard.",
+							"guide": "Read the two-minute guide to what happens to your words after you press send.",
+							"exercise": "Ask the same question twice and compare the answers. Notice what changes.",
+							"tip": "If you would not say it in a cafe, do not type it into a chatbot."
 						},
 						{
 							"title": "Spotting a fake",
-							"summary": "Three checks before you trust a message or an answer."
+							"summary": "Three checks before you trust a message or an answer.",
+							"outcome": "Use three checks before you trust a message or an answer.",
+							"guide": "Read the three-question check, then keep it somewhere you will see it.",
+							"exercise": "Find a suspicious message in your inbox and run the three questions on it.",
+							"tip": "Urgency is the oldest trick. Slow down before you click."
 						}
-					]
+					],
+					"who_for": "For anyone who has heard about AI and would rather understand it than avoid it. No account, no jargon, and nothing to install.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "ai-at-work",
+					"bundle": false
 				}
 			},
 			{
@@ -596,17 +658,34 @@
 					"modules": [
 						{
 							"title": "Drafting and summarising",
-							"summary": "Where AI saves real time, and where it quietly costs you."
+							"summary": "Where AI saves real time, and where it quietly costs you.",
+							"outcome": "Use AI for a first draft without handing over the thinking.",
+							"guide": "Read the worked example of turning rough notes into a short email.",
+							"exercise": "Turn three bullet points into a paragraph, then rewrite one sentence in your own words.",
+							"tip": "Keep your own opening and closing sentences."
 						},
 						{
 							"title": "Checking the output",
-							"summary": "A simple rule for accuracy before anything is sent."
+							"summary": "A simple rule for accuracy before anything is sent.",
+							"outcome": "Check a draft for invented facts before it leaves your desk.",
+							"guide": "Read the accuracy checklist and the two-minute example.",
+							"exercise": "Ask for a summary of a public document, then check two claims against the original.",
+							"tip": "If it names a source, open the source."
 						},
 						{
 							"title": "Confidentiality",
-							"summary": "What not to paste, and what to ask before you do."
+							"summary": "What not to paste, and what to ask before you do.",
+							"outcome": "Decide what never goes into a work chatbot.",
+							"guide": "Read the short list of what counts as personal or confidential data.",
+							"exercise": "Look at your last five work documents and mark which you would not paste in.",
+							"tip": "Ask which tools are approved before you use one, not after."
 						}
-					]
+					],
+					"who_for": "For people whose work has started mentioning AI. You do not need to be technical, and you do not need permission to start small.",
+					"price_label": "Free to read",
+					"pricing_note": "Reading is free. Workplace sessions are quoted when you book.",
+					"next_step": "teaching-ai-safety",
+					"bundle": false
 				}
 			},
 			{
@@ -702,15 +781,122 @@
 					"modules": [
 						{
 							"title": "Session one: what AI is",
-							"summary": "A short explanation and a group exercise."
+							"summary": "A short explanation and a group exercise.",
+							"outcome": "Explain AI to a group without jargon or fear.",
+							"guide": "Read the session plan and the one-page handout.",
+							"exercise": "Run the what-it-is and what-it-is-not sorting exercise with a colleague.",
+							"tip": "Start with a scam example, not a definition."
 						},
 						{
 							"title": "Session two: spotting scams",
-							"summary": "The three-question check, practised together."
+							"summary": "The three-question check, practised together.",
+							"outcome": "Run the three-question check with a group.",
+							"guide": "Read the scam examples and pick two for your session.",
+							"exercise": "Practise the check on the examples out loud before you teach it.",
+							"tip": "Let the group spot the tells; do not do it for them."
 						},
 						{
 							"title": "Session three: deciding together",
-							"summary": "What the group is comfortable using, and where to get help."
+							"summary": "What the group is comfortable using, and where to get help.",
+							"outcome": "Help a group agree what it is comfortable using.",
+							"guide": "Read the decision sheet and the sources for further help.",
+							"exercise": "Write three questions your group should ask before trying a new tool.",
+							"tip": "End with one small next step, not a reading list."
+						}
+					],
+					"who_for": "For librarians, community workers, teachers and anyone asked to explain AI calmly. No technical background needed.",
+					"price_label": "Free for community groups",
+					"pricing_note": "Free for community groups. Workplace delivery is quoted when you book.",
+					"next_step": "full-programme",
+					"bundle": false
+				}
+			},
+			{
+				"id": "full-programme",
+				"slug": "full-programme",
+				"status": "published",
+				"data": {
+					"title": "The Full Programme",
+					"summary": "Everyday confidence, work practice and teaching others, in one calm path for a whole team or group.",
+					"level": "confident",
+					"pathway": "work",
+					"duration": "Three courses",
+					"format": "self-paced",
+					"lesson_count": 12,
+					"cover": null,
+					"session_dates": "Run at your pace, or book a facilitated series for your group.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Start with the everyday basics, so nobody is pretending to keep up.",
+									"_key": "b0"
+								}
+							],
+							"_key": "b0"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Move into safe, useful practice for work documents and email.",
+									"_key": "b1"
+								}
+							],
+							"_key": "b1"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Finish with the confidence to explain it to someone else.",
+									"_key": "b2"
+								}
+							],
+							"_key": "b2"
+						}
+					],
+					"modules": [
+						{
+							"title": "Your First Hour with AI",
+							"summary": "The everyday basics, at your own pace."
+						},
+						{
+							"title": "AI at Work, Without the Hype",
+							"summary": "Useful practice, with the confidentiality rules that matter."
+						},
+						{
+							"title": "Teaching AI Safety in Your Community",
+							"summary": "Run a calm session for your own group."
+						}
+					],
+					"stripe_payment_link": null,
+					"stripe_checkout_reference": null,
+					"who_for": "For a workplace or group that wants the whole picture: everyday confidence first, then work practice, then teaching it to others.",
+					"price_label": "Quote on request",
+					"pricing_note": "One quote covers all three courses for your group.",
+					"next_step": null,
+					"bundle": true,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The three courses in order, with a short break between each. Most groups take a term, or three half-days.",
+									"_key": "k0"
+								}
+							],
+							"_key": "k0"
 						}
 					]
 				}

@@ -11,6 +11,11 @@ interface Props {
 
 const { course } = Astro.props;
 const bookHref = course.stripeLink ?? `/book?course=${course.slug}`;
+const cta = course.bundle
+	? { label: "See the bundle", href: `/courses/${course.slug}` }
+	: course.format === "self-paced"
+		? { label: "Start course", href: `/courses/${course.slug}` }
+		: { label: "Book a session", href: bookHref };
 
 const initials = course.title
 	.split(/\s+/)
@@ -39,13 +44,14 @@ const initials = course.title
 			</span>
 		)}
 		<span>{COURSE_LEVEL_LABELS[course.level]}</span>
+		{course.priceLabel && <span class="course-card__price">{course.priceLabel}</span>}
 		<a
 			class="course-card__book"
-			href={bookHref}
-			target={course.stripeLink ? "_blank" : undefined}
-			rel={course.stripeLink ? "noopener noreferrer" : undefined}
+			href={cta.href}
+			target={cta.href === bookHref && course.stripeLink ? "_blank" : undefined}
+			rel={cta.href === bookHref && course.stripeLink ? "noopener noreferrer" : undefined}
 		>
-			Book a session
+			{cta.label}
 		</a>
 	</span>
 </article>
@@ -93,6 +99,11 @@ const initials = course.title
 
 	.course-card__title:hover {
 		color: var(--md-sys-color-primary);
+	}
+
+	.course-card__price {
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.course-card__book {

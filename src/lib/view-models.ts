@@ -1,5 +1,6 @@
 import type {
 	CourseFormat,
+	CourseLesson,
 	CourseLevel,
 	CourseView,
 	NewsTopic,
@@ -24,21 +25,31 @@ const asNumber = (value: unknown): number =>
 const asBlocks = (value: unknown): unknown[] | undefined =>
 	Array.isArray(value) && value.length > 0 ? value : undefined;
 
-const asModules = (
-	value: unknown,
-): Array<{ title: string; summary?: string }> | undefined => {
+const asLesson = (item: unknown): CourseLesson | null => {
+	if (typeof item !== "object" || item === null) return null;
+	const record = item as Record<string, unknown>;
+	const title = asString(record.title);
+	if (!title) return null;
+	const summary = asOptionalString(record.summary);
+	const outcome = asOptionalString(record.outcome);
+	const guide = asOptionalString(record.guide);
+	const exercise = asOptionalString(record.exercise);
+	const tip = asOptionalString(record.tip);
+	return {
+		title,
+		...(summary ? { summary } : {}),
+		...(outcome ? { outcome } : {}),
+		...(guide ? { guide } : {}),
+		...(exercise ? { exercise } : {}),
+		...(tip ? { tip } : {}),
+	};
+};
+
+const asModules = (value: unknown): CourseLesson[] | undefined => {
 	if (!Array.isArray(value) || value.length === 0) return undefined;
 	const modules = value
-		.map((item) => {
-			if (typeof item !== "object" || item === null) return null;
-			const title = asString((item as Record<string, unknown>).title);
-			if (!title) return null;
-			const summary = asOptionalString(
-				(item as Record<string, unknown>).summary,
-			);
-			return { title, ...(summary ? { summary } : {}) };
-		})
-		.filter((item): item is { title: string; summary?: string } => item !== null);
+		.map(asLesson)
+		.filter((item): item is CourseLesson => item !== null);
 	return modules.length > 0 ? modules : undefined;
 };
 
@@ -93,8 +104,13 @@ export function toCourseView(entry: EntryLike): CourseView {
 		format: oneOf(entry.data.format, COURSE_FORMATS, "self-paced"),
 		lessonCount: asNumber(entry.data.lesson_count),
 		sessionDates: asOptionalString(entry.data.session_dates),
+		whoFor: asOptionalString(entry.data.who_for),
 		outcomes: asBlocks(entry.data.learning_outcomes),
 		modules: asModules(entry.data.modules),
+		priceLabel: asOptionalString(entry.data.price_label),
+		pricingNote: asOptionalString(entry.data.pricing_note),
+		nextStep: asOptionalString(entry.data.next_step),
+		bundle: entry.data.bundle === true,
 		stripeLink: asOptionalString(entry.data.stripe_payment_link),
 		stripeRef: asOptionalString(entry.data.stripe_checkout_reference),
 		body: asBlocks(entry.data.body),

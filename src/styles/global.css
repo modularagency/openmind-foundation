@@ -105,10 +105,10 @@ a:hover {
 	color: var(--md-sys-color-on-primary-container);
 }
 
+/* The outline follows each control's own radius, so pills stay pills. */
 :focus-visible {
 	outline: 2px solid var(--md-sys-color-primary);
 	outline-offset: 3px;
-	border-radius: var(--md-sys-shape-corner-xs);
 }
 
 /* Layout */
@@ -167,6 +167,35 @@ section[id] {
 
 .muted {
 	color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Icons — Material Symbols Rounded, sized only on the 4px grid.
+   Use the Icon component; these rules are the sizing contract. */
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: none;
+	width: var(--icon-size);
+	height: var(--icon-size);
+	font-family: "Material Symbols Rounded";
+	font-size: var(--icon-size);
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	white-space: nowrap;
+	direction: ltr;
+	color: inherit;
+	user-select: none;
+	font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+	-webkit-font-feature-settings: "liga";
+	font-feature-settings: "liga";
+}
+
+.icon--filled {
+	font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 /* Buttons */
@@ -247,6 +276,26 @@ section[id] {
 	cursor: not-allowed;
 }
 
+/* Icons inside a pill sit at 20px so the label still leads. */
+.btn .icon {
+	width: var(--icon-size-sm);
+	height: var(--icon-size-sm);
+	font-size: var(--icon-size-sm);
+}
+
+/* Square icon-only button: 44px, same height as every other control. */
+.btn--icon {
+	width: var(--control-height);
+	min-width: var(--control-height);
+	padding-inline: 0;
+}
+
+.btn--icon .icon {
+	width: var(--icon-size);
+	height: var(--icon-size);
+	font-size: var(--icon-size);
+}
+
 /* Chips */
 .chip {
 	display: inline-flex;
@@ -281,6 +330,23 @@ section[id] {
 	background: var(--md-sys-color-primary-container);
 	border-color: transparent;
 	color: var(--md-sys-color-on-primary-container);
+}
+
+.chip .icon {
+	width: var(--icon-size-xs);
+	height: var(--icon-size-xs);
+	font-size: var(--icon-size-xs);
+}
+
+/* Filter chip: the leading tick appears only when it is selected, so the
+   pill does not jump or reserve space when unselected. */
+.chip--filter .icon {
+	display: none;
+}
+
+.chip--filter[aria-pressed="true"] .icon,
+.chip--filter[aria-current="page"] .icon {
+	display: inline-flex;
 }
 
 /* Badges */
@@ -335,6 +401,22 @@ a.card:hover {
 	border-color: var(--md-sys-color-outline);
 	transform: translateY(-2px);
 	text-decoration: none;
+}
+
+/* A 40px tonal circle for the leading icon in a card. */
+.card__icon {
+	display: grid;
+	place-items: center;
+	width: var(--space-10);
+	height: var(--space-10);
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+}
+
+.card--quiet {
+	background: var(--md-sys-color-surface-container-low);
+	box-shadow: var(--md-sys-elevation-0);
 }
 
 .card h3 {

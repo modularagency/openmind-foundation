@@ -4,6 +4,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import FeatureCards from "../components/FeatureCards.astro";
 import SpotlightBand from "../components/SpotlightBand.astro";
 import SectionBar from "../components/SectionBar.astro";
+import Icon from "../components/Icon.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
 import ToolDirectory from "../components/ToolDirectory";
@@ -32,15 +33,15 @@ const lessonPreview = [
 			<div class="hero__shell">
 				<div class="hero__copy">
 					<span class="eyebrow">Free · Beginner friendly · No jargon</span>
-					<h1>Practical AI skills and online safety for everyone</h1>
+					<h1>AI Training for everyone.</h1>
 					<p class="hero__lead">
-						Free lessons that explain what AI actually does, how to use it
-						without giving yourself away, and how to spot a scam that sounds
-						human. No jargon, no pressure.
+						Plain-English lessons about AI and online safety. Learn at your
+						own pace, and keep your personal details to yourself.
 					</p>
 					<div class="hero__actions">
 						<a class="btn btn--filled" href="/courses">
 							Start with the basics
+							<Icon name="arrow_forward" size={20} />
 						</a>
 						<a class="btn btn--outlined" href="/scam-checker">
 							Check a suspicious message

@@ -35,19 +35,31 @@ there is no separate "update the homepage" step.
    person) and **Number of lessons**.
 5. Add **Session dates and notes** — one or two sentences, for example "Runs on
    request for groups. Dates are arranged by email."
-6. Fill in **Learning outcomes**: three short sentences starting with a verb
+6. Fill in **Who it is for / reassurance note** — one or two calm sentences
+   starting with "For anyone who…". It appears under the summary.
+7. Fill in **Learning outcomes**: three short sentences starting with a verb
    ("Describe…", "Try…", "Check…").
-7. Add the **Syllabus** as one row per module: a module title and a sentence on
-   what it covers.
-8. Write the **Course content** in the editor. Use headings for sections, and
-   keep paragraphs short.
-9. Leave **Cover image** empty for now. Cards use a coloured tile with the
-   course initials, and cover images are not switched on yet.
-10. Optional: add a **Stripe payment link** and **Stripe checkout reference**.
-    With a link, "Book a Session" goes straight to Stripe. Without one, it goes
-    to `/book?course=<slug>` and the request form.
-11. Tick **Feature on homepage** to put it first in the homepage row.
-12. Press **Publish**.
+8. Add each **module or lesson** as one row in **Syllabus / modules**, with:
+   a title, what it covers, the plain-English outcome, the read or watch guide,
+   a safe try-it exercise, and a quick tip. The course page turns these into a
+   lesson checklist that remembers each learner's ticks in their browser.
+9. Set **Price label** ("Free", "Free to read", "Quote on request") and a
+   **Pricing note** explaining what is free and what is quoted.
+10. Optional: add the slug of the natural follow-on course in **Next course
+    slug** (for example `ai-at-work`). The page then shows a "Next step" card.
+11. Write the **Course content** in the editor. Use headings for sections, and
+    keep paragraphs short.
+12. Leave **Cover image** empty for now. Cards use a coloured tile with the
+    course initials, and cover images are not switched on yet.
+13. Optional: add a **Stripe payment link** and **Stripe checkout reference**.
+    With a link, the CTA goes straight to Stripe. Without one, it opens the
+    request form or the lesson checklist.
+14. Tick **Feature on homepage** to put it first in the homepage row.
+15. Press **Publish**.
+
+To make a bundle, create a course as usual, tick **This is a bundle**, and list
+the included courses as its modules. Leave the lesson detail fields empty; the
+page renders them as a "What's included" list.
 
 The course appears at `/courses/<the-slug>` straight away.
 

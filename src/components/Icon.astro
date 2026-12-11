@@ -1,0 +1,29 @@
+---
+interface Props {
+	/** Material Symbols Rounded ligature name, for example "arrow_forward". */
+	name: string;
+	/** 4px-grid size. Only these sizes exist, so icons stay on the grid. */
+	size?: 16 | 20 | 24 | 32;
+	filled?: boolean;
+	/** Set only when the icon carries meaning no adjacent text repeats. */
+	label?: string;
+	class?: string;
+}
+
+const {
+	name,
+	size = 24,
+	filled = false,
+	label,
+	class: className,
+} = Astro.props;
+---
+
+<span
+	class:list={["icon", filled && "icon--filled", className]}
+	style={`--icon-size:${size}px`}
+	aria-hidden={label ? undefined : "true"}
+	role={label ? "img" : undefined}
+	aria-label={label}
+	>{name}</span
+>

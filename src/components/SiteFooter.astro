@@ -1,5 +1,5 @@
 ---
-import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
 
 const year = new Date().getFullYear();
 
@@ -53,8 +53,14 @@ const columns = [
 		<div class="footer-top">
 			<div class="footer-brand">
 				<a class="footer-brand__mark" href="/" aria-label="Open Mind Foundation home">
-					<Logo size={40} />
-					<span>Open Mind Foundation</span>
+					<img
+						src="/images/openmind-foundation-logo.png"
+						alt="Open Mind Foundation"
+						width="1878"
+						height="346"
+						loading="lazy"
+						decoding="async"
+					/>
 				</a>
 
 				<p class="footer-brand__mission">
@@ -62,20 +68,7 @@ const columns = [
 				</p>
 
 				<a class="footer-brand__contact" href="mailto:hello@openmind.foundation">
-					<svg
-						width="20"
-						height="20"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="1.6"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						aria-hidden="true"
-					>
-						<rect x="3" y="5" width="18" height="14" rx="3"></rect>
-						<path d="m4 7 8 6 8-6"></path>
-					</svg>
+					<Icon name="mail" size={20} />
 					hello@openmind.foundation
 				</a>
 			</div>
@@ -143,13 +136,16 @@ const columns = [
 	.footer-brand__mark {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--space-3);
-		color: var(--md-sys-color-on-surface);
-		font-size: var(--text-ui);
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: var(--leading-ui);
+		padding: var(--space-1);
+		margin-left: calc(-1 * var(--space-1));
+		border-radius: var(--md-sys-shape-corner-xs);
 		text-decoration: none;
+	}
+
+	.footer-brand__mark img {
+		display: block;
+		width: auto;
+		height: 40px;
 	}
 
 	.footer-brand__mission {

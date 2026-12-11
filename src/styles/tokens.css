@@ -124,8 +124,11 @@
 	--anchor-offset: 160px;
 	--control-height: 44px;
 	--control-height-compact: 40px;
+	/* Icons sit on the same 4px grid as everything else. */
+	--icon-size-xs: 16px;
 	--icon-size-sm: 20px;
 	--icon-size: 24px;
+	--icon-size-lg: 32px;
 
 	/* ------------------------------------------------------------ Layout */
 	--container-max: 1280px;

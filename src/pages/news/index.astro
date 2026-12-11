@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import NewsCard from "../../components/NewsCard.astro";
+import Icon from "../../components/Icon.astro";
 import { formatDate } from "../../lib/format";
 import { loadNews } from "../../lib/content";
 import { NEWS_TOPICS, NEWS_TOPIC_LABELS } from "../../lib/types";
@@ -48,17 +49,24 @@ const leadDate = lead ? formatDate(lead.publishedAt) : null;
 
 			<div class="filters">
 				<div class="chips" role="group" aria-label="Filter news by topic">
-					<button type="button" class="chip" data-news-filter="all" aria-pressed="true">
+					<button
+						type="button"
+						class="chip chip--filter"
+						data-news-filter="all"
+						aria-pressed="true"
+					>
+						<Icon name="check" size={16} />
 						All
 					</button>
 					{
 						NEWS_TOPICS.map((topic) => (
 							<button
 								type="button"
-								class="chip"
+								class="chip chip--filter"
 								data-news-filter={topic}
 								aria-pressed="false"
 							>
+								<Icon name="check" size={16} />
 								{NEWS_TOPIC_LABELS[topic]}
 							</button>
 						))

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
 import {
 	forumCategories,
 	getForumCategory,
@@ -54,16 +55,22 @@ const threads = activeCategory
 			</div>
 
 			<nav class="chips" aria-label="Filter threads by category">
-				<a class="chip" href="/forum" aria-current={active === "all" ? "page" : undefined}>
+				<a
+					class="chip chip--filter"
+					href="/forum"
+					aria-current={active === "all" ? "page" : undefined}
+				>
+					<Icon name="check" size={16} />
 					All
 				</a>
 				{
 					forumCategories.map((category) => (
 						<a
-							class="chip"
+							class="chip chip--filter"
 							href={`/forum?category=${category.slug}`}
 							aria-current={active === category.slug ? "page" : undefined}
 						>
+							<Icon name="check" size={16} />
 							{category.title}
 						</a>
 					))

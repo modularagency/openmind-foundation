@@ -113,6 +113,7 @@ const formatPrice = (pence: number) =>
 									<option
 										value={course.slug}
 										selected={course.slug === selectedCourse}
+										data-price={course.priceLabel ?? ""}
 									>
 										{course.title}
 									</option>
@@ -414,12 +415,13 @@ const formatPrice = (pence: number) =>
 				return;
 			}
 
+			const price = course?.selectedOptions[0]?.dataset.price;
 			const parts = [`You are requesting a place on ${courseLabel}`];
 			if (session?.value === "online") parts.push("online");
 			if (session?.value === "in-person") parts.push("in person");
 			if (date?.value) parts.push(`on ${date.value}`);
 			if (time?.value && time.value !== "Flexible") parts.push(`in the ${time.value.toLowerCase()}`);
-			summary.textContent = `${parts.join(" ")}. We will confirm by email.`;
+			summary.textContent = `${parts.join(" ")}. ${price ? `${price}. ` : ""}We will confirm by email.`;
 		};
 
 		bookingForm.addEventListener("change", update);
