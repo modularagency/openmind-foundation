@@ -1,50 +1,414 @@
 ---
-import { getEmDashCollection, getSiteSettings } from "emdash";
-import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
+import SectionHeading from "../components/SectionHeading.astro";
+import CourseCard from "../components/CourseCard.astro";
+import NewsCard from "../components/NewsCard.astro";
+import ToolDirectory from "../components/ToolDirectory";
+import ScamChecker from "../components/ScamChecker";
+import { loadCourses, loadNews, loadTools } from "../lib/content";
 
-const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
-	orderBy: { published_at: "desc" },
-	limit: 10,
-});
-const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
-	await getSiteSettings(),
-);
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const [courses, tools, news] = await Promise.all([
+	loadCourses(3),
+	loadTools(),
+	loadNews(3),
+]);
+
+const pathways = [
+	{
+		title: "Everyday Basics & Online Safety",
+		body: "What AI is, how to try it without giving yourself away, and how to spot a scam that sounds human.",
+		href: "/courses?pathway=everyday",
+		tone: "everyday",
+	},
+	{
+		title: "Practical Skills for Work",
+		body: "Drafting, summarising and taming admin — with a clear line between helpful and risky.",
+		href: "/courses?pathway=work",
+		tone: "work",
+	},
+	{
+		title: "Teaching & Community Groups",
+		body: "Ready-to-run sessions for libraries, community centres, unions and classrooms.",
+		href: "/for-educators",
+		tone: "community",
+	},
+];
+
+const lessonPreview = [
+	{ title: "What AI actually is", length: "10 min" },
+	{ title: "Trying it without giving yourself away", length: "12 min" },
+	{ title: "Spotting a message that is not human", length: "8 min" },
+];
 ---
 
-<Base title={siteTitle} description={siteTagline}>
-	<h1>Recent Posts</h1>
+<Base
+	title="Open Mind Foundation"
+	description="Free, friendly AI and digital safety lessons for everyday life and work. No jargon, no pressure, nothing sold to you."
+>
+	<section class="hero">
+		<div class="container hero__inner">
+			<div class="hero__copy">
+				<span class="eyebrow">Free · Beginner friendly · No jargon</span>
+				<h1>AI, without the fear.</h1>
+				<p class="hero__lead">
+					Short, friendly lessons that explain what AI actually does — and how
+					to stay safe online. Built for people who never signed up for any of
+					this.
+				</p>
+				<div class="hero__actions">
+					<a class="btn btn--filled" href="/courses/first-hour-ai">
+						Start with the basics
+					</a>
+					<a class="btn btn--outlined" href="/scam-checker">
+						Check a suspicious message
+					</a>
+				</div>
+				<p class="hero__trust">
+					No account needed to read. No jargon. Nothing sold to you.
+				</p>
+			</div>
 
-	{
-		posts.length === 0 ? (
-			<p>
-				No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
-			</p>
-		) : (
-			<ul>
-				{posts.map((post) => (
-					<li>
-						<a href={`/posts/${post.id}`}>
-							{post.data.featured_image && (
-								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
-							)}
-							<h2 {...post.edit.title}>{post.data.title}</h2>
+			<div class="hero__panel" aria-hidden="true">
+				<div class="hero__panel-head">
+					<span class="badge">Beginner course</span>
+					<span class="hero__panel-time">30 min total</span>
+				</div>
+				<p class="hero__panel-title">Your First Hour with AI</p>
+				<ul class="hero__lessons">
+					{
+						lessonPreview.map((lesson, index) => (
+							<li>
+								<span class="hero__num">{index + 1}</span>
+								<span class="hero__lesson-title">{lesson.title}</span>
+								<span class="hero__lesson-time">{lesson.length}</span>
+							</li>
+						))
+					}
+				</ul>
+				<div class="hero__panel-foot">
+					<span class="hero__dot"></span>
+					<span>Nothing to install. Nothing to sign up for.</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section pathways">
+		<div class="container">
+			<h2 class="pathways__title">Where would you like to start?</h2>
+			<div class="pathways__grid">
+				{
+					pathways.map((pathway) => (
+						<a class={`card pathway pathway--${pathway.tone}`} href={pathway.href}>
+							<span class="pathway__dot" aria-hidden="true" />
+							<h3>{pathway.title}</h3>
+							<p>{pathway.body}</p>
+							<span class="pathway__link">Start here →</span>
 						</a>
-						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
-						{post.data.publishedAt && (
-							<time datetime={post.data.publishedAt.toISOString()}>
-								{post.data.publishedAt.toLocaleDateString("en-US", {
-									year: "numeric",
-									month: "long",
-									day: "numeric",
-								})}
-							</time>
-						)}
-					</li>
-				))}
-			</ul>
-		)
-	}
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<SectionHeading
+				eyebrow="Courses"
+				title="Start with something small"
+				intro="Each course is a handful of short lessons you can finish over a cup of tea."
+				href="/courses"
+				linkLabel="All courses →"
+			/>
+			<div class="grid-3">
+				{courses.map((course) => <CourseCard course={course} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<SectionHeading
+				eyebrow="Tool directory"
+				title="Tools worth knowing, in plain English"
+				intro="What each one does, what it costs, and what not to put into it. Nobody pays to be listed."
+				href="/tools"
+				linkLabel="Browse all tools →"
+			/>
+			<ToolDirectory client:visible tools={tools} />
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container scam-section">
+			<div class="scam-section__copy">
+				<span class="eyebrow">Safety check</span>
+				<h2>Would you spot it?</h2>
+				<p class="lead">
+					AI has made scams cheaper to write and harder to spot. A text about a
+					parcel, a message from a "new number", a tax refund you were not
+					expecting.
+				</p>
+				<p class="muted">
+					Try one real-looking message, then see the three warning signs that
+					give it away. Two minutes, no sign-up.
+				</p>
+				<a class="btn btn--filled" href="/scam-checker">
+					Take the two-minute check
+				</a>
+			</div>
+			<ScamChecker client:visible compact />
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<SectionHeading
+				eyebrow="News"
+				title="What's happening, without the waffle"
+				intro="Plain-English explainers on the stories that affect ordinary life."
+				href="/news"
+				linkLabel="All news →"
+			/>
+			<div class="grid-3">
+				{news.map((post) => <NewsCard post={post} />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="section closing">
+		<div class="container closing__inner">
+			<div>
+				<h2>Not sure where to begin?</h2>
+				<p class="muted">
+					Book a free class for your group, your workplace or yourself. We will
+					start from where you are.
+				</p>
+			</div>
+			<a class="btn btn--filled" href="/book-a-class">Book a Class</a>
+		</div>
+	</section>
 </Base>
+
+<style>
+	.hero {
+		padding-block: clamp(40px, 6vw, 80px) clamp(32px, 5vw, 64px);
+	}
+
+	.hero__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		gap: clamp(32px, 5vw, 64px);
+		align-items: center;
+	}
+
+	.hero h1 {
+		font-size: var(--text-display);
+		margin-bottom: var(--space-4);
+	}
+
+	.hero__lead {
+		font-size: var(--text-lead);
+		color: var(--md-sys-color-on-surface-variant);
+		max-width: 52ch;
+		margin-bottom: var(--space-6);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-bottom: var(--space-4);
+	}
+
+	.hero__trust {
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.hero__panel {
+		padding: var(--space-6);
+		background: var(--md-sys-color-surface-container-lowest);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large);
+		box-shadow: var(--md-sys-elevation-2);
+	}
+
+	.hero__panel-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-2);
+		margin-bottom: var(--space-4);
+	}
+
+	.hero__panel-time {
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.hero__panel-title {
+		font-weight: 700;
+		font-size: 1.125rem;
+		margin-bottom: var(--space-3);
+	}
+
+	.hero__lessons {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.hero__lessons li {
+		display: grid;
+		grid-template-columns: 28px 1fr auto;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3);
+		border-radius: var(--md-sys-shape-corner-small);
+		background: var(--md-sys-color-surface-container-low);
+		font-size: var(--text-small);
+	}
+
+	.hero__num {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-on-primary-container);
+		font-weight: 700;
+		font-size: 0.8125rem;
+	}
+
+	.hero__lesson-time {
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.hero__panel-foot {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+		font-size: var(--text-label);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.hero__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--md-sys-color-primary);
+	}
+
+	.pathways__title {
+		margin-bottom: var(--space-6);
+	}
+
+	.pathways__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.pathway {
+		position: relative;
+		padding-top: var(--space-8);
+	}
+
+	.pathway__dot {
+		position: absolute;
+		top: var(--space-6);
+		left: var(--space-6);
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+	}
+
+	.pathway--everyday .pathway__dot {
+		background: var(--md-sys-color-primary);
+	}
+
+	.pathway--work .pathway__dot {
+		background: var(--md-sys-color-secondary);
+	}
+
+	.pathway--community .pathway__dot {
+		background: var(--md-sys-color-on-surface-variant);
+	}
+
+	.pathway h3 {
+		font-size: 1.25rem;
+	}
+
+	.pathway__link {
+		margin-top: auto;
+		padding-top: var(--space-2);
+		font-size: var(--text-small);
+		font-weight: 700;
+		color: var(--md-sys-color-primary);
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	.scam-section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(32px, 5vw, 64px);
+		align-items: center;
+	}
+
+	.scam-section__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+	}
+
+	.closing__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-6);
+		padding: var(--space-8);
+		background: var(--md-sys-color-primary-container);
+		border-radius: var(--md-sys-shape-corner-large);
+	}
+
+	.closing__inner h2 {
+		color: var(--md-sys-color-on-primary-container);
+		margin-bottom: var(--space-2);
+	}
+
+	.closing__inner p {
+		color: var(--md-sys-color-on-primary-container);
+		opacity: 0.85;
+		max-width: 52ch;
+	}
+
+	@media (max-width: 960px) {
+		.hero__inner,
+		.scam-section {
+			grid-template-columns: 1fr;
+		}
+
+		.pathways__grid,
+		.grid-3 {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.pathways__grid,
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
