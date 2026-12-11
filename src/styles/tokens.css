@@ -22,6 +22,13 @@
 	--md-sys-color-outline: #8e918f;
 	--md-sys-color-outline-variant: #2a2a2c;
 
+	/* Dark glass for menus: nearly solid so text cannot ghost through. */
+	--glass-surface: rgb(11 11 12 / 0.99);
+	--glass-surface-mobile: rgb(11 11 12 / 0.99);
+	--glass-border: rgb(255 255 255 / 0.08);
+	--glass-highlight: rgb(255 255 255 / 0.04);
+	--glass-blur: 32px;
+
 	/* Editorial accents, used sparingly on dark surfaces. */
 	--accent-violet: #a78bfa;
 	--accent-amber: #f6c177;

@@ -77,6 +77,14 @@ card as borderless pills on `surface-container-highest`, with white labels.
 - Spacing, padding, gaps, radii and sizes are multiples of 4px.
 - Read content through the shared components; do not re-tune sections per page.
 
+## Glass menus
+
+Dropdown glass is near-solid so underlying page text cannot ghost through:
+`--glass-surface` rgb(11 11 12 / 0.99) with `--glass-blur` 32px, a 1px
+`--glass-border` highlight and an inset top highlight. The mobile drawer uses
+`--glass-surface-mobile` at the same opacity. White titles and #c4c7c5
+descriptions stay above 12:1 on the panel, and hover uses #1b1b1d.
+
 ## Accents
 
 Vibrant accents are limited to small, meaningful moments on the dark canvas:

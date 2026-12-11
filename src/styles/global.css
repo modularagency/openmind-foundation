@@ -49,6 +49,12 @@ select {
 	color: inherit;
 }
 
+/* Native select menus follow the dark scheme where the platform allows it. */
+select option {
+	background-color: var(--md-sys-color-surface-container);
+	color: var(--md-sys-color-on-surface);
+}
+
 h1,
 h2,
 h3,
