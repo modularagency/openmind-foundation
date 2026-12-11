@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Contact"
+	description="How to get in touch with Open Mind Foundation."
+>
+	<section class="section">
+		<div class="container narrow">
+			<span class="eyebrow">Contact</span>
+			<h1>Say hello</h1>
+			<p class="lead">
+				Questions about a course, a class for your group, or something on the
+				site that looks wrong — email is the quickest way to reach us.
+			</p>
+
+			<div class="contact-card">
+				<p class="contact-card__label">Email</p>
+				<a class="contact-card__mail" href="mailto:hello@openmind.foundation">
+					hello@openmind.foundation
+				</a>
+				<p class="muted">We usually reply within two working days.</p>
+			</div>
+
+			<h2 style="margin-top: var(--space-8)">What to include</h2>
+			<ul class="stack" style="padding-left: 1.2em">
+				<li>For a class: your group, rough numbers, dates and format.</li>
+				<li>For a correction: the page address and what is wrong.</li>
+				<li>For anything else: a sentence is fine.</li>
+			</ul>
+
+			<p class="muted" style="margin-top: var(--space-6)">
+				Please do not send passwords, card numbers or other sensitive details by
+				email. We cannot provide one-to-one technical support, but we can point
+				you to the right place.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 720px;
+	}
+
+	.contact-card {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-8);
+		padding: var(--space-6);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--md-sys-shape-corner-medium);
+	}
+
+	.contact-card__label {
+		font-size: var(--text-label);
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.contact-card__mail {
+		font-size: clamp(1.25rem, 2vw + 1rem, 1.75rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+</style>

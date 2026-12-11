@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="Accessibility"
+	description="How Open Mind Foundation aims to meet WCAG 2.2 AA, what has been checked, and how to report a barrier."
+>
+	<section class="section">
+		<div class="container prose-page prose">
+			<span class="eyebrow">Accessibility</span>
+			<h1>Accessibility statement</h1>
+			<p class="lead">
+				This site is for everyone, including people who find computers
+				difficult. We aim to meet WCAG 2.2 level AA.
+			</p>
+
+			<h2>What we have done</h2>
+			<ul>
+				<li>
+					Colour combinations chosen for contrast, with dark text on light
+					surfaces throughout.
+				</li>
+				<li>
+					Every interactive control has a visible keyboard focus ring, and the
+					whole site works with a keyboard.
+				</li>
+				<li>
+					Headings run in order and each page has one main heading; landmarks
+					identify the header, navigation, main content and footer.
+				</li>
+				<li>
+					A skip link lets keyboard users jump straight to the content.
+				</li>
+				<li>
+					Motion is minimal, and animations are switched off when your device
+					asks for reduced motion.
+				</li>
+				<li>
+					The tool filter and scam check are enhanced with JavaScript, but the
+					lists, courses and articles are readable without it.
+				</li>
+				<li>
+					Text can be zoomed to 200% without losing content or function.
+				</li>
+			</ul>
+
+			<h2>Known limitations</h2>
+			<ul>
+				<li>
+					The content management admin area is provided by EmDash. We have not
+					audited every screen of it, though it is not needed to read the site.
+				</li>
+				<li>
+					Some older PDFs or external links may not meet the same standard.
+				</li>
+			</ul>
+
+			<h2>Tell us about a barrier</h2>
+			<p>
+				If something is hard to use, email
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
+				with the page and what happened. We will reply within two working days
+				and fix what we can.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.prose-page {
+		max-width: 720px;
+	}
+
+	.prose-page h2 {
+		font-size: 1.25rem;
+		margin-top: 2em;
+	}
+</style>

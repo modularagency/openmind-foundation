@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+	title="For Educators and Community Groups"
+	description="Ready-to-run AI safety sessions for libraries, community centres, unions, classrooms and workplaces."
+>
+	<section class="section">
+		<div class="container narrow">
+			<span class="eyebrow">For educators</span>
+			<h1>Sessions that work for real groups</h1>
+			<p class="lead">
+				If you run a library, a community centre, a union branch, a classroom or
+				a staff team, you already know the hardest part: people arrive
+				suspicious, and nobody wants to look foolish.
+			</p>
+			<p>
+				The material is built for that room. Plain language, no acronyms, and
+				plenty of room to ask the question everyone is thinking.
+			</p>
+		</div>
+	</section>
+
+	<section class="section section--tint">
+		<div class="container">
+			<h2 style="margin-bottom: var(--space-6)">What a session covers</h2>
+			<div class="grid-3">
+				<div class="card">
+					<h3>What AI is (and is not)</h3>
+					<p>
+						A short, honest explanation with no science fiction. People leave
+						able to describe it in one sentence.
+					</p>
+				</div>
+				<div class="card">
+					<h3>Spotting a scam</h3>
+					<p>
+						Live examples, including the "new number" message and the parcel
+						fee. We practise the three-question check together.
+					</p>
+				</div>
+				<div class="card">
+					<h3>Deciding for yourself</h3>
+					<p>
+						What people are comfortable using, what to keep private, and where
+						to get help afterwards.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container narrow stack">
+			<h2>Formats</h2>
+			<ul class="stack" style="padding-left: 1.2em">
+				<li>
+					<strong>One-hour introduction</strong> — a single session for a group
+					of any size, in person or online.
+				</li>
+				<li>
+					<strong>Three-session course</strong> — the full programme, with
+					handouts you can photocopy.
+				</li>
+				<li>
+					<strong>Train the trainer</strong> — for staff who will run sessions
+					themselves, with the plan and slides.
+				</li>
+			</ul>
+			<p class="muted">
+				All sessions are free for community groups. We ask for a room, a screen
+				and roughly an hour.
+			</p>
+			<a class="btn btn--filled" href="/book-a-class">Book a Class</a>
+			<a class="btn btn--text" href="/scam-checker">Try the scam check first</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.narrow {
+		max-width: 760px;
+	}
+
+	.grid-3 {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-4);
+	}
+
+	@media (max-width: 860px) {
+		.grid-3 {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+
+const updated = "11 December 2026";
+---
+
+<Base
+	title="Privacy"
+	description="What Open Mind Foundation collects, what it does not, and how to ask us to delete anything you have sent."
+>
+	<section class="section">
+		<div class="container prose-page prose">
+			<span class="eyebrow">Privacy</span>
+			<h1>Privacy, in plain English</h1>
+			<p class="muted">Last updated: {updated}</p>
+
+			<h2>Who we are</h2>
+			<p>
+				Open Mind Foundation is run by John Douglas MacKay, a sole trader in the
+				UK. That is the legal entity behind this site: John Douglas MacKay
+				trading as Open Mind Foundation. You can reach us at
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>.
+			</p>
+
+			<h2>What this site collects</h2>
+			<p>
+				Reading the site needs no account, and we do not run analytics, advertising
+				pixels or tracking cookies. We do not build a profile of you.
+			</p>
+			<ul>
+				<li>
+					<strong>No tracking cookies.</strong> The public pages set none.
+				</li>
+				<li>
+					<strong>Editor sessions.</strong> If you sign in to the admin area, a
+					session cookie keeps you signed in. It is not used for visitors.
+				</li>
+				<li>
+					<strong>Server logs.</strong> Our hosting provider, Cloudflare, keeps
+					standard technical logs (such as the request and the time) for
+					security and reliability.
+				</li>
+			</ul>
+
+			<h2>Third parties</h2>
+			<p>
+				The site loads the Plus Jakarta Sans font from Google Fonts. That request
+				shares your IP address with Google. Nothing else on the page comes from a
+				third party. Links to other websites are just links; once you follow one,
+				their privacy policy applies.
+			</p>
+
+			<h2>Email you send us</h2>
+			<p>
+				If you email us, we keep the message so we can reply and, for class
+				bookings, to arrange the session. We do not add you to a mailing list
+				without asking. We keep booking correspondence for up to two years, then
+				delete it.
+			</p>
+
+			<h2>Your rights</h2>
+			<p>
+				Under UK data protection law you can ask what personal data we hold about
+				you, ask for a copy, ask us to correct it, or ask us to delete it. Email
+				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
+				and we will respond within one month. If you are unhappy with our
+				response, you can complain to the
+				<a href="https://ico.org.uk/" rel="noopener">Information Commissioner's Office</a>.
+			</p>
+
+			<h2>Changes</h2>
+			<p>
+				If this policy changes, we will update the date at the top. We will not
+				retrospectively change how we use data you have already sent.
+			</p>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.prose-page {
+		max-width: 720px;
+	}
+
+	.prose-page h2 {
+		font-size: 1.25rem;
+		margin-top: 2em;
+	}
+</style>
