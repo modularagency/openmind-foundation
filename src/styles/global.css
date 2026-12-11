@@ -154,6 +154,7 @@ a:hover {
 	font-size: var(--text-small);
 	font-weight: 600;
 	line-height: 1.2;
+	white-space: nowrap;
 	text-decoration: none;
 	cursor: pointer;
 	transition: background-color 160ms ease, color 160ms ease,

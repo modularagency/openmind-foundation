@@ -58,7 +58,7 @@ export default function ScamChecker({
 		<div className="scam">
 			<div className="scam__head">
 				<span className="scam__progress">
-					Message {index + 1} of {list.length}
+					{compact ? "Example message" : `Message ${index + 1} of ${list.length}`}
 				</span>
 				<span className="badge badge--quiet">{CHANNEL_LABELS[current.channel]}</span>
 			</div>

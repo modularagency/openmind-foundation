@@ -1,0 +1,83 @@
+/**
+ * Smoke-tests a running `wrangler dev` instance. Run: node tests/e2e-check.mjs
+ */
+const BASE = process.env.SITE_URL ?? "http://localhost:8787";
+
+const routes = [
+	"/",
+	"/courses",
+	"/courses/first-hour-ai",
+	"/courses/ai-at-work",
+	"/tools",
+	"/news",
+	"/news/why-ai-makes-things-up",
+	"/scam-checker",
+	"/for-educators",
+	"/book-a-class",
+	"/privacy",
+	"/accessibility",
+	"/contact",
+];
+
+const checks = [];
+const fail = (message) => checks.push({ ok: false, message });
+const pass = (message) => checks.push({ ok: true, message });
+
+const get = async (path) => {
+	const response = await fetch(`${BASE}${path}`, { redirect: "manual" });
+	return { status: response.status, body: await response.text() };
+};
+
+for (const route of routes) {
+	try {
+		const { status, body } = await get(route);
+		if (status !== 200) {
+			fail(`${route} → ${status}`);
+			continue;
+		}
+		if (!body.includes("Open Mind Foundation")) {
+			fail(`${route} → 200 but no site name in HTML`);
+			continue;
+		}
+		pass(`${route} → 200`);
+	} catch (error) {
+		fail(`${route} → request failed: ${error.message}`);
+	}
+}
+
+const home = await get("/");
+const homeChecks = [
+	["hero headline", "AI, without the fear."],
+	["everyday pathway", "Everyday Basics &amp; Online Safety"],
+	["work pathway", "Practical Skills for Work"],
+	["teaching pathway", "Teaching &amp; Community Groups"],
+	["featured course", "Your First Hour with AI"],
+	["tool directory", "Tools worth knowing"],
+	["scam preview", "Would you spot it?"],
+	["news", "happening, without the waffle"],
+	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
+	["contact address", "hello@openmind.foundation"],
+];
+
+for (const [label, needle] of homeChecks) {
+	home.body.includes(needle) ? pass(`home: ${label}`) : fail(`home: missing ${label}`);
+}
+
+for (const route of ["/courses/nope", "/news/nope"]) {
+	const { status, body } = await get(route);
+	if (status === 404 || body.includes("We can&apos;t find that page") || body.includes("We can't find that page")) {
+		pass(`${route} → 404`);
+	} else {
+		fail(`${route} → expected 404, got ${status}`);
+	}
+}
+
+const failures = checks.filter((check) => !check.ok);
+for (const check of checks) {
+	console.log(`${check.ok ? "  ok  " : " FAIL "} ${check.message}`);
+}
+console.log(
+	`\n${checks.length - failures.length}/${checks.length} checks passed`,
+);
+
+if (failures.length > 0) process.exit(1);
