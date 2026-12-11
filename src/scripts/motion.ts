@@ -41,9 +41,9 @@ function initMotion() {
 			end: "bottom top",
 			scrub: 0.6,
 			onUpdate: (self) => {
-				// Half-speed parallax, kept inside the image's oversize so the
-				// frame never shows a gap and the jump figure stays framed.
-				const shift = (0.5 - self.progress) * heroFrame.offsetHeight * 0.16;
+				// Scroll-linked parallax, kept inside the image oversize so the
+				// head, raised hand and feet never touch the frame edge.
+				const shift = (0.5 - self.progress) * heroFrame.offsetHeight * 0.08;
 				gsap.set(heroImage, { y: shift });
 			},
 		});

@@ -188,12 +188,12 @@ const [courses, tools, news] = await Promise.all([
 
 <style>
 	.hero {
-		padding-block: var(--space-10) var(--space-16);
+		padding-block: var(--space-16) var(--space-20);
 	}
 
 	.hero__shell {
 		display: grid;
-		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+		grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
 		gap: var(--space-12);
 		align-items: center;
 		margin: 0;
@@ -218,12 +218,12 @@ const [courses, tools, news] = await Promise.all([
 
 	.hero__image {
 		position: absolute;
-		top: -15%;
+		top: -5%;
 		left: 0;
 		width: 100%;
-		height: 130%;
+		height: 110%;
 		object-fit: cover;
-		object-position: 62% center;
+		object-position: center center;
 		will-change: transform;
 	}
 
@@ -248,6 +248,10 @@ const [courses, tools, news] = await Promise.all([
 		margin-top: var(--space-2);
 	}
 
+	.hero__actions .btn {
+		padding-inline: var(--space-5);
+	}
+
 	.hero .btn--filled:hover {
 		box-shadow: 0 0 0 1px rgb(167 139 250 / 0.45),
 			0 12px 32px -12px rgb(167 139 250 / 0.45);
@@ -262,7 +266,7 @@ const [courses, tools, news] = await Promise.all([
 	@media (min-width: 1024px) {
 		.hero__copy {
 			padding-left: var(--gutter-desktop);
-			padding-right: var(--space-10);
+			padding-right: var(--space-6);
 		}
 	}
 
@@ -279,8 +283,8 @@ const [courses, tools, news] = await Promise.all([
 		}
 
 		.hero__image {
-			top: -10%;
-			height: 120%;
+			top: -4%;
+			height: 108%;
 		}
 	}
 
