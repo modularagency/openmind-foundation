@@ -1,9 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import ToolDirectory from "../../components/ToolDirectory";
-import { STARTER_TOOLS } from "../../data/starter-content";
+import { loadTools } from "../../lib/content";
 
-const tools = STARTER_TOOLS;
+const tools = await loadTools();
 ---
 
 <Base
