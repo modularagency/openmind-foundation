@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "emdash": {
-    "label": "Starter",
+    "label": "Open Mind Foundation",
     "seed": "seed/seed.json"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler dev",
     "deploy": "astro build && wrangler deploy",
     "typecheck": "astro check",
     "test": "vitest run",

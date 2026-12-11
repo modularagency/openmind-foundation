@@ -4,22 +4,30 @@ import {
 	STARTER_NEWS,
 	STARTER_TOOLS,
 } from "../data/starter-content";
-import { loadWithFallback } from "./content-fallback";
+import { chooseDetailFallback, loadWithFallback } from "./content-fallback";
 import { toCourseView, toNewsView, toToolView } from "./view-models";
 import type { CourseView, NewsView, ToolView } from "./types";
 
 /**
  * Reads published content from EmDash and falls back to the typed starter
- * content when the collection is empty or the query fails (for example before
- * the database has been set up). Pages therefore always render something real.
+ * content when the site has not been set up yet (empty database) or the query
+ * fails. Once a collection has published entries, starter content steps aside
+ * so editors can unpublish and delete freely.
  */
 
-export async function loadCourses(limit = 24): Promise<CourseView[]> {
+export interface DetailResult<T> {
+	view: T;
+	/** The real EmDash entry, when the content came from the CMS. */
+	entry: Record<string, any> | null;
+	cacheHint?: unknown;
+}
+
+export async function loadCourses(limit?: number): Promise<CourseView[]> {
 	return loadWithFallback(
 		async () => {
 			const { entries, error } = await getEmDashCollection("courses", {
-				limit,
-				orderBy: { published_at: "desc" },
+				...(limit ? { limit } : {}),
+				orderBy: { featured: "desc", published_at: "desc" },
 			});
 			if (error) throw error;
 			return entries.map(toCourseView);
@@ -33,7 +41,7 @@ export async function loadTools(): Promise<ToolView[]> {
 	return loadWithFallback(
 		async () => {
 			const { entries, error } = await getEmDashCollection("ai_tools", {
-				orderBy: { updated_at: "desc" },
+				orderBy: { featured: "desc", updated_at: "desc" },
 			});
 			if (error) throw error;
 			return entries.map(toToolView);
@@ -43,12 +51,12 @@ export async function loadTools(): Promise<ToolView[]> {
 	);
 }
 
-export async function loadNews(limit = 24): Promise<NewsView[]> {
+export async function loadNews(limit?: number): Promise<NewsView[]> {
 	return loadWithFallback(
 		async () => {
 			const { entries, error } = await getEmDashCollection("news_posts", {
-				limit,
-				orderBy: { published_at: "desc" },
+				...(limit ? { limit } : {}),
+				orderBy: { featured: "desc", published_at: "desc" },
 			});
 			if (error) throw error;
 			return entries.map(toNewsView);
@@ -58,29 +66,74 @@ export async function loadNews(limit = 24): Promise<NewsView[]> {
 	);
 }
 
-export async function loadCourse(slug: string): Promise<CourseView | null> {
+export async function loadCourse(
+	slug: string,
+): Promise<DetailResult<CourseView> | null> {
 	try {
-		const { entry, error } = await getEmDashEntry("courses", slug);
+		const { entry, error, cacheHint } = await getEmDashEntry("courses", slug);
 		if (error) throw error;
-		if (entry) return toCourseView(entry);
-	} catch (error) {
-		console.warn(`[openmind] course "${slug}" query failed; using starter content`, error);
-	}
+		if (entry) {
+			return {
+				view: toCourseView(entry),
+				entry: entry as unknown as Record<string, any>,
+				cacheHint,
+			};
+		}
 
-	return STARTER_COURSES.find((course) => course.slug === slug) ?? null;
+		const { entries, error: countError } = await getEmDashCollection(
+			"courses",
+			{ limit: 1 },
+		);
+		if (countError) throw countError;
+
+		const starter = chooseDetailFallback(
+			STARTER_COURSES,
+			slug,
+			entries.length,
+		);
+		return starter ? { view: starter, entry: null } : null;
+	} catch (error) {
+		console.warn(
+			`[openmind] course "${slug}" query failed; using starter content`,
+			error,
+		);
+		const starter =
+			STARTER_COURSES.find((course) => course.slug === slug) ?? null;
+		return starter ? { view: starter, entry: null } : null;
+	}
 }
 
-export async function loadNewsPost(slug: string): Promise<NewsView | null> {
+export async function loadNewsPost(
+	slug: string,
+): Promise<DetailResult<NewsView> | null> {
 	try {
-		const { entry, error } = await getEmDashEntry("news_posts", slug);
+		const { entry, error, cacheHint } = await getEmDashEntry(
+			"news_posts",
+			slug,
+		);
 		if (error) throw error;
-		if (entry) return toNewsView(entry);
+		if (entry) {
+			return {
+				view: toNewsView(entry),
+				entry: entry as unknown as Record<string, any>,
+				cacheHint,
+			};
+		}
+
+		const { entries, error: countError } = await getEmDashCollection(
+			"news_posts",
+			{ limit: 1 },
+		);
+		if (countError) throw countError;
+
+		const starter = chooseDetailFallback(STARTER_NEWS, slug, entries.length);
+		return starter ? { view: starter, entry: null } : null;
 	} catch (error) {
 		console.warn(
 			`[openmind] news "${slug}" query failed; using starter content`,
 			error,
 		);
+		const starter = STARTER_NEWS.find((post) => post.slug === slug) ?? null;
+		return starter ? { view: starter, entry: null } : null;
 	}
-
-	return STARTER_NEWS.find((post) => post.slug === slug) ?? null;
 }

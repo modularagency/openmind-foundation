@@ -1,0 +1,39 @@
+---
+interface Props {
+	eyebrow?: string;
+	title?: string;
+}
+---
+
+<section class="section">
+	<div class="container not-found">
+		<span class="eyebrow">{Astro.props.eyebrow ?? "404"}</span>
+		<h1>{Astro.props.title ?? "We can't find that page"}</h1>
+		<p class="lead">
+			The address may have changed, or the link may have a typo. Nothing is
+			broken on your side.
+		</p>
+		<div class="not-found__actions">
+			<a class="btn btn--filled" href="/">Go home</a>
+			<a class="btn btn--outlined" href="/courses">Browse courses</a>
+			<a class="btn btn--outlined" href="/tools">Tool directory</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.not-found {
+		max-width: 620px;
+	}
+
+	.not-found .lead {
+		margin-top: var(--space-4);
+	}
+
+	.not-found__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-6);
+	}
+</style>

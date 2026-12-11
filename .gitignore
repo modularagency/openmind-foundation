@@ -13,3 +13,9 @@ data.db-*
 !.env.example
 .dev.vars
 .dev.vars.*
+
+# Generated / local
+emdash-env.d.ts
+.superpowers/
+.DS_Store
+Pics/

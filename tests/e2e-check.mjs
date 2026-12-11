@@ -64,13 +64,21 @@ for (const [label, needle] of homeChecks) {
 }
 
 for (const route of ["/courses/nope", "/news/nope"]) {
-	const { status, body } = await get(route);
-	if (status === 404 || body.includes("We can&apos;t find that page") || body.includes("We can't find that page")) {
-		pass(`${route} → 404`);
-	} else {
-		fail(`${route} → expected 404, got ${status}`);
-	}
+	const { status } = await get(route);
+	status === 404
+		? pass(`${route} → 404`)
+		: fail(`${route} → expected 404, got ${status}`);
 }
+
+const course = await get("/courses/first-hour-ai");
+course.body.includes("This course is for anyone who has heard about AI")
+	? pass("course detail: seeded body renders")
+	: fail("course detail: seeded body missing");
+
+const article = await get("/news/why-ai-makes-things-up");
+article.body.includes("What it means for you")
+	? pass("news detail: takeaway renders")
+	: fail("news detail: takeaway missing");
 
 const failures = checks.filter((check) => !check.ok);
 for (const check of checks) {

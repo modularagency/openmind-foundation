@@ -54,6 +54,20 @@ export const SCAM_SCENARIOS: ScamScenario[] = [
 			"Delete it. Check your tax position by signing in to the Government Gateway yourself, or ring HMRC on a number you look up.",
 	},
 	{
+		id: "voice-clone",
+		channel: "call",
+		from: "Unknown number",
+		body: "Hi Nan, it's me — I've lost my phone and I'm on a friend's. I need £600 for a taxi and a new handset. Can you send it now? Please don't tell Mum, she'll only worry.",
+		verdict: "scam",
+		signs: [
+			"A voice can now be cloned from a few seconds of audio posted online.",
+			"New number, urgent money, and a reason not to check with anyone else.",
+			"Scammers ask you not to hang up, because a call back exposes them.",
+		],
+		action:
+			"Hang up and ring the person on the number you already have for them. A real family member will not mind being checked.",
+	},
+	{
 		id: "statement-ready",
 		channel: "email",
 		from: "notifications@yourbank.example",

@@ -1,4 +1,5 @@
 ---
+import { decodeSlug, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import { loadCourse } from "../../lib/content";
@@ -8,24 +9,46 @@ import {
 	PATHWAY_LABELS,
 } from "../../lib/types";
 
-const slug = Astro.params.slug;
+const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.rewrite("/404");
-}
-
-const course = await loadCourse(slug);
-
-if (!course) {
 	Astro.response.status = 404;
 	return Astro.rewrite("/404");
 }
+
+const result = await loadCourse(slug);
+
+if (!result) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const course = result.view;
+
+if (Astro.cache?.enabled && result.cacheHint) {
+	Astro.cache.set(result.cacheHint as never);
+}
+
+const seo = result.entry
+	? getSeoMeta(result.entry as never, {
+			siteTitle: "Open Mind Foundation",
+			siteUrl: Astro.url.origin,
+			path: Astro.url.pathname.replace(/\/$/, ""),
+		})
+	: null;
+
+const hasMeta = Boolean(course.duration) || course.lessonCount > 0;
 ---
 
 <Base
-	title={course.title}
-	description={course.summary}
-	canonical={`${Astro.url.origin}/courses/${course.slug}`}
+	title={seo?.title ?? course.title}
+	pageTitle={seo?.ogTitle}
+	description={seo?.description ?? course.summary}
+	image={seo?.ogImage}
+	canonical={seo?.canonical ?? `${Astro.url.origin}/courses/${course.slug}`}
+	content={result.entry
+		? { collection: "courses", id: result.entry.data.id, slug }
+		: undefined}
 >
 	<article class="section">
 		<div class="container course">
@@ -41,23 +64,27 @@ if (!course) {
 				</div>
 				<h1>{course.title}</h1>
 				<p class="lead">{course.summary}</p>
-				<p class="course__meta muted">
-					{course.duration}
-					{course.lessonCount > 0 && (
-						<span>
-							{" "}
-							· {course.lessonCount}{" "}
-							{course.lessonCount === 1 ? "lesson" : "lessons"}
-						</span>
-					)}
-				</p>
+				{
+					hasMeta && (
+						<p class="course__meta muted">
+							{course.duration}
+							{course.lessonCount > 0 && (
+								<span>
+									{" "}
+									· {course.lessonCount}{" "}
+									{course.lessonCount === 1 ? "lesson" : "lessons"}
+								</span>
+							)}
+						</p>
+					)
+				}
 			</header>
 
 			<div class="course__body">
 				{
 					course.body && course.body.length > 0 ? (
 						<div class="prose">
-							<PortableText value={course.body as any} />
+							<PortableText value={course.body as never} />
 						</div>
 					) : (
 						<div class="prose">

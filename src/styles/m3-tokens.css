@@ -27,6 +27,8 @@
 	--md-sys-color-secondary-container: #d8e2ff;
 	--md-sys-color-on-secondary-container: #091b38;
 
+	--md-sys-color-scrim: #000000;
+
 	/* State layers */
 	--state-hover: 0.08;
 	--state-focus: 0.12;

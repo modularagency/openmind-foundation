@@ -27,3 +27,16 @@ export async function loadWithFallback<T>(
 
 	return withFallback(entries, starter, label);
 }
+
+/**
+ * Starter content is a pre-setup safety net, not a permanent shadow copy.
+ * Once a collection has any published entry, a missing slug is a real 404.
+ */
+export function chooseDetailFallback<T extends { slug: string }>(
+	starter: T[],
+	slug: string,
+	publishedCount: number,
+): T | null {
+	if (publishedCount > 0) return null;
+	return starter.find((entry) => entry.slug === slug) ?? null;
+}

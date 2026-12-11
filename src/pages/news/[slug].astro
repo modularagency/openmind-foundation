@@ -1,40 +1,57 @@
 ---
+import { decodeSlug, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import { loadNews, loadNewsPost } from "../../lib/content";
+import { formatDate } from "../../lib/format";
 import { NEWS_TOPIC_LABELS } from "../../lib/types";
 
-const slug = Astro.params.slug;
+const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
-	return Astro.rewrite("/404");
-}
-
-const post = await loadNewsPost(slug);
-
-if (!post) {
 	Astro.response.status = 404;
 	return Astro.rewrite("/404");
 }
 
-const others = (await loadNews(4))
+const result = await loadNewsPost(slug);
+
+if (!result) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const post = result.view;
+
+if (Astro.cache?.enabled && result.cacheHint) {
+	Astro.cache.set(result.cacheHint as never);
+}
+
+const seo = result.entry
+	? getSeoMeta(result.entry as never, {
+			siteTitle: "Open Mind Foundation",
+			siteUrl: Astro.url.origin,
+			path: Astro.url.pathname.replace(/\/$/, ""),
+		})
+	: null;
+
+const formattedDate = formatDate(post.publishedAt);
+const hasMeta = Boolean(formattedDate) || Boolean(post.readTime);
+
+const others = (await loadNews())
 	.filter((entry) => entry.slug !== post.slug)
 	.slice(0, 3);
-
-const formattedDate = post.publishedAt
-	? new Intl.DateTimeFormat("en-GB", {
-			day: "numeric",
-			month: "long",
-			year: "numeric",
-		}).format(new Date(post.publishedAt))
-	: null;
 ---
 
 <Base
-	title={post.title}
-	description={post.standfirst}
-	canonical={`${Astro.url.origin}/news/${post.slug}`}
+	title={seo?.title ?? post.title}
+	pageTitle={seo?.ogTitle}
+	description={seo?.description ?? post.standfirst}
+	image={seo?.ogImage}
+	canonical={seo?.canonical ?? `${Astro.url.origin}/news/${post.slug}`}
+	content={result.entry
+		? { collection: "news_posts", id: result.entry.data.id, slug }
+		: undefined}
 >
 	<article class="section">
 		<div class="container article">
@@ -42,17 +59,21 @@ const formattedDate = post.publishedAt
 				<span class="badge">{NEWS_TOPIC_LABELS[post.topic]}</span>
 				<h1>{post.title}</h1>
 				<p class="lead">{post.standfirst}</p>
-				<p class="article__meta muted">
-					{formattedDate}
-					{formattedDate && post.readTime && <span> · </span>}
-					{post.readTime}
-				</p>
+				{
+					hasMeta && (
+						<p class="article__meta muted">
+							{formattedDate}
+							{formattedDate && post.readTime && <span> · </span>}
+							{post.readTime}
+						</p>
+					)
+				}
 			</header>
 
 			{
 				post.body && post.body.length > 0 ? (
 					<div class="prose">
-						<PortableText value={post.body as any} />
+						<PortableText value={post.body as never} />
 					</div>
 				) : (
 					<div class="prose">

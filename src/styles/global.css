@@ -167,7 +167,7 @@ a:hover {
 }
 
 .btn--filled:hover {
-	background: color-mix(in srgb, var(--md-sys-color-primary) 88%, #000);
+	background: color-mix(in srgb, var(--md-sys-color-primary) 88%, var(--md-sys-color-scrim));
 	text-decoration: none;
 }
 

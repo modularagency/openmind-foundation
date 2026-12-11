@@ -80,7 +80,9 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 			{results.length === 0 ? (
 				<div className="directory__empty">
 					<p>
-						No tools match that search. Try a different word, or choose All.
+						{query.trim()
+							? "No tools match that search. Try a different word, or choose All."
+							: "Nothing in this category yet. Choose All to see every tool."}
 					</p>
 					<button type="button" className="btn btn--tonal" onClick={reset}>
 						Clear filters

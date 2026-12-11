@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import { SCAM_SCENARIOS, scoreAnswer, summarise } from "../src/lib/scam";
 
 describe("SCAM_SCENARIOS", () => {
-	it("ships four varied scenarios including one genuine message", () => {
-		expect(SCAM_SCENARIOS).toHaveLength(4);
+	it("ships five varied scenarios including one genuine message and a voice call", () => {
+		expect(SCAM_SCENARIOS).toHaveLength(5);
+		expect(SCAM_SCENARIOS.some((s) => s.channel === "call")).toBe(true);
 		expect(SCAM_SCENARIOS.filter((s) => s.verdict === "genuine")).toHaveLength(
 			1,
 		);

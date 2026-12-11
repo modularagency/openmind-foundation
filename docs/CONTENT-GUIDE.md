@@ -17,9 +17,9 @@ Sign in with the account created during setup. If you have lost access, see
 | **AI Tools** | The tool directory | `/tools` and the homepage |
 | **News** | Articles and explainers | `/news` and the homepage |
 
-The homepage always shows the three most recent **Courses** and **News**, and
-the first tools in the directory. Publish something and it appears — there is
-no separate "update the homepage" step.
+The homepage shows up to three **Courses** and **News** posts, featured items
+first. Tools are listed in the directory. Publish something and it appears —
+there is no separate "update the homepage" step.
 
 ---
 
@@ -34,9 +34,9 @@ no separate "update the homepage" step.
 4. Add **Duration** ("4 short lessons"), **Format** and **Number of lessons**.
 5. Write the **Course content** in the editor. Use headings for sections, and
    keep paragraphs short.
-6. Upload a **Cover image** if you have one. If you do not, the card uses a
-   coloured tile with the course initials — it still looks deliberate.
-7. Tick **Feature on homepage** if it should appear in the homepage row.
+6. Leave **Cover image** empty for now. Cards use a coloured tile with the
+   course initials, and cover images are not switched on yet.
+7. Tick **Feature on homepage** to put it first in the homepage row.
 8. Press **Publish**.
 
 The course appears at `/courses/<the-slug>` straight away.
@@ -55,7 +55,9 @@ The course appears at `/courses/<the-slug>` straight away.
    more use").
 6. Add a **Safety note** — one sentence on what not to put into it. This is the
    most valuable field on the page.
-7. **Publish**.
+7. Tick **Feature on homepage** only if it is one of the few tools you would
+   recommend to a nervous beginner.
+8. **Publish**.
 
 Tools do not have their own page; they link out from the directory. That is
 deliberate: we are not asking anyone to trust our copy of someone else's

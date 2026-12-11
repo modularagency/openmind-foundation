@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
 	SCAM_SCENARIOS,
 	scoreAnswer,
@@ -26,6 +26,13 @@ export default function ScamChecker({
 	const [index, setIndex] = useState(0);
 	const [choice, setChoice] = useState<ScamChoice | null>(null);
 	const [answers, setAnswers] = useState<boolean[]>([]);
+	const panelRef = useRef<HTMLDivElement>(null);
+	const hasInteracted = useRef(false);
+
+	useEffect(() => {
+		if (!hasInteracted.current) return;
+		panelRef.current?.focus();
+	}, [index, choice]);
 
 	const current = list[index];
 	if (!current) return null;
@@ -36,6 +43,7 @@ export default function ScamChecker({
 	const summary = summarise(answers);
 
 	const answer = (value: ScamChoice) => {
+		hasInteracted.current = true;
 		setChoice(value);
 		setAnswers((previous) => [
 			...previous.slice(0, index),
@@ -44,11 +52,13 @@ export default function ScamChecker({
 	};
 
 	const next = () => {
+		hasInteracted.current = true;
 		setChoice(null);
 		setIndex((previous) => previous + 1);
 	};
 
 	const restart = () => {
+		hasInteracted.current = true;
 		setChoice(null);
 		setAnswers([]);
 		setIndex(0);
@@ -63,7 +73,7 @@ export default function ScamChecker({
 				<span className="badge badge--quiet">{CHANNEL_LABELS[current.channel]}</span>
 			</div>
 
-			<div className="scam__phone">
+			<div className="scam__phone" ref={panelRef} tabIndex={-1}>
 				<p className="scam__from">{current.from}</p>
 				<p className="scam__body">{current.body}</p>
 			</div>

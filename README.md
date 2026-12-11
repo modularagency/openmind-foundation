@@ -22,7 +22,7 @@ database the first visit runs the setup wizard.
 | --- | --- |
 | `npm run dev` | Astro dev server with the admin panel |
 | `npm run build` | Production build (Cloudflare adapter) |
-| `npm run preview` | Astro preview of the build |
+| `npm run preview` | Serve the built Worker locally with `wrangler dev` |
 | `npm run deploy` | Build, then `wrangler deploy` |
 | `npm run check` | Astro + TypeScript diagnostics |
 | `npm test` | Vitest unit tests |
@@ -52,10 +52,13 @@ npm run build
 npx wrangler deploy
 ```
 
+The first deploy provisions the D1 database, R2 bucket, the `SESSION` KV
+namespace and the `IMAGES` binding automatically.
+
 Then:
 
 1. Open `https://openmind.foundation/_emdash/admin/`.
-2. Complete the setup wizard. **The first account created becomes the
+2. Complete the setup wizard immediately. **The first account created becomes the
    administrator** — do this immediately after deploying.
 3. Tick the box to include sample content if you want the seeded courses,
    tools and news. The homepage renders either way.

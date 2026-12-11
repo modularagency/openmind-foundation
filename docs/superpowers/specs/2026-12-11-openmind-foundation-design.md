@@ -287,3 +287,23 @@ owner, because they need their Cloudflare account and the domain's zone.
 
 Assumption recorded: "Student Login" points at EmDash's admin sign-in until a
 separate learner account system exists.
+
+## Corrections made during the build
+
+Recorded so the document matches what shipped:
+
+- **Tools are not routable.** `ai_tools` is `routable: false`; the directory
+  links out to each tool's own site. The original `/tools/{slug}` pattern in
+  this document was never implemented, and the page list never included a tool
+  detail page.
+- **Five scam scenarios, not four.** The exercise keeps four scams and one
+  genuine bank email, and now includes an AI voice-clone phone call.
+- **Starter content is derived from `seed/seed.json`** rather than copied, so
+  the fallback and the seed cannot drift.
+- **Fallback applies before setup only.** Once a collection has any published
+  entry, a missing or unpublished slug is a real 404; starter content is not a
+  permanent shadow copy.
+- **Featured content works.** Lists order by `featured` then date, and the
+  admin field is described accurately in the content guide.
+- **Cover images are stored but not rendered yet.** Cards use the pathway
+  monogram tile; the content guide says so.
