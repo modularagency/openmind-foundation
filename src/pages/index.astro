@@ -32,7 +32,7 @@ const lessonPreview = [
 		<div class="container">
 			<div class="hero__shell">
 				<div class="hero__copy">
-					<span class="eyebrow">Free · Beginner friendly · No jargon</span>
+					<span class="eyebrow">Free · Beginner friendly</span>
 					<h1>AI Training for everyone.</h1>
 					<p class="hero__lead">
 						Plain-English lessons about AI and online safety. Learn at your
@@ -43,16 +43,10 @@ const lessonPreview = [
 							Start with the basics
 							<Icon name="arrow_forward" size={20} />
 						</a>
-						<a class="btn btn--outlined" href="/scam-checker">
+						<a class="btn btn--text" href="/scam-checker">
 							Check a suspicious message
 						</a>
 					</div>
-					<nav class="hero__pillars" aria-label="Explore the site">
-						<a class="chip" href="/scam-checker">Everyday safety</a>
-						<a class="chip" href="/courses">Practical courses</a>
-						<a class="chip" href="/tools">Tool directory</a>
-						<a class="chip" href="/book">Workshops</a>
-					</nav>
 					<p class="hero__trust">
 						No account needed to read. No jargon. Nothing sold to you.
 					</p>
@@ -60,8 +54,7 @@ const lessonPreview = [
 
 			<div class="hero__panel" aria-hidden="true">
 				<div class="hero__panel-head">
-					<span class="badge">Beginner course</span>
-					<span class="hero__panel-time">About 50 min</span>
+					<span class="hero__panel-time">Beginner course · about 50 min</span>
 				</div>
 				<p class="hero__panel-title">Your First Hour with AI</p>
 				<ul class="hero__lessons">
@@ -75,10 +68,6 @@ const lessonPreview = [
 						))
 					}
 				</ul>
-				<div class="hero__panel-foot">
-					<span class="hero__dot"></span>
-					<span>Nothing to install. Nothing to sign up for.</span>
-				</div>
 				</div>
 			</div>
 		</div>
@@ -188,17 +177,9 @@ const lessonPreview = [
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 		gap: var(--space-12);
 		align-items: center;
-		padding: var(--space-10);
-		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-xl);
 	}
 
-	.hero__pillars {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-top: var(--space-5);
-	}
+
 
 	.hero h1 {
 		font-size: clamp(40px, 4vw + 16px, 56px);
@@ -218,10 +199,6 @@ const lessonPreview = [
 		flex-wrap: wrap;
 		gap: var(--space-2);
 		margin-bottom: var(--space-4);
-	}
-
-	.hero__pillars .chip {
-		background: var(--md-sys-color-surface-container-high);
 	}
 
 	.hero__trust {
@@ -291,21 +268,6 @@ const lessonPreview = [
 		color: var(--md-sys-color-on-surface-variant);
 	}
 
-	.hero__panel-foot {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		margin-top: var(--space-4);
-		font-size: var(--text-label);
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.hero__dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--md-sys-color-primary);
-	}
 
 	.grid-3 {
 		display: grid;

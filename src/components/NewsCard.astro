@@ -11,27 +11,22 @@ const formattedDate = formatDate(post.publishedAt);
 ---
 
 <a class="card news-card" href={`/news/${post.slug}`}>
-	<span class="badge">{NEWS_TOPIC_LABELS[post.topic]}</span>
+	<span class="news-card__topic">{NEWS_TOPIC_LABELS[post.topic]}</span>
 	<h3>{post.title}</h3>
 	<p>{post.standfirst}</p>
 
 	<span class="card__footer">
 		{formattedDate && <span>{formattedDate}</span>}
 		{post.readTime && <span>{post.readTime}</span>}
-		<span class="news-card__more" aria-hidden="true">Read the story →</span>
 	</span>
 </a>
 
 <style>
-	.news-card__more {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--control-height-compact);
-		margin-left: auto;
-		padding-inline: var(--space-4);
-		border-radius: var(--radius-pill);
-		background: var(--md-sys-color-surface-container-highest);
-		color: var(--md-sys-color-on-surface);
+	.news-card__topic {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-caption);
 		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 	}
 </style>

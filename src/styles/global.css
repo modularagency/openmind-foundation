@@ -392,7 +392,7 @@ section[id] {
 	gap: var(--space-4);
 	height: 100%;
 	padding: var(--card-padding);
-	background: var(--md-sys-color-surface-container-low);
+	background: var(--md-sys-color-surface-container);
 	border: 0;
 	border-radius: var(--radius-card);
 	box-shadow: none;
@@ -403,7 +403,7 @@ section[id] {
 }
 
 a.card:hover {
-	background: var(--md-sys-color-surface-container);
+	background: var(--md-sys-color-surface-container-high);
 	text-decoration: none;
 }
 
@@ -493,11 +493,18 @@ a.card:hover {
 
 .directory__chips {
 	display: flex;
+	flex-wrap: wrap;
 	gap: var(--space-2);
-	overflow-x: auto;
 	padding-bottom: var(--space-1);
-	scrollbar-width: thin;
-	scrollbar-color: var(--md-sys-color-outline) transparent;
+}
+
+@media (max-width: 900px) {
+	.directory__chips {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--md-sys-color-outline) transparent;
+	}
 }
 
 .directory__count {
@@ -543,23 +550,32 @@ a.card:hover {
 	margin-top: var(--space-1);
 }
 
+.tool-card__price {
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: var(--text-small);
+}
+
 .tool-card__safety {
-	padding: var(--space-4);
-	border-radius: var(--md-sys-shape-corner-sm);
-	background: var(--md-sys-color-surface-container);
+	display: grid;
+	gap: var(--space-1);
 	font-size: var(--text-small) !important;
 	line-height: 1.6;
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.tool-card__safety span {
+	color: var(--md-sys-color-on-surface);
+	font-size: var(--text-caption);
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
 }
 
 .tool-card__link {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--space-1);
-	min-height: var(--control-height-compact);
 	margin-left: auto;
-	padding-inline: var(--space-4);
-	border-radius: var(--radius-pill);
-	background: var(--md-sys-color-surface-container-highest);
 	color: var(--md-sys-color-on-surface);
 	font-weight: 500;
 	text-decoration: none;
@@ -567,8 +583,10 @@ a.card:hover {
 }
 
 .tool-card__link:hover {
-	background: var(--md-sys-color-surface-container-high);
-	text-decoration: none;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--md-sys-color-outline);
 }
 
 .directory__empty {

@@ -78,7 +78,6 @@ const homeChecks = [
 	["mega foundation title", "Open, transparent and local"],
 	["header logo alt", 'alt="Open Mind Foundation"'],
 	["hero headline", "AI Training for everyone."],
-	["hero pillar pills", "Everyday safety"],
 	["spotlight safety", "Spot a scam in two minutes"],
 	["spotlight courses", "Start with one short course"],
 	["featured course", "Your First Hour with AI"],

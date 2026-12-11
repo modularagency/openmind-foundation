@@ -1,10 +1,6 @@
 ---
 import Icon from "./Icon.astro";
-import {
-	COURSE_LEVEL_LABELS,
-	PATHWAY_LABELS,
-	type CourseView,
-} from "../lib/types";
+import type { CourseView } from "../lib/types";
 
 interface Props {
 	course: CourseView;
@@ -27,12 +23,9 @@ const initials = course.title
 ---
 
 <article class="card course-card">
-	<div class="course-card__top">
-		<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
-			{initials}
-		</span>
-		<span class="badge badge--quiet">{PATHWAY_LABELS[course.pathway]}</span>
-	</div>
+	<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
+		{initials}
+	</span>
 
 	<h3>
 		<a class="course-card__title" href={`/courses/${course.slug}`}>
@@ -48,7 +41,6 @@ const initials = course.title
 				{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}
 			</span>
 		)}
-		<span>{COURSE_LEVEL_LABELS[course.level]}</span>
 		{course.priceLabel && <span class="course-card__price">{course.priceLabel}</span>}
 	</span>
 
@@ -64,13 +56,6 @@ const initials = course.title
 </article>
 
 <style>
-	.course-card__top {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: var(--space-4);
-	}
-
 	.course-card__mark {
 		display: grid;
 		place-items: center;

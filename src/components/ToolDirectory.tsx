@@ -97,7 +97,7 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 									<span className="tool-card__glyph" aria-hidden="true">
 										{tool.name.charAt(0).toUpperCase()}
 									</span>
-									<span className="badge badge--secondary">
+									<span className="tool-card__price">
 										{PRICING_LABELS[tool.pricing]}
 									</span>
 								</div>
@@ -105,11 +105,11 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 								<p>{tool.summary}</p>
 								{tool.safetyNote && (
 									<p className="tool-card__safety">
-										<strong>Worth knowing:</strong> {tool.safetyNote}
+										<span>Worth knowing</span>
+										{tool.safetyNote}
 									</p>
 								)}
 								<div className="card__footer">
-									<span>{TOOL_CATEGORY_LABELS[tool.category]}</span>
 									{tool.costNote && <span>{tool.costNote}</span>}
 									{tool.url && (
 										<a
