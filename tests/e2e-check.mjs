@@ -249,9 +249,9 @@ for (const [route, expected] of [
 }
 
 const fontCss = await get("/");
-fontCss.body.includes("Google+Sans+Flex") || fontCss.body.includes("Google Sans Flex")
-	? pass("Google Sans Flex stylesheet linked")
-	: fail("Google Sans Flex stylesheet missing");
+fontCss.body.includes("Plus+Jakarta+Sans") || fontCss.body.includes("Plus Jakarta Sans")
+	? pass("Plus Jakarta Sans stylesheet linked")
+	: fail("Plus Jakarta Sans stylesheet missing");
 
 for (const id of ["pathways", "courses", "tools", "scam-checker", "news"]) {
 	home.body.includes(`id="${id}"`)

@@ -4,7 +4,7 @@
 spacing, shape, elevation, motion and state. It follows the Material 3 token
 naming used by
 [material-foundation/material-tokens](https://github.com/material-foundation/material-tokens)
-(Apache-2.0), with the Open Mind Foundation palette and Google Sans Flex.
+(Apache-2.0), with the Open Mind Foundation palette and Plus Jakarta Sans.
 
 That repository is an **archived DSP baseline** (read-only since October 2024).
 Its `css/colors.css` and `css/theme/*.css` carry the stock Material palette
@@ -21,20 +21,20 @@ that were missing from ours.
 | State layers | `--md-sys-state-*-state-layer-opacity` (hover 8%, focus 12%, pressed 12%, dragged 16%) | Defined; short aliases `--state-*` |
 | Elevation | `--md-sys-elevation-level0…5` (0–12px tint overlay heights) | Defined |
 | Motion | `--md-sys-motion-duration-50…1000`, standard/emphasized/linear easing | Defined and applied |
-| Type | `--md-sys-typescale-*` for display, headline, title, body and label roles | Defined in Google Sans Flex |
+| Type | `--md-sys-typescale-*` for display, headline, title, body and label roles | Defined in Plus Jakarta Sans |
 | Shape | none, xs, sm, md, lg, xl, full | Defined and applied |
 | Space | 4px scale, `--space-1` … `--space-24` | Defined and applied |
 
 ## Deliberate differences
 
 - **Palette.** The site uses a dark editorial palette: a `#000000` canvas,
-  surface tiers at `#0a0a0a`, `#101010`, `#161616` and `#1c1c1c`, white
-  primary ink, light-grey body copy (`#c8c8c3`) and a neutral `#8c8c87`
-  outline reserved for functional borders. There are no hue accents: primary
+  surface tiers at `#0b0b0c`, `#131314`, `#1b1b1d` and `#242426`, white
+  primary ink, light-grey body copy (`#c4c7c5`) and a muted `#8e918f`
+  metadata and outline tone reserved for functional borders. There are no hue accents: primary
   is white, and hover, active and focus states come from tonal shifts or
   white-on-black inversion. Error keeps Material's red because it carries
   meaning. The baseline palette is not vendored.
-- **Typeface.** All type roles point at Google Sans Flex, not Roboto. The
+- **Typeface.** All type roles point at Plus Jakarta Sans, not Roboto. The
   applied scale in components is `--text-*`, tuned for the variable axes;
   `--md-sys-typescale-*` is the canonical role set for new components.
 - **Elevation naming.** `--md-sys-elevation-level*` is Material's overlay height
@@ -61,3 +61,30 @@ that were missing from ours.
 Prefer tokens over literals. If a value you need is missing, add it to
 `tokens.css` with its Material role name rather than hard-coding it in a
 component.
+
+
+## Editorial layout tokens
+
+The page geometry lives in the same file so pages do not invent their own
+spacing:
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--gutter-mobile` | 20px | page and header inset below 768px |
+| `--gutter-tablet` | 40px | page and header inset from 768px |
+| `--gutter-desktop` | 80px | page, header and mega-menu inset from 1024px |
+| `--content-max` | 1320px | widest content rail |
+| `--rail-offset` | 0px | optional indent for the editorial text rail |
+| `--rail-text-max` | 62ch | heading and intro measure |
+| `--rail-gap` | 48px | gap between rail text and adjacent content |
+| `--section-gap-sm` | 64px | band padding on mobile |
+| `--section-gap-md` | 96px | band padding from 768px |
+| `--section-gap-lg` | 128px | band padding from 1024px |
+| `--card-pad-md` | 28px | standard card padding |
+| `--card-pad-lg` | 40px | lead and feature card padding |
+| `--grid-gap` | 28px | card and track gaps |
+| `--radius-card` | 24px | cards and panels |
+| `--radius-pill` | 9999px | buttons, chips, actions |
+
+Utility classes in `global.css` expose the same geometry: `.container`,
+`.rail`, `.edge-bleed` and `.card-rail`.

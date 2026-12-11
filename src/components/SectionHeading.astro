@@ -36,18 +36,12 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 	}
 
 	.section-heading__text {
-		max-width: 62ch;
+		max-width: var(--rail-text-max);
 	}
 
 	.section-heading h2 {
 		margin-bottom: var(--space-3);
-		font-size: 32px;
-	}
-
-	@media (min-width: 768px) {
-		.section-heading h2 {
-			font-size: 36px;
-		}
+		font-size: var(--text-h2);
 	}
 
 	.section-heading__link {

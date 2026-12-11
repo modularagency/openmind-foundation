@@ -24,7 +24,13 @@ const formattedDate = formatDate(post.publishedAt);
 
 <style>
 	.news-card__more {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
 		margin-left: auto;
+		padding-inline: var(--space-4);
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-highest);
 		color: var(--md-sys-color-on-surface);
 		font-weight: 500;
 	}
