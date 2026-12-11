@@ -24,6 +24,8 @@ const STARTER_NEWS_DATES: Record<string, string> = {
 	"what-ai-labels-mean": "2026-12-06T09:00:00.000Z",
 	"phone-settings-worth-changing": "2026-12-02T09:00:00.000Z",
 	"why-ai-makes-things-up": "2026-11-28T09:00:00.000Z",
+	"ai-at-work-boundaries": "2026-11-20T09:00:00.000Z",
+	"policy-plain-english": "2026-11-14T09:00:00.000Z",
 };
 
 export const STARTER_COURSES: CourseView[] = (content.courses ?? []).map(

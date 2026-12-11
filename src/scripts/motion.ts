@@ -53,6 +53,18 @@ function initMotion() {
 		}
 	}
 
+	const blogHero = document.querySelector<HTMLElement>(".blog-hero__copy");
+	if (blogHero) {
+		gsap.from(blogHero.querySelectorAll<HTMLElement>(":scope > *"), {
+			y: 20,
+			autoAlpha: 0,
+			duration: 0.7,
+			stagger: 0.08,
+			ease: "power2.out",
+			clearProps: "opacity,visibility,transform",
+		});
+	}
+
 	const revealTargets = gsap.utils.toArray<HTMLElement>(
 		[
 			".section-heading",
@@ -64,6 +76,9 @@ function initMotion() {
 			".course__section",
 			".lesson",
 			".post",
+			".feature-post",
+			".post-row",
+			".discover",
 		].join(", "),
 	);
 

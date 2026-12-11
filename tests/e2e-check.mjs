@@ -202,9 +202,13 @@ forumThread.body.includes("Posting is being switched on")
 	: fail("forum: thread view missing");
 
 const newsPage = await get("/news");
-newsPage.body.includes("Read the story") && newsPage.body.includes("data-news-filter")
-	? pass("news: lead story and filters")
-	: fail("news: lead or filters missing");
+newsPage.body.includes("Our latest guides and updates") &&
+newsPage.body.includes("Learn more") &&
+newsPage.body.includes("See more from Open Mind Foundation") &&
+newsPage.body.includes("feature-post") &&
+newsPage.body.includes("post-row")
+	? pass("news: editorial feed and discovery band")
+	: fail("news: editorial feed missing");
 
 const newsArticle = await get("/news/why-ai-makes-things-up");
 newsArticle.body.includes("What happened") &&
@@ -249,6 +253,7 @@ article.body.includes("Practical takeaway")
 	: fail("news detail: takeaway missing");
 
 for (const [route, expected] of [
+	["/blog", 301],
 	["/educators", 301],
 	["/book-a-class", 301],
 	["/admin", 302],
