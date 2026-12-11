@@ -4,6 +4,7 @@ import { createPublicPageContext } from "emdash/page";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { loadSiteIdentity } from "../lib/site-info";
+import { absoluteUrl, publicOrigin } from "../lib/site";
 import "../styles/tokens.css";
 import "../styles/global.css";
 
@@ -28,6 +29,8 @@ const titleIncludesSiteName =
 	title.endsWith(` — ${siteTitle}`);
 const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
+const siteUrl = publicOrigin(Astro.url.origin, import.meta.env.DEV);
+const canonicalHref = canonical ?? absoluteUrl(Astro.url.pathname, siteUrl);
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -36,9 +39,10 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title,
 	description: pageDescription,
-	canonical,
+	canonical: canonicalHref,
 	image,
 	content,
+	siteUrl,
 	siteName: siteTitle,
 });
 ---

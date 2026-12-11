@@ -4,6 +4,7 @@ import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import { loadNews, loadNewsPost } from "../../lib/content";
+import { absoluteUrl, publicOrigin } from "../../lib/site";
 import { formatDate } from "../../lib/format";
 import { NEWS_TOPIC_LABELS } from "../../lib/types";
 
@@ -30,7 +31,7 @@ if (Astro.cache?.enabled && result.cacheHint) {
 const seo = result.entry
 	? getSeoMeta(result.entry as never, {
 			siteTitle: "Open Mind Foundation",
-			siteUrl: Astro.url.origin,
+			siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
 			path: Astro.url.pathname.replace(/\/$/, ""),
 		})
 	: null;
@@ -48,7 +49,11 @@ const others = (await loadNews())
 	pageTitle={seo?.ogTitle}
 	description={seo?.description ?? post.standfirst}
 	image={seo?.ogImage}
-	canonical={seo?.canonical ?? `${Astro.url.origin}/news/${post.slug}`}
+	canonical={seo?.canonical ??
+		absoluteUrl(
+			`/news/${post.slug}`,
+			publicOrigin(Astro.url.origin, import.meta.env.DEV),
+		)}
 	content={result.entry
 		? { collection: "news_posts", id: result.entry.data.id, slug }
 		: undefined}

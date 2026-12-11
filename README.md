@@ -42,6 +42,9 @@ why the site works before setup.
 
 ## First deploy
 
+Full checklist with the exact commands: [docs/deploy.md](docs/deploy.md).
+
+
 The Worker, D1 and R2 bindings are configured in `wrangler.jsonc`
 (`compatibility_date` 2026-12-11, D1 binding `DB`, R2 binding `MEDIA`, route
 `openmind.foundation`). Wrangler creates the named resources on first deploy.

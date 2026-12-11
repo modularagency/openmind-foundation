@@ -3,6 +3,7 @@ import { decodeSlug, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import { loadCourse } from "../../lib/content";
+import { absoluteUrl, publicOrigin } from "../../lib/site";
 import {
 	COURSE_FORMAT_LABELS,
 	COURSE_LEVEL_LABELS,
@@ -32,7 +33,7 @@ if (Astro.cache?.enabled && result.cacheHint) {
 const seo = result.entry
 	? getSeoMeta(result.entry as never, {
 			siteTitle: "Open Mind Foundation",
-			siteUrl: Astro.url.origin,
+			siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
 			path: Astro.url.pathname.replace(/\/$/, ""),
 		})
 	: null;
@@ -45,7 +46,11 @@ const hasMeta = Boolean(course.duration) || course.lessonCount > 0;
 	pageTitle={seo?.ogTitle}
 	description={seo?.description ?? course.summary}
 	image={seo?.ogImage}
-	canonical={seo?.canonical ?? `${Astro.url.origin}/courses/${course.slug}`}
+	canonical={seo?.canonical ??
+		absoluteUrl(
+			`/courses/${course.slug}`,
+			publicOrigin(Astro.url.origin, import.meta.env.DEV),
+		)}
 	content={result.entry
 		? { collection: "courses", id: result.entry.data.id, slug }
 		: undefined}
