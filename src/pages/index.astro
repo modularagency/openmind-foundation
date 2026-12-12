@@ -17,7 +17,7 @@ import ScamChecker from "../components/ScamChecker";
 import { loadCourse, loadCourses, loadNews, loadTools } from "../lib/content";
 
 const [courses, tools, news, starterCourse] = await Promise.all([
-	loadCourses(3),
+	loadCourses(9),
 	loadTools(),
 	loadNews(9),
 	loadCourse("first-hour-ai"),

@@ -900,6 +900,741 @@
 						}
 					]
 				}
+			},
+			{
+				"id": "spotting-ai-scams-deepfakes",
+				"slug": "spotting-ai-scams-deepfakes",
+				"status": "published",
+				"data": {
+					"title": "Spotting AI Scams & Deepfakes",
+					"summary": "Plain-English habits for checking suspicious texts, cloned voices, and fake messages before you reply or click.",
+					"level": "beginner",
+					"pathway": "everyday",
+					"duration": "About 35 minutes",
+					"format": "self-paced",
+					"lesson_count": 4,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Scams are getting cheaper to produce and harder to spot. This short course gives you a repeatable check for texts, calls, voice notes and video.",
+									"_key": "s1"
+								}
+							],
+							"_key": "s1b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "s2"
+								}
+							],
+							"_key": "s2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Three short lessons and one practice run. You will learn the pressure tactics, the cloned-voice clues, and the route to verify a message through a channel you already trust.",
+									"_key": "s3"
+								}
+							],
+							"_key": "s3b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "s4"
+								}
+							],
+							"_key": "s4b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No account, no jargon and nothing to install. A phone and ten quiet minutes are enough.",
+									"_key": "s5"
+								}
+							],
+							"_key": "s5b"
+						}
+					],
+					"session_dates": "Self-paced. Read whenever you like.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Name the pressure tactic in a suspicious message.",
+									"_key": "o0"
+								}
+							],
+							"_key": "o0b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Use a separate route to check a caller or a voice note.",
+									"_key": "o1"
+								}
+							],
+							"_key": "o1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Decide when not to reply, click or pay.",
+									"_key": "o2"
+								}
+							],
+							"_key": "o2b"
+						}
+					],
+					"modules": [
+						{
+							"title": "The pressure check",
+							"summary": "Why urgency is the oldest trick, and how to slow it down.",
+							"outcome": "Spot the deadline, the threat and the one small fee.",
+							"guide": "Read the two-minute guide to pressure tactics.",
+							"exercise": "Find one message in your inbox and circle the words that hurry you.",
+							"tip": "Urgency is a request to skip the check, not proof of anything."
+						},
+						{
+							"title": "Cloned voices and video",
+							"summary": "What a cloned voice can sound like, and what still gives it away.",
+							"outcome": "Use a family code word or call back on a known number.",
+							"guide": "Read the plain-English notes on voice cloning.",
+							"exercise": "Agree one check word with a family member this week.",
+							"tip": "A familiar voice is not a reliable identity check on its own."
+						},
+						{
+							"title": "Before you click or reply",
+							"summary": "A three-step route from a suspicious message to a safe decision.",
+							"outcome": "Open the organisation's own app or ring the number on your card.",
+							"guide": "Read the three-step check and keep it nearby.",
+							"exercise": "Run the check on one message without clicking anything.",
+							"tip": "If you did not expect it, verify it somewhere else."
+						}
+					],
+					"who_for": "For anyone who wants a calm, repeatable check before replying to a message, a call or a video.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "privacy-never-paste",
+					"bundle": false
+				}
+			},
+			{
+				"id": "ai-everyday-planning-lists",
+				"slug": "ai-everyday-planning-lists",
+				"status": "published",
+				"data": {
+					"title": "AI for Everyday Planning & Lists",
+					"summary": "Turning messy notes, meal ideas, and weekly errands into calm, structured plans in minutes.",
+					"level": "beginner",
+					"pathway": "everyday",
+					"duration": "About 30 minutes",
+					"format": "self-paced",
+					"lesson_count": 4,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A list on the back of an envelope is a good start. This course shows how to turn it into a week you can actually follow, without handing over private details.",
+									"_key": "p1"
+								}
+							],
+							"_key": "p1b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "p2"
+								}
+							],
+							"_key": "p2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Four short lessons: empty the list, group the week, leave a gap, and check the plan against the things that cannot move.",
+									"_key": "p3"
+								}
+							],
+							"_key": "p3b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "p4"
+								}
+							],
+							"_key": "p4b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No account and no special app. Use the chatbot you already have, or borrow one for ten minutes.",
+									"_key": "p5"
+								}
+							],
+							"_key": "p5b"
+						}
+					],
+					"session_dates": "Self-paced. Read whenever you like.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Turn a messy list into a realistic weekly plan.",
+									"_key": "o0"
+								}
+							],
+							"_key": "o0b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep fixed appointments and leave space for the unexpected.",
+									"_key": "o1"
+								}
+							],
+							"_key": "o1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Check the plan before you rely on it.",
+									"_key": "o2"
+								}
+							],
+							"_key": "o2b"
+						}
+					],
+					"modules": [
+						{
+							"title": "Empty the messy list",
+							"summary": "Get every task out of your head and onto one page.",
+							"outcome": "Separate fixed appointments from flexible tasks.",
+							"guide": "Read the one-page list method.",
+							"exercise": "Write every errand and half-task on one sheet without sorting it.",
+							"tip": "Do not plan while the list is still in three places."
+						},
+						{
+							"title": "Group the week",
+							"summary": "Put similar tasks together and keep travel sensible.",
+							"outcome": "Build a week with fewer unnecessary trips.",
+							"guide": "Read the grouping examples.",
+							"exercise": "Group your list into home, town and phone tasks.",
+							"tip": "A plan that ignores the bus timetable is not a plan."
+						},
+						{
+							"title": "Leave a gap and check",
+							"summary": "Make room for the unexpected, then test the plan.",
+							"outcome": "Keep one clear gap and one thing that can move.",
+							"guide": "Read the check-before-you-commit note.",
+							"exercise": "Move one flexible task into the gap and see whether the week still works.",
+							"tip": "A little slack is what makes a plan usable."
+						}
+					],
+					"who_for": "For anyone juggling a household, a job and a list that never quite empties.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "writing-better-prompts",
+					"bundle": false
+				}
+			},
+			{
+				"id": "privacy-never-paste",
+				"slug": "privacy-never-paste",
+				"status": "published",
+				"data": {
+					"title": "Privacy & What Never to Paste",
+					"summary": "A clear, practical guide to keeping bank details, medical notes, and personal records private when using chatbots.",
+					"level": "beginner",
+					"pathway": "everyday",
+					"duration": "About 30 minutes",
+					"format": "self-paced",
+					"lesson_count": 4,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A chatbot is a conversation, not a filing cabinet. This course gives you a simple test for what to leave out and a quick way to redact a document before you paste it.",
+									"_key": "v1"
+								}
+							],
+							"_key": "v1b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "v2"
+								}
+							],
+							"_key": "v2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Four short lessons: the postcard test, one-pass redaction, what to keep offline, and how to ask for help without giving away the private parts.",
+									"_key": "v3"
+								}
+							],
+							"_key": "v3b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "v4"
+								}
+							],
+							"_key": "v4b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No account and no technical setup. Bring one document you would like to use more safely.",
+									"_key": "v5"
+								}
+							],
+							"_key": "v5b"
+						}
+					],
+					"session_dates": "Self-paced. Read whenever you like.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Apply the postcard test before pasting anything.",
+									"_key": "o0"
+								}
+							],
+							"_key": "o0b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Redact names, addresses and account numbers in one pass.",
+									"_key": "o1"
+								}
+							],
+							"_key": "o1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Keep medical and financial records out of a chat window.",
+									"_key": "o2"
+								}
+							],
+							"_key": "o2b"
+						}
+					],
+					"modules": [
+						{
+							"title": "The postcard test",
+							"summary": "Would you be comfortable if this appeared on a postcard?",
+							"outcome": "Decide quickly what stays out of the chat.",
+							"guide": "Read the postcard test and three examples.",
+							"exercise": "Run the test on a real document without pasting it anywhere.",
+							"tip": "If the answer is no, it does not go in."
+						},
+						{
+							"title": "Redact in one pass",
+							"summary": "Replace the identifying details with clear labels.",
+							"outcome": "Produce a usable redacted version of a document.",
+							"guide": "Read the one-pass redaction method.",
+							"exercise": "Replace three names and one account number with [name] and [account].",
+							"tip": "Keep the real version in your own system, not the chat."
+						},
+						{
+							"title": "What to keep offline",
+							"summary": "The records that should not go into a chatbot at all.",
+							"outcome": "Name the categories that stay on paper or in a secure system.",
+							"guide": "Read the short list of never-paste records.",
+							"exercise": "Decide where your medical and bank records live.",
+							"tip": "A boundary is easier to keep when it is written down."
+						}
+					],
+					"who_for": "For anyone who wants the time saving without handing over bank details, medical notes or client records.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "helping-parents-older-relatives",
+					"bundle": false
+				}
+			},
+			{
+				"id": "helping-parents-older-relatives",
+				"slug": "helping-parents-older-relatives",
+				"status": "published",
+				"data": {
+					"title": "Helping Parents & Older Relatives",
+					"summary": "Patient, jargon-free ways to introduce everyday AI tools and phone safety settings at home.",
+					"level": "beginner",
+					"pathway": "community",
+					"duration": "About 40 minutes",
+					"format": "self-paced",
+					"lesson_count": 4,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Helping someone with a phone is mostly about patience, not knowledge. This course is for the person who gets the call when a setting changes or a message looks wrong.",
+									"_key": "h1"
+								}
+							],
+							"_key": "h1b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "h2"
+								}
+							],
+							"_key": "h2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Four short lessons: start with their phone, do one task at a time, change the settings that help, and leave a written note they can keep.",
+									"_key": "h3"
+								}
+							],
+							"_key": "h3b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "h4"
+								}
+							],
+							"_key": "h4b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No technical background. You do not need to install anything new, and you can read it before your next visit.",
+									"_key": "h5"
+								}
+							],
+							"_key": "h5b"
+						}
+					],
+					"session_dates": "Self-paced. Read whenever you like.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Explain one useful AI task without jargon.",
+									"_key": "o0"
+								}
+							],
+							"_key": "o0b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Change three phone settings that reduce common scam risks.",
+									"_key": "o1"
+								}
+							],
+							"_key": "o1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Leave a written note that is easy to follow later.",
+									"_key": "o2"
+								}
+							],
+							"_key": "o2b"
+						}
+					],
+					"modules": [
+						{
+							"title": "Start with their phone",
+							"summary": "Use the device they already know, not a new one.",
+							"outcome": "Choose one familiar task to try together.",
+							"guide": "Read the before-you-start checklist.",
+							"exercise": "Ask what they already use the phone for and pick one small task.",
+							"tip": "Do not start with a settings tour. Start with something useful."
+						},
+						{
+							"title": "One task at a time",
+							"summary": "Keep the session short and leave the rest for later.",
+							"outcome": "Teach one task without taking over the phone.",
+							"guide": "Read the one-task method.",
+							"exercise": "Guide one message or one photo without touching the screen yourself.",
+							"tip": "If you take the phone, they learn less."
+						},
+						{
+							"title": "Settings and a written note",
+							"summary": "Three settings worth changing, and a note for next time.",
+							"outcome": "Leave a short written reminder beside the phone.",
+							"guide": "Read the plain-English settings list.",
+							"exercise": "Write down the three settings in large, simple steps.",
+							"tip": "A note they can read later is better than a perfect explanation now."
+						}
+					],
+					"who_for": "For anyone supporting a parent, neighbour or older relative with a phone, a message or a new AI tool.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "privacy-never-paste",
+					"bundle": false
+				}
+			},
+			{
+				"id": "writing-better-prompts",
+				"slug": "writing-better-prompts",
+				"status": "published",
+				"data": {
+					"title": "Writing Better Prompts from Scratch",
+					"summary": "Simple building blocks for getting clearer, calmer, and more useful answers without technical tricks.",
+					"level": "beginner",
+					"pathway": "work",
+					"duration": "About 45 minutes",
+					"format": "self-paced",
+					"lesson_count": 5,
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "A useful prompt is a clear brief. This course gives you the three building blocks, a base prompt to start with, and a calm way to refine the answer.",
+									"_key": "w1"
+								}
+							],
+							"_key": "w1b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will do",
+									"_key": "w2"
+								}
+							],
+							"_key": "w2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Five short lessons: context, task, boundaries, one change per turn, and a final check against the original.",
+									"_key": "w3"
+								}
+							],
+							"_key": "w3b"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What you will not need",
+									"_key": "w4"
+								}
+							],
+							"_key": "w4b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "No prompt engineering jargon and no paid tools. Bring one real task you would like to make easier.",
+									"_key": "w5"
+								}
+							],
+							"_key": "w5b"
+						}
+					],
+					"session_dates": "Self-paced. Read whenever you like.",
+					"learning_outcomes": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Write a prompt with context, a task and a boundary.",
+									"_key": "o0"
+								}
+							],
+							"_key": "o0b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Start with a base prompt and improve it in small turns.",
+									"_key": "o1"
+								}
+							],
+							"_key": "o1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Check the final answer against the original facts.",
+									"_key": "o2"
+								}
+							],
+							"_key": "o2b"
+						}
+					],
+					"modules": [
+						{
+							"title": "Context, task, boundaries",
+							"summary": "The three parts every clear prompt needs.",
+							"outcome": "Write a prompt that names the audience, the output and the limits.",
+							"guide": "Read the three-part anatomy.",
+							"exercise": "Rewrite a one-line request using all three parts.",
+							"tip": "The shortest clear prompt is better than the longest vague one."
+						},
+						{
+							"title": "Start with a base prompt",
+							"summary": "One task and one output, before adding anything else.",
+							"outcome": "Get a useful first draft without overcomplicating the ask.",
+							"guide": "Read the base-prompt examples.",
+							"exercise": "Ask for a three-point summary of a short document.",
+							"tip": "A first draft shows you what context is missing."
+						},
+						{
+							"title": "One change per turn",
+							"summary": "Steer the answer with a single instruction at a time.",
+							"outcome": "Refine a draft without losing the original meaning.",
+							"guide": "Read the follow-up examples.",
+							"exercise": "Ask for the same draft to be shorter, then warmer, then checked.",
+							"tip": "Small turns are easier to judge than one long instruction."
+						}
+					],
+					"who_for": "For anyone who wants clearer answers from an AI tool without learning technical tricks.",
+					"price_label": "Free",
+					"pricing_note": "No account and no payment. Read it now.",
+					"next_step": "first-hour-ai",
+					"bundle": false
+				}
 			}
 		],
 		"ai_tools": [

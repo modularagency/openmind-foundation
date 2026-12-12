@@ -19,6 +19,11 @@ const BY_SLUG: Record<string, CourseImage> = {
 	"ai-at-work": editorialVisuals.coursePrompt,
 	"teaching-ai-safety": editorialVisuals.educatorsGroup,
 	"full-programme": editorialVisuals.courseCommunity,
+	"spotting-ai-scams-deepfakes": editorialVisuals.scamsSignals,
+	"ai-everyday-planning-lists": editorialVisuals.courseCheck,
+	"privacy-never-paste": editorialVisuals.knowledgeSafety,
+	"helping-parents-older-relatives": editorialVisuals.knowledgePartners,
+	"writing-better-prompts": editorialVisuals.knowledgeWords,
 };
 
 const BY_PATHWAY: Record<Pathway, CourseImage> = {

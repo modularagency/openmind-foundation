@@ -130,6 +130,12 @@ home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");
 
+(home.body.match(/class="card course-card"/g)?.length ?? 0) >= 9 &&
+home.body.includes("Spotting AI Scams") &&
+home.body.includes("Writing Better Prompts from Scratch")
+	? pass("home: nine course cards in the slider")
+	: fail("home: course slider cards missing");
+
 home.body.includes("btn--assistant") === false
 	? pass("header: Ask Andromeda pill removed")
 	: fail("header: Ask Andromeda pill still present");
