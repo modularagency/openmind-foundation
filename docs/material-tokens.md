@@ -27,8 +27,8 @@ that were missing from ours.
 
 ## Deliberate differences
 
-- **Palette.** The site uses a dark editorial palette: a `#000000` canvas,
-  surface tiers at `#0b0b0c`, `#131314`, `#1b1b1d` and `#242426`, white
+- **Palette.** The site uses a dark editorial palette: a `#121214` canvas,
+  surface tiers at `#151517`, `#19191b`, `#1f1f22`, `#27272a` and `#303034`, white
   primary ink, light-grey body copy (`#c4c7c5`) and a muted `#8e918f`
   metadata and outline tone reserved for functional borders. There are no hue accents: primary
   is white, and hover, active and focus states come from tonal shifts or

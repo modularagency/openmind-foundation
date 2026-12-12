@@ -10,12 +10,12 @@ hue accents in the interface; primary is white ink.
 
 | Token | Value |
 | --- | --- |
-| background / surface | #000000 |
-| surface-container-lowest | #000000 |
-| surface-container-low | #0b0b0c |
-| surface-container | #131314 |
-| surface-container-high | #1b1b1d |
-| surface-container-highest | #242426 |
+| background / surface | #121214 |
+| surface-container-lowest | #151517 |
+| surface-container-low | #19191b |
+| surface-container | #1f1f22 |
+| surface-container-high | #27272a |
+| surface-container-highest | #303034 |
 | on-surface | #ffffff |
 | on-surface-variant | #c4c7c5 |
 | outline | #8e918f |
@@ -85,7 +85,7 @@ Dropdown glass is near-solid so underlying page text cannot ghost through:
 top highlight. The fill is painted on a pseudo-element above the blurred
 backdrop so Chromium cannot composite page text over the panel. The mobile drawer uses
 `--glass-surface-mobile` at the same opacity. White titles and #c4c7c5
-descriptions stay above 12:1 on the panel, and hover uses #1b1b1d.
+descriptions stay above 12:1 on the panel, and hover uses #27272a.
 
 ## Accents
 
@@ -98,7 +98,7 @@ Vibrant accents are limited to small, meaningful moments on the dark canvas:
 | --accent-coral | #fb8a8a | safety marks and verdicts |
 | --accent-teal | #6ee7d7 | completion and policy highlights |
 
-Each has a `-soft` rgba variant for tinted fills. Contrast on `#131314`:
+Each has a `-soft` rgba variant for tinted fills. Contrast on `#1f1f22`:
 violet 6.82, amber 11.33, coral 8.05, teal 12.45. Accents never carry the
 main body text, only labels, marks and small highlights.
 
@@ -175,7 +175,7 @@ individually. Everything is skipped under `prefers-reduced-motion: reduce`.
 All standalone actions use the shared pill classes in `global.css`:
 
 - `.btn--filled` / `.btn--primary`: white fill, black type, subtle scale on hover.
-- `.btn--tonal` / `.btn--outlined` / `.btn--secondary`: #1b1b1d charcoal,
+- `.btn--tonal` / `.btn--outlined` / `.btn--secondary`: #27272a charcoal,
   white type, 1px rgba(255,255,255,0.14) border, brighter hover.
 - `.btn--text` / `.btn--ghost`: transparent at rest, white type, charcoal
   fill and a 1px outline on hover, with a 4px trailing-arrow nudge.

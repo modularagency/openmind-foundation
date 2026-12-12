@@ -6,25 +6,25 @@
 
 	/* ---------------------------------------------------------------- Color */
 	/* Editorial dark neutral: black canvas, white ink, no hue accents. */
-	--md-sys-color-background: #000000;
+	--md-sys-color-background: #121214;
 	--md-sys-color-on-background: #ffffff;
-	--md-sys-color-surface: #000000;
-	--md-sys-color-surface-dim: #000000;
-	--md-sys-color-surface-bright: #1b1b1d;
-	--md-sys-color-surface-container-lowest: #000000;
-	--md-sys-color-surface-container-low: #0b0b0c;
-	--md-sys-color-surface-container: #131314;
-	--md-sys-color-surface-container-high: #1b1b1d;
-	--md-sys-color-surface-container-highest: #242426;
+	--md-sys-color-surface: #121214;
+	--md-sys-color-surface-dim: #0e0e10;
+	--md-sys-color-surface-bright: #27272a;
+	--md-sys-color-surface-container-lowest: #151517;
+	--md-sys-color-surface-container-low: #19191b;
+	--md-sys-color-surface-container: #1f1f22;
+	--md-sys-color-surface-container-high: #27272a;
+	--md-sys-color-surface-container-highest: #303034;
 
 	--md-sys-color-on-surface: #ffffff;
 	--md-sys-color-on-surface-variant: #c4c7c5;
 	--md-sys-color-outline: #8e918f;
-	--md-sys-color-outline-variant: #2a2a2c;
+	--md-sys-color-outline-variant: #38383d;
 
 	/* Dark glass for menus: nearly solid so text cannot ghost through. */
-	--glass-surface: rgb(11 11 12 / 0.995);
-	--glass-surface-mobile: rgb(11 11 12 / 0.995);
+	--glass-surface: rgb(31 31 34 / 0.995);
+	--glass-surface-mobile: rgb(31 31 34 / 0.995);
 	--glass-border: rgb(255 255 255 / 0.12);
 	--glass-highlight: rgb(255 255 255 / 0.04);
 	--glass-blur: 32px;
@@ -48,17 +48,17 @@
 	/* Primary is ink rather than a hue: white fills, black type. */
 	--md-sys-color-primary: #ffffff;
 	--md-sys-color-on-primary: #000000;
-	--md-sys-color-primary-container: #242426;
+	--md-sys-color-primary-container: #303034;
 	--md-sys-color-on-primary-container: #ffffff;
 
 	--md-sys-color-secondary: #d5d7d5;
 	--md-sys-color-on-secondary: #000000;
-	--md-sys-color-secondary-container: #1b1b1d;
+	--md-sys-color-secondary-container: #27272a;
 	--md-sys-color-on-secondary-container: #ffffff;
 
 	--md-sys-color-tertiary: #a9adaa;
 	--md-sys-color-on-tertiary: #000000;
-	--md-sys-color-tertiary-container: #131314;
+	--md-sys-color-tertiary-container: #1f1f22;
 	--md-sys-color-on-tertiary-container: #ffffff;
 
 	--md-sys-color-error: #ffb4ab;
@@ -70,7 +70,7 @@
 	--md-sys-color-shadow: #000000;
 
 	/* Deprecated M3 2021 role, kept for token compatibility */
-	--md-sys-color-surface-variant: #1b1b1d;
+	--md-sys-color-surface-variant: #27272a;
 
 	/* Inverse roles */
 	--md-sys-color-inverse-surface: #f4f4f2;
