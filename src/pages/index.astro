@@ -123,7 +123,6 @@ const starter = starterCourse?.view ?? null;
 					loading="lazy"
 					decoding="async"
 				/>
-				<span class="eyebrow">Safety check</span>
 				<h2>Would you spot it?</h2>
 				<p class="lead">
 					AI has made scams cheaper to write and harder to spot. A text about a
@@ -338,22 +337,49 @@ const starter = starterCourse?.view ?? null;
 	.scam-section {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(32px, 5vw, 64px);
+		gap: clamp(48px, 5vw, 64px);
 		align-items: start;
+	}
+
+	.scam-section > * {
+		min-width: 0;
 	}
 
 	.scam-section__copy {
 		display: grid;
 		justify-items: start;
-		gap: var(--space-3);
+		gap: 0;
 	}
 
 	.scam-section__media {
+		display: block;
 		width: 100%;
 		aspect-ratio: 16 / 10;
 		object-fit: cover;
 		border-radius: var(--radius-card);
-		margin-bottom: var(--space-2);
+		margin: 0 0 var(--space-8);
+	}
+
+	.scam-section h2 {
+		margin: 0 0 var(--space-4);
+		font-size: clamp(34px, 3vw + 8px, 44px);
+		line-height: 1.08;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.scam-section__copy .lead {
+		max-width: 52ch;
+		margin: 0 0 var(--space-4);
+	}
+
+	.scam-section__copy .muted {
+		max-width: 52ch;
+		margin: 0 0 var(--space-8);
+	}
+
+	.scam-section__copy .btn {
+		margin-top: 0;
 	}
 
 	.building-band {
@@ -399,9 +425,18 @@ const starter = starterCourse?.view ?? null;
 		}
 	}
 
+	@media (max-width: 1120px) {
+		.scam-section {
+			grid-template-columns: 1fr;
+		}
+
+		.scam-section__media {
+			max-width: 620px;
+		}
+	}
+
 	@media (max-width: 959px) {
 		.hero__shell,
-		.scam-section,
 		.building-band {
 			grid-template-columns: 1fr;
 		}
