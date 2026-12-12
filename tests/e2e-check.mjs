@@ -312,6 +312,13 @@ home.body.includes("data-section-bar") && home.body.includes("Page sections")
 	? pass("floating section bar present")
 	: fail("floating section bar missing");
 
+home.body.includes('id="first-hour"') &&
+home.body.includes("Your First Hour with AI") &&
+home.body.includes('role="tablist"') &&
+home.body.includes("Two more lessons inside the course")
+	? pass("home: first-hour syllabus preview")
+	: fail("home: first-hour syllabus preview missing");
+
 const failures = checks.filter((check) => !check.ok);
 for (const check of checks) {
 	console.log(`${check.ok ? "  ok  " : " FAIL "} ${check.message}`);

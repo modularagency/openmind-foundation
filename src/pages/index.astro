@@ -5,6 +5,7 @@ import StatementBand from "../components/editorial/StatementBand.astro";
 import EditorialTrack from "../components/editorial/EditorialTrack.astro";
 import ScrubStory from "../components/editorial/ScrubStory.astro";
 import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
+import CoursePreview from "../components/editorial/CoursePreview.astro";
 import FeatureCards from "../components/FeatureCards.astro";
 import SpotlightBand from "../components/SpotlightBand.astro";
 import SectionBar from "../components/SectionBar.astro";
@@ -13,13 +14,16 @@ import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
 import ToolDirectory from "../components/ToolDirectory";
 import ScamChecker from "../components/ScamChecker";
-import { loadCourses, loadNews, loadTools } from "../lib/content";
+import { loadCourse, loadCourses, loadNews, loadTools } from "../lib/content";
 
-const [courses, tools, news] = await Promise.all([
+const [courses, tools, news, starterCourse] = await Promise.all([
 	loadCourses(3),
 	loadTools(),
 	loadNews(3),
+	loadCourse("first-hour-ai"),
 ]);
+
+const starter = starterCourse?.view ?? null;
 
 ---
 
@@ -177,6 +181,8 @@ const [courses, tools, news] = await Promise.all([
 		label="Read about our approach"
 		side="left"
 	/>
+
+	{starter && <CoursePreview course={starter} />}
 
 	<DiscoveryBand
 		title="Not sure where to begin?"

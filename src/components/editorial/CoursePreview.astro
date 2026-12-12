@@ -1,0 +1,276 @@
+---
+import Icon from "../Icon.astro";
+import type { CourseView } from "../../lib/types";
+
+interface Props {
+	course: CourseView;
+}
+
+const { course } = Astro.props;
+const lessons = course.modules ?? [];
+const remaining = Math.max(0, course.lessonCount - lessons.length);
+const words = ["no", "one", "two", "three", "four", "five", "six"];
+const remainingLabel = words[remaining] ?? String(remaining);
+const number = (index: number) => String(index + 1).padStart(2, "0");
+---
+
+<section
+	class="section course-preview"
+	id="first-hour"
+	aria-labelledby="course-preview-title"
+>
+	<div class="container course-preview__grid">
+		<div class="course-preview__copy">
+			<h2 id="course-preview-title">{course.title}</h2>
+			<p class="course-preview__summary">
+				{course.duration} across {course.lessonCount} short lessons.
+				{course.summary}
+			</p>
+			<a class="btn btn--filled" href={`/courses/${course.slug}`}>
+				Start the free course
+				<Icon name="arrow_forward" size={20} />
+			</a>
+		</div>
+
+		<div class="course-preview__card" data-syllabus>
+			<div
+				class="syllabus__tabs"
+				role="tablist"
+				aria-label="Lessons in this course"
+				aria-orientation="vertical"
+			>
+				{
+					lessons.map((lesson, index) => (
+						<button
+							class="syllabus__tab"
+							type="button"
+							role="tab"
+							id={`syllabus-tab-${index}`}
+							aria-controls={`syllabus-panel-${index}`}
+							aria-selected={index === 0 ? "true" : "false"}
+							tabindex={index === 0 ? 0 : -1}
+						>
+							<span class="syllabus__num" aria-hidden="true">
+								{number(index)}
+							</span>
+							<span class="syllabus__label">{lesson.title}</span>
+						</button>
+					))
+				}
+			</div>
+
+			<div class="syllabus__panels">
+				{
+					lessons.map((lesson, index) => (
+						<div
+							class="syllabus__panel"
+							role="tabpanel"
+							id={`syllabus-panel-${index}`}
+							aria-labelledby={`syllabus-tab-${index}`}
+							tabindex="0"
+							hidden={index !== 0}
+						>
+							<p>{lesson.summary}</p>
+						</div>
+					))
+				}
+			</div>
+
+			{
+				remaining > 0 && (
+					<p class="syllabus__note">
+						{remainingLabel === "one"
+							? "One more lesson inside the course."
+							: `${remainingLabel.charAt(0).toUpperCase()}${remainingLabel.slice(1)} more lessons inside the course.`}
+					</p>
+				)
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	const roots = document.querySelectorAll<HTMLElement>("[data-syllabus]");
+
+	for (const root of roots) {
+		const tabs = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[role="tab"]'),
+		);
+		const panels = tabs.map((tab) =>
+			document.getElementById(tab.getAttribute("aria-controls") ?? ""),
+		);
+
+		const select = (index: number, moveFocus = false) => {
+			tabs.forEach((tab, i) => {
+				const selected = i === index;
+				tab.setAttribute("aria-selected", String(selected));
+				tab.tabIndex = selected ? 0 : -1;
+				const panel = panels[i];
+				if (panel) panel.hidden = !selected;
+			});
+			if (moveFocus) tabs[index]?.focus();
+		};
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener("click", () => select(index));
+			tab.addEventListener("keydown", (event) => {
+				const last = tabs.length - 1;
+				if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+					event.preventDefault();
+					select(index === last ? 0 : index + 1, true);
+				} else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+					event.preventDefault();
+					select(index === 0 ? last : index - 1, true);
+				} else if (event.key === "Home") {
+					event.preventDefault();
+					select(0, true);
+				} else if (event.key === "End") {
+					event.preventDefault();
+					select(last, true);
+				}
+			});
+		});
+
+		select(0);
+	}
+</script>
+
+<style>
+	.course-preview__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.course-preview__copy {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--space-6);
+	}
+
+	.course-preview__copy h2 {
+		font-size: clamp(34px, 3.6vw + 10px, 60px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		max-width: 16ch;
+	}
+
+	.course-preview__summary {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+		max-width: 46ch;
+	}
+
+	.course-preview__copy .btn {
+		margin-top: var(--space-2);
+	}
+
+	/* Offset syllabus card: sits lower than the copy on desktop so the
+	   section breaks the baseline of the split above it. */
+	.course-preview__card {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+		padding: var(--space-6);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--radius-card);
+	}
+
+	.syllabus__tabs {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.syllabus__tab {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-4);
+		width: 100%;
+		min-height: var(--space-14);
+		padding: var(--space-3) var(--space-4);
+		border: 0;
+		border-radius: var(--md-sys-shape-corner-md);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: var(--leading-ui);
+		text-align: left;
+		cursor: pointer;
+		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.syllabus__tab:hover,
+	.syllabus__tab:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.syllabus__tab[aria-selected="true"] {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.syllabus__num {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.syllabus__tab[aria-selected="true"] .syllabus__num {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.syllabus__panel {
+		padding: var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.syllabus__panel p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		min-height: 3.2em;
+	}
+
+	.syllabus__note {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	@media (min-width: 768px) {
+		.course-preview__card {
+			padding: var(--space-8);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.course-preview__grid {
+			grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+
+		.course-preview__copy {
+			padding-top: var(--space-8);
+		}
+
+		.course-preview__card {
+			margin-top: var(--space-16);
+			padding: var(--space-10);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.syllabus__tab {
+			transition: none;
+		}
+	}
+</style>

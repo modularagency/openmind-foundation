@@ -166,11 +166,13 @@ No page places the same archetype or density back to back.
 | G, discovery band | `DiscoveryBand` | closing callout with next-step pills |
 | H, course band | `CourseBand` | band heading, short description, rail controls and a picture-led course track |
 | I, disclosure list | `FaqList` | two-column heading plus a stack of native `details` questions |
+| J, offset syllabus preview | `CoursePreview` | copy on the left and a tabbed lesson preview card dropped 64px on the right |
 
 Page sequences:
 
 - Home: A hero, D spotlight, B statement, D pathways, C course track,
-  D tools, A scam split, C news rail, F scrub story, G discovery.
+  D tools, A scam split, C news rail, F scrub story, J first-hour syllabus,
+  G discovery.
 - Journal: B hero statement, E index feed, G discovery.
 - About: A hero, media story, B band, media story, B band, C carousel,
   B quote, D video, G discovery.
