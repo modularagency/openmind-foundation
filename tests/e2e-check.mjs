@@ -247,12 +247,23 @@ promptsPage.body.includes("Prompts that work") &&
 	: fail("prompts: library missing");
 
 const toolsExpandedPage = await get("/tools");
-(toolsExpandedPage.body.match(/class="card tool-card"/g)?.length ?? 0) >= 48 &&
+(toolsExpandedPage.body.match(/class="card tool-card"/g)?.length ?? 0) >= 59 &&
 toolsExpandedPage.body.includes("QuillBot") &&
 toolsExpandedPage.body.includes("Google Flow") &&
 toolsExpandedPage.body.includes("Pomelli") &&
-toolsExpandedPage.body.includes("Google AI Edge Eloquent")
-	? pass("tools: expanded directory with 48 entries")
+toolsExpandedPage.body.includes("Google AI Edge Eloquent") &&
+toolsExpandedPage.body.includes("Hermes") &&
+toolsExpandedPage.body.includes("OpenClaw") &&
+toolsExpandedPage.body.includes("Pi Agent") &&
+toolsExpandedPage.body.includes("AgentMail") &&
+toolsExpandedPage.body.includes("Andromeda") &&
+toolsExpandedPage.body.includes("Claude Code") &&
+toolsExpandedPage.body.includes("OpenCode") &&
+toolsExpandedPage.body.includes("Codex") &&
+toolsExpandedPage.body.includes("Orca Browser") &&
+toolsExpandedPage.body.includes("T3 Code") &&
+toolsExpandedPage.body.includes("Draw Things")
+	? pass("tools: expanded directory with 59 entries")
 	: fail("tools: expanded directory missing");
 
 const forum = await get("/forum");

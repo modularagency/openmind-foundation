@@ -2345,6 +2345,160 @@
 					"safety_note": "Read the citing paper before relying on a support or dispute label.",
 					"featured": false
 				}
+			},
+			{
+				"id": "hermes",
+				"status": "published",
+				"data": {
+					"name": "Hermes",
+					"summary": "An AI assistant and workflow tool for automating tasks, organising work and handling everyday requests.",
+					"category": "work-productivity",
+					"url": "https://hermes.nousresearch.com/",
+					"pricing": "free",
+					"cost_note": "Free and open-source agent project; hosted options may vary.",
+					"safety_note": "Check what a workflow can access before you let it run unattended.",
+					"featured": false
+				}
+			},
+			{
+				"id": "openclaw",
+				"status": "published",
+				"data": {
+					"name": "OpenClaw",
+					"summary": "An open-source agent framework for automating workflows, messaging and connected tasks.",
+					"category": "work-productivity",
+					"url": "https://openclaw.ai/",
+					"pricing": "free",
+					"cost_note": "Open-source; you host and run it yourself.",
+					"safety_note": "Self-hosted agents need careful permissions and secret management.",
+					"featured": false
+				}
+			},
+			{
+				"id": "pi-agent",
+				"status": "published",
+				"data": {
+					"name": "Pi Agent",
+					"summary": "A lightweight, programmable coding and workflow agent for fast terminal and automation tasks.",
+					"category": "work-productivity",
+					"url": "https://pi.dev/",
+					"pricing": "free",
+					"cost_note": "Free to try; usage terms depend on the model you connect.",
+					"safety_note": "Review commands before running them in a real project.",
+					"featured": false
+				}
+			},
+			{
+				"id": "agentmail",
+				"status": "published",
+				"data": {
+					"name": "AgentMail",
+					"summary": "An email inbox and messaging service built for AI agents and automated workflows to send, receive and manage mail.",
+					"category": "work-productivity",
+					"url": "https://agentmail.to/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; paid plans add inboxes and sending limits.",
+					"safety_note": "Agents can send mail in your name; keep a human check on outbound messages.",
+					"featured": false
+				}
+			},
+			{
+				"id": "andromeda",
+				"status": "published",
+				"data": {
+					"name": "Andromeda",
+					"summary": "The friendly helper in the corner of every Open Mind page, answering plain-English questions about courses, sessions and scams.",
+					"category": "everyday-help",
+					"url": "https://openmind.foundation/ask-andromeda",
+					"pricing": "free",
+					"cost_note": "Free to use on this site.",
+					"safety_note": "Do not share passwords or personal details in the chat.",
+					"featured": false
+				}
+			},
+			{
+				"id": "claude-code",
+				"status": "published",
+				"data": {
+					"name": "Claude Code",
+					"summary": "Anthropic's coding agent for reading a project, editing files and running commands from the terminal.",
+					"category": "work-productivity",
+					"url": "https://claude.com/product/claude-code",
+					"pricing": "freemium",
+					"cost_note": "Included with some Claude plans; API use is paid.",
+					"safety_note": "Review diffs and commands before accepting them.",
+					"featured": false
+				}
+			},
+			{
+				"id": "opencode",
+				"status": "published",
+				"data": {
+					"name": "OpenCode",
+					"summary": "An open-source coding agent for the terminal and editor, with support for different models.",
+					"category": "work-productivity",
+					"url": "https://opencode.ai/",
+					"pricing": "free",
+					"cost_note": "Open-source; you pay only for the model you connect.",
+					"safety_note": "Check what files and credentials the agent can reach.",
+					"featured": false
+				}
+			},
+			{
+				"id": "codex",
+				"status": "published",
+				"data": {
+					"name": "Codex",
+					"summary": "OpenAI's coding agent for writing, reviewing and running code in a project.",
+					"category": "work-productivity",
+					"url": "https://openai.com/codex/",
+					"pricing": "freemium",
+					"cost_note": "Included in some ChatGPT plans; API use is paid.",
+					"safety_note": "Review generated code and commands before merging.",
+					"featured": false
+				}
+			},
+			{
+				"id": "orca-browser",
+				"status": "published",
+				"data": {
+					"name": "Orca Browser",
+					"summary": "A browser workspace that lets an AI agent open pages, inspect them and help with web tasks.",
+					"category": "work-productivity",
+					"url": "https://orca.so/",
+					"pricing": "free",
+					"cost_note": "Free to use; connected models may have their own costs.",
+					"safety_note": "Agents can act in web apps; use a separate profile where possible.",
+					"featured": false
+				}
+			},
+			{
+				"id": "t3-code",
+				"status": "published",
+				"data": {
+					"name": "T3 Code",
+					"summary": "A coding-focused AI workspace for starting projects, editing files and asking about code.",
+					"category": "work-productivity",
+					"url": "https://t3.chat/",
+					"pricing": "free",
+					"cost_note": "Free to try; model usage may have its own limits.",
+					"safety_note": "Review changes and environment variables before running.",
+					"featured": false
+				}
+			},
+			{
+				"id": "draw-things",
+				"status": "published",
+				"data": {
+					"name": "Draw Things",
+					"summary": "A local image-generation app for Mac and iPhone, with models you run on your own device.",
+					"category": "images-design",
+					"url": "https://drawthings.ai/",
+					"pricing": "free",
+					"cost_note": "Free app; models and optional cloud features vary.",
+					"safety_note": "Generated images can copy a style; check before publishing.",
+					"featured": false
+				}
 			}
 		],
 		"news_posts": [
