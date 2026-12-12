@@ -143,6 +143,32 @@ for (const [label, needle] of homeChecks) {
 	home.body.includes(needle) ? pass(`home: ${label}`) : fail(`home: missing ${label}`);
 }
 
+const hoverStylesheets = new Set(
+	[...home.body.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) => match[1]),
+);
+for (const path of ["/forum", "/courses", "/prompts"]) {
+	const { body } = await get(path);
+	for (const match of body.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)) {
+		hoverStylesheets.add(match[1]);
+	}
+}
+let hoverCss = "";
+for (const href of hoverStylesheets) {
+	const response = await fetch(`${BASE}${href}`);
+	if (response.ok) hoverCss += await response.text();
+}
+const movingButtonHover = [
+	...hoverCss.matchAll(/([^{}]*:hover[^{}]*)\{([^}]*)\}/g),
+].filter(
+	(match) =>
+		/\.btn(?:--|\b)|\.chip\b|\.rail-button\b|\.section-bar__pill\b|\.chat-trigger\b|\.header-login\b|\.nav__trigger\b|\.feed__link\b|\.forum-thread__open\b/.test(
+			match[1],
+		) && /transform:\s*(?!none\b)|box-shadow|animation/.test(match[2]),
+);
+movingButtonHover.length === 0
+	? pass("buttons: hover states are colour-only")
+	: fail(`buttons: ${movingButtonHover.length} hover rules still move or glow`);
+
 (home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
 home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities")

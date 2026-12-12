@@ -184,15 +184,6 @@ const { heading, intro, items } = Astro.props;
 		text-decoration: none;
 	}
 
-	.feed__link span {
-		transition: transform var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard);
-	}
-
-	.feed__link:hover span {
-		transform: translateX(2px);
-	}
-
 	@media (max-width: 560px) {
 		.feed__row {
 			grid-template-columns: 88px minmax(0, 1fr);
@@ -206,13 +197,11 @@ const { heading, intro, items } = Astro.props;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.feed__thumb img,
-		.feed__link span {
+		.feed__thumb img {
 			transition: none;
 		}
 
-		.feed__thumb:hover img,
-		.feed__link:hover span {
+		.feed__thumb:hover img {
 			transform: none;
 		}
 	}

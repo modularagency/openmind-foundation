@@ -440,7 +440,10 @@ const compactLinks = [
 				var(--md-sys-motion-easing-standard);
 	}
 
-	.nav__trigger:hover,
+	.nav__trigger:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
 	.nav__trigger[aria-current="page"],
 	.nav__trigger[aria-expanded="true"] {
 		color: var(--md-sys-color-on-surface);
@@ -633,13 +636,19 @@ const compactLinks = [
 		font-weight: 500;
 		line-height: var(--leading-ui);
 		text-decoration: none;
-		transition: box-shadow var(--md-sys-motion-duration-150)
+		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			box-shadow var(--md-sys-motion-duration-150)
 				var(--md-sys-motion-easing-standard),
 			color var(--md-sys-motion-duration-150)
 				var(--md-sys-motion-easing-standard);
 	}
 
-	.header-login:hover,
+	.header-login:hover {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
 	.header-login:focus-visible {
 		color: var(--md-sys-color-on-surface);
 		box-shadow: inset 0 0 0 1px var(--outline-pill);

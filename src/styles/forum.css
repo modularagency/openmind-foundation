@@ -560,15 +560,6 @@
 	border-color: rgb(255 255 255 / 0.24);
 }
 
-.forum-thread__open span {
-	transition: transform var(--md-sys-motion-duration-150)
-		var(--md-sys-motion-easing-standard);
-}
-
-.forum-thread__open:hover span {
-	transform: translateX(3px);
-}
-
 .forum-empty {
 	display: grid;
 	gap: var(--space-4);
@@ -1351,7 +1342,6 @@
 	.forum-feature__media img,
 	.forum-area,
 	.forum-thread,
-	.forum-thread__open span,
 	.forum-drawer__panel,
 	.forum-detail__panel {
 		transition: none;
@@ -1360,8 +1350,7 @@
 
 	.forum-feature:hover,
 	.forum-feature:hover .forum-feature__media img,
-	.forum-area:hover,
-	.forum-thread__open:hover span {
+	.forum-area:hover {
 		transform: none;
 	}
 }
