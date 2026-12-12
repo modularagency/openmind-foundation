@@ -214,6 +214,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- Scam checker: centered hero, four kind-of-scam cards with sample pills, a
+  wide text-checker panel, a four-column red-flag row, a right-bleed example
+  track and a centered closing quote with one pill.
 - Glossary: display hero, a wide featured-term card with one pill, a category
   and A-Z filter track, a split model-versus-chatbot diagram, then a searchable
   three-column card grid with a no-results state.

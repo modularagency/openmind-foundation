@@ -327,6 +327,22 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const scamPage = await get("/scam-checker");
+scamPage.body.includes("Would you spot the scam?") &&
+scamPage.body.includes("Check this type") &&
+scamPage.body.includes("Paste it here") &&
+scamPage.body.includes("scam-message") &&
+scamPage.body.includes("Four checks that catch most of them") &&
+scamPage.body.includes("How people spot them") &&
+scamPage.body.includes("Pause is the defence")
+	? pass("scam checker: hero, cards, checker, flags and examples")
+	: fail("scam checker: sections missing");
+
+scamPage.body.match(/data-scam-example=/g)?.length >= 4 &&
+scamPage.body.match(/scam-example"/g)?.length >= 3
+	? pass("scam checker: four cards and three examples")
+	: fail("scam checker: cards or examples missing");
+
 const glossaryPage = await get("/glossary");
 glossaryPage.body.includes("Every term, in one sentence") &&
 glossaryPage.body.includes("Browse all 29 terms") &&
