@@ -265,14 +265,14 @@ pmDocRule.length > 0 &&
 	: fail("prompts: on-this-page rail hierarchy missing");
 
 const megaPanelRule =
-	hoverCss.match(/\.mega__panel\[[^\]]*\]\{[^}]*max-height[^}]*\}/)?.[0] ?? "";
+	hoverCss.match(/\.mega__panel\[[^\]]*\]\{[^}]*padding:var\(--space-10\)[^}]*\}/)?.[0] ?? "";
 const megaGridRule =
 	hoverCss.match(/\.mega__grid\[[^\]]*\]\{[^}]*grid-auto-rows[^}]*\}/)?.[0] ?? "";
 const megaLinkRule =
 	hoverCss.match(/\.mega__link\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
-megaPanelRule.includes("padding:var(--space-10)") &&
-	megaPanelRule.includes("max-height") &&
+megaPanelRule.length > 0 &&
 	!megaPanelRule.includes("height:min(600px") &&
+	!megaPanelRule.includes("max-height") &&
 	megaGridRule.includes("grid-auto-rows:160px") &&
 	megaGridRule.includes("gap:var(--space-6)") &&
 	!megaLinkRule.includes("height:100%")
