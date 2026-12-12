@@ -327,6 +327,21 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const glossaryPage = await get("/glossary");
+glossaryPage.body.includes("Every term, in one sentence") &&
+glossaryPage.body.includes("Browse all 29 terms") &&
+glossaryPage.body.includes("Find a term") &&
+glossaryPage.body.includes("A model is not a chatbot") &&
+glossaryPage.body.includes("data-glossary-search")
+	? pass("glossary: featured term, filters and spotlight")
+	: fail("glossary: featured term, filters or spotlight missing");
+
+glossaryPage.body.match(/data-term-card/g)?.length >= 29 &&
+glossaryPage.body.includes('data-cat-filter="Safety"') &&
+glossaryPage.body.includes('data-letter-filter="P"')
+	? pass("glossary: 29 filterable term cards")
+	: fail("glossary: term cards or filters missing");
+
 const knowledgePage = await get("/knowledge-base");
 knowledgePage.body.includes("The longer answers") &&
 knowledgePage.body.includes("kb-split") &&

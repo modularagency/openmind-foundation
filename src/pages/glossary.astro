@@ -1,16 +1,739 @@
 ---
-import SectionPreview from "../components/SectionPreview.astro";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+
+const terms = [
+	{ term: "Artificial intelligence", letter: "A", category: "Basics", definition: "Software that finds patterns in large amounts of data and uses them to guess what comes next." },
+	{ term: "Algorithm", letter: "A", category: "Basics", definition: "A fixed set of steps a computer follows to get from an input to an answer." },
+	{ term: "Agent", letter: "A", category: "Tools", definition: "A setup where a model can take several steps and use tools on its own, rather than answering once." },
+	{ term: "API", letter: "A", category: "Tools", definition: "A way for one piece of software to ask another for something, without a person clicking." },
+	{ term: "Automation", letter: "A", category: "Work", definition: "Handing a repeated step to software so you do not have to do it by hand each time." },
+	{ term: "Chatbot", letter: "C", category: "Basics", definition: "A window that turns your prompt into a model's reply, and keeps the thread of the conversation." },
+	{ term: "Context window", letter: "C", category: "Basics", definition: "How much text a model can keep in view at once, including your prompt and its reply." },
+	{ term: "Copilot", letter: "C", category: "Tools", definition: "A helper built into another program, such as a word processor, that suggests text as you work." },
+	{ term: "Confidentiality", letter: "C", category: "Work", definition: "Keeping information to the people who are allowed to see it, which includes keeping it out of public chats." },
+	{ term: "Deepfake", letter: "D", category: "Safety", definition: "An image, video or voice recording generated or altered to show something that did not happen." },
+	{ term: "Encryption", letter: "E", category: "Safety", definition: "Scrambling data so only someone with the right key can read it." },
+	{ term: "Fine-tuning", letter: "F", category: "Tools", definition: "Extra learning on a smaller set of examples to push a model towards a particular style or task." },
+	{ term: "Generative AI", letter: "G", category: "Basics", definition: "AI that produces new text, images, audio or video rather than sorting or scoring existing things." },
+	{ term: "Hallucination", letter: "H", category: "Basics", definition: "A confident answer that is not supported by any source, often with invented names or dates." },
+	{ term: "Machine learning", letter: "M", category: "Basics", definition: "The approach where a system improves by adjusting itself against examples, instead of following rules written by a person." },
+	{ term: "Model", letter: "M", category: "Basics", definition: "The pattern-matching part of an AI system, built from examples rather than written by hand." },
+	{ term: "Multimodal", letter: "M", category: "Tools", definition: "A model that can work with more than one kind of input, such as text and images together." },
+	{ term: "Phishing", letter: "P", category: "Safety", definition: "A message that pretends to be from someone you trust in order to get a password, a payment or a click." },
+	{ term: "Prompt", letter: "P", category: "Basics", definition: "The words you give a model to work from: a question, an instruction or an example." },
+	{ term: "Plugin", letter: "P", category: "Tools", definition: "An add-on that lets a chat tool reach another service, such as a calendar or a document store." },
+	{ term: "Redaction", letter: "R", category: "Work", definition: "Removing or covering identifying details from a document before sharing it." },
+	{ term: "Smishing", letter: "S", category: "Safety", definition: "Phishing sent by text message, often about a parcel, a bank or a delivery." },
+	{ term: "Token", letter: "T", category: "Basics", definition: "A small chunk of text, roughly a word fragment, that a model reads and predicts one at a time." },
+	{ term: "Data set", letter: "D", category: "Basics", definition: "The examples a model learned from. Your prompts are not usually part of that set unless the tool's terms say so." },
+	{ term: "Two-factor authentication", letter: "T", category: "Safety", definition: "A second check, such as a code or a passkey, on top of your password." },
+	{ term: "Vishing", letter: "V", category: "Safety", definition: "Phishing by phone call, including calls that use a cloned voice." },
+	{ term: "Voice clone", letter: "V", category: "Safety", definition: "A synthetic copy of a person's voice, made from a short sample of recordings." },
+	{ term: "Workflow", letter: "W", category: "Work", definition: "The order in which a task moves from one step or person to the next." },
+	{ term: "Audit trail", letter: "A", category: "Work", definition: "A record of what was done, by whom and when." },
+];
+
+terms.sort((a, b) => a.term.localeCompare(b.term));
+
+const categories = ["Basics", "Tools", "Safety", "Work"];
+const letters = [...new Set(terms.map((item) => item.letter))].sort();
+
+const featured = {
+	term: "Prompt",
+	definition:
+		"The words you give a model to work from. A clear prompt names the task, the audience and the shape of the answer you want, which is usually the difference between a useful reply and a plausible one.",
+};
+
+const searchKey = (item: (typeof terms)[number]) =>
+	`${item.term} ${item.definition}`.toLowerCase();
 ---
 
-<SectionPreview
-	eyebrow="Glossary"
-	title="Every term, in one sentence"
-	intro="A plain-English glossary of the words that turn up in AI and online safety conversations, with no circular definitions and no jargon used to explain jargon."
-	items={[
-		"Model, training data and why the answer can be wrong",
-		"Prompt, context window and token, without the maths",
-		"Phishing, smishing and vishing, side by side",
-		"Deepfake, voice clone and how to check",
-	]}
-	mailSubject="Tell me when the glossary opens"
-/>
+<Base
+	title="Glossary"
+	description="A plain-English glossary of AI and online safety terms, with no circular definitions and no jargon used to explain jargon."
+>
+	<section class="gl-hero">
+		<div class="container">
+			<h1>Every term, in one sentence</h1>
+			<p class="gl-hero__lead">
+				The words that turn up in AI and online-safety conversations,
+				explained without circular definitions and without jargon used to
+				explain jargon.
+			</p>
+		</div>
+	</section>
+
+	<section class="container gl-featured">
+		<div class="gl-featured__card">
+			<div class="gl-featured__copy">
+				<h2>{featured.term}</h2>
+				<p>{featured.definition}</p>
+			</div>
+			<a class="btn btn--filled gl-featured__action" href="#entries">
+				Browse all {terms.length} terms
+				<Icon name="arrow_forward" size={20} />
+			</a>
+		</div>
+	</section>
+
+	<section class="gl-track-section" data-glossary aria-labelledby="track-title">
+		<div class="container">
+			<header class="gl-track__head">
+				<h2 id="track-title">Find a term</h2>
+				<p>Filter by kind, or jump to a letter. The list updates below.</p>
+			</header>
+
+			<div class="gl-track__row" role="group" aria-label="Filter by category">
+				<button
+					class="gl-pill"
+					type="button"
+					data-cat-filter="all"
+					aria-pressed="true"
+				>
+					All terms
+				</button>
+				{categories.map((category) => (
+					<button
+						class="gl-pill"
+						type="button"
+						data-cat-filter={category}
+						aria-pressed="false"
+					>
+						{category}
+					</button>
+				))}
+			</div>
+
+			<div class="gl-track__row gl-track__row--letters" role="group" aria-label="Filter by letter">
+				<button
+					class="gl-letter"
+					type="button"
+					data-letter-filter="all"
+					aria-pressed="true"
+				>
+					All
+				</button>
+				{letters.map((letter) => (
+					<button
+						class="gl-letter"
+						type="button"
+						data-letter-filter={letter}
+						aria-pressed="false"
+					>
+						{letter}
+					</button>
+				))}
+			</div>
+
+			<p class="gl-track__count" data-count aria-live="polite">
+				{terms.length} terms
+			</p>
+		</div>
+	</section>
+
+	<section class="section gl-spotlight" aria-labelledby="spotlight-title">
+		<div class="container gl-spotlight__grid">
+			<div class="gl-spotlight__copy">
+				<h2 id="spotlight-title">A model is not a chatbot</h2>
+				<p>
+					The model predicts words. The chatbot is the window around it that
+					remembers the thread and makes the reply feel like a conversation.
+					When an answer sounds certain, that is the model guessing. When it
+					sounds friendly, that is the interface doing its job.
+				</p>
+			</div>
+
+			<figure class="gl-diagram" aria-label="A model predicts words; a chatbot is the window around it">
+				<div class="gl-diagram__box">
+					<span class="gl-diagram__label">Model</span>
+					<p>predicts the next words from patterns</p>
+				</div>
+				<div class="gl-diagram__link" aria-hidden="true">
+					<span></span>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M5 12h14M13 6l6 6-6 6"></path>
+					</svg>
+				</div>
+				<div class="gl-diagram__box">
+					<span class="gl-diagram__label">Chatbot</span>
+					<p>the window that keeps the thread</p>
+				</div>
+			</figure>
+		</div>
+	</section>
+
+	<section class="section gl-entries" id="entries" aria-labelledby="entries-title">
+		<div class="container">
+			<header class="gl-entries__head">
+				<div class="gl-entries__intro">
+					<h2 id="entries-title">All terms</h2>
+					<p>One sentence each, in alphabetical order.</p>
+				</div>
+
+				<div class="gl-entries__tools">
+					<label class="gl-search">
+						<span class="visually-hidden">Search the glossary</span>
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="M20 20l-3.6-3.6"></path>
+						</svg>
+						<input
+							type="search"
+							placeholder="Search terms"
+							autocomplete="off"
+							data-glossary-search
+						/>
+						<button
+							class="gl-search__clear"
+							type="button"
+							aria-label="Clear search"
+							data-glossary-clear
+							hidden
+						>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+								<path d="M6 6l12 12M18 6L6 18"></path>
+							</svg>
+						</button>
+					</label>
+
+					<button
+						class="btn btn--outlined gl-entries__reset"
+						type="button"
+						data-glossary-reset
+						hidden
+					>
+						Clear filters
+					</button>
+				</div>
+			</header>
+
+			<ul class="gl-grid">
+				{
+					terms.map((item) => (
+						<li
+							class="gl-card"
+							data-term-card
+							data-category={item.category}
+							data-letter={item.letter}
+							data-search={searchKey(item)}
+						>
+							<p class="gl-card__category">{item.category}</p>
+							<h3>{item.term}</h3>
+							<p>{item.definition}</p>
+						</li>
+					))
+				}
+			</ul>
+
+			<div class="gl-empty" data-glossary-empty hidden>
+				<p>No terms match that search. Try a shorter word, or reset the filters.</p>
+				<button class="btn btn--filled" type="button" data-glossary-reset>
+					Reset search
+				</button>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const root = document.querySelector<HTMLElement>("[data-glossary]");
+
+	if (root) {
+		const cards = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-term-card]"),
+		);
+		const categories = Array.from(
+			root.querySelectorAll<HTMLButtonElement>("[data-cat-filter]"),
+		);
+		const letters = Array.from(
+			root.querySelectorAll<HTMLButtonElement>("[data-letter-filter]"),
+		);
+		const search = document.querySelector<HTMLInputElement>(
+			"[data-glossary-search]",
+		);
+		const clears = Array.from(
+			document.querySelectorAll<HTMLButtonElement>("[data-glossary-clear]"),
+		);
+		const resets = Array.from(
+			document.querySelectorAll<HTMLButtonElement>("[data-glossary-reset]"),
+		);
+		const count = root.querySelector<HTMLElement>("[data-count]");
+		const empty = document.querySelector<HTMLElement>("[data-glossary-empty]");
+
+		let category = "all";
+		let letter = "all";
+
+		const apply = () => {
+			const query = (search?.value ?? "").trim().toLowerCase();
+			let visible = 0;
+
+			for (const card of cards) {
+				const inCategory =
+					category === "all" || card.dataset.category === category;
+				const inLetter = letter === "all" || card.dataset.letter === letter;
+				const inQuery =
+					query.length === 0 || (card.dataset.search ?? "").includes(query);
+				const show = inCategory && inLetter && inQuery;
+				card.hidden = !show;
+				if (show) visible += 1;
+			}
+
+			for (const button of categories) {
+				button.setAttribute(
+					"aria-pressed",
+					String(button.dataset.catFilter === category),
+				);
+			}
+			for (const button of letters) {
+				button.setAttribute(
+					"aria-pressed",
+					String(button.dataset.letterFilter === letter),
+				);
+			}
+
+			if (count) count.textContent = `${visible} ${visible === 1 ? "term" : "terms"}`;
+			if (empty) empty.hidden = visible > 0;
+			const filtered = query.length > 0 || category !== "all" || letter !== "all";
+			for (const reset of resets) reset.hidden = !filtered;
+			for (const clear of clears) clear.hidden = query.length === 0;
+		};
+
+		for (const button of categories) {
+			button.addEventListener("click", () => {
+				category = button.dataset.catFilter ?? "all";
+				apply();
+			});
+		}
+		for (const button of letters) {
+			button.addEventListener("click", () => {
+				letter = button.dataset.letterFilter ?? "all";
+				apply();
+			});
+		}
+
+		search?.addEventListener("input", apply);
+		search?.addEventListener("search", apply);
+
+		for (const clear of clears) {
+			clear.addEventListener("click", () => {
+				if (search) search.value = "";
+				apply();
+				search?.focus();
+			});
+		}
+
+		for (const reset of resets) {
+			reset.addEventListener("click", () => {
+				category = "all";
+				letter = "all";
+				if (search) search.value = "";
+				apply();
+			});
+		}
+
+		apply();
+	}
+</script>
+
+<style>
+	.gl-hero {
+		padding-block: var(--space-24) var(--space-10);
+	}
+
+	.gl-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.gl-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 60ch;
+		margin-top: var(--space-5);
+	}
+
+	.gl-featured__card {
+		display: grid;
+		gap: var(--space-6);
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.gl-featured__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 56ch;
+	}
+
+	.gl-featured__copy h2 {
+		font-size: clamp(40px, 4vw + 10px, 64px);
+		line-height: 1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.gl-featured__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.gl-featured__action {
+		justify-self: start;
+	}
+
+	.gl-track-section {
+		padding-block: var(--space-16) var(--space-12);
+	}
+
+	.gl-track__head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 54ch;
+		margin-bottom: var(--space-6);
+	}
+
+	.gl-track__head h2 {
+		font-size: clamp(28px, 2.6vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.gl-track__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.gl-track__row {
+		display: flex;
+		gap: var(--space-2);
+		overflow-x: auto;
+		scrollbar-width: none;
+		padding-bottom: var(--space-1);
+	}
+
+	.gl-track__row::-webkit-scrollbar {
+		display: none;
+	}
+
+	.gl-track__row--letters {
+		margin-top: var(--space-2);
+	}
+
+	.gl-pill,
+	.gl-letter {
+		flex: none;
+		min-height: var(--control-height-compact);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		font-family: var(--font-sans);
+		font-size: var(--text-label);
+		font-weight: 500;
+		cursor: pointer;
+		white-space: nowrap;
+		transition: background-color 150ms var(--md-sys-motion-easing-standard),
+			color 150ms var(--md-sys-motion-easing-standard);
+	}
+
+	.gl-pill {
+		padding-inline: var(--space-5);
+	}
+
+	.gl-letter {
+		min-width: var(--control-height-compact);
+		padding-inline: var(--space-3);
+	}
+
+	.gl-pill[aria-pressed="true"],
+	.gl-letter[aria-pressed="true"] {
+		background: var(--md-sys-color-primary);
+		border-color: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+	}
+
+	.gl-pill:hover,
+	.gl-letter:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.gl-track__count {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		margin-top: var(--space-4);
+	}
+
+	.gl-spotlight__grid {
+		display: grid;
+		gap: var(--space-8);
+		align-items: center;
+	}
+
+	.gl-spotlight__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 52ch;
+	}
+
+	.gl-spotlight__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.gl-spotlight__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.gl-diagram {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.gl-diagram__box {
+		display: grid;
+		gap: var(--space-1);
+		padding: var(--space-4) var(--space-5);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.gl-diagram__label {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-body-lg);
+		font-weight: 500;
+	}
+
+	.gl-diagram__box p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.gl-diagram__link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		color: var(--md-sys-color-outline);
+	}
+
+	.gl-diagram__link span {
+		display: block;
+		width: 24px;
+		height: 1px;
+		background: var(--md-sys-color-outline-variant);
+	}
+
+	.gl-entries {
+		padding-top: 0;
+	}
+
+	.gl-entries__head {
+		display: grid;
+		gap: var(--space-5);
+		margin-bottom: var(--space-8);
+	}
+
+	.gl-entries__intro {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 52ch;
+	}
+
+	.gl-entries__intro h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.gl-entries__intro p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.gl-entries__tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.gl-search {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		flex: 1;
+		min-width: 240px;
+		max-width: 420px;
+		min-height: var(--control-height);
+		padding-inline: var(--space-4);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-low);
+		outline: none;
+	}
+
+	.gl-search svg {
+		flex: none;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.gl-search input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+	}
+
+	.gl-search input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.gl-search input:focus-visible {
+		outline: none;
+	}
+
+	.gl-search:focus-within {
+		border-color: transparent;
+		box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.62);
+	}
+
+	.gl-search__clear {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface-variant);
+		cursor: pointer;
+	}
+
+	.gl-search__clear[hidden] {
+		display: none;
+	}
+
+	.gl-entries__reset[hidden] {
+		display: none;
+	}
+
+	.gl-grid {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.gl-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.gl-card[hidden] {
+		display: none;
+	}
+
+	.gl-card__category {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.gl-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.gl-card p:last-child {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.65;
+	}
+
+	.gl-empty {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		margin-top: var(--space-6);
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.gl-empty[hidden] {
+		display: none;
+	}
+
+	.gl-empty p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+	}
+
+	@media (min-width: 768px) {
+		.gl-featured__card {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			gap: var(--space-10);
+			padding: var(--space-10);
+		}
+
+		.gl-entries__head {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			gap: var(--space-8);
+		}
+
+		.gl-entries__tools {
+			justify-content: flex-end;
+		}
+
+		.gl-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.gl-spotlight__grid {
+			gap: var(--space-10);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.gl-hero {
+			padding-block: var(--space-30) var(--space-12);
+		}
+
+		.gl-spotlight__grid {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			gap: var(--space-20);
+		}
+
+		.gl-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.gl-pill,
+		.gl-letter {
+			transition: none;
+		}
+	}
+</style>

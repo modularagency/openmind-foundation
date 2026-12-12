@@ -214,6 +214,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- Glossary: display hero, a wide featured-term card with one pill, a category
+  and A-Z filter track, a split model-versus-chatbot diagram, then a searchable
+  three-column card grid with a no-results state.
 - Knowledge base: centered hero with one pill, three alternating media splits,
   a three-column guide grid, a closing split with a note and pill, and a wide
   rounded banner.
