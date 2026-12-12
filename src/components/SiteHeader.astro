@@ -563,6 +563,13 @@ const compactLinks = [
 		flex: none;
 	}
 
+	.mega__cta:hover,
+	.mega__cta:focus-visible {
+		background: rgb(0 0 0 / 0.34);
+		border-color: rgb(255 255 255 / 0.16);
+		color: var(--md-sys-color-on-surface);
+	}
+
 	.mega__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -583,15 +590,23 @@ const compactLinks = [
 		align-content: center;
 		gap: var(--space-1);
 		padding: var(--space-6) calc(var(--space-6) + var(--space-1));
+		border: 1px solid transparent;
 		border-radius: var(--md-sys-shape-corner-md);
 		background: rgb(255 255 255 / 0.03);
 		text-decoration: none;
-		transition: background-color var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard);
+		transition:
+			background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
 	}
 
-	.mega__link:hover {
-		background: var(--md-sys-color-surface-container-high);
+	/* Hover sinks the tile below the panel's glass tone and traces a hairline
+	   edge, so the active target reads without any glow or movement. */
+	.mega__link:hover,
+	.mega__link:focus-visible {
+		background: rgb(0 0 0 / 0.34);
+		border-color: rgb(255 255 255 / 0.16);
 		text-decoration: none;
 	}
 
@@ -763,12 +778,15 @@ const compactLinks = [
 		align-items: center;
 		min-height: var(--control-height);
 		padding: 0 var(--space-3);
+		border: 1px solid transparent;
 		border-radius: var(--radius-pill);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
 		font-weight: 400;
 		text-decoration: none;
 		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-150)
 				var(--md-sys-motion-easing-standard),
 			color var(--md-sys-motion-duration-150)
 				var(--md-sys-motion-easing-standard);
@@ -777,7 +795,8 @@ const compactLinks = [
 	.menu__panel nav a:hover,
 	.menu__panel nav a:focus-visible,
 	.menu__panel nav a[aria-current="page"] {
-		background: var(--md-sys-color-surface-container-high);
+		background: rgb(0 0 0 / 0.34);
+		border-color: rgb(255 255 255 / 0.16);
 		color: var(--md-sys-color-on-surface);
 		text-decoration: none;
 	}
@@ -932,7 +951,9 @@ const compactLinks = [
 		}
 
 		.nav__trigger,
-		.mega__link {
+		.mega__cta,
+		.mega__link,
+		.menu__panel nav a {
 			transition: none;
 		}
 	}
