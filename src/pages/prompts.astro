@@ -660,56 +660,214 @@ const safetyRules = [
 	const railLinks = Array.from(
 		document.querySelectorAll<HTMLAnchorElement>("[data-rail-link]"),
 	);
+	const reduceMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
+	const HEADER_HEIGHT = 72;
+	const TABBAR_HEIGHT = 96;
+	const HYSTERESIS = 12;
 
-	const syncTabs = () => {
-		if (!tabbar) return;
-		const headerHeight = 72;
-		const stuck = tabbar.getBoundingClientRect().top <= headerHeight + 1;
-		tabbar.classList.toggle("is-compact", stuck);
+	let activeTabId = tabSections[0]?.id ?? "";
+	let activeRailId = "";
+	let lastScrollY = window.scrollY;
+	let lockedId: string | null = null;
+	let lockTimer = 0;
 
-		const threshold = headerHeight + 150;
-		let activeTab = tabSections[0];
-		for (const section of tabSections) {
-			if (section.getBoundingClientRect().top <= threshold) {
-				activeTab = section;
-			}
-		}
+	const idOf = (link: HTMLAnchorElement) =>
+		link.getAttribute("href")?.replace(/^#/, "") ?? "";
 
-		tabLinks.forEach((link) => {
-			const isActive = link.getAttribute("href") === `#${activeTab?.id}`;
-			link.classList.toggle("is-active", isActive);
-			if (isActive) link.setAttribute("aria-current", "true");
+	const setActiveTab = (id: string) => {
+		if (!id) return;
+		activeTabId = id;
+		for (const link of tabLinks) {
+			const active = idOf(link) === id;
+			link.classList.toggle("is-active", active);
+			if (active) link.setAttribute("aria-current", "true");
 			else link.removeAttribute("aria-current");
-		});
+		}
+	};
 
-		let activeRail: HTMLAnchorElement | null = null;
+	const setActiveRail = (id: string) => {
+		if (!id) return;
+		activeRailId = id;
 		for (const link of railLinks) {
-			const section = document.getElementById(
-				link.getAttribute("href")?.slice(1) ?? "",
+			link.classList.toggle("is-active", idOf(link) === id);
+		}
+	};
+
+	const tabForSection = (id: string) => {
+		const target = document.getElementById(id);
+		if (!target) return "";
+		return tabSections.find((section) => section.contains(target))?.id ?? "";
+	};
+
+	/** One anchor line, just below the sticky header and tab bar. */
+	const anchorLine = () =>
+		Math.max(window.innerHeight * 0.3, HEADER_HEIGHT + TABBAR_HEIGHT + 16);
+
+	const updateCompact = () => {
+		if (!tabbar) return;
+		const stuck = tabbar.getBoundingClientRect().top <= HEADER_HEIGHT + 1;
+		tabbar.classList.toggle("is-compact", stuck);
+	};
+
+	const updateActive = (force = false) => {
+		if (!tabbar) return;
+		updateCompact();
+
+		const anchor = anchorLine();
+		const direction = Math.sign(window.scrollY - lastScrollY);
+
+		const tabCandidate = tabSections.reduce<HTMLElement | null>(
+			(current, section) =>
+				section.getBoundingClientRect().top <= anchor ? section : current,
+			tabSections[0] ?? null,
+		);
+		if (tabCandidate && tabCandidate.id !== activeTabId) {
+			const currentTab = tabSections.find(
+				(section) => section.id === activeTabId,
 			);
-			if (section && section.getBoundingClientRect().top <= threshold) {
-				activeRail = link;
-			}
+			const candidateTop = tabCandidate.getBoundingClientRect().top;
+			const currentTop =
+				currentTab?.getBoundingClientRect().top ??
+				Number.POSITIVE_INFINITY;
+			const pastAnchor =
+				direction >= 0
+					? candidateTop <= anchor - HYSTERESIS
+					: currentTop >= anchor + HYSTERESIS;
+			if (force || pastAnchor) setActiveTab(tabCandidate.id);
 		}
 
-		railLinks.forEach((link) => {
-			link.classList.toggle("is-active", link === activeRail);
-		});
+		let railCandidate: { id: string; top: number } | null = null;
+		for (const link of railLinks) {
+			const id = idOf(link);
+			const section = document.getElementById(id);
+			if (section && section.getBoundingClientRect().top <= anchor) {
+				railCandidate = {
+					id,
+					top: section.getBoundingClientRect().top,
+				};
+			}
+		}
+		if (railCandidate && railCandidate.id !== activeRailId) {
+			const currentRail = document.getElementById(activeRailId);
+			const currentTop =
+				currentRail?.getBoundingClientRect().top ??
+				Number.POSITIVE_INFINITY;
+			const pastAnchor =
+				direction >= 0
+					? railCandidate.top <= anchor - HYSTERESIS
+					: currentTop >= anchor + HYSTERESIS;
+			if (force || pastAnchor) setActiveRail(railCandidate.id);
+		}
+
+		lastScrollY = window.scrollY;
 	};
+
+	const releaseLock = () => {
+		if (!lockedId) return;
+		lockedId = null;
+		window.clearTimeout(lockTimer);
+		lastScrollY = window.scrollY;
+		updateActive(true);
+	};
+
+	const lockTo = (id: string) => {
+		lockedId = id;
+		window.clearTimeout(lockTimer);
+		lockTimer = window.setTimeout(releaseLock, 2200);
+	};
+
+	const scrollToSection = (id: string) => {
+		const target = document.getElementById(id);
+		if (!target) return;
+		lockTo(id);
+		const parentTab = tabForSection(id);
+		if (parentTab) setActiveTab(parentTab);
+		setActiveRail(id);
+		target.scrollIntoView({
+			behavior: reduceMotion ? "auto" : "smooth",
+			block: "start",
+		});
+		history.pushState(null, "", `#${id}`);
+		if (reduceMotion) {
+			window.requestAnimationFrame(() => {
+				window.requestAnimationFrame(releaseLock);
+			});
+		}
+	};
+
+	for (const link of tabLinks) {
+		link.addEventListener("click", (event) => {
+			event.preventDefault();
+			const id = idOf(link);
+			if (id) scrollToSection(id);
+		});
+	}
+
+	for (const link of railLinks) {
+		link.addEventListener("click", (event) => {
+			event.preventDefault();
+			const id = idOf(link);
+			if (id) scrollToSection(id);
+		});
+	}
 
 	let ticking = false;
 	const onScroll = () => {
 		if (ticking) return;
 		ticking = true;
 		window.requestAnimationFrame(() => {
-			syncTabs();
+			if (lockedId) {
+				updateCompact();
+				const target = document.getElementById(lockedId);
+				const targetTop = target?.getBoundingClientRect().top ?? -1;
+				if (
+					target &&
+					Math.abs(targetTop - (HEADER_HEIGHT + TABBAR_HEIGHT)) <= 2
+				) {
+					releaseLock();
+				}
+			} else {
+				updateActive();
+			}
 			ticking = false;
 		});
 	};
 
+	const syncFromHash = () => {
+		const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+		if (!id) {
+			releaseLock();
+			return;
+		}
+		lockTo(id);
+		const parentTab = tabForSection(id);
+		if (parentTab) setActiveTab(parentTab);
+		setActiveRail(id);
+	};
+
 	window.addEventListener("scroll", onScroll, { passive: true });
-	window.addEventListener("resize", onScroll);
-	syncTabs();
+	window.addEventListener("scrollend", releaseLock, { passive: true });
+	window.addEventListener("resize", () => updateActive(true));
+	window.addEventListener("hashchange", syncFromHash);
+	window.addEventListener("popstate", syncFromHash);
+	window.addEventListener("pageshow", syncFromHash);
+	for (const type of ["wheel", "touchstart", "keydown"]) {
+		window.addEventListener(type, releaseLock, { passive: true });
+	}
+
+	const initialHash = decodeURIComponent(
+		window.location.hash.replace(/^#/, ""),
+	);
+	if (initialHash) {
+		lockTo(initialHash);
+		const parentTab = tabForSection(initialHash);
+		if (parentTab) setActiveTab(parentTab);
+		setActiveRail(initialHash);
+	} else {
+		updateActive(true);
+	}
 </script>
 
 <style>
@@ -719,7 +877,6 @@ const safetyRules = [
 		--pm-indigo-shadow: #2f3fca;
 		--pm-cyan: #47f2ff;
 		--pm-cyan-bright: #3be8ff;
-		--pm-slate: #4b4f6a;
 	}
 
 	.pm-page a {
@@ -787,6 +944,9 @@ const safetyRules = [
 		position: sticky;
 		top: var(--header-height);
 		z-index: 30;
+		display: flex;
+		align-items: center;
+		block-size: 96px;
 		padding-block: var(--space-4);
 	}
 
@@ -803,14 +963,8 @@ const safetyRules = [
 		-webkit-backdrop-filter: blur(var(--glass-blur))
 			saturate(var(--glass-saturate));
 		backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-		transition: max-width var(--md-sys-motion-duration-250)
-				var(--md-sys-motion-easing-standard),
-			min-height var(--md-sys-motion-duration-250)
-				var(--md-sys-motion-easing-standard),
-			padding var(--md-sys-motion-duration-250)
-				var(--md-sys-motion-easing-standard),
-			box-shadow var(--md-sys-motion-duration-250)
-				var(--md-sys-motion-easing-standard);
+		transition: box-shadow var(--md-sys-motion-duration-250)
+			var(--md-sys-motion-easing-standard);
 	}
 
 	.pm-tab {
@@ -819,6 +973,7 @@ const safetyRules = [
 		justify-content: center;
 		min-height: 56px;
 		padding-inline: var(--space-4);
+		border: var(--hairline) solid transparent;
 		border-radius: var(--radius-pill);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
@@ -828,10 +983,6 @@ const safetyRules = [
 		transition: background-color var(--md-sys-motion-duration-200)
 				var(--md-sys-motion-easing-standard),
 			color var(--md-sys-motion-duration-200)
-				var(--md-sys-motion-easing-standard),
-			min-height var(--md-sys-motion-duration-200)
-				var(--md-sys-motion-easing-standard),
-			font-size var(--md-sys-motion-duration-200)
 				var(--md-sys-motion-easing-standard);
 	}
 
@@ -840,7 +991,8 @@ const safetyRules = [
 	}
 
 	.pm-tab.is-active {
-		background: var(--pm-slate);
+		background: var(--md-sys-color-surface-container-highest);
+		border-color: rgb(255 255 255 / 0.18);
 		color: #ffffff;
 	}
 
@@ -1299,7 +1451,7 @@ const safetyRules = [
 	}
 
 	.pm-rail a.is-active {
-		color: var(--pm-cyan);
+		color: var(--md-sys-color-on-surface);
 	}
 
 	@media (max-width: 1100px) {

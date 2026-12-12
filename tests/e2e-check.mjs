@@ -85,6 +85,14 @@ const learnPage = await get("/learn");
 	? pass("learn: split hero with a single studio image")
 	: fail("learn: split hero or hero image missing");
 
+const promptsPage = await get("/prompts");
+promptsPage.body.includes("data-prompt-tabbar") &&
+	promptsPage.body.includes("scrollend") &&
+	promptsPage.body.includes("scrollIntoView") &&
+	promptsPage.body.includes("is-compact")
+	? pass("prompts: tab bar uses a click lock and settled scrolling")
+	: fail("prompts: tab bar scroll lock missing");
+
 const examplesPage = await get("/examples");
 (examplesPage.body.match(/class="example-card"/g)?.length ?? 0) === 6 &&
 	examplesPage.body.includes("The family group chat, turned into a plan") &&
@@ -232,6 +240,18 @@ home.body.includes("For teaching &amp; communities")
 	? pass("home: online safety uses its own image, not the message mockup")
 	: fail("home: online safety image or mockup removal missing");
 
+const promptTabActive =
+	hoverCss.match(/\.pm-tab[^{]*\.is-active\{[^}]*\}/)?.[0] ?? "";
+const promptRailActive =
+	hoverCss.match(/\.pm-rail[^{]*a[^{]*\.is-active\{[^}]*\}/)?.[0] ?? "";
+promptTabActive.includes("surface-container-highest") &&
+	promptTabActive.includes("#fff") &&
+	!promptTabActive.includes("pm-slate") &&
+	promptRailActive.includes("var(--md-sys-color-on-surface)") &&
+	!promptRailActive.includes("pm-cyan")
+	? pass("prompts: active tabs and rail links use neutral tones")
+	: fail("prompts: blue active tints still present");
+
 const heroShellRule =
 	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
 heroShellRule.includes("var(--gutter-desktop)") &&
@@ -361,7 +381,6 @@ if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF
 	fail(`booking request endpoint: ${booking.status} ${bookingLocation}`);
 }
 
-const promptsPage = await get("/prompts");
 promptsPage.body.includes("Prompts that work") &&
 	promptsPage.body.includes("Prompt anatomy") &&
 	promptsPage.body.includes("Ready-to-use library") &&
