@@ -38,46 +38,134 @@ const items = [
 			)
 			.filter((section): section is HTMLElement => Boolean(section));
 
+		const LINE = 168;
+		const targetOf = (link: HTMLAnchorElement) =>
+			link.dataset.sectionLink ?? null;
+
+		// Route prefixes map a page to the matching pill, independent of hash.
+		const routes: Array<[string, string]> = [
+			["/courses", "courses"],
+			["/tools", "tools"],
+			["/scam-checker", "scam-checker"],
+			["/news", "news"],
+		];
+
+		let lockedId: string | null = null;
+		let lockTimer = 0;
+		let settleTimer = 0;
+
 		const setActive = (id: string | null) => {
 			for (const link of links) {
-				const active = link.dataset.sectionLink === id;
+				const active = targetOf(link) === id;
 				link.setAttribute("aria-current", active ? "location" : "false");
 			}
 		};
 
-		const hasIntersectionObserver =
-			typeof IntersectionObserver !== "undefined";
-
 		const pickActive = () => {
-			const line = 168;
+			if (lockedId) return;
 			let current: string | null = sections[0]?.id ?? null;
-
 			for (const section of sections) {
-				if (section.getBoundingClientRect().top <= line) {
+				if (section.getBoundingClientRect().top <= LINE) {
 					current = section.id;
 				}
 			}
-
 			setActive(current);
 		};
+
+		const clearLock = () => {
+			lockedId = null;
+			window.clearTimeout(lockTimer);
+			window.clearTimeout(settleTimer);
+		};
+
+		/* Release the click lock only once the smooth scroll has actually
+		   stopped, so the final observer position wins instead of the section
+		   being left behind. */
+		const settleLock = () => {
+			if (!lockedId) return;
+			window.clearTimeout(lockTimer);
+			window.clearTimeout(settleTimer);
+			settleTimer = window.setTimeout(() => {
+				lockedId = null;
+				pickActive();
+			}, 160);
+		};
+
+		/* A click wins until the smooth scroll settles, so the observer cannot
+		   flip the white pill back to the section being left. */
+		const lockTo = (id: string | null) => {
+			if (!id) return;
+			lockedId = id;
+			setActive(id);
+			window.clearTimeout(lockTimer);
+			// Fallback for a click that does not scroll (already at the target).
+			lockTimer = window.setTimeout(() => {
+				lockedId = null;
+				pickActive();
+			}, 1200);
+		};
+
+		const routeForPath = (pathname: string): string | null => {
+			const path = pathname.replace(/\/+$/, "") || "/";
+			if (path === "/") return null;
+			for (const [prefix, id] of routes) {
+				if (path === prefix || path.startsWith(`${prefix}/`)) return id;
+			}
+			return null;
+		};
+
+		const hashTarget = (): string | null => {
+			const hash = window.location.hash.replace(/^#/, "");
+			return links.some((link) => targetOf(link) === hash) ? hash : null;
+		};
+
+		/* Page load, hash changes and back/forward all resolve the same way:
+		   pathname route first, then the hash, then the scroll position. */
+		const syncFromLocation = () => {
+			clearLock();
+			const route = routeForPath(window.location.pathname);
+			if (route) {
+				setActive(route);
+				return;
+			}
+			const target = hashTarget();
+			if (target) {
+				lockTo(target);
+				return;
+			}
+			pickActive();
+		};
+
+		const hasIntersectionObserver =
+			typeof IntersectionObserver !== "undefined";
 
 		if (hasIntersectionObserver) {
 			const observer = new IntersectionObserver(
 				() => pickActive(),
 				{ rootMargin: "-160px 0px -55% 0px", threshold: [0, 0.1, 0.5] },
 			);
-
 			for (const section of sections) observer.observe(section);
 		} else {
 			window.addEventListener("scroll", pickActive, { passive: true });
-			pickActive();
 		}
 
 		for (const link of links) {
-			link.addEventListener("click", () => {
-				setActive(link.dataset.sectionLink ?? null);
-			});
+			link.addEventListener("click", () => lockTo(targetOf(link)));
 		}
+
+		window.addEventListener(
+			"scroll",
+			() => {
+				settleLock();
+			},
+			{ passive: true },
+		);
+		window.addEventListener("hashchange", syncFromLocation);
+		window.addEventListener("popstate", syncFromLocation);
+		window.addEventListener("pageshow", syncFromLocation);
+		document.addEventListener("astro:page-load", syncFromLocation);
+
+		syncFromLocation();
 	}
 </script>
 
