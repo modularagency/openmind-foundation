@@ -474,14 +474,17 @@ const compactLinks = [
 	.mega__panel {
 		pointer-events: auto;
 		position: relative;
-		width: min(1120px, calc(100vw - 2 * var(--gutter-desktop)));
+		display: flex;
+		flex-direction: column;
+		width: min(620px, calc(100vw - 2 * var(--gutter-desktop)));
+		height: min(600px, calc(100vh - 112px));
 		padding: var(--space-8);
 		background: transparent;
 		-webkit-backdrop-filter: blur(var(--glass-blur))
 			saturate(var(--glass-saturate));
 		backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 		border: 1px solid var(--glass-border);
-		border-radius: var(--md-sys-shape-corner-xl);
+		border-radius: var(--md-sys-shape-corner-lg);
 		box-shadow: var(--md-sys-elevation-menu),
 			inset 0 1px 0 var(--glass-highlight);
 		isolation: isolate;
@@ -513,15 +516,19 @@ const compactLinks = [
 
 	.mega__head {
 		display: flex;
+		flex: none;
 		align-items: center;
 		justify-content: space-between;
-		gap: var(--space-6);
-		margin-bottom: var(--space-6);
+		gap: var(--space-4);
+		margin-bottom: var(--space-5);
 	}
 
 	.mega__head h2 {
-		font-size: var(--text-h3);
+		max-width: 20ch;
+		font-size: 20px;
+		font-weight: 500;
 		line-height: 1.25;
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.mega__cta {
@@ -531,25 +538,30 @@ const compactLinks = [
 	}
 
 	.mega__grid {
-		list-style: none;
-		padding: 0;
 		display: grid;
+		flex: 1;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-3) var(--space-6);
+		grid-auto-rows: 1fr;
+		gap: var(--space-5);
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	/* Five items pair up twice, then the last row runs full width instead of
-	   leaving an empty cell beside it. */
-	.mega__grid > li:last-child:nth-child(odd) {
-		grid-column: 1 / -1;
+	.mega__grid > li {
+		display: grid;
+		min-width: 0;
 	}
 
 	.mega__link {
 		display: grid;
+		align-content: center;
+		height: 100%;
 		gap: var(--space-1);
-		padding: var(--space-2) var(--space-3);
-		margin: 0 calc(-1 * var(--space-3));
-		border-radius: var(--md-sys-shape-corner-sm);
+		padding: var(--space-5) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: rgb(255 255 255 / 0.03);
 		text-decoration: none;
 		transition: background-color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard);
@@ -561,26 +573,32 @@ const compactLinks = [
 	}
 
 	.mega__link-title {
+		max-width: 22ch;
 		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-body);
 		font-weight: 600;
 		line-height: 1.4;
+		text-wrap: pretty;
 	}
 
 	.mega__note {
 		display: grid;
 		align-content: center;
-		padding: var(--space-2) var(--space-3);
+		height: 100%;
+		max-width: 30ch;
+		padding: var(--space-5) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-small);
 		line-height: 1.6;
-		max-width: 36ch;
 	}
 
 	.mega__link-desc {
+		max-width: 28ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
 		line-height: 1.45;
+		text-wrap: pretty;
 	}
 
 	.actions {
