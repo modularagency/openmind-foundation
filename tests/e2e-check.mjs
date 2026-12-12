@@ -78,6 +78,7 @@ const homeChecks = [
 	["mega foundation title", "Open, transparent and local"],
 	["header brand", "OpenMind"],
 	["tablet nav", "nav-compact"],
+	["rail controls", "rail-button"],
 	["header brand foundation", "Foundation"],
 	["hero headline", "AI Training for everyone."],
 	["hero image", "/images/home/hero-jumper.png"],

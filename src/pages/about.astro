@@ -161,7 +161,7 @@ const slides = [
 						Slide 1 of 3
 					</p>
 					<button
-						class="carousel__button"
+						class="rail-button carousel__button"
 						type="button"
 						data-carousel-prev
 						aria-label="Previous slide"
@@ -172,7 +172,7 @@ const slides = [
 						</svg>
 					</button>
 					<button
-						class="carousel__button"
+						class="rail-button carousel__button"
 						type="button"
 						data-carousel-next
 						aria-label="Next slide"
@@ -533,26 +533,9 @@ const slides = [
 	}
 
 	.carousel__button {
-		display: grid;
-		place-items: center;
-		width: var(--control-height);
-		height: var(--control-height);
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-pill);
-		background: var(--md-sys-color-surface-container-high);
-		color: var(--md-sys-color-on-surface);
-		cursor: pointer;
+		flex: none;
 	}
 
-	.carousel__button:hover:not(:disabled) {
-		background: var(--md-sys-color-surface-container-highest);
-	}
-
-	.carousel__button:disabled {
-		opacity: 0.35;
-		cursor: not-allowed;
-	}
 
 	.carousel {
 		overflow: hidden;
@@ -561,8 +544,8 @@ const slides = [
 
 	.carousel__track {
 		display: flex;
-		transition: transform var(--md-sys-motion-duration-400)
-			var(--md-sys-motion-easing-emphasized);
+		transition: transform var(--md-sys-motion-duration-500)
+			cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.carousel__slide {

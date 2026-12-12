@@ -148,8 +148,22 @@ const [courses, tools, news] = await Promise.all([
 				href="/news"
 				linkLabel="All news →"
 			/>
-			<div class="card-rail edge-bleed" aria-label="Latest news">
-				{news.map((post) => <NewsCard post={post} />)}
+			<div class="news-rail" data-rail-group>
+				<div class="rail-controls">
+					<button class="rail-button" type="button" data-rail-prev aria-label="Scroll news left">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 18l-6-6 6-6"></path>
+						</svg>
+					</button>
+					<button class="rail-button" type="button" data-rail-next aria-label="Scroll news right">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M9 6l6 6-6 6"></path>
+						</svg>
+					</button>
+				</div>
+				<div class="card-rail edge-bleed" data-rail aria-label="Latest news">
+					{news.map((post) => <NewsCard post={post} />)}
+				</div>
 			</div>
 		</div>
 	</section>
@@ -302,6 +316,11 @@ const [courses, tools, news] = await Promise.all([
 		.hero__visual {
 			margin-inline: var(--gutter-tablet);
 		}
+	}
+
+	.news-rail {
+		display: grid;
+		gap: var(--space-3);
 	}
 
 	.scam-section {
