@@ -270,6 +270,14 @@ toolsExpandedPage.body.includes("Draw Things")
 	? pass("tools: expanded directory with 59 entries")
 	: fail("tools: expanded directory missing");
 
+const educatorsBleedPage = await get("/for-educators");
+educatorsBleedPage.body.includes('class="fe-page"') &&
+educatorsBleedPage.body.includes("fe-pillar__showcase--bleed") &&
+educatorsBleedPage.body.includes("fe-split--bleed") &&
+educatorsBleedPage.body.includes("data-fe-reveal")
+	? pass("for educators: selective right bleed and reveal")
+	: fail("for educators: selective bleed markup missing");
+
 const reposPage = await get("/repos");
 (reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 11 &&
 reposPage.body.includes("Top repos") &&

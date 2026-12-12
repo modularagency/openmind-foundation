@@ -80,6 +80,12 @@ const resources = [
 	title="For Educators and Community Groups"
 	description="Ready-to-run sessions for libraries, community centres, unions, classrooms and workplaces. Plain language, no acronyms, and room for questions."
 >
+	<div class="fe-page">
+	<script is:inline>
+		if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			document.currentScript?.parentElement?.classList.add("is-animated");
+		}
+	</script>
 	<section class="fe-hero">
 		<div class="container fe-hero__copy">
 			<h1>Sessions that work for real groups</h1>
@@ -105,7 +111,7 @@ const resources = [
 		</div>
 	</section>
 
-	<section class="section fe-pillar" id="what" aria-labelledby="what-title">
+	<section class="section fe-pillar" id="what" data-fe-reveal aria-labelledby="what-title">
 		<div class="container">
 			<header class="fe-pillar__head">
 				<h2 id="what-title">What a session covers</h2>
@@ -115,7 +121,7 @@ const resources = [
 				</p>
 			</header>
 
-			<figure class="fe-pillar__showcase">
+			<figure class="fe-pillar__showcase fe-pillar__showcase--bleed">
 				<img
 					src={editorialVisuals.courseCommunity.src}
 					alt={editorialVisuals.courseCommunity.alt}
@@ -168,7 +174,7 @@ const resources = [
 	</section>
 
 	<div class="fe-splits">
-		<section class="fe-split" aria-labelledby="format-fit-title">
+		<section class="fe-split" data-fe-reveal aria-labelledby="format-fit-title">
 			<div class="container fe-split__grid">
 				<figure class="fe-split__media">
 					<img
@@ -195,7 +201,7 @@ const resources = [
 			</div>
 		</section>
 
-		<section class="fe-split fe-split--reverse" aria-labelledby="own-questions-title">
+		<section class="fe-split fe-split--reverse fe-split--bleed" data-fe-reveal aria-labelledby="own-questions-title">
 			<div class="container fe-split__grid">
 				<figure class="fe-split__media">
 					<img
@@ -222,7 +228,7 @@ const resources = [
 		</section>
 	</div>
 
-	<section class="section fe-pillar" id="formats" aria-labelledby="formats-title">
+	<section class="section fe-pillar" id="formats" data-fe-reveal aria-labelledby="formats-title">
 		<div class="container">
 			<header class="fe-pillar__head">
 				<h2 id="formats-title">Formats and planning</h2>
@@ -285,7 +291,7 @@ const resources = [
 		</div>
 	</section>
 
-	<section class="section fe-quote" aria-label="Teaching principle">
+	<section class="section fe-quote" data-fe-reveal aria-label="Teaching principle">
 		<div class="container fe-quote__inner">
 			<blockquote>
 				“AI learning should feel like a conversation, not a test.”
@@ -296,7 +302,7 @@ const resources = [
 		</div>
 	</section>
 
-	<section class="section fe-close" aria-labelledby="close-title">
+	<section class="section fe-close" data-fe-reveal aria-labelledby="close-title">
 		<div class="container">
 			<div class="fe-close__split">
 				<div class="fe-close__copy">
@@ -346,9 +352,48 @@ const resources = [
 			</ul>
 		</div>
 	</section>
+	</div>
+
+	<script>
+		const fePage = document.querySelector<HTMLElement>(".fe-page");
+		if (fePage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+			fePage.classList.add("is-animated");
+			const targets =
+				fePage.querySelectorAll<HTMLElement>("[data-fe-reveal]");
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (!entry.isIntersecting) return;
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					});
+				},
+				{ rootMargin: "160px 0px" },
+			);
+			targets.forEach((target) => observer.observe(target));
+		}
+	</script>
 </Base>
 
 <style>
+	.fe-page {
+		overflow-x: clip;
+	}
+
+	.fe-page.is-animated [data-fe-reveal] {
+		opacity: 0;
+		transform: translate3d(0, 18px, 0);
+		transition: opacity var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			transform var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate);
+	}
+
+	.fe-page.is-animated [data-fe-reveal].is-visible {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
 	.fe-hero {
 		padding-block: var(--space-24) var(--space-12);
 	}
@@ -458,6 +503,26 @@ const resources = [
 		padding: var(--space-5);
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container-low);
+		transition: transform var(--md-sys-motion-duration-200)
+				var(--md-sys-motion-easing-standard),
+			background-color var(--md-sys-motion-duration-200)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.fe-card:hover {
+		transform: translate3d(0, -3px, 0);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.fe-pillar__showcase img,
+	.fe-split__media img {
+		transition: transform var(--md-sys-motion-duration-500)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.fe-pillar__showcase:hover img,
+	.fe-split__media:hover img {
+		transform: scale(1.02);
 	}
 
 	.fe-card__media {
@@ -664,6 +729,22 @@ const resources = [
 			order: 2;
 		}
 
+		.fe-pillar__showcase--bleed,
+		.fe-split--bleed .fe-split__media {
+			margin-right: calc(
+				-1 *
+					(
+						var(--gutter-desktop) +
+							max(0px, (100vw - var(--content-max)) / 2)
+					)
+			);
+			border-radius: var(--radius-card) 0 0 var(--radius-card);
+		}
+
+		.fe-split--bleed .fe-split__media img {
+			border-radius: inherit;
+		}
+
 		.fe-splits {
 			gap: var(--space-24);
 		}
@@ -680,6 +761,24 @@ const resources = [
 	@media (prefers-reduced-motion: reduce) {
 		.fe-card__link {
 			transition: none;
+		}
+
+		.fe-page.is-animated [data-fe-reveal] {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.fe-card,
+		.fe-pillar__showcase img,
+		.fe-split__media img {
+			transition: none;
+		}
+
+		.fe-card:hover,
+		.fe-pillar__showcase:hover img,
+		.fe-split__media:hover img {
+			transform: none;
 		}
 	}
 </style>
