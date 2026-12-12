@@ -218,11 +218,19 @@ heroBackdropRule.includes("scale(.92)") &&
 	? pass("cutouts: colour fields tightened without scaling the images")
 	: fail("cutouts: colour field tightening missing");
 
-(home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
+(home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 4 &&
+home.body.includes("For everyday confidence") &&
+home.body.includes("For online safety") &&
 home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities")
-	? pass("home: work and teaching cards lead with the image")
+	? pass("home: all four feature cards lead with the image")
 	: fail("home: image-first feature cards missing");
+
+(home.body.match(/studio-23\.avif/g)?.length ?? 0) === 1 &&
+!home.body.includes("Unknown sender") &&
+!home.body.includes("Your parcel is held")
+	? pass("home: online safety uses its own image, not the message mockup")
+	: fail("home: online safety image or mockup removal missing");
 
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")

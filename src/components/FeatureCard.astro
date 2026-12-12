@@ -19,7 +19,7 @@ const {
 	imageAlt,
 } = Astro.props;
 
-const imageFirst = Boolean(image) && (variant === "tools" || variant === "groups");
+const imageFirst = Boolean(image);
 ---
 
 <article class:list={["feature-card", imageFirst && "feature-card--image-first"]}>
@@ -71,25 +71,6 @@ const imageFirst = Boolean(image) && (variant === "tools" || variant === "groups
 					<div class="v-meter">
 						<span style="width: 62%"></span>
 					</div>
-				</div>
-			)
-		}
-
-		{
-			!image && variant === "safety" && (
-				<div class="v-safety">
-					<div class="v-safety__head">
-						<span>Unknown sender</span>
-					</div>
-					<p class="v-safety__msg">
-						Your parcel is held. Pay £1.45 within 12 hours or it will be
-						returned.
-					</p>
-					<div class="v-tags">
-						<span>Urgency</span>
-						<span>Unfamiliar link</span>
-					</div>
-					<p class="v-verdict">Likely a scam</p>
 				</div>
 			)
 		}
@@ -297,57 +278,6 @@ const imageFirst = Boolean(image) && (variant === "tools" || variant === "groups
 		height: 100%;
 		border-radius: inherit;
 		background: linear-gradient(90deg, var(--accent-violet), var(--accent-amber));
-	}
-
-	/* ---------- Safety visual ---------- */
-	.v-safety {
-		display: grid;
-		gap: var(--space-3);
-		padding: var(--space-4);
-		border-radius: var(--md-sys-shape-corner-md) var(--md-sys-shape-corner-md)
-			var(--md-sys-shape-corner-md) var(--space-1);
-		background: var(--md-sys-color-surface-container);
-	}
-
-	.v-safety__head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		font-size: var(--text-caption);
-		font-weight: 600;
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.v-safety__msg {
-		font-size: var(--text-small);
-		line-height: 1.5;
-		color: var(--md-sys-color-on-surface);
-	}
-
-	.v-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-	}
-
-	.v-tags span {
-		padding: var(--space-1) var(--space-3);
-		border-radius: var(--md-sys-shape-corner-full);
-		background: var(--md-sys-color-surface-container-high);
-		font-size: 13px;
-		font-weight: 500;
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.v-verdict {
-		justify-self: start;
-		padding: var(--space-1) var(--space-3);
-		border-radius: var(--md-sys-shape-corner-full);
-		background: var(--accent-coral-soft);
-		color: #ffcaca;
-		font-size: 13px;
-		font-weight: 600;
 	}
 
 	/* ---------- Tools visual ---------- */
