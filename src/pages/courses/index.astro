@@ -132,10 +132,15 @@ const faqs = [
 				Each course is a handful of short lessons you can finish over a cup of
 				tea. Start anywhere; nothing assumes you have done this before.
 			</p>
-			<a class="btn btn--filled courses-hero__action" href="/courses/first-hour-ai">
-				Start the free course
-				<Icon name="arrow_forward" size={20} />
-			</a>
+			<div class="courses-hero__actions">
+				<a class="btn btn--filled" href="/courses/first-hour-ai">
+					Start the free course
+					<Icon name="arrow_forward" size={20} />
+				</a>
+				<a class="btn btn--tonal" href="/examples">
+					See ideas in action
+				</a>
+			</div>
 		</div>
 	</section>
 
@@ -337,7 +342,10 @@ const faqs = [
 		max-width: 54ch;
 	}
 
-	.courses-hero__action {
+	.courses-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
 		margin-top: var(--space-2);
 	}
 

@@ -1,0 +1,621 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { studioVisuals } from "../data/studio-visuals";
+
+const examples = [
+	{
+		title: "The voice memo becomes a first draft",
+		body: "A dog walker records three rambling notes after a day of clients. The transcript becomes a short update for each owner: the route, the mood, and the one thing to remember.",
+		takeaway: "Speak first, edit second. The tool can find the shape; you know the dog.",
+		href: "/courses/ai-at-work",
+		label: "Draft the update",
+	},
+	{
+		title: "A thorny question, three angles",
+		body: "A community board wants to understand a local planning consultation. They ask for the strongest case for, the strongest case against, and the questions neither side has answered, then read the original documents.",
+		takeaway: "Ask for perspectives, not a verdict. The sources still decide.",
+		href: "/courses/writing-better-prompts",
+		label: "Ask better questions",
+	},
+	{
+		title: "A subject learned in small steps",
+		body: "Someone who has never studied a language asks for a ten-minute lesson, then a quiz, then a slightly harder lesson. The same idea is explained three ways until one lands.",
+		takeaway: "Ask it to teach, not to perform. Stop when the explanation stops helping.",
+		href: "/courses/first-hour-ai",
+		label: "Start with the basics",
+	},
+	{
+		title: "The spreadsheet starts talking",
+		body: "A small shop exports a year of sales, asks which days are quietly losing money, and gets a short list of patterns to check. The owner tests each one against the till.",
+		takeaway: "Let it suggest the pattern; let the numbers prove it.",
+		href: "/courses/ai-at-work",
+		label: "Try a work habit",
+	},
+	{
+		title: "A poster, a soundtrack, a strange little film",
+		body: "A youth group writes a story, asks for three visual directions, then uses one as a starting point for a hand-made poster. The image is a sketch, not the finished piece.",
+		takeaway: "Use generated images as prompts. Keep the making human.",
+		href: "/courses/writing-better-prompts",
+		label: "Make something",
+	},
+	{
+		title: "The community notes, finally readable",
+		body: "A volunteer types up a year of scattered minutes, asks for the decisions, the owners and the dates, and turns a folder of notes into one page the next volunteer can use.",
+		takeaway: "A summary is only useful if the names and dates survive.",
+		href: "/courses/teaching-ai-safety",
+		label: "Keep the notes useful",
+	},
+];
+---
+
+<Base
+	title="Ideas in action"
+	description="Grounded examples of how people use AI for everyday admin, learning, community work, small business and creative projects, with a plain-English course to match."
+>
+	<div class="examples-page">
+		<header class="examples-hero">
+			<div class="container examples-hero__inner">
+				<h1>Ideas in action</h1>
+				<p class="examples-hero__lead">
+					AI is not a personality. It is a set of small, useful habits. These
+					are six grounded ways people use it to tidy the admin, ask a better
+					question, learn something new, or make a thing they could not quite
+					picture before. None of them need a technical background, and every
+					one keeps a person in charge of the final decision.
+				</p>
+			</div>
+		</header>
+
+		<section class="examples-feature">
+			<div class="container examples-feature__grid">
+				<figure class="examples-feature__media">
+					<img
+						src={studioVisuals.studio34.src}
+						alt={studioVisuals.studio34.alt}
+						width={studioVisuals.studio34.width}
+						height={studioVisuals.studio34.height}
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
+
+				<div class="examples-feature__copy">
+					<h2>The family group chat, turned into a plan</h2>
+					<p>
+						A daughter pastes a week of messages, school letters and half-made
+						arrangements into a chatbot and asks for one list: who is where,
+						what needs booking, and what can wait. The first answer is too
+						tidy and invents a time. She corrects the facts, asks again, and
+						gets a draft she can send to the family.
+					</p>
+					<p>
+						The useful part is not the cleverness. It is the moment a scattered
+						week becomes something everyone can look at together.
+					</p>
+					<p class="examples-feature__takeaway">
+						The takeaway: use AI to gather and arrange the pieces, then check
+						every date, name and promise before it leaves the chat.
+					</p>
+					<a class="btn btn--tonal" href="/courses/ai-everyday-planning-lists">
+						Plan a calmer week
+						<Icon name="arrow_forward" size={20} />
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--tint examples-grid-section">
+			<div class="container">
+				<header class="examples-section-head">
+					<h2>Six small ways it earns its keep</h2>
+					<p>
+						Different weeks, different tools, same habit: a person sets the
+						task, checks the facts, and decides what is good enough to send.
+					</p>
+				</header>
+
+				<ul class="examples-grid">
+					{
+						examples.map((example, index) => (
+							<li class="example-card">
+								<span class="example-card__num">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<h3>{example.title}</h3>
+								<p>{example.body}</p>
+								<p class="example-card__takeaway">
+									The takeaway: {example.takeaway}
+								</p>
+								<a class="btn btn--tonal example-card__link" href={example.href}>
+									{example.label}
+									<Icon name="arrow_forward" size={16} />
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="examples-story">
+			<div class="container">
+				<div class="examples-story__panel">
+					<div class="examples-story__copy">
+						<h2>A community garden's shared notebook</h2>
+						<blockquote>
+							<p>
+								“We stopped arguing about the wording and started arguing about
+								the actual plan.”
+							</p>
+						</blockquote>
+						<p>
+							Twelve volunteers, one shared folder and a lot of half-written
+							notes. The group uses a chatbot to turn the folder into a
+							one-page season plan: what is planted, who is watering, and what
+							was agreed at the last meeting. A person checks every date and
+							every promise before it goes back to the group.
+						</p>
+						<p class="examples-story__takeaway">
+							The takeaway: the tool can hold the shape of the year. The group
+							still decides what grows.
+						</p>
+						<a class="btn btn--tonal" href="/courses/teaching-ai-safety">
+							See the community course
+							<Icon name="arrow_forward" size={20} />
+						</a>
+					</div>
+
+					<div class="examples-story__side">
+						<figure class="examples-story__media">
+							<img
+								src={studioVisuals.studio32.src}
+								alt={studioVisuals.studio32.alt}
+								width={studioVisuals.studio32.width}
+								height={studioVisuals.studio32.height}
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+						<dl class="examples-story__facts">
+							<div>
+								<dt>Group</dt>
+								<dd>12 volunteers</dd>
+							</div>
+							<div>
+								<dt>Time back</dt>
+								<dd>One evening a month</dd>
+							</div>
+							<div>
+								<dt>Still human</dt>
+								<dd>Every decision</dd>
+							</div>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section examples-limits">
+			<div class="container examples-limits__grid">
+				<div class="examples-limits__copy">
+					<h2>Useful, not magic</h2>
+					<p>
+						The examples above share a habit: the person stays responsible for
+						the facts, the tone and the final send. That is the difference
+						between a helpful draft and a confident mistake.
+					</p>
+				</div>
+
+				<div class="examples-limits__ledger">
+					<div>
+						<h3>Where it helps</h3>
+						<ul>
+							<li>Gathering scattered notes into one place.</li>
+							<li>Making a first draft you can edit.</li>
+							<li>Explaining a subject at the pace you ask for.</li>
+							<li>Suggesting patterns worth checking.</li>
+						</ul>
+					</div>
+					<div>
+						<h3>Where a person stays in charge</h3>
+						<ul>
+							<li>Dates, names, prices and promises.</li>
+							<li>Private details that should never be pasted.</li>
+							<li>The tone of an apology or a disagreement.</li>
+							<li>The final decision, and the credit for the work.</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="examples-cta">
+			<div class="container">
+				<div class="examples-cta__inner">
+					<div class="examples-cta__copy">
+						<h2>Try one small experiment this week</h2>
+						<p>
+							Pick the example closest to your week, then take the matching
+							course. Each one is short, plain-English, and free to read.
+						</p>
+					</div>
+					<div class="examples-cta__actions">
+						<a class="btn btn--filled" href="/courses/first-hour-ai">
+							Start the free course
+							<Icon name="arrow_forward" size={20} />
+						</a>
+						<a class="btn btn--tonal" href="/pathways">
+							Find a pathway
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</Base>
+
+<style>
+	.examples-page {
+		overflow-x: clip;
+	}
+
+	.examples-hero {
+		padding-block: var(--space-24) var(--space-12);
+	}
+
+	.examples-hero__inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-5);
+		max-width: 820px;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.examples-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.examples-hero__lead {
+		max-width: 62ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+	}
+
+	.examples-feature {
+		padding-block: var(--space-12) var(--space-20);
+	}
+
+	.examples-feature__grid {
+		display: grid;
+		gap: var(--space-8);
+		align-items: center;
+	}
+
+	.examples-feature__media {
+		margin: 0;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.examples-feature__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.examples-feature__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 58ch;
+	}
+
+	.examples-feature h2,
+	.examples-story h2,
+	.examples-limits h2,
+	.examples-cta h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		text-wrap: pretty;
+	}
+
+	.examples-feature__copy p,
+	.examples-story__copy > p,
+	.examples-limits__copy p,
+	.examples-cta__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.examples-feature__takeaway,
+	.examples-story__takeaway {
+		padding-top: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+	}
+
+	.examples-section-head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 60ch;
+		margin-bottom: var(--space-10);
+	}
+
+	.examples-section-head h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.examples-section-head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.examples-grid {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.example-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		height: 100%;
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.example-card__num {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.08em;
+	}
+
+	.example-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+		text-wrap: pretty;
+	}
+
+	.example-card p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.example-card .example-card__takeaway {
+		padding-top: var(--space-3);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+	}
+
+	.example-card__link {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	.examples-story {
+		padding-block: var(--space-20);
+	}
+
+	.examples-story__panel {
+		display: grid;
+		gap: var(--space-8);
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.examples-story__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 58ch;
+	}
+
+	.examples-story blockquote {
+		margin: 0;
+		padding-left: var(--space-5);
+		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface);
+		font-size: clamp(22px, 1.6vw + 14px, 32px);
+		line-height: 1.35;
+		text-wrap: pretty;
+	}
+
+	.examples-story__side {
+		display: grid;
+		gap: var(--space-5);
+		align-content: start;
+	}
+
+	.examples-story__media {
+		margin: 0;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.examples-story__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.examples-story__facts {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+	}
+
+	.examples-story__facts div {
+		display: grid;
+		gap: var(--space-1);
+		padding-top: var(--space-3);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.examples-story__facts dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.examples-story__facts dd {
+		margin: 0;
+		font-size: var(--text-ui);
+	}
+
+	.examples-limits__grid {
+		display: grid;
+		gap: var(--space-10);
+	}
+
+	.examples-limits__copy {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+		max-width: 46ch;
+	}
+
+	.examples-limits__ledger {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.examples-limits__ledger h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+		margin-bottom: var(--space-3);
+	}
+
+	.examples-limits__ledger ul {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.examples-limits__ledger li {
+		padding-block: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+	}
+
+	.examples-cta {
+		padding-block: var(--space-16) var(--space-30);
+	}
+
+	.examples-cta__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-8);
+		padding: var(--space-8);
+		border: var(--hairline) solid rgb(255 255 255 / 0.08);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.examples-cta__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 56ch;
+	}
+
+	.examples-cta__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	@media (min-width: 768px) {
+		.examples-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-4) var(--space-6);
+		}
+
+		.examples-limits__ledger {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-12);
+		}
+
+		.examples-story__facts {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.example-card {
+			padding: var(--space-8);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.examples-hero {
+			padding-block: var(--space-30) var(--space-16);
+		}
+
+		.examples-feature {
+			padding-block: var(--space-16) var(--space-24);
+		}
+
+		.examples-feature__grid {
+			grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+			gap: var(--space-16);
+		}
+
+		.examples-story__panel {
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+			gap: var(--space-16);
+			padding: var(--space-12);
+			align-items: center;
+		}
+
+		.examples-limits__grid {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+			gap: var(--space-16);
+		}
+
+		.examples-cta {
+			padding-block: var(--space-20) var(--space-30);
+		}
+
+		.examples-cta__inner {
+			padding: var(--space-12);
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.examples-cta__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			gap: var(--space-10);
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.examples-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

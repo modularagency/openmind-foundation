@@ -31,6 +31,11 @@ export const megaMenus: MegaMenu[] = [
 				href: "/courses",
 			},
 			{
+				title: "Ideas in action",
+				description: "Six grounded ways people use AI in ordinary life.",
+				href: "/examples",
+			},
+			{
 				title: "In-person sessions",
 				description: "Hands-on days and free community meetups near you.",
 				href: "/workshops",
@@ -51,7 +56,6 @@ export const megaMenus: MegaMenu[] = [
 				href: "/glossary",
 			},
 		],
-		note: "New to the words? The free first hour course takes about fifty minutes.",
 	},
 	{
 		id: "tools-safety",

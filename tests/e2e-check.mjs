@@ -42,6 +42,7 @@ const routes = [
 	"/news/ai-at-work-boundaries",
 	"/news/policy-plain-english",
 	"/pathways",
+	"/examples",
 	"/prompts",
 	"/repos",
 	"/glossary",
@@ -84,12 +85,25 @@ const learnPage = await get("/learn");
 	? pass("learn: split hero with a single studio image")
 	: fail("learn: split hero or hero image missing");
 
+const examplesPage = await get("/examples");
+(examplesPage.body.match(/class="example-card"/g)?.length ?? 0) === 6 &&
+	examplesPage.body.includes("The family group chat, turned into a plan") &&
+	examplesPage.body.includes("A community garden's shared notebook") &&
+	examplesPage.body.includes("Useful, not magic") &&
+	examplesPage.body.includes('href="/courses/ai-everyday-planning-lists"') &&
+	examplesPage.body.includes('href="/courses/writing-better-prompts"') &&
+	examplesPage.body.includes('href="/courses/teaching-ai-safety"') &&
+	!examplesPage.body.includes("training")
+	? pass("examples: six grounded stories with course links")
+	: fail("examples: stories or course links missing");
+
 const home = await get("/");
 const homeChecks = [
 	["header wordmark", 'class="brand__wordmark"'],
 	["footer wordmark", 'class="footer-brand__wordmark"'],
 	["header book action", 'class="btn btn--header" href="/book"'],
 	["header login action", 'href="/learn"'],
+	["examples navigation link", 'href="/examples"'],
 	["chat widget trigger", "data-chat-trigger"],
 	["chat starter prompts", "complete beginner"],
 	["forum nav link", 'href="/forum"'],
@@ -464,6 +478,11 @@ for (const [label, marker] of [
 		: fail(`courses index: ${label} missing`);
 }
 
+courseIndex.body.includes('href="/examples"') &&
+	courseIndex.body.includes("See ideas in action")
+	? pass("courses index: examples page linked from the hero")
+	: fail("courses index: examples page link missing");
+
 courseIndex.body.match(/course-card__media/g)?.length >= 4
 	? pass("courses index: a picture on every course card")
 	: fail("courses index: course card pictures missing");
@@ -752,7 +771,7 @@ home.body.includes("Pathways")
 	: fail("header: pathways or community menu missing");
 
 home.body.includes('mega__note') &&
-home.body.includes("New to the words?")
+home.body.includes("Repositories are chosen for practical use")
 	? pass("mega menu: balanced odd-cell note")
 	: fail("mega menu: balanced note missing");
 
