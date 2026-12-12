@@ -697,9 +697,9 @@
 					"summary": "A ready-to-use session plan for libraries, community centres, unions and classrooms.",
 					"level": "teaching",
 					"pathway": "community",
-					"duration": "3 × 1 hour",
+					"duration": "8 × 1 hour",
 					"format": "online",
-					"lesson_count": 3,
+					"lesson_count": 8,
 					"featured": true,
 					"body": [
 						{
@@ -720,7 +720,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Three sessions of about an hour. Each one has a short explanation, a group exercise and a handout you can photocopy.",
+									"text": "Eight sessions of about an hour. Each one has a short explanation, a group exercise and a handout you can photocopy.",
 									"_key": "k3"
 								}
 							],
@@ -732,14 +732,14 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Session one is what AI is and is not. Session two is spotting a scam. Session three is helping people decide what they are comfortable using.",
+									"text": "Session one is what AI is and is not. Session two is spotting a scam. Session three is helping people decide what they are comfortable using. The later sessions cover privacy, sources, group check-ins, boundaries and what to do when something goes wrong.",
 									"_key": "k5"
 								}
 							],
 							"_key": "k4"
 						}
 					],
-					"session_dates": "Three live online sessions. Dates arranged with your group.",
+					"session_dates": "Eight live online sessions. Dates arranged with your group.",
 					"learning_outcomes": [
 						{
 							"_type": "block",
@@ -802,6 +802,46 @@
 							"guide": "Read the decision sheet and the sources for further help.",
 							"exercise": "Write three questions your group should ask before trying a new tool.",
 							"tip": "End with one small next step, not a reading list."
+						},
+						{
+							"title": "Session four: privacy in shared spaces",
+							"summary": "Keeping personal details and group notes safe on shared devices and public Wi-Fi.",
+							"outcome": "Decide what stays off a shared device or a public network.",
+							"guide": "Read the shared-space privacy note and the five-minute device check.",
+							"exercise": "Ask the group to name one detail they would never leave on a shared screen.",
+							"tip": "Shared devices need a different rule, not a longer explanation."
+						},
+						{
+							"title": "Session five: checking sources together",
+							"summary": "Practical ways to spot confident-sounding mistakes, fabricated links, and misleading claims.",
+							"outcome": "Use two independent checks before repeating a confident claim.",
+							"guide": "Read the source-check walkthrough.",
+							"exercise": "Take one surprising claim and trace it to two different sources.",
+							"tip": "Confidence is not evidence."
+						},
+						{
+							"title": "Session six: running a calm group check-in",
+							"summary": "Simple prompts and ground rules for helping neighbours or members try tools without pressure.",
+							"outcome": "Open a group conversation without putting anyone on the spot.",
+							"guide": "Read the check-in script and the ground rules.",
+							"exercise": "Try a two-minute check-in with a partner using one prompt.",
+							"tip": "Give people the option to listen first."
+						},
+						{
+							"title": "Session seven: setting boundaries at work or home",
+							"summary": "Deciding where AI helps save time and where human judgement must stay in charge.",
+							"outcome": "Name one task AI can help with and one that stays human.",
+							"guide": "Read the boundaries worksheet.",
+							"exercise": "Make two lists: helpful and human-only.",
+							"tip": "A boundary agreed in advance is easier to keep."
+						},
+						{
+							"title": "Session eight: when things go wrong",
+							"summary": "Clear next steps if a group member clicks a suspicious link or shares sensitive information.",
+							"outcome": "Follow a clear next-step route after a click or a disclosure.",
+							"guide": "Read the incident checklist.",
+							"exercise": "Walk through one fictional scenario and decide who does what next.",
+							"tip": "Tell someone early. Speed matters more than blame."
 						}
 					],
 					"who_for": "For librarians, community workers, teachers and anyone asked to explain AI calmly. No technical background needed.",

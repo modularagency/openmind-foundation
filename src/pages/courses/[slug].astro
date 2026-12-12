@@ -70,6 +70,9 @@ const lessonVisuals = [
 	editorialVisuals.knowledgeWords,
 	editorialVisuals.pathwaysSteps,
 	editorialVisuals.scamsSignals,
+	editorialVisuals.knowledgeSafety,
+	editorialVisuals.courseCommunity,
+	editorialVisuals.knowledgePartners,
 ];
 
 const bundleCourseFor = (title: string) =>
@@ -157,29 +160,6 @@ const railItems = [
 					{cta.label}
 					<Icon name="arrow_forward" size={20} />
 				</a>
-			</div>
-
-			<div class="rail-controls course-hero__controls">
-				<button
-					class="rail-button"
-					type="button"
-					data-rail-prev
-					aria-label="Scroll visuals left"
-				>
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M15 18l-6-6 6-6"></path>
-					</svg>
-				</button>
-				<button
-					class="rail-button"
-					type="button"
-					data-rail-next
-					aria-label="Scroll visuals right"
-				>
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M9 6l6 6-6 6"></path>
-					</svg>
-				</button>
 			</div>
 		</div>
 	</section>
@@ -655,10 +635,6 @@ const railItems = [
 	.course-hero__start p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-	}
-
-	.course-hero__controls {
-		margin-left: auto;
 	}
 
 	.course-lessons {
