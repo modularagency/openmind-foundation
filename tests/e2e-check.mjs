@@ -43,6 +43,7 @@ const routes = [
 	"/news/policy-plain-english",
 	"/pathways",
 	"/prompts",
+	"/repos",
 	"/glossary",
 	"/cheat-sheets",
 	"/knowledge-base",
@@ -109,6 +110,9 @@ const homeChecks = [
 	["tool directory", "Tools worth knowing"],
 	["scam preview", "Would you spot it?"],
 	["news", "happening, without the waffle"],
+	["top repos section", "Top repos for building with AI"],
+	["top repos button", "Browse all repositories"],
+	["top repos nav", 'href="/repos"'],
 	["news card image", 'class="news-card__media"'],
 	["news card action", 'class="btn btn--tonal news-card__action"'],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
@@ -265,6 +269,15 @@ toolsExpandedPage.body.includes("T3 Code") &&
 toolsExpandedPage.body.includes("Draw Things")
 	? pass("tools: expanded directory with 59 entries")
 	: fail("tools: expanded directory missing");
+
+const reposPage = await get("/repos");
+(reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 11 &&
+reposPage.body.includes("Top repos") &&
+reposPage.body.includes("Artex") &&
+reposPage.body.includes("OpenCode") &&
+reposPage.body.includes("Design &amp; craft")
+	? pass("repos: 11 curated repository cards")
+	: fail("repos: curated cards missing");
 
 const forum = await get("/forum");
 forum.body.includes("Community Forum") &&

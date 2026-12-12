@@ -1,0 +1,25 @@
+---
+import type { Repo } from "../../data/repos";
+import { repoCategoryLabels } from "../../data/repos";
+
+interface Props {
+	repo: Repo;
+}
+
+const { repo } = Astro.props;
+---
+
+<article class="repo-card">
+	<span class="repo-card__tag">{repoCategoryLabels[repo.category]}</span>
+	<h3>{repo.name}</h3>
+	<p>{repo.description}</p>
+	<a
+		class="btn btn--tonal repo-card__action"
+		href={repo.url}
+		target="_blank"
+		rel="noopener noreferrer"
+	>
+		View repository
+		<span aria-hidden="true">→</span>
+	</a>
+</article>

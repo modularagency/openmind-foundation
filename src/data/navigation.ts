@@ -80,7 +80,13 @@ export const megaMenus: MegaMenu[] = [
 				description: "The longer answers, settings and how-tos.",
 				href: "/knowledge-base",
 			},
+			{
+				title: "Top Repos",
+				description: "Curated repositories for agent workflows, design and local AI.",
+				href: "/repos",
+			},
 		],
+		note: "Repositories are chosen for practical use, not star-count theatre.",
 	},
 	{
 		id: "pathways",

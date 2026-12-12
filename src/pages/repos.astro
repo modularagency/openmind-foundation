@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
+import RepoDirectory from "../components/repos/RepoDirectory";
+import { repos } from "../data/repos";
+import "../styles/repos.css";
+---
+
+<Base
+	title="Top repositories"
+	description="A curated, plain-English shelf of repositories for agent workflows, design craft and local AI."
+>
+	<section class="section repos-hero">
+		<div class="container">
+			<h1>Top repos</h1>
+			<p class="lead">
+				A short, curated shelf of repositories for agent workflows, design
+				craft and local AI. Each one is here because it is useful, readable
+				and worth a careful look.
+			</p>
+		</div>
+	</section>
+
+	<section class="section repos-page" style="padding-top: 0">
+		<div class="container">
+			<RepoDirectory client:load repos={repos} />
+		</div>
+	</section>
+
+	<DiscoveryBand
+		title="Keep building"
+		body="Repositories are one part of the work. Start with a short course, check a tool before you sign up, or ask a beginner question in the forum."
+		links={[
+			{ label: "Browse courses", href: "/courses" },
+			{ label: "AI tool directory", href: "/tools" },
+			{ label: "Community forum", href: "/forum" },
+		]}
+	/>
+</Base>
+
+<style>
+	.repos-hero {
+		padding-block: var(--space-20) var(--space-10);
+	}
+
+	.repos-hero h1 {
+		max-width: 14ch;
+		font-size: clamp(48px, 5vw + 12px, 76px);
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+	}
+
+	.repos-hero .lead {
+		max-width: 54ch;
+		margin-top: var(--space-5);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.repos-page {
+		padding-bottom: var(--space-24);
+	}
+
+	@media (max-width: 760px) {
+		.repos-hero {
+			padding-block: var(--space-12) var(--space-8);
+		}
+
+		.repos-page {
+			padding-bottom: var(--space-16);
+		}
+	}
+</style>

@@ -1,0 +1,226 @@
+---
+import RepoCard from "./RepoCard.astro";
+import { repos } from "../../data/repos";
+import "../../styles/repos.css";
+
+const previewSlugs = ["superpowers", "rea", "ollama"];
+const previews = previewSlugs
+	.map((slug) => repos.find((repo) => repo.slug === slug))
+	.filter((repo): repo is (typeof repos)[number] => Boolean(repo));
+---
+
+<section
+	class="section repos-showcase"
+	data-repos-showcase
+	aria-labelledby="repos-showcase-title"
+>
+	<div class="container">
+		<div class="repos-showcase__head">
+			<div>
+				<h2 id="repos-showcase-title">Top repos for building with AI</h2>
+				<p>
+					A short, curated shelf of repositories we use for agent workflows,
+					design craft and local AI. Plain-English notes, no star-count
+					theatre.
+				</p>
+			</div>
+			<a class="btn btn--tonal" href="/repos">Browse all repositories</a>
+		</div>
+
+		<ul class="repos-showcase__grid">
+			{
+				previews.map((repo, index) => (
+					<li class="repos-preview" data-repo-reveal style={`--i: ${index}`}>
+						<div class="repos-preview__motion" data-repo-motion>
+							<RepoCard repo={repo} />
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<script is:inline>
+	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		document
+			.querySelectorAll("[data-repos-showcase]")
+			.forEach((section) => section.classList.add("is-animated"));
+	}
+</script>
+
+<script>
+	const showcase = document.querySelector<HTMLElement>("[data-repos-showcase]");
+
+	if (showcase && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		const motions = Array.from(
+			showcase.querySelectorAll<HTMLElement>("[data-repo-motion]"),
+		);
+		let active = false;
+		let ticking = false;
+
+		const update = () => {
+			const rect = showcase.getBoundingClientRect();
+			const viewport = window.innerHeight;
+			const progress = Math.min(
+				1,
+				Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
+			);
+
+			motions.forEach((motion, index) => {
+				const depth = 14 + index * 8;
+				const y = (0.5 - progress) * depth * 2;
+				motion.style.transform = `translate3d(0, ${y}px, 0)`;
+			});
+		};
+
+		const onScroll = () => {
+			if (!active || ticking) return;
+			ticking = true;
+			window.requestAnimationFrame(() => {
+				update();
+				ticking = false;
+			});
+		};
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				active = entry?.isIntersecting ?? false;
+				if (active) {
+					showcase.classList.add("is-visible");
+					update();
+				}
+			},
+			{ rootMargin: "160px 0px" },
+		);
+
+		observer.observe(showcase);
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+		update();
+	}
+</script>
+
+<style>
+	.repos-showcase {
+		overflow-x: clip;
+		padding-block: var(--space-24);
+	}
+
+	.repos-showcase__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: var(--space-6) var(--space-10);
+		margin-bottom: var(--space-10);
+	}
+
+	.repos-showcase__head > div {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 58ch;
+	}
+
+	.repos-showcase h2 {
+		max-width: 18ch;
+		font-size: clamp(34px, 3vw + 10px, 54px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		text-wrap: pretty;
+	}
+
+	.repos-showcase__head p {
+		max-width: 54ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		text-wrap: pretty;
+	}
+
+	.repos-showcase__grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.repos-preview {
+		min-width: 0;
+	}
+
+	.repos-showcase.is-animated .repos-showcase__head > * {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+		transition: opacity var(--md-sys-motion-duration-500)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			transform var(--md-sys-motion-duration-500)
+				var(--md-sys-motion-easing-emphasized-decelerate);
+	}
+
+	.repos-showcase.is-animated .repos-showcase__head > *:nth-child(2) {
+		transition-delay: 80ms;
+	}
+
+	.repos-showcase.is-animated.is-visible .repos-showcase__head > * {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.repos-showcase.is-animated .repos-preview {
+		opacity: 0;
+		transform: translate3d(0, 24px, 0);
+		transition: opacity var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			transform var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate);
+		transition-delay: calc(var(--i) * 80ms);
+	}
+
+	.repos-showcase.is-animated.is-visible .repos-preview {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.repos-preview__motion {
+		height: 100%;
+		will-change: transform;
+	}
+
+	@media (max-width: 1100px) {
+		.repos-showcase__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 700px) {
+		.repos-showcase {
+			padding-block: var(--space-16);
+		}
+
+		.repos-showcase__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.repos-showcase__head .btn {
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.repos-showcase.is-animated .repos-showcase__head > *,
+		.repos-showcase.is-animated.is-visible .repos-showcase__head > *,
+		.repos-showcase.is-animated .repos-preview,
+		.repos-showcase.is-animated.is-visible .repos-preview {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.repos-preview__motion {
+			transform: none !important;
+		}
+	}
+</style>

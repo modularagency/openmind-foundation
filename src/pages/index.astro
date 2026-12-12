@@ -9,6 +9,7 @@ import CoursePreview from "../components/editorial/CoursePreview.astro";
 import FeatureCards from "../components/FeatureCards.astro";
 import SpotlightBand from "../components/SpotlightBand.astro";
 import SectionBar from "../components/SectionBar.astro";
+import TopReposShowcase from "../components/repos/TopReposShowcase.astro";
 import Icon from "../components/Icon.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
@@ -211,6 +212,8 @@ const starter = starterCourse?.view ?? null;
 	/>
 
 	{starter && <CoursePreview course={starter} />}
+
+	<TopReposShowcase />
 
 	<DiscoveryBand
 		title="Not sure where to begin?"
