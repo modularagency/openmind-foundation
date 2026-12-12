@@ -10,12 +10,12 @@ hue accents in the interface; primary is white ink.
 
 | Token | Value |
 | --- | --- |
-| background / surface | #121214 |
-| surface-container-lowest | #151517 |
-| surface-container-low | #19191b |
-| surface-container | #1f1f22 |
-| surface-container-high | #27272a |
-| surface-container-highest | #303034 |
+| background / surface | #131314 |
+| surface-container-lowest | #101011 |
+| surface-container-low | #18181a |
+| surface-container | #1c1c1f |
+| surface-container-high | #222226 |
+| surface-container-highest | #2a2a2d |
 | on-surface | #ffffff |
 | on-surface-variant | #c4c7c5 |
 | outline | #8e918f |
@@ -98,7 +98,7 @@ rgb(24 24 27 / 0.9) with `--glass-blur` 24px and `--glass-saturate` 140%, a 1px
 top highlight. The fill is painted on a pseudo-element above the blurred
 backdrop so Chromium cannot composite page text over the panel. The mobile drawer uses
 `--glass-surface-mobile` at the same opacity and blur. White titles and #c4c7c5
-descriptions stay above 12:1 on the panel, and hover uses #27272a.
+descriptions stay above 12:1 on the panel, and hover uses #222226.
 
 Mega panels pad at 32px, keep a 24px gap under the title row, and use compact
 link rows with 8px vertical and 12px horizontal hover padding. An odd final
@@ -122,7 +122,7 @@ Vibrant accents are limited to small, meaningful moments on the dark canvas:
 | --accent-coral | #fb8a8a | safety marks and verdicts |
 | --accent-teal | #6ee7d7 | completion and policy highlights |
 
-Each has a `-soft` rgba variant for tinted fills. Contrast on `#1f1f22`:
+Each has a `-soft` rgba variant for tinted fills. Contrast on `#1c1c1f`:
 violet 6.82, amber 11.33, coral 8.05, teal 12.45. Accents never carry the
 main body text, only labels, marks and small highlights.
 
@@ -235,7 +235,7 @@ individually. Everything is skipped under `prefers-reduced-motion: reduce`.
 All standalone actions use the shared pill classes in `global.css`:
 
 - `.btn--filled` / `.btn--primary`: white fill, black type, subtle scale on hover.
-- `.btn--tonal` / `.btn--outlined` / `.btn--secondary`: #27272a charcoal,
+- `.btn--tonal` / `.btn--outlined` / `.btn--secondary`: #222226 charcoal,
   white type, 1px rgba(255,255,255,0.14) border, brighter hover.
 - `.btn--text` / `.btn--ghost`: transparent at rest, white type, charcoal
   fill and a 1px outline on hover, with a 4px trailing-arrow nudge.

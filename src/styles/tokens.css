@@ -5,17 +5,17 @@
 	color-scheme: dark;
 
 	/* ---------------------------------------------------------------- Color */
-	/* Editorial dark neutral: black canvas, white ink, no hue accents. */
-	--md-sys-color-background: #121214;
+	/* Editorial dark neutral: charcoal canvas, white ink, no hue accents. */
+	--md-sys-color-background: #131314;
 	--md-sys-color-on-background: #ffffff;
-	--md-sys-color-surface: #121214;
-	--md-sys-color-surface-dim: #0e0e10;
-	--md-sys-color-surface-bright: #27272a;
-	--md-sys-color-surface-container-lowest: #151517;
-	--md-sys-color-surface-container-low: #19191b;
-	--md-sys-color-surface-container: #1f1f22;
-	--md-sys-color-surface-container-high: #27272a;
-	--md-sys-color-surface-container-highest: #303034;
+	--md-sys-color-surface: #131314;
+	--md-sys-color-surface-dim: #0f0f10;
+	--md-sys-color-surface-bright: #2a2a2d;
+	--md-sys-color-surface-container-lowest: #101011;
+	--md-sys-color-surface-container-low: #18181a;
+	--md-sys-color-surface-container: #1c1c1f;
+	--md-sys-color-surface-container-high: #222226;
+	--md-sys-color-surface-container-highest: #2a2a2d;
 
 	--md-sys-color-on-surface: #ffffff;
 	--md-sys-color-on-surface-variant: #c4c7c5;
@@ -24,12 +24,12 @@
 	   intros. Contrast on the canvas is 9.4:1. */
 	--text-excerpt: #b7bab8;
 	--md-sys-color-outline: #8e918f;
-	--md-sys-color-outline-variant: #38383d;
+	--md-sys-color-outline-variant: #3b3b40;
 
 	/* Frosted dark glass for menus: 88% fill over a heavy blur keeps white
 	   and grey type crisp while page content softens behind it. */
-	--glass-surface: rgb(24 24 27 / 0.9);
-	--glass-surface-mobile: rgb(24 24 27 / 0.9);
+	--glass-surface: rgb(28 28 31 / 0.9);
+	--glass-surface-mobile: rgb(28 28 31 / 0.9);
 	--glass-border: rgb(255 255 255 / 0.12);
 	--glass-highlight: rgb(255 255 255 / 0.04);
 	--glass-blur: 24px;
@@ -37,8 +37,8 @@
 	--outline-pill: rgb(255 255 255 / 0.18);
 
 	/* Floating section bar: one step lighter than cards so it reads as a layer. */
-	--pill-bar-surface: rgb(28 28 31 / 0.95);
-	--pill-bar-hover: #2b2b2e;
+	--pill-bar-surface: rgb(34 34 38 / 0.95);
+	--pill-bar-hover: #2a2a2d;
 
 	/* Editorial accents, used sparingly on dark surfaces. */
 	--accent-violet: #a78bfa;
@@ -53,17 +53,17 @@
 	/* Primary is ink rather than a hue: white fills, black type. */
 	--md-sys-color-primary: #ffffff;
 	--md-sys-color-on-primary: #000000;
-	--md-sys-color-primary-container: #303034;
+	--md-sys-color-primary-container: #2a2a2d;
 	--md-sys-color-on-primary-container: #ffffff;
 
 	--md-sys-color-secondary: #d5d7d5;
 	--md-sys-color-on-secondary: #000000;
-	--md-sys-color-secondary-container: #27272a;
+	--md-sys-color-secondary-container: #222226;
 	--md-sys-color-on-secondary-container: #ffffff;
 
 	--md-sys-color-tertiary: #a9adaa;
 	--md-sys-color-on-tertiary: #000000;
-	--md-sys-color-tertiary-container: #1f1f22;
+	--md-sys-color-tertiary-container: #1c1c1f;
 	--md-sys-color-on-tertiary-container: #ffffff;
 
 	--md-sys-color-error: #ffb4ab;
@@ -75,11 +75,11 @@
 	--md-sys-color-shadow: #000000;
 
 	/* Deprecated M3 2021 role, kept for token compatibility */
-	--md-sys-color-surface-variant: #27272a;
+	--md-sys-color-surface-variant: #222226;
 
 	/* Inverse roles */
 	--md-sys-color-inverse-surface: #f4f4f2;
-	--md-sys-color-inverse-on-surface: #0b0b0c;
+	--md-sys-color-inverse-on-surface: #131314;
 	--md-sys-color-inverse-primary: #0b0b0c;
 
 	/* Surface tint stays neutral; no coloured wash on elevation. */
@@ -120,7 +120,7 @@
 	--md-sys-elevation-level5: 12px;
 	--md-sys-elevation-surface-tint-color: var(--md-sys-color-surface-tint);
 
-	/* Shadow recipes for floating surfaces on a black canvas. Cards separate
+	/* Shadow recipes for floating surfaces on a charcoal canvas. Cards separate
 	   by surface tone, not by shadow. */
 	--md-sys-elevation-0: none;
 	--md-sys-elevation-1: 0 1px 2px rgb(0 0 0 / 0.6);

@@ -4,8 +4,8 @@
 	"description": "Free, plain-English AI and digital safety lessons.",
 	"start_url": "/",
 	"display": "browser",
-	"background_color": "#121214",
-	"theme_color": "#121214",
+	"background_color": "#131314",
+	"theme_color": "#131314",
 	"icons": [
 		{
 			"src": "/icon-192.png",
