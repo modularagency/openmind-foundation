@@ -1,0 +1,259 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import { getWorkshopById } from "../../../lib/workshops/store";
+import {
+	confirmBooking,
+	getBooking,
+} from "../../../lib/workshops/store";
+import { workshopDb } from "../../../lib/workshops/schema";
+import { retrieveCheckoutSession } from "../../../lib/learning/stripe";
+import { mergeEnv } from "../../../lib/payments";
+import { workerBindings } from "../../../lib/worker-env";
+import {
+	formatMoney,
+	formatSession,
+} from "../../../lib/workshops/types";
+
+const id = Astro.params.id ?? "";
+const db = workshopDb();
+let booking = db ? await getBooking(db, id) : null;
+
+if (!booking || !db) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const env = mergeEnv(workerBindings);
+
+// The webhook is the source of truth, but a return from Stripe can arrive
+// first. Verify the session directly and confirm the hold here too.
+if (booking.status === "held" && booking.stripe_session_id && env.STRIPE_SECRET_KEY) {
+	const session = await retrieveCheckoutSession(
+		booking.stripe_session_id,
+		env.STRIPE_SECRET_KEY,
+	);
+	if (session?.payment_status === "paid") {
+		await confirmBooking(db, booking.id, {
+			id: session.id,
+			payment_intent:
+				typeof session.payment_intent === "string"
+					? session.payment_intent
+					: null,
+			amount_total: session.amount_total ?? null,
+		});
+		booking = await getBooking(db, booking.id);
+	}
+}
+
+if (!booking) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const record = booking;
+const workshop = await getWorkshopById(db, record.workshop_id);
+if (!workshop) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const confirmed = record.status === "confirmed";
+const state: "confirmed" | "processing" | "closed" = confirmed
+	? "confirmed"
+	: record.status === "held"
+		? "processing"
+		: "closed";
+const seats = record.seats_booked;
+---
+
+<Base
+	title={confirmed ? "Seat reserved" : "Workshop booking"}
+	description={`${workshop.title} at ${workshop.venue_name ?? workshop.city ?? "the venue"}.`}
+>
+	<section class="section confirm">
+		<div class="container confirm__grid">
+			<div class="confirm__copy">
+				{
+					state === "confirmed" ? (
+						<>
+							<h1>Your seat is reserved</h1>
+							<p class="confirm__lead">
+								{seats} {seats === 1 ? "seat" : "seats"} at {workshop.title}.
+								We have emailed nothing yet, so keep this page or add the date to
+								your calendar now.
+							</p>
+							<div class="confirm__actions">
+								<a
+									class="btn btn--filled"
+									href={`/api/workshops/${record.id}/calendar`}
+								>
+									Add to calendar
+									<Icon name="arrow_forward" size={20} />
+								</a>
+								<a class="btn btn--outlined" href="/workshops">
+									All sessions
+								</a>
+							</div>
+						</>
+					) : state === "processing" ? (
+						<>
+							<h1>Confirming your payment</h1>
+							<p class="confirm__lead">
+								Stripe has the payment and the seats are held for you. This page
+								confirms as soon as the payment lands, usually within a minute.
+							</p>
+							<a class="btn btn--filled" href={`/workshops/confirmed/${record.id}`}>
+								Check again
+							</a>
+						</>
+					) : (
+						<>
+							<h1>This booking is closed</h1>
+							<p class="confirm__lead">
+								The seats were released, so they are back in the room. Nothing
+								further will be charged.
+							</p>
+							<a
+								class="btn btn--filled"
+								href={`/workshops/${workshop.slug}`}
+							>
+								Book again
+							</a>
+						</>
+					)
+				}
+			</div>
+
+			{
+				state === "confirmed" && (
+					<aside class="confirm__panel">
+						<p class="confirm__session">
+							{formatSession(workshop.starts_at, workshop.ends_at)}
+						</p>
+						<p class="confirm__venue">
+							{workshop.venue_name}
+							{workshop.venue_address ? `, ${workshop.venue_address}` : ""}
+						</p>
+						<dl class="confirm__facts">
+							<div>
+								<dt>Booked for</dt>
+								<dd>{record.attendee_name}</dd>
+							</div>
+							<div>
+								<dt>Seats</dt>
+								<dd>{seats}</dd>
+							</div>
+							<div>
+								<dt>Paid</dt>
+								<dd>{formatMoney(record.amount_paid_gbp)}</dd>
+							</div>
+							{
+								record.accessibility_notes && (
+									<div>
+										<dt>Access notes</dt>
+										<dd>{record.accessibility_notes}</dd>
+									</div>
+								)
+							}
+						</dl>
+					</aside>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.confirm {
+		padding-block: var(--space-24) var(--space-20);
+	}
+
+	.confirm__grid {
+		display: grid;
+		gap: var(--space-8);
+		max-width: 1080px;
+	}
+
+	.confirm__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		max-width: 54ch;
+	}
+
+	.confirm h1 {
+		font-size: clamp(38px, 4.4vw + 10px, 66px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.confirm__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+	}
+
+	.confirm__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	.confirm__panel {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.confirm__session {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.confirm__venue {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.confirm__facts {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	.confirm__facts div {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
+	.confirm__facts dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.confirm__facts dd {
+		margin: 0;
+		font-size: var(--text-ui);
+		text-align: right;
+		max-width: 28ch;
+	}
+
+	@media (min-width: 1024px) {
+		.confirm__grid {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+			gap: var(--space-16);
+			align-items: start;
+		}
+
+		.confirm__panel {
+			margin-top: var(--space-10);
+		}
+	}
+</style>

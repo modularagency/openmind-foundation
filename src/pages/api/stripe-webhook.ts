@@ -15,6 +15,11 @@ import { learningDb } from "../../lib/learning/schema";
 import { mergeEnv } from "../../lib/payments";
 import { workerBindings } from "../../lib/worker-env";
 import { verifyStripeSignature } from "../../lib/stripe-signature";
+import {
+	confirmBooking,
+	expireBooking,
+	refundBookingByPaymentIntent,
+} from "../../lib/workshops/store";
 
 export const prerender = false;
 
@@ -72,6 +77,7 @@ export const POST: APIRoute = async ({ request }) => {
 	const handled = new Set([
 		"checkout.session.completed",
 		"checkout.session.async_payment_succeeded",
+		"checkout.session.expired",
 		"charge.refunded",
 		"charge.dispute.created",
 	]);
@@ -96,6 +102,15 @@ export const POST: APIRoute = async ({ request }) => {
 	}
 
 	try {
+		if (event.type === "checkout.session.expired") {
+			const expired = event.data?.object as
+				| { metadata?: Record<string, string | null> }
+				| undefined;
+			const bookingId = expired?.metadata?.booking_id ?? null;
+			if (bookingId) await expireBooking(db, bookingId);
+			return json({ received: true, released: Boolean(bookingId) });
+		}
+
 		if (
 			event.type === "checkout.session.completed" ||
 			event.type === "checkout.session.async_payment_succeeded"
@@ -134,6 +149,21 @@ export const POST: APIRoute = async ({ request }) => {
 				},
 			};
 
+			// In-person workshop hold: confirm it and stop there.
+			const workshopBookingId = metadata.booking_id ?? null;
+			if (workshopBookingId) {
+				const confirmed = await confirmBooking(db, workshopBookingId, {
+					id: raw.id,
+					payment_intent: paymentIntent,
+					amount_total: raw.amount_total ?? null,
+				});
+				if (!confirmed) {
+					if (event.id) await releaseWebhookEvent(db, event.id);
+					return json({ error: "workshop booking not found" }, 422);
+				}
+				return json({ received: true, booking: workshopBookingId });
+			}
+
 			const courseId = metadata.course_id ?? null;
 			const courseSlug = metadata.course_slug ?? null;
 			const course =
@@ -162,12 +192,15 @@ export const POST: APIRoute = async ({ request }) => {
 		const object = event.data?.object as ChargeSummary | undefined;
 		const paymentIntent = paymentIntentOf(object);
 		const status = event.type === "charge.dispute.created" ? "revoked" : "refunded";
-		const changed = await revokeEnrollmentByPaymentIntent(
-			db,
-			paymentIntent,
-			status,
-		);
-		return json({ received: true, revoked: changed });
+		const [revokedCourse, refundedSeats] = await Promise.all([
+			revokeEnrollmentByPaymentIntent(db, paymentIntent, status),
+			refundBookingByPaymentIntent(db, paymentIntent),
+		]);
+		return json({
+			received: true,
+			revoked: revokedCourse,
+			workshopRefunds: refundedSeats,
+		});
 	} catch (error) {
 		console.error("[payments] webhook handling failed", error);
 		if (event.id) await releaseWebhookEvent(db, event.id);

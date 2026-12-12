@@ -1,6 +1,7 @@
 import schemaSql from "../../../migrations/0001_learning.sql?raw";
 import seedSql from "../../../migrations/0002_learning_seed.sql?raw";
 import { workerBindings } from "../worker-env";
+import { splitStatements } from "../sql";
 import type { LearningDatabase } from "./db";
 
 /**
@@ -10,44 +11,6 @@ import type { LearningDatabase } from "./db";
  * `wrangler d1 migrations apply`.
  */
 let ready: Promise<void> | null = null;
-
-const splitStatements = (sql: string): string[] => {
-	const statements: string[] = [];
-	let current = "";
-	let inString = false;
-
-	for (let index = 0; index < sql.length; index += 1) {
-		const character = sql[index];
-
-		if (!inString && character === "-" && sql[index + 1] === "-") {
-			while (index < sql.length && sql[index] !== "\n") index += 1;
-			current += "\n";
-			continue;
-		}
-
-		if (character === "'") {
-			if (inString && sql[index + 1] === "'") {
-				current += "''";
-				index += 1;
-				continue;
-			}
-			inString = !inString;
-		}
-
-		if (character === ";" && !inString) {
-			const statement = current.trim();
-			if (statement) statements.push(statement);
-			current = "";
-			continue;
-		}
-
-		current += character;
-	}
-
-	const tail = current.trim();
-	if (tail) statements.push(tail);
-	return statements;
-};
 
 export async function ensureLearningSchema(
 	db: LearningDatabase,

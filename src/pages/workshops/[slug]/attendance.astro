@@ -1,0 +1,298 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { workshopDb } from "../../../lib/workshops/schema";
+import {
+	getWorkshopBySlug,
+	workshopAttendance,
+} from "../../../lib/workshops/store";
+import {
+	formatMoney,
+	formatSession,
+} from "../../../lib/workshops/types";
+import { tokensMatch } from "../../../lib/learning/session";
+import { mergeEnv } from "../../../lib/payments";
+import { workerBindings } from "../../../lib/worker-env";
+
+const token = Astro.url.searchParams.get("token");
+const env = mergeEnv(workerBindings);
+
+if (!tokensMatch(token, env.ADMIN_REPORT_TOKEN)) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const db = workshopDb();
+const slug = Astro.params.slug ?? "";
+const workshop = db ? await getWorkshopBySlug(db, slug) : null;
+
+if (!workshop || !db) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const attendance = await workshopAttendance(db, workshop);
+const saved = Astro.url.searchParams.get("saved") === "1";
+---
+
+<Base
+	title={`Attendance — ${workshop.title}`}
+	description="Organizer attendance, check-in and revenue for an in-person session."
+>
+	<section class="section attendance">
+		<div class="container">
+			<header class="attendance__head">
+				<p class="attendance__session">
+					{formatSession(workshop.starts_at, workshop.ends_at)}
+				</p>
+				<h1>{workshop.title}</h1>
+				<p class="attendance__venue">
+					{workshop.venue_name}, {workshop.city}
+				</p>
+			</header>
+
+			<ul class="attendance__stats">
+				<li>
+					<span class="attendance__value">{attendance.confirmedSeats}</span>
+					<span class="attendance__label">Confirmed seats</span>
+				</li>
+				<li>
+					<span class="attendance__value">{attendance.remainingSeats}</span>
+					<span class="attendance__label">
+						Seats left{attendance.heldSeats > 0 ? `, ${attendance.heldSeats} held` : ""}
+					</span>
+				</li>
+				<li>
+					<span class="attendance__value">
+						{formatMoney(attendance.revenuePence)}
+					</span>
+					<span class="attendance__label">Contributions and ticket revenue</span>
+				</li>
+				<li>
+					<span class="attendance__value">
+						{attendance.checkedIn} of {attendance.confirmedSeats}
+					</span>
+					<span class="attendance__label">Checked in</span>
+				</li>
+			</ul>
+
+			{
+				saved && (
+					<p class="attendance__saved" role="status">
+						Check-in updated.
+					</p>
+				)
+			}
+
+			<div class="attendance__table-wrap">
+				<table class="attendance__table">
+					<thead>
+						<tr>
+							<th scope="col">Attendee</th>
+							<th scope="col">Seats</th>
+							<th scope="col">Paid</th>
+							<th scope="col">Status</th>
+							<th scope="col">Check in</th>
+						</tr>
+					</thead>
+					<tbody>
+						{attendance.bookings.map((booking) => (
+							<tr>
+								<th scope="row">
+									<span class="attendance__name">{booking.attendee_name}</span>
+									<span class="attendance__email">{booking.attendee_email}</span>
+									{booking.accessibility_notes && (
+										<span class="attendance__notes">
+											{booking.accessibility_notes}
+										</span>
+									)}
+								</th>
+								<td>{booking.seats_booked}</td>
+								<td>{formatMoney(booking.amount_paid_gbp)}</td>
+								<td>
+									{booking.status}
+									{booking.status === "held" && (
+										<span class="attendance__hold">
+											until {booking.hold_expires_at}
+										</span>
+									)}
+								</td>
+								<td>
+									{booking.status === "confirmed" ? (
+										<form
+											method="POST"
+											action="/api/workshops/checkin"
+											class="attendance__check"
+										>
+											<input type="hidden" name="token" value={token ?? ""} />
+											<input
+												type="hidden"
+												name="workshop_slug"
+												value={workshop.slug}
+											/>
+											<input
+												type="hidden"
+												name="booking_id"
+												value={booking.id}
+											/>
+											<input
+												type="hidden"
+												name="checked"
+												value={booking.checked_in ? "0" : "1"}
+											/>
+											<button
+												class={`btn ${booking.checked_in ? "btn--outlined" : "btn--tonal"}`}
+												type="submit"
+											>
+												{booking.checked_in ? "Undo" : "Check in"}
+											</button>
+										</form>
+									) : (
+										<span class="attendance__pending">Awaiting payment</span>
+									)}
+								</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			{
+				attendance.expiredHolds > 0 && (
+					<p class="attendance__expired">
+						{attendance.expiredHolds} abandoned
+						{attendance.expiredHolds === 1 ? " hold has" : " holds have"} expired
+						and released their seats.
+					</p>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.attendance {
+		padding-block: var(--space-20) var(--space-16);
+	}
+
+	.attendance__head {
+		display: grid;
+		gap: var(--space-2);
+		max-width: 60ch;
+		margin-bottom: var(--space-10);
+	}
+
+	.attendance__session {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.attendance h1 {
+		font-size: clamp(32px, 3.4vw + 8px, 52px);
+		line-height: 1.08;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.attendance__venue {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+	}
+
+	.attendance__stats {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0 0 var(--space-10);
+		padding: 0;
+		list-style: none;
+	}
+
+	.attendance__stats li {
+		display: grid;
+		gap: var(--space-2);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.attendance__value {
+		font-size: clamp(26px, 2.4vw + 8px, 38px);
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.attendance__label {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.attendance__saved {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		margin-bottom: var(--space-4);
+	}
+
+	.attendance__table-wrap {
+		overflow-x: auto;
+	}
+
+	.attendance__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-ui);
+	}
+
+	.attendance__table th,
+	.attendance__table td {
+		text-align: left;
+		padding: var(--space-4);
+		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+		vertical-align: top;
+	}
+
+	.attendance__table thead th {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		font-weight: 500;
+	}
+
+	.attendance__name {
+		display: block;
+		font-weight: 500;
+	}
+
+	.attendance__email,
+	.attendance__notes {
+		display: block;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		font-weight: 400;
+		margin-top: var(--space-1);
+	}
+
+	.attendance__hold {
+		display: block;
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.attendance__pending {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.attendance__check {
+		display: inline-block;
+	}
+
+	.attendance__expired {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		margin-top: var(--space-6);
+	}
+
+	@media (min-width: 768px) {
+		.attendance__stats {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>

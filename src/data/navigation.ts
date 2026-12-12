@@ -27,6 +27,11 @@ export const megaMenus: MegaMenu[] = [
 				href: "/courses",
 			},
 			{
+				title: "In-person sessions",
+				description: "Hands-on days and free community meetups near you.",
+				href: "/workshops",
+			},
+			{
 				title: "Pathways",
 				description: "Three routes through the courses, by what you want to do.",
 				href: "/pathways",

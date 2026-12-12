@@ -13,6 +13,10 @@ const routes = [
 	"/learn",
 	"/checkout/success",
 	"/checkout/cancelled",
+	"/workshops",
+	"/workshops/foundation-artificial-intelligence-inverness",
+	"/workshops/everyday-ai-scam-safety-inverness",
+	"/workshops/digital-safety-for-families-elgin",
 	"/tools",
 	"/news",
 	"/news/why-ai-makes-things-up",
@@ -315,6 +319,54 @@ const reportsApi = await fetch(`${BASE}/api/reports/course/foundation-artificial
 reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
+
+const workshops = await get("/workshops");
+workshops.body.includes("Sessions you can walk into") &&
+workshops.body.includes("Foundation Artificial Intelligence: Hands-On Local Session") &&
+workshops.body.includes("Digital Safety for Families") &&
+workshops.body.includes("Pay what you can") &&
+workshops.body.includes("Inverness")
+	? pass("workshops: listing with all pricing modes")
+	: fail("workshops: listing or pricing modes missing");
+
+const fixedSession = await get(
+	"/workshops/foundation-artificial-intelligence-inverness",
+);
+fixedSession.body.includes("Eden Court Theatre") &&
+fixedSession.body.includes("Pay £65 and reserve") &&
+fixedSession.body.includes('action="/api/workshops/book"') &&
+fixedSession.body.includes("24 seats remain")
+	? pass("workshops: fixed ticket detail and booking form")
+	: fail("workshops: fixed ticket detail missing");
+
+const pwycSession = await get(
+	"/workshops/everyday-ai-scam-safety-inverness",
+);
+pwycSession.body.includes('name="contribution"') &&
+pwycSession.body.includes("Contribute and reserve")
+	? pass("workshops: pay-what-you-can form")
+	: fail("workshops: pay-what-you-can form missing");
+
+const freeSession = await get("/workshops/digital-safety-for-families-elgin");
+freeSession.body.includes("Reserve a free seat") &&
+freeSession.body.includes("Free to attend")
+	? pass("workshops: free RSVP form")
+	: fail("workshops: free RSVP form missing");
+
+const attendanceLocked = await get(
+	"/workshops/foundation-artificial-intelligence-inverness/attendance",
+);
+attendanceLocked.status === 404
+	? pass("workshops: attendance hidden without a token")
+	: fail(`workshops: attendance returned ${attendanceLocked.status}`);
+
+const icsUnknown = await fetch(
+	`${BASE}/api/workshops/00000000-0000-0000-0000-000000000000/calendar`,
+	{ redirect: "manual" },
+);
+icsUnknown.status === 404
+	? pass("workshops: calendar file is booking scoped")
+	: fail(`workshops: calendar returned ${icsUnknown.status}`);
 
 const bundle = await get("/courses/full-programme");
 bundle.body.includes("What&#39;s included") || bundle.body.includes("What's included")

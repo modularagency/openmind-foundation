@@ -89,8 +89,9 @@ Stripe dashboard:
 
 1. Add a webhook endpoint at `https://openmind.foundation/api/stripe-webhook`.
 2. Subscribe to `checkout.session.completed`,
-   `checkout.session.async_payment_succeeded`, `charge.refunded` and
-   `charge.dispute.created`.
+   `checkout.session.async_payment_succeeded`, `checkout.session.expired`,
+   `charge.refunded` and `charge.dispute.created`. The expired event also
+   releases in-person seat holds; see docs/WORKSHOPS.md.
 3. Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
 
 Database:

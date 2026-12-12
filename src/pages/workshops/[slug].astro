@@ -1,0 +1,577 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { workshopDb } from "../../lib/workshops/schema";
+import {
+	getWorkshopBySlug,
+	seatsRemaining,
+} from "../../lib/workshops/store";
+import {
+	formatMoney,
+	formatSession,
+	pricingSummary,
+	PRICING_MODE_LABELS,
+} from "../../lib/workshops/types";
+
+const slug = Astro.params.slug ?? "";
+const db = workshopDb();
+const workshop = db ? await getWorkshopBySlug(db, slug) : null;
+
+if (!workshop || !db) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const remaining = await seatsRemaining(db, workshop);
+const params = Astro.url.searchParams;
+const cancelled = params.get("cancelled") === "1";
+const error = params.get("error");
+
+const notice = cancelled
+	? "Checkout was cancelled and the seats went back into the room. Nothing has been charged."
+	: error === "full"
+		? "Those seats went while you were typing. Try a smaller number, or ask us about a waitlist."
+		: error === "details"
+			? "Please add a name and a valid email address."
+			: error === "seats"
+				? "Choose between one and six seats."
+				: error === "contribution"
+					? `The minimum contribution is ${formatMoney(workshop.min_contribution_gbp ?? 0)} per seat.`
+					: error === "config"
+						? "Card payments are not switched on yet. Please try again later or email us."
+						: error === "stripe"
+							? "The payment page could not open. Nothing has been charged."
+							: error === "unavailable"
+								? "Booking is briefly unavailable. Please try again."
+								: null;
+
+const seatsMax = Math.max(1, Math.min(6, remaining));
+const fixedPrice = formatMoney(workshop.price_gbp);
+const minContribution = workshop.min_contribution_gbp ?? 0;
+const suggested = workshop.suggested_contribution_gbp ?? minContribution;
+const paragraphs = (workshop.description ?? workshop.summary ?? "")
+	.split(/\n{2,}/)
+	.map((paragraph) => paragraph.trim())
+	.filter(Boolean);
+const soldOut = remaining <= 0;
+const buttonLabel =
+	workshop.pricing_mode === "free"
+		? "Reserve a free seat"
+		: workshop.pricing_mode === "pwyc"
+			? "Contribute and reserve"
+			: `Pay ${fixedPrice} and reserve`;
+---
+
+<Base
+	title={workshop.title}
+	description={workshop.summary ?? "An in-person Open Mind Foundation session."}
+>
+	<section class="session-hero">
+		<div class="container session-hero__grid">
+			<div class="session-hero__copy">
+				<h1>{workshop.title}</h1>
+				<p class="session-hero__summary">{workshop.summary}</p>
+				<p class="session-hero__meta">
+					{formatSession(workshop.starts_at, workshop.ends_at)}
+				</p>
+				<p class="session-hero__meta">
+					{workshop.venue_name}, {workshop.city}
+				</p>
+			</div>
+		</div>
+		<figure class="session-hero__media">
+			<img
+				src="/images/home/first-steps.avif"
+				alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways, standing in for a first hands-on session."
+				width="2688"
+				height="1512"
+				loading="eager"
+				decoding="async"
+			/>
+		</figure>
+	</section>
+
+	<section class="section session-facts">
+		<div class="container session-facts__grid">
+			<div class="fact">
+				<span class="fact__label">When</span>
+				<span class="fact__value">
+					{formatSession(workshop.starts_at, workshop.ends_at)}
+				</span>
+			</div>
+			<div class="fact">
+				<span class="fact__label">Where</span>
+				<span class="fact__value">
+					{workshop.venue_name}
+					{workshop.venue_address ? `, ${workshop.venue_address}` : ""}
+				</span>
+			</div>
+			<div class="fact">
+				<span class="fact__label">Price</span>
+				<span class="fact__value">{pricingSummary(workshop)}</span>
+			</div>
+			<div class="fact">
+				<span class="fact__label">Seats</span>
+				<span class="fact__value">
+					{remaining} of {workshop.capacity} left
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="section session-body">
+		<div class="container session-body__grid">
+			<div class="session-body__copy">
+				<h2>What happens on the day</h2>
+				{paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+
+			<aside class="session-body__aside">
+				<div class="aside-card">
+					<p class="aside-card__title">Good to know</p>
+					<p>Doors open fifteen minutes before the start. Tea and coffee are on.</p>
+					<p>
+						Step-free access, a quiet room and accessible toilets. Add anything
+						you need to the booking form and we will arrange it.
+					</p>
+					<p>
+						Payment is by card through Stripe. Free sessions confirm straight
+						away, and paid seats are held for fifteen minutes while you pay.
+					</p>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="section session-book" id="book">
+		<div class="container session-book__grid">
+			<div class="session-book__intro">
+				<h2>Reserve a seat</h2>
+				<p>
+					{PRICING_MODE_LABELS[workshop.pricing_mode]}. {remaining} seats remain
+					in the room. You can book up to six seats at once.
+				</p>
+			</div>
+
+			<div class="booking-panel">
+				{notice && (
+					<p class="booking-panel__notice" role="status">
+						{notice}
+					</p>
+				)}
+
+				{soldOut ? (
+					<div class="booking-panel__sold">
+						<p>
+							This session is full. Ask us about a waitlist or the next date.
+						</p>
+						<a class="btn btn--outlined" href="/book">
+							Ask about a waitlist
+						</a>
+					</div>
+				) : (
+					<form
+						method="POST"
+						action="/api/workshops/book"
+						data-booking-form
+						data-price={workshop.price_gbp}
+					>
+						<input type="hidden" name="workshop_slug" value={workshop.slug} />
+
+						<div class="field-row">
+							<label class="field">
+								<span>Your name</span>
+								<input
+									type="text"
+									name="name"
+									autocomplete="name"
+									required
+									maxlength="120"
+								/>
+							</label>
+							<label class="field">
+								<span>Email</span>
+								<input
+									type="email"
+									name="email"
+									autocomplete="email"
+									required
+									maxlength="200"
+								/>
+							</label>
+						</div>
+
+						<label class="field">
+							<span>Seats</span>
+							<select name="seats" data-seats>
+								{Array.from({ length: seatsMax }, (_, index) => (
+									<option value={index + 1}>{index + 1}</option>
+								))}
+							</select>
+						</label>
+
+						{workshop.pricing_mode === "pwyc" && (
+							<label class="field">
+								<span>Your contribution per seat</span>
+								<input
+									type="number"
+									name="contribution"
+									min={minContribution / 100}
+									step="0.01"
+									value={suggested / 100}
+									inputmode="decimal"
+								/>
+							</label>
+						)}
+
+						<label class="field">
+							<span>Access needs, anything we should know</span>
+							<textarea
+								name="accessibility"
+								rows="3"
+								maxlength="600"
+								placeholder="Optional"
+							/>
+						</label>
+
+						<div class="booking-panel__total">
+							{workshop.pricing_mode === "fixed" && (
+								<p class="booking-panel__price">
+									<span data-total>{fixedPrice}</span>
+									<span class="booking-panel__price-note">
+										for <span data-seat-count>1</span>{" "}
+										<span data-seat-word>seat</span>
+									</span>
+								</p>
+							)}
+							{workshop.pricing_mode === "pwyc" && (
+								<p class="booking-panel__price-note">
+									Suggested {formatMoney(suggested)} per seat, minimum{" "}
+									{formatMoney(minContribution)}. The room costs what it costs;
+									pay what is comfortable.
+								</p>
+							)}
+							{workshop.pricing_mode === "free" && (
+								<p class="booking-panel__price-note">
+									Free to attend. Cancelling a place you cannot use helps
+									someone else take it.
+								</p>
+							)}
+						</div>
+
+						<button class="btn btn--filled" type="submit">
+							<span data-submit-label>{buttonLabel}</span>
+							<Icon name="arrow_forward" size={20} />
+						</button>
+					</form>
+				)}
+			</div>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const form = document.querySelector("[data-booking-form]") as
+		| HTMLFormElement
+		| null;
+	const workshopPrice = Number(form?.dataset.price ?? 0);
+
+	if (form) {
+		const seats = form.querySelector("[data-seats]") as HTMLSelectElement | null;
+		const total = form.querySelector("[data-total]") as HTMLElement | null;
+		const count = form.querySelector("[data-seat-count]") as HTMLElement | null;
+		const word = form.querySelector("[data-seat-word]") as HTMLElement | null;
+		const label = form.querySelector("[data-submit-label]") as HTMLElement | null;
+
+		const update = () => {
+			if (!seats) return;
+			const chosen = Number(seats.value) || 1;
+			if (count) count.textContent = String(chosen);
+			if (word) word.textContent = chosen === 1 ? "seat" : "seats";
+			if (total && workshopPrice > 0) {
+				const formatted = new Intl.NumberFormat("en-GB", {
+					style: "currency",
+					currency: "GBP",
+					maximumFractionDigits: 0,
+				}).format((workshopPrice * chosen) / 100);
+				total.textContent = formatted;
+				if (label) label.textContent = `Pay ${formatted} and reserve`;
+			}
+		};
+
+		seats?.addEventListener("change", update);
+		update();
+	}
+</script>
+
+<style>
+	.session-hero {
+		display: grid;
+		gap: var(--space-8);
+		padding-block: var(--space-16) var(--space-10);
+	}
+
+	.session-hero__copy {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.session-hero h1 {
+		font-size: clamp(36px, 4vw + 8px, 60px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		max-width: 17ch;
+	}
+
+	.session-hero__summary {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+	}
+
+	.session-hero__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+	}
+
+	.session-hero__media {
+		margin: 0;
+		padding-inline: var(--gutter-mobile);
+	}
+
+	.session-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+	}
+
+	.session-facts__grid {
+		display: grid;
+		gap: var(--space-6);
+		padding-block: var(--space-6);
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	}
+
+	.fact {
+		display: grid;
+		gap: var(--space-2);
+		align-content: start;
+	}
+
+	.fact__label {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.fact__value {
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.session-body__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.session-body__copy {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 62ch;
+	}
+
+	.session-body__copy h2,
+	.session-book__intro h2 {
+		font-size: clamp(28px, 2.8vw + 8px, 42px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.session-body__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.aside-card {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.aside-card__title {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.aside-card p:not(.aside-card__title) {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.65;
+	}
+
+	.session-book__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.session-book__intro {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		max-width: 44ch;
+	}
+
+	.session-book__intro p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.booking-panel {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.booking-panel__notice {
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-high);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.booking-panel form {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.field-row {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.field {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.field span {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		min-height: var(--control-height);
+		padding: var(--space-3) var(--space-4);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+	}
+
+	.field textarea {
+		min-height: 96px;
+		resize: vertical;
+	}
+
+	.field input:focus-visible,
+	.field select:focus-visible,
+	.field textarea:focus-visible {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 2px;
+	}
+
+	.booking-panel__total {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.booking-panel__price {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-3);
+		font-size: 28px;
+		font-weight: 600;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.booking-panel__price-note {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.booking-panel__sold {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+	}
+
+	.booking-panel__sold p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+	}
+
+	@media (min-width: 768px) {
+		.session-hero {
+			padding-block: var(--space-20) var(--space-12);
+		}
+
+		.session-facts__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+
+		.field-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.booking-panel {
+			padding: var(--space-8);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.session-hero {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			align-items: center;
+			gap: var(--space-10);
+			padding-block: var(--space-24) var(--space-16);
+		}
+
+		.session-hero__media {
+			margin-right: calc(50% - 50vw);
+			padding-inline: 0;
+		}
+
+		.session-hero__media img {
+			height: 560px;
+			aspect-ratio: auto;
+			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		}
+
+		.session-body__grid {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+			gap: var(--space-16);
+			align-items: start;
+		}
+
+		.session-book__grid {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+			gap: var(--space-16);
+			align-items: start;
+		}
+	}
+</style>

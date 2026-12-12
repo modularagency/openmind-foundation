@@ -1,0 +1,420 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { workshopDb } from "../../lib/workshops/schema";
+import {
+	listPublishedWorkshops,
+	seatsRemaining,
+} from "../../lib/workshops/store";
+import {
+	formatSession,
+	formatSessionDate,
+	formatSessionTime,
+	pricingSummary,
+	PRICING_MODE_LABELS,
+} from "../../lib/workshops/types";
+
+const db = workshopDb();
+const workshops = db
+	? await listPublishedWorkshops(db, { upcomingOnly: true })
+	: [];
+
+const sessions = [];
+if (db) {
+	for (const workshop of workshops) {
+		sessions.push({
+			workshop,
+			remaining: await seatsRemaining(db, workshop),
+		});
+	}
+}
+
+const [featured, ...rest] = sessions;
+const dateParts = (value: string) => {
+	const date = new Date(value);
+	return {
+		day: new Intl.DateTimeFormat("en-GB", {
+			day: "numeric",
+			timeZone: "Europe/London",
+		}).format(date),
+		month: new Intl.DateTimeFormat("en-GB", {
+			month: "short",
+			timeZone: "Europe/London",
+		})
+			.format(date)
+			.toUpperCase(),
+	};
+};
+---
+
+<Base
+	title="In-person sessions"
+	description="Hands-on AI and digital safety sessions across the Highlands, with fixed tickets, pay-what-you-can places and free community RSVPs."
+>
+	<section class="workshops-hero">
+		<div class="container">
+			<h1>Sessions you can walk into</h1>
+			<p class="workshops-hero__lead">
+				Real rooms, real tea, and someone beside you when a question sounds
+				silly. Some sessions are fixed-price tickets, some are pay what you can,
+				and community sessions are free.
+			</p>
+		</div>
+	</section>
+
+	{
+		sessions.length === 0 ? (
+			<section class="section workshops-empty">
+				<div class="container">
+					<h2>No sessions are on sale just now</h2>
+					<p>
+						New dates are added through the year. Join the newsletter or ask us
+						to bring a session to your group.
+					</p>
+					<a class="btn btn--filled" href="/book">
+						Ask about a session
+					</a>
+				</div>
+			</section>
+		) : (
+			<div class="workshops-flow">
+				{featured && (
+					<section class="section workshop-feature">
+						<div class="container workshop-feature__grid">
+							<div class="workshop-feature__copy">
+								<p class="workshop-feature__when">
+									{formatSession(
+										featured.workshop.starts_at,
+										featured.workshop.ends_at,
+									)}
+								</p>
+								<h2>{featured.workshop.title}</h2>
+								<p class="workshop-feature__summary">{featured.workshop.summary}</p>
+								<p class="workshop-feature__meta">
+									{featured.workshop.venue_name}, {featured.workshop.city}.{" "}
+									{PRICING_MODE_LABELS[featured.workshop.pricing_mode]},{" "}
+									{featured.remaining} of {featured.workshop.capacity} seats left.
+								</p>
+								<a
+									class="btn btn--filled"
+									href={`/workshops/${featured.workshop.slug}`}
+								>
+									See the session
+									<Icon name="arrow_forward" size={20} />
+								</a>
+							</div>
+						</div>
+						<figure class="workshop-feature__media">
+							<img
+								src="/images/home/community-workshops.avif"
+								alt="A man in red dungarees sitting on a stool and holding yellow translucent goggles against a teal backdrop, suggesting a hands-on workshop."
+								width="1920"
+								height="1080"
+								loading="eager"
+								decoding="async"
+							/>
+						</figure>
+					</section>
+				)}
+
+				{rest.length > 0 && (
+					<section class="section workshops-list">
+						<div class="container">
+							<header class="workshops-list__head">
+								<h2>Also coming up</h2>
+								<p>Pay-what-you-can afternoons and free community mornings.</p>
+							</header>
+
+							<ul class="session-list">
+								{rest.map(({ workshop, remaining }) => {
+									const date = dateParts(workshop.starts_at);
+									return (
+										<li class="session">
+											<div class="session__date" aria-hidden="true">
+												<span class="session__day">{date.day}</span>
+												<span class="session__month">{date.month}</span>
+											</div>
+											<div class="session__copy">
+												<h3>
+													<a href={`/workshops/${workshop.slug}`}>{workshop.title}</a>
+												</h3>
+												<p>
+													{formatSessionDate(workshop.starts_at)},{" "}
+													{formatSessionTime(workshop.starts_at, workshop.ends_at)}
+												</p>
+												<p class="session__venue">
+													{workshop.venue_name}, {workshop.city}
+												</p>
+											</div>
+											<div class="session__meta">
+												<span class="session__price">
+													{pricingSummary(workshop)}
+												</span>
+												<span class="session__seats">
+													{remaining} seats left
+												</span>
+											</div>
+											<a
+												class="btn btn--tonal session__action"
+												href={`/workshops/${workshop.slug}`}
+											>
+												View session
+											</a>
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					</section>
+				)}
+			</div>
+		)
+	}
+
+	<DiscoveryBand
+		title="Want a session in your town?"
+		body="We travel across the Highlands and beyond. Tell us where you are and how many people you have."
+		links={[
+			{ label: "Ask about a session", href: "/book" },
+			{ label: "Email the team", href: "mailto:hello@openmind.foundation" },
+		]}
+	/>
+</Base>
+
+<style>
+	.workshops-hero {
+		padding-block: var(--space-20) var(--space-12);
+	}
+
+	.workshops-hero h1 {
+		font-size: clamp(40px, 5vw + 10px, 72px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.workshops-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+		max-width: 56ch;
+		margin-top: var(--space-5);
+	}
+
+	.workshops-flow {
+		display: grid;
+		gap: 0;
+	}
+
+	.workshop-feature {
+		display: grid;
+		gap: var(--space-8);
+		padding-top: 0;
+	}
+
+	.workshop-feature__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.workshop-feature__when {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.workshop-feature h2 {
+		font-size: clamp(30px, 3vw + 8px, 48px);
+		line-height: 1.08;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.workshop-feature__summary,
+	.workshop-feature__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.65;
+	}
+
+	.workshop-feature__meta {
+		font-size: var(--text-small);
+	}
+
+	.workshop-feature__media {
+		margin: 0;
+		padding-inline: var(--gutter-mobile);
+	}
+
+	.workshop-feature__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+	}
+
+	.workshops-list__head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 52ch;
+		margin-bottom: var(--space-8);
+	}
+
+	.workshops-list__head h2 {
+		font-size: clamp(28px, 2.6vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.workshops-list__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.session-list {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.session {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.session__date {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		gap: 2px;
+	}
+
+	.session__day {
+		font-size: 32px;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.session__month {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.session__copy {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.session__copy h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.session__copy a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.session__copy a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.session__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.session__venue {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.session__meta {
+		display: grid;
+		gap: var(--space-1);
+		align-content: start;
+	}
+
+	.session__price {
+		font-size: var(--text-ui);
+	}
+
+	.session__seats {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.session__action {
+		justify-self: start;
+	}
+
+	.workshops-empty {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 56ch;
+	}
+
+	.workshops-empty h2 {
+		font-size: var(--text-h3);
+	}
+
+	.workshops-empty p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	@media (min-width: 768px) {
+		.workshop-feature__media {
+			padding-inline: 0;
+			padding-left: var(--gutter-tablet);
+		}
+
+		.session {
+			grid-template-columns: 80px minmax(0, 1fr) auto auto;
+			align-items: center;
+			gap: var(--space-5) var(--space-6);
+		}
+
+		.session__action {
+			justify-self: end;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.workshops-hero {
+			padding-block: var(--space-24) var(--space-16);
+		}
+
+		.workshop-feature {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			align-items: center;
+			gap: var(--space-10);
+			padding-block: var(--space-16) var(--space-20);
+		}
+
+		.workshop-feature .container {
+			padding-right: 0;
+		}
+
+		.workshop-feature__media {
+			margin-right: calc(50% - 50vw);
+			padding-left: 0;
+		}
+
+		.workshop-feature__media img {
+			height: 520px;
+			aspect-ratio: auto;
+			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		}
+	}
+</style>

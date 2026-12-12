@@ -169,6 +169,8 @@ No page places the same archetype or density back to back.
 | J, offset syllabus preview | `CoursePreview` | copy on the left and a tabbed lesson preview card dropped 64px on the right |
 | K, right-edge hero | paid course page | copy in the container and a full-bleed image clipped to the right viewport edge with a 32px inner radius |
 | L, learner workspace | learn page | sticky syllabus on the left, lesson body and progress controls on the right |
+| M, date-led session list | workshops page | a featured session with a right-edge image, then compact dated rows for the rest |
+| N, session booking | workshop detail | right-edge hero, a hairline facts strip, an offset booking panel beside the description |
 
 Page sequences:
 
@@ -188,6 +190,11 @@ Page sequences:
   sticky facts column, wide enrol band, G discovery.
 - Learner: L workspace with the syllabus rail, lesson body, one filled progress
   pill and outline previous/next. No entrance animation over lesson text.
+- Workshops: statement hero, M featured session, dated rows for later dates,
+  G discovery. Detail: N hero, facts strip, description with an aside card,
+  booking panel, with fixed, pay-what-you-can and free variants.
+- Attendance and reporting are dense tables on the same dark surfaces, no
+  pills except per-row check-in toggles.
 
 Motion stays sparse: one entrance per editorial rail, one scrub drift per
 story, and section-level reveals only. Cards are no longer animated
