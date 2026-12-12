@@ -1,69 +1,1273 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { contactDb } from "../lib/contact/schema";
+import { loadDirectory } from "../lib/contact/store";
+import {
+	listText,
+	REGION_ORDER,
+	statusLabel,
+	type Directory,
+	type DirectoryLocation,
+	type EducatorRow,
+	type TeachingLocationRow,
+} from "../lib/contact/types";
+
+const db = contactDb();
+const directory: Directory = db
+	? await loadDirectory(db)
+	: { locations: [], educators: [] };
+
+const regions = REGION_ORDER.filter((region) =>
+	directory.locations.some((location) => location.region_group === region),
+);
+
+const [featuredLocation, ...otherLocations] = directory.locations;
+const params = Astro.url.searchParams;
+const sent = params.get("sent") === "1";
+const error = params.get("error");
+
+const errorMessage =
+	error === "missing"
+		? "Please add your name, a valid email and a short message."
+		: error === "unavailable" || error === "store"
+			? "The form could not be saved. Email hello@openmind.foundation instead."
+			: error === "topic"
+				? "Choose a topic from the list."
+				: null;
+
+const searchText = (educator: EducatorRow, location: TeachingLocationRow) =>
+	[
+		educator.name,
+		educator.role,
+		educator.focus,
+		educator.languages,
+		educator.specialties,
+		educator.availability,
+		location.city,
+		location.area,
+		location.country,
+		location.region_group,
+		location.venue_name,
+		location.status,
+	]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase();
+
+const locationSearch = (location: DirectoryLocation) =>
+	[
+		location.city,
+		location.area,
+		location.country,
+		location.region_group,
+		location.venue_name,
+		location.venue_address,
+		location.languages,
+		location.specialties,
+		location.availability,
+		...location.educators.map((educator) => educator.name),
+	]
+		.filter(Boolean)
+		.join(" ")
+		.toLowerCase();
 ---
 
 <Base
-	title="Contact"
-	description="How to get in touch with Open Mind Foundation."
+	title="Contact and teaching locations"
+	description="Find an Open Mind Foundation educator near you, search our global teaching hubs, or send a direct enquiry."
 >
-	<section class="section">
-		<div class="container narrow">
-			<span class="eyebrow">Contact</span>
-			<h1>Say hello</h1>
-			<p class="lead">
-				Questions about a course, a class for your group, or something on the
-				site that looks wrong — email is the quickest way to reach us.
-			</p>
+	<div class="contact-page">
+		<section class="contact-hero">
+			<div class="container">
+				<h1>Get in touch across our teaching locations</h1>
+				<p class="contact-hero__lead">
+					Seven educators in six hubs, from the Highlands to Sydney. Search the
+					directory for a person or a place, or send one enquiry and we will
+					route it to the right desk.
+				</p>
 
-			<div class="contact-card">
-				<p class="contact-card__label">Email</p>
-				<a class="contact-card__mail" href="mailto:hello@openmind.foundation">
-					hello@openmind.foundation
-				</a>
-				<p class="muted">We usually reply within two working days.</p>
+				<nav class="contact-jumps" aria-label="On this page">
+					<a class="contact-jumps__pill" href="#educators">Educator directory</a>
+					<a class="contact-jumps__pill" href="#locations">Teaching locations</a>
+					<a class="contact-jumps__pill" href="#enquiries">Direct enquiries</a>
+					<a class="contact-jumps__pill" href="#community">Community and press</a>
+				</nav>
 			</div>
+		</section>
 
-			<h2 style="margin-top: var(--space-8)">What to include</h2>
-			<ul class="stack">
-				<li>For a class: your group, rough numbers, dates and format.</li>
-				<li>For a correction: the page address and what is wrong.</li>
-				<li>For anything else: a sentence is fine.</li>
-			</ul>
+		<div class="container contact-body" data-directory>
+			<aside class="contact-rail">
+				<form class="contact-search" role="search" data-search-form>
+					<label class="contact-search__field">
+						<span class="visually-hidden">Search the directory</span>
+						<svg class="contact-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="M20 20l-3.6-3.6"></path>
+						</svg>
+						<input
+							type="search"
+							name="directory-search"
+							placeholder="Search the directory"
+							autocomplete="off"
+							data-search-input
+						/>
+						<button
+							class="contact-search__clear"
+							type="button"
+							aria-label="Clear search"
+							data-search-clear
+							hidden
+						>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+								<path d="M6 6l12 12M18 6L6 18"></path>
+							</svg>
+						</button>
+					</label>
+				</form>
 
-			<p class="muted" style="margin-top: var(--space-6)">
-				Please do not send passwords, card numbers or other sensitive details by
-				email. We cannot provide one-to-one technical support, but we can point
-				you to the right place.
-			</p>
+				<div class="contact-filters" role="group" aria-label="Filter by region">
+					<button
+						class="filter-pill"
+						type="button"
+						data-region-filter="all"
+						aria-pressed="true"
+					>
+						All regions
+					</button>
+					{regions.map((region) => (
+						<button
+							class="filter-pill"
+							type="button"
+							data-region-filter={region}
+							aria-pressed="false"
+						>
+							{region}
+						</button>
+					))}
+				</div>
+
+				<p class="contact-count" data-result-count aria-live="polite">
+					{directory.educators.length} educators in {directory.locations.length} hubs
+				</p>
+			</aside>
+
+			<div class="contact-stream">
+				<section class="contact-section" id="educators" aria-labelledby="educators-title">
+					<header class="contact-section__head">
+						<h2 id="educators-title">Educator directory</h2>
+						<p>
+							Each educator teaches a slightly different mix. Search by name,
+							city, language or specialty such as AI basics, online safety or
+							small business workshops.
+						</p>
+					</header>
+
+					<ul class="educator-grid">
+						{
+							directory.educators.map((educator) => (
+								<li
+									class="educator-card"
+									data-educator
+									data-region={educator.location.region_group}
+									data-search={searchText(educator, educator.location)}
+								>
+									<div class="educator-card__head">
+										<h3>{educator.name}</h3>
+										<p class="educator-card__role">{educator.role}</p>
+									</div>
+									{educator.focus && (
+										<p class="educator-card__focus">{educator.focus}</p>
+									)}
+
+									<dl class="educator-card__facts">
+										<div>
+											<dt>Based in</dt>
+											<dd>
+												{educator.location.city}, {educator.location.country}
+											</dd>
+										</div>
+										<div>
+											<dt>Hub</dt>
+											<dd>
+												{educator.location.venue_name}
+												{educator.location.venue_name ? ", " : ""}
+												{statusLabel(educator.location.status)}
+											</dd>
+										</div>
+										<div>
+											<dt>Availability</dt>
+											<dd>{educator.availability}</dd>
+										</div>
+										<div>
+											<dt>Languages</dt>
+											<dd>{educator.languages}</dd>
+										</div>
+										<div>
+											<dt>Teaches</dt>
+											<dd>{educator.specialties}</dd>
+										</div>
+									</dl>
+
+									<div class="educator-card__actions">
+										<a
+											class="btn btn--tonal"
+											href="#enquiries"
+											data-enquiry-value={`educator:${educator.id}`}
+											data-enquiry-label={educator.name}
+										>
+											Contact educator
+										</a>
+										<button
+											class="btn btn--outlined"
+											type="button"
+											data-copy-email={educator.email}
+										>
+											<span data-copy-label aria-live="polite">Copy email</span>
+										</button>
+									</div>
+								</li>
+							))
+						}
+					</ul>
+
+					<div class="directory-empty" data-directory-empty hidden>
+						<p>
+							No educators match that search. Try a city, a language, or a
+							specialty such as online safety.
+						</p>
+						<button class="btn btn--filled" type="button" data-reset-search>
+							Reset search
+						</button>
+					</div>
+				</section>
+
+				<section class="contact-section" id="locations" aria-labelledby="locations-title">
+					<header class="contact-section__head">
+						<h2 id="locations-title">Teaching locations</h2>
+						<p>
+							Hubs with a room, a person and a regular rhythm. Active hubs are
+							booking now; upcoming hubs are taking expressions of interest.
+						</p>
+					</header>
+
+					{
+						featuredLocation && (
+							<article
+								class="location-feature"
+								data-location
+								data-region={featuredLocation.region_group}
+								data-search={locationSearch(featuredLocation)}
+							>
+								<div class="location-feature__copy">
+									<p class="location-feature__region">
+										{featuredLocation.region_group}
+									</p>
+									<h3>
+										{featuredLocation.city}
+										{featuredLocation.area
+											? ` and ${featuredLocation.area}`
+											: ""}
+									</h3>
+									<p class="location-feature__summary">
+										{featuredLocation.summary}
+									</p>
+									<dl class="location-feature__facts">
+										<div>
+											<dt>Venue</dt>
+											<dd>
+												{featuredLocation.venue_name}
+												{featuredLocation.venue_address
+													? `, ${featuredLocation.venue_address}`
+													: ""}
+											</dd>
+										</div>
+										<div>
+											<dt>Availability</dt>
+											<dd>{featuredLocation.availability}</dd>
+										</div>
+										<div>
+											<dt>Educators</dt>
+											<dd>
+												{featuredLocation.educators
+													.map((educator) => educator.name)
+													.join(", ")}
+											</dd>
+										</div>
+									</dl>
+									<a
+										class="btn btn--filled"
+										href="#enquiries"
+										data-enquiry-value={`location:${featuredLocation.id}`}
+										data-enquiry-label={`${featuredLocation.city} hub`}
+									>
+										Enquire about this hub
+										<Icon name="arrow_forward" size={16} />
+									</a>
+								</div>
+
+								<figure class="location-feature__media">
+									<img
+										src="/images/home/community-workshops.avif"
+										alt="A man in red dungarees holding yellow translucent goggles in a bright teal room, standing in for the hands-on teaching at the Inverness hub."
+										width="1920"
+										height="1080"
+										loading="lazy"
+										decoding="async"
+									/>
+								</figure>
+							</article>
+						)
+					}
+
+					<ul class="location-grid">
+						{
+							otherLocations.map((location) => (
+								<li
+									class="location-card"
+									data-location
+									data-region={location.region_group}
+									data-search={locationSearch(location)}
+								>
+									<div class="location-card__head">
+										<h3>{location.city}</h3>
+										<span class="status-chip">
+											{statusLabel(location.status)}
+										</span>
+									</div>
+									<p class="location-card__area">
+										{location.area}, {location.country}
+									</p>
+									<p class="location-card__venue">
+										{location.venue_name}, {location.venue_address}
+									</p>
+									<p class="location-card__availability">
+										{location.availability}
+									</p>
+									<p class="location-card__meta">
+										{listText(location.languages).join(", ")}.{" "}
+										{listText(location.specialties).join(", ")}.
+									</p>
+									<a
+										class="btn btn--outlined"
+										href="#enquiries"
+										data-enquiry-value={`location:${location.id}`}
+										data-enquiry-label={`${location.city} hub`}
+									>
+										Enquire about this hub
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="contact-section" id="enquiries" aria-labelledby="enquiries-title">
+					<div class="enquiry__grid">
+						<div class="enquiry__copy">
+							<h2 id="enquiries-title">Direct enquiries</h2>
+							<p>
+								Questions about a course, hosting a workshop, or working with
+								us. Pick the educator or hub above and the form arrives
+								pre-filled, or leave it on the team and we will route it.
+							</p>
+							<p class="enquiry__note">
+								Prefer email? Write to hello@openmind.foundation and a person
+								will reply within two working days.
+							</p>
+							<p class="enquiry__status" data-enquiry-status hidden></p>
+						</div>
+
+						<div class="enquiry__panel">
+							{
+								sent ? (
+									<p class="enquiry__notice" role="status">
+										Thank you. Your enquiry is with the team, and you will hear
+										from a person within two working days.
+									</p>
+								) : errorMessage ? (
+									<p class="enquiry__notice" role="alert">
+										{errorMessage}
+									</p>
+								) : null
+							}
+
+							<form class="enquiry__form" method="POST" action="/api/contact">
+								<div class="field-row">
+									<label class="field">
+										<span>Your name</span>
+										<input type="text" name="name" autocomplete="name" required maxlength="120" />
+									</label>
+									<label class="field">
+										<span>Email</span>
+										<input type="email" name="email" autocomplete="email" required maxlength="200" />
+									</label>
+								</div>
+
+								<label class="field">
+									<span>What is it about?</span>
+									<select name="topic">
+										<option value="general">A general question</option>
+										<option value="host">Hosting a workshop</option>
+										<option value="press">Press and partnerships</option>
+										<option value="support">Course or account help</option>
+									</select>
+								</label>
+
+								<label class="field">
+									<span>Who is this for?</span>
+									<select name="subject" data-subject>
+										<optgroup label="Team">
+											<option value="team">The whole team</option>
+										</optgroup>
+										<optgroup label="Educators">
+											{directory.educators.map((educator) => (
+												<option value={`educator:${educator.id}`}>
+													{educator.name} — {educator.location.city}
+												</option>
+											))}
+										</optgroup>
+										<optgroup label="Teaching locations">
+											{directory.locations.map((location) => (
+												<option value={`location:${location.id}`}>
+													{location.city} hub
+												</option>
+											))}
+										</optgroup>
+									</select>
+								</label>
+
+								<label class="field">
+									<span>Message</span>
+									<textarea name="message" rows="5" required maxlength="4000" />
+								</label>
+
+								<button class="btn btn--filled" type="submit">
+									Send enquiry
+									<Icon name="arrow_forward" size={20} />
+								</button>
+							</form>
+						</div>
+					</div>
+				</section>
+
+				<section class="contact-section" id="community" aria-labelledby="community-title">
+					<div class="community-panel">
+						<div class="community-panel__copy">
+							<h2 id="community-title">Community and press</h2>
+							<p>
+								For interviews, partnership notes or a plain-English comment on
+								a story, the press desk is the fastest route. For everything
+								else, the community forum is full of people who started where
+								you are.
+							</p>
+						</div>
+						<div class="community-panel__actions">
+							<a class="btn btn--tonal" href="mailto:press@openmind.foundation">
+								Press enquiries
+							</a>
+							<a class="btn btn--outlined" href="/forum">Community forum</a>
+						</div>
+					</div>
+				</section>
+			</div>
 		</div>
-	</section>
+	</div>
 </Base>
 
-<style>
-	.narrow {
-		max-width: 720px;
+<script>
+	const root = document.querySelector<HTMLElement>("[data-directory]");
+
+	if (root) {
+		const input = root.querySelector<HTMLInputElement>("[data-search-input]");
+		const clear = root.querySelector<HTMLButtonElement>("[data-search-clear]");
+		const count = root.querySelector<HTMLElement>("[data-result-count]");
+		const empty = root.querySelector<HTMLElement>("[data-directory-empty]");
+		const regionButtons = Array.from(
+			root.querySelectorAll<HTMLButtonElement>("[data-region-filter]"),
+		);
+		const educators = Array.from(
+			root.querySelectorAll<HTMLElement>("[data-educator]"),
+		);
+		const locations = Array.from(
+			root.querySelectorAll<HTMLElement>("[data-location]"),
+		);
+
+		let region = "all";
+
+		const matches = (element: HTMLElement) => {
+			const query = (input?.value ?? "").trim().toLowerCase();
+			const inRegion =
+				region === "all" || element.dataset.region === region;
+			const inQuery =
+				query.length === 0 ||
+				(element.dataset.search ?? "").includes(query);
+			return inRegion && inQuery;
+		};
+
+		const apply = () => {
+			let visibleEducators = 0;
+			let visibleLocations = 0;
+
+			for (const card of educators) {
+				const show = matches(card);
+				card.hidden = !show;
+				if (show) visibleEducators += 1;
+			}
+			for (const card of locations) {
+				const show = matches(card);
+				card.hidden = !show;
+				if (show) visibleLocations += 1;
+			}
+
+			if (count) {
+				count.textContent = `${visibleEducators} ${
+					visibleEducators === 1 ? "educator" : "educators"
+				} in ${visibleLocations} ${
+					visibleLocations === 1 ? "hub" : "hubs"
+				}`;
+			}
+			if (empty) empty.hidden = visibleEducators > 0;
+			if (clear) {
+				clear.hidden = (input?.value ?? "").trim().length === 0;
+			}
+		};
+
+		const setRegion = (next: string) => {
+			region = next;
+			for (const button of regionButtons) {
+				button.setAttribute(
+					"aria-pressed",
+					String(button.dataset.regionFilter === next),
+				);
+			}
+			apply();
+		};
+
+		input?.addEventListener("input", apply);
+		input?.addEventListener("search", apply);
+		clear?.addEventListener("click", () => {
+			if (input) input.value = "";
+			setRegion("all");
+			input?.focus();
+		});
+		for (const button of regionButtons) {
+			button.addEventListener("click", () =>
+				setRegion(button.dataset.regionFilter ?? "all"),
+			);
+		}
+
+		document
+			.querySelectorAll<HTMLButtonElement>("[data-reset-search]")
+			.forEach((button) =>
+				button.addEventListener("click", () => {
+					if (input) input.value = "";
+					setRegion("all");
+					input?.focus();
+				}),
+			);
+
+		apply();
 	}
 
-	.contact-card {
-		display: grid;
+	// One-click email copy, with a quiet confirmation on the button.
+	for (const button of document.querySelectorAll<HTMLButtonElement>(
+		"[data-copy-email]",
+	)) {
+		button.addEventListener("click", async () => {
+			const email = button.dataset.copyEmail ?? "";
+			const label = button.querySelector<HTMLElement>("[data-copy-label]");
+			if (!label) return;
+			try {
+				await navigator.clipboard.writeText(email);
+				label.textContent = "Copied";
+			} catch {
+				label.textContent = "Copy failed";
+			}
+			window.setTimeout(() => {
+				label.textContent = "Copy email";
+			}, 1800);
+		});
+	}
+
+	// Directory cards prefill the enquiry form and jump to it.
+	const subject = document.querySelector("[data-subject]") as
+		| HTMLSelectElement
+		| null;
+	const status = document.querySelector("[data-enquiry-status]") as
+		| HTMLElement
+		| null;
+	const updateStatus = (label: string) => {
+		if (!status) return;
+		if (!label) {
+			status.hidden = true;
+			status.textContent = "";
+			return;
+		}
+		status.textContent = `Enquiry about ${label}.`;
+		status.hidden = false;
+	};
+
+	for (const link of document.querySelectorAll<HTMLAnchorElement>(
+		"[data-enquiry-value]",
+	)) {
+		link.addEventListener("click", () => {
+			if (subject) subject.value = link.dataset.enquiryValue ?? "team";
+			updateStatus(link.dataset.enquiryLabel ?? "");
+		});
+	}
+
+	subject?.addEventListener("change", () => {
+		const selected = subject.selectedOptions[0];
+		const label =
+			subject.value === "team"
+				? ""
+				: (selected?.textContent ?? "").replace(/\s+/g, " ").trim();
+		updateStatus(label);
+	});
+</script>
+
+<style>
+	.contact-page {
+		overflow-x: clip;
+	}
+
+	.contact-hero {
+		padding-block: var(--space-24) var(--space-12);
+	}
+
+	.contact-hero h1 {
+		font-size: clamp(40px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.contact-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+		max-width: 58ch;
+		margin-top: var(--space-5);
+	}
+
+	.contact-jumps {
+		display: flex;
 		gap: var(--space-2);
 		margin-top: var(--space-8);
-		padding: var(--space-6);
-		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-md);
+		overflow-x: auto;
+		scrollbar-width: none;
 	}
 
-	.contact-card__label {
+	.contact-jumps::-webkit-scrollbar {
+		display: none;
+	}
+
+	.contact-jumps__pill {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-label);
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.contact-jumps__pill:hover,
+	.contact-jumps__pill:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.contact-body {
+		display: grid;
+		gap: var(--space-10);
+		padding-bottom: var(--space-20);
+	}
+
+	.contact-rail {
+		display: grid;
+		gap: var(--space-5);
+		align-content: start;
+	}
+
+	.contact-search__field {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		min-height: var(--control-height);
+		padding-inline: var(--space-4);
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.contact-search__icon {
+		flex: none;
 		color: var(--md-sys-color-on-surface-variant);
 	}
 
-	.contact-card__mail {
-		font-size: clamp(1.25rem, 2vw + 1rem, 1.75rem);
-		font-weight: 700;
-		letter-spacing: -0.02em;
+	.contact-search input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		background: transparent;
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+	}
+
+	.contact-search input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.contact-search input::placeholder {
+		color: var(--md-sys-color-outline);
+	}
+
+	.contact-search input:focus-visible {
+		outline: none;
+	}
+
+	.contact-search__field:focus-within {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 2px;
+	}
+
+	.contact-search__clear {
+		display: grid;
+		place-items: center;
+		width: 28px;
+		height: 28px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface-variant);
+		cursor: pointer;
+	}
+
+	.contact-search__clear[hidden] {
+		display: none;
+	}
+
+	.contact-filters {
+		display: flex;
+		gap: var(--space-2);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.contact-filters::-webkit-scrollbar {
+		display: none;
+	}
+
+	.filter-pill {
+		flex: none;
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-4);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		font-family: var(--font-sans);
+		font-size: var(--text-label);
+		font-weight: 500;
+		cursor: pointer;
+		white-space: nowrap;
+		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.filter-pill[aria-pressed="true"] {
+		background: var(--md-sys-color-primary);
+		border-color: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+	}
+
+	.filter-pill:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.contact-count {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.contact-stream {
+		display: grid;
+		gap: var(--space-16);
+		min-width: 0;
+	}
+
+	.contact-section {
+		display: grid;
+		gap: var(--space-6);
+		min-width: 0;
+	}
+
+	.contact-section__head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 56ch;
+	}
+
+	.contact-section__head h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.contact-section__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.educator-grid {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.educator-card {
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.educator-card[hidden],
+	.location-card[hidden],
+	.location-feature[hidden] {
+		display: none;
+	}
+
+	.educator-card__head {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.educator-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.2;
+	}
+
+	.educator-card__role {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.educator-card__focus {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		line-height: 1.55;
+	}
+
+	.educator-card__facts {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+	}
+
+	.educator-card__facts div {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: var(--space-3);
+		align-items: baseline;
+	}
+
+	.educator-card__facts dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.educator-card__facts dd {
+		margin: 0;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.educator-card__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-1);
+	}
+
+	.directory-empty {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.directory-empty[hidden] {
+		display: none;
+	}
+
+	.directory-empty p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+		max-width: 48ch;
+	}
+
+	.location-feature {
+		display: grid;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.location-feature__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+	}
+
+	.location-feature__region {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.location-feature h3 {
+		font-size: clamp(28px, 2.6vw + 8px, 42px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.location-feature__summary {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.65;
+		max-width: 52ch;
+	}
+
+	.location-feature__facts {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-2);
+	}
+
+	.location-feature__facts div {
+		display: grid;
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: var(--space-3);
+		align-items: baseline;
+	}
+
+	.location-feature__facts dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.location-feature__facts dd {
+		margin: 0;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.location-feature__media {
+		margin: 0;
+		order: -1;
+	}
+
+	.location-feature__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.location-grid {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.location-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-2);
+		padding: var(--space-6);
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.location-card__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-3);
+	}
+
+	.location-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.2;
+	}
+
+	.status-chip {
+		flex: none;
+		padding: 4px 10px;
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 12px;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.location-card__area,
+	.location-card__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.location-card__venue {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.location-card__availability {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.5;
+	}
+
+	.location-card .btn {
+		justify-self: start;
+		margin-top: var(--space-3);
+	}
+
+	.enquiry__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.enquiry__copy {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		max-width: 46ch;
+	}
+
+	.enquiry__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.enquiry__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.enquiry__note {
+		font-size: var(--text-small);
+	}
+
+	.enquiry__status {
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface) !important;
+		font-size: var(--text-ui);
+	}
+
+	.enquiry__panel {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.enquiry__notice {
+		padding: var(--space-3) var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		line-height: 1.55;
+	}
+
+	.enquiry__form {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.field-row {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.field {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.field span {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.field input,
+	.field select,
+	.field textarea {
+		width: 100%;
+		min-height: var(--control-height);
+		padding: var(--space-3) var(--space-4);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-ui);
+	}
+
+	.field textarea {
+		min-height: 120px;
+		resize: vertical;
+	}
+
+	.field input:focus-visible,
+	.field select:focus-visible,
+	.field textarea:focus-visible {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 2px;
+	}
+
+	.community-panel {
+		display: grid;
+		gap: var(--space-6);
+		padding: var(--space-8);
+		border-radius: var(--radius-hero);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.community-panel__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 54ch;
+	}
+
+	.community-panel h2 {
+		font-size: clamp(28px, 2.6vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.community-panel__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.community-panel__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		align-items: center;
+	}
+
+	@media (min-width: 768px) {
+		.contact-jumps {
+			flex-wrap: wrap;
+			margin-top: var(--space-10);
+		}
+
+		.educator-grid,
+		.location-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.field-row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.location-feature__copy,
+		.enquiry__panel {
+			padding: var(--space-8);
+		}
+
+		.community-panel {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.contact-filters {
+			flex-wrap: wrap;
+			overflow: visible;
+		}
+
+		.contact-body {
+			grid-template-columns: 264px minmax(0, 1fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+
+		.contact-rail {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-6));
+		}
+
+		.contact-stream {
+			gap: var(--space-20);
+		}
+
+		.location-feature {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			margin-right: calc(-1 * (var(--gutter-desktop) + max(0px, (100vw - var(--content-max)) / 2)));
+			border-radius: var(--radius-card) 0 0 var(--radius-card);
+		}
+
+		.location-feature__media {
+			order: 0;
+		}
+
+		.location-feature__media img {
+			aspect-ratio: auto;
+			min-height: 100%;
+		}
+
+		.location-feature__copy {
+			padding: var(--space-10);
+		}
+
+		.enquiry__grid {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+			gap: var(--space-16);
+			align-items: start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-jumps__pill,
+		.filter-pill {
+			transition: none;
+		}
 	}
 </style>

@@ -320,6 +320,37 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const contactPage = await get("/contact");
+contactPage.body.includes("Get in touch across our teaching locations") &&
+contactPage.body.includes("data-directory") &&
+contactPage.body.includes("Educator directory") &&
+contactPage.body.includes("Teaching locations") &&
+contactPage.body.includes("Direct enquiries") &&
+contactPage.body.includes("Community and press")
+	? pass("contact: editorial hero, jumps and directory")
+	: fail("contact: editorial hero or directory missing");
+
+contactPage.body.match(/data-educator\b/g)?.length >= 7
+	? pass("contact: seven seeded educators")
+	: fail("contact: seeded educators missing");
+
+contactPage.body.match(/data-location\b/g)?.length >= 6
+	? pass("contact: six seeded teaching hubs")
+	: fail("contact: seeded hubs missing");
+
+contactPage.body.includes('data-region-filter="UK"') &&
+contactPage.body.includes("Asia-Pacific") &&
+contactPage.body.includes("data-search-input") &&
+contactPage.body.includes("data-copy-email") &&
+contactPage.body.includes("data-directory-empty")
+	? pass("contact: search, region pills, copy and empty state")
+	: fail("contact: search or filter markup missing");
+
+contactPage.body.includes('action="/api/contact"') &&
+contactPage.body.includes('name="subject"')
+	? pass("contact: prefillable enquiry form")
+	: fail("contact: enquiry form missing");
+
 const workshops = await get("/workshops");
 workshops.body.includes("Sessions you can walk into") &&
 workshops.body.includes("Foundation Artificial Intelligence: Hands-On Local Session") &&

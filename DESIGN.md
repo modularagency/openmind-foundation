@@ -177,6 +177,7 @@ No page places the same archetype or density back to back.
 | L, learner workspace | learn page | sticky syllabus on the left, lesson body and progress controls on the right |
 | M, date-led session list | workshops page | a featured session with a right-edge image, then compact dated rows for the rest |
 | N, session booking | workshop detail | right-edge hero, a hairline facts strip, an offset booking panel beside the description |
+| O, directory with filter rail | contact page | sticky search and region rail beside an educator card grid, a right-edge hub feature and a split enquiry form |
 
 Page sequences:
 
@@ -205,6 +206,9 @@ Page sequences:
   booking panel, with fixed, pay-what-you-can and free variants.
 - Attendance and reporting are dense tables on the same dark surfaces, no
   pills except per-row check-in toggles.
+- Contact: editorial hero with a jump strip, O directory with live search and
+  region pills, right-edge featured hub, two-up location cards, split enquiry
+  form and a community/press panel.
 
 Motion stays sparse: one entrance per editorial rail, one scrub drift per
 story, and section-level reveals only. Cards are no longer animated
