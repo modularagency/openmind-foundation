@@ -167,9 +167,10 @@ const homeChecks = [
 	["feature card teaching", "For teaching &amp; communities"],
 	["footer mission", "Plain-English AI skills and digital safety for everyone"],
 	["footer learning column", "Step-by-step courses and everyday guides"],
-	["footer tools column", "Find helpful tools and spot online scams"],
-	["footer news column", "Plain-English updates and a calm place to ask"],
-	["footer foundation column", "Open, transparent, and built for trust"],
+	["footer tools column", "Practical tools and scam checks"],
+	["footer news column", "Plain-English updates and Q&amp;A"],
+	["footer foundation column", "Open, transparent, built for trust"],
+	["footer get involved column", "Workshops, sessions, and group visits"],
 ];
 
 for (const [label, needle] of homeChecks) {
@@ -274,6 +275,13 @@ pmDocRule.length > 0 &&
 	pmRailLink.includes("padding-block:var(--space-3)")
 	? pass("prompts: on-this-page rail has clear hierarchy and spacing")
 	: fail("prompts: on-this-page rail hierarchy missing");
+
+const footerSubtitleRule =
+	hoverCss.match(/\.footer-nav__subtitle\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+footerSubtitleRule.includes("max-width:208px") &&
+	footerSubtitleRule.includes("text-wrap:balance")
+	? pass("footer: column descriptors use the tightened measure")
+	: fail("footer: column descriptor measure missing");
 
 const footerHeadingRule =
 	hoverCss.match(/\.footer-nav[^{]*h2[^{]*\{[^}]*font-size:18px[^}]*\}/)?.[0] ?? "";
