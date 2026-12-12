@@ -8,6 +8,9 @@ interface Props {
 	label?: string;
 	side?: "left" | "right";
 	cutout?: boolean;
+	tone?: "pink" | "violet";
+	imageWidth?: number;
+	imageHeight?: number;
 }
 const {
 	image,
@@ -18,6 +21,9 @@ const {
 	label,
 	side = "left",
 	cutout = false,
+	tone = "pink",
+	imageWidth = 1600,
+	imageHeight = 723,
 } = Astro.props;
 ---
 
@@ -34,13 +40,19 @@ const {
 	<div class="container scrub__grid">
 		{
 			cutout ? (
-				<figure class="scrub__media scrub__media--cutout">
+				<figure
+					class:list={[
+						"scrub__media",
+						"scrub__media--cutout",
+						tone === "violet" && "scrub__media--violet",
+					]}
+				>
 					<img
 						class="scrub__cutout"
 						src={image}
 						alt={alt}
-						width="1600"
-						height="723"
+						width={imageWidth}
+						height={imageHeight}
 						loading="lazy"
 						decoding="async"
 						data-cutout-image
@@ -161,6 +173,16 @@ const {
 		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
 	}
 
+	.scrub__media--violet {
+		background: linear-gradient(
+			140deg,
+			#8a4bff 0%,
+			#6c2df0 48%,
+			#4c1cba 100%
+		);
+		box-shadow: 0 30px 90px -45px rgb(108 45 240 / 0.5);
+	}
+
 	.scrub__media--cutout .scrub__cutout {
 		position: absolute;
 		left: -4%;
@@ -171,6 +193,12 @@ const {
 		object-fit: contain;
 		will-change: transform;
 		filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
+	}
+
+	.scrub__media--violet .scrub__cutout {
+		left: 4%;
+		bottom: -8%;
+		width: 92%;
 	}
 
 	.scrub__copy {

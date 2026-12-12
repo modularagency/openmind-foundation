@@ -55,12 +55,11 @@ const starter = starterCourse?.view ?? null;
 					<div class="hero__visual-inner" data-hero-parallax>
 						<div class="hero__backdrop" aria-hidden="true"></div>
 						<img
-							class="hero__jumper"
-							src="/images/home/hero-jumper.png"
-							title="Active AI learning and accessible lessons at Open Mind Foundation"
-							alt="A smiling man mid-air in a dynamic acrobatic jump wearing a vibrant orange and magenta athletic tracksuit, representing energetic hands-on AI learning at Open Mind Foundation"
-							width="1187"
-							height="1142"
+							class="hero__cutout"
+							src="/images/home/ai-built-with-communities.png"
+							alt="A pile of glossy, colourful spheres in orange, pink, purple and cream, representing many voices in AI learning."
+							width="1600"
+							height="723"
 							loading="eager"
 							decoding="async"
 							fetchpriority="high"
@@ -202,14 +201,17 @@ const starter = starterCourse?.view ?? null;
 	</section>
 
 	<ScrubStory
-		image="/images/home/ai-built-with-communities.png"
-		alt="A pile of glossy, colourful spheres in orange, pink, purple and cream, representing many voices in AI design."
+		image="/images/home/hero-jumper.png"
+		alt="A smiling man mid-air in a vibrant orange and magenta tracksuit, representing the energy of learning together."
+		imageWidth={1187}
+		imageHeight={1142}
 		title="Built with communities, not just for them"
 		body="Every course and session starts with the questions people actually ask. We test the wording with beginners, rewrite what does not land, and share the result openly."
 		href="/about"
 		label="Read about our approach"
 		side="left"
 		cutout
+		tone="violet"
 	/>
 
 	{starter && <CoursePreview course={starter} />}
@@ -281,6 +283,7 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	.hero {
+		overflow-x: clip;
 		padding-block: var(--space-16) var(--space-20);
 	}
 
@@ -315,27 +318,18 @@ const starter = starterCourse?.view ?? null;
 	.hero__backdrop {
 		position: absolute;
 		inset: 0 0 0 48px;
-		border-radius: 32px 0 0 32px;
-		background: linear-gradient(
-			140deg,
-			#8a4bff 0%,
-			#6c2df0 48%,
-			#4c1cba 100%
-		);
+		border-radius: 24px 0 0 24px;
+		background: #e6407d;
+		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
 	}
 
-	.hero__jumper {
+	.hero__cutout {
 		position: absolute;
-		/* Sit the cut-out a touch lower in the purple frame, so the space above
-		   his head reads closer to the space under his trainers. */
-		top: calc(50% + 1.2%);
-		left: 50%;
-		height: 112%;
-		width: auto;
+		left: -9%;
+		bottom: -6%;
+		width: 118%;
 		max-width: none;
-		transform: translate(-50%, -50%);
-		object-fit: contain;
-		object-position: center 42%;
+		height: auto;
 		filter: drop-shadow(0 30px 42px rgb(0 0 0 / 0.45));
 	}
 
@@ -403,12 +397,13 @@ const starter = starterCourse?.view ?? null;
 
 		.hero__backdrop {
 			inset: 0;
-			border-radius: var(--radius-hero);
+			border-radius: 24px;
 		}
 
-		.hero__jumper {
-			height: 100%;
-			max-width: 100%;
+		.hero__cutout {
+			left: 0;
+			bottom: 0;
+			width: 100%;
 		}
 	}
 
