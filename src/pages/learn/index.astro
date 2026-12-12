@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import { studioVisuals } from "../../data/studio-visuals";
 import { getCourseOutline } from "../../lib/learning/catalog";
 import { listEnrolledCourses } from "../../lib/learning/enrollment";
 import { learningDb } from "../../lib/learning/schema";
@@ -42,7 +43,7 @@ const averagePercent =
 >
 	<section class="section library">
 		<div class="container">
-			<header class="library__head">
+			<header class="library__hero">
 				<div class="library__intro">
 					<h1>Your learning</h1>
 					<p>
@@ -51,29 +52,40 @@ const averagePercent =
 					</p>
 				</div>
 
-				{
-					email && activeRows.length > 0 && (
-						<aside class="library__summary">
-							<dl class="library__summary-list">
-								<div>
-									<dt>Courses</dt>
-									<dd>{activeRows.length}</dd>
-								</div>
-								<div>
-									<dt>Lessons complete</dt>
-									<dd>
-										{totals.completed} of {totals.lessons}
-									</dd>
-								</div>
-								<div>
-									<dt>Average progress</dt>
-									<dd>{averagePercent}%</dd>
-								</div>
-							</dl>
-						</aside>
-					)
-				}
+				<figure class="library__media">
+					<img
+						src={studioVisuals.studio27.src}
+						alt={studioVisuals.studio27.alt}
+						width={studioVisuals.studio27.width}
+						height={studioVisuals.studio27.height}
+						loading="eager"
+						decoding="async"
+					/>
+				</figure>
 			</header>
+
+			{
+				email && activeRows.length > 0 && (
+					<aside class="library__summary" aria-label="Learning summary">
+						<dl class="library__summary-list">
+							<div>
+								<dt>Courses</dt>
+								<dd>{activeRows.length}</dd>
+							</div>
+							<div>
+								<dt>Lessons complete</dt>
+								<dd>
+									{totals.completed} of {totals.lessons}
+								</dd>
+							</div>
+							<div>
+								<dt>Average progress</dt>
+								<dd>{averagePercent}%</dd>
+							</div>
+						</dl>
+					</aside>
+				)
+			}
 
 			{
 				!email && (
@@ -161,33 +173,54 @@ const averagePercent =
 		padding-block: var(--space-24) var(--space-20);
 	}
 
-	.library__head {
+	.library__hero {
 		display: grid;
-		gap: var(--space-6);
+		gap: var(--space-8);
 		margin-bottom: var(--space-12);
 	}
 
 	.library__intro {
 		display: grid;
-		gap: var(--space-3);
-		max-width: 52ch;
+		align-content: center;
+		gap: var(--space-4);
+		max-width: 48ch;
 	}
 
-	.library__head h1 {
-		font-size: clamp(40px, 4.6vw + 10px, 68px);
-		line-height: 1.03;
+	.library__hero h1 {
+		max-width: 18ch;
+		font-size: clamp(32px, 2.6vw + 10px, 44px);
+		font-weight: 500;
+		line-height: 1.12;
 		letter-spacing: var(--tracking-display);
 	}
 
-	.library__head p {
+	.library__hero p {
+		max-width: 46ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: 1.6;
+	}
+
+	.library__media {
+		margin: 0;
+		overflow: hidden;
+		aspect-ratio: 16 / 10;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.library__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
 	}
 
 	.library__summary {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
+		margin-bottom: var(--space-12);
 		padding: var(--space-6);
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container-low);
@@ -195,7 +228,7 @@ const averagePercent =
 
 	.library__summary-list {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		margin: 0;
 	}
 
@@ -315,11 +348,34 @@ const averagePercent =
 		justify-self: start;
 	}
 
+	@media (min-width: 768px) {
+		.library__summary-list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--space-8);
+		}
+
+		.library__summary-list div {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--space-1);
+		}
+
+		.library__summary-list dd {
+			font-size: var(--text-h3);
+			line-height: 1.15;
+		}
+	}
+
 	@media (min-width: 1024px) {
-		.library__head {
-			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr);
-			gap: var(--space-20);
-			align-items: end;
+		.library__hero {
+			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+			gap: var(--space-16);
+			align-items: stretch;
+		}
+
+		.library__media {
+			aspect-ratio: auto;
+			min-height: clamp(320px, 27vw, 408px);
 		}
 
 		.library__summary {

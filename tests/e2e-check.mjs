@@ -75,6 +75,15 @@ for (const route of routes) {
 	}
 }
 
+const learnPage = await get("/learn");
+(learnPage.body.match(/class="library__hero"/g)?.length ?? 0) === 1 &&
+	learnPage.body.includes('class="library__media"') &&
+	learnPage.body.includes("/images/studio/studio-27.avif") &&
+	(learnPage.body.match(/studio-27\.avif/g)?.length ?? 0) === 1 &&
+	!learnPage.body.includes("training")
+	? pass("learn: split hero with a single studio image")
+	: fail("learn: split hero or hero image missing");
+
 const home = await get("/");
 const homeChecks = [
 	["header wordmark", 'class="brand__wordmark"'],
