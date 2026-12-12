@@ -1,18 +1,20 @@
 ---
+import Icon from "./Icon.astro";
+
 const panels = [
 	{
-		eyebrow: "Safety first",
 		title: "Spot a scam in two minutes",
-		body: "Four realistic messages, including an AI voice clone. Decide which are dodgy, then see the three warning signs that give a fake away.",
+		body: "Four realistic messages, including an AI voice clone. Spot the warning signs before you reply or click.",
 		href: "/scam-checker",
-		linkLabel: "Try the scam check",
+		cta: "Try the scam check",
+		tone: "warm",
 	},
 	{
-		eyebrow: "Then confidence",
 		title: "Start with one short course",
-		body: "Five lessons, about ten minutes each. What AI is, how to try it without giving yourself away, and what to do when an answer sounds too sure.",
+		body: "Five short lessons, about ten minutes each. What AI is, how to try it safely, and what to do when an answer sounds too sure.",
 		href: "/courses",
-		linkLabel: "Browse the courses",
+		cta: "Browse the courses",
+		tone: "cool",
 	},
 ];
 ---
@@ -22,13 +24,14 @@ const panels = [
 		<div class="spotlight">
 			{
 				panels.map((panel) => (
-					<article class="spotlight__panel">
-						<span class="eyebrow">{panel.eyebrow}</span>
+					<article
+						class:list={["spotlight__panel", `spotlight__panel--${panel.tone}`]}
+					>
 						<h2>{panel.title}</h2>
 						<p>{panel.body}</p>
-						<a class="btn btn--text spotlight__link" href={panel.href}>
-							{panel.linkLabel}
-							<span aria-hidden="true">→</span>
+						<a class="btn btn--tonal spotlight__cta" href={panel.href}>
+							{panel.cta}
+							<Icon name="arrow_forward" size={16} />
 						</a>
 					</article>
 				))
@@ -45,41 +48,106 @@ const panels = [
 	.spotlight {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-4);
-		background: transparent;
+		gap: var(--grid-gap);
 	}
 
 	.spotlight__panel {
-		display: grid;
-		align-content: start;
-		justify-items: start;
-		gap: var(--space-3);
+		--spotlight-glow: rgb(246 193 119 / 0.14);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-4);
+		overflow: hidden;
 		padding: var(--space-8);
-		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-xl);
+		border: var(--hairline) solid rgb(255 255 255 / 0.06);
+		border-radius: 24px;
+		background: var(--md-sys-color-surface-container-forum);
+		isolation: isolate;
+		transition: transform var(--md-sys-motion-duration-200)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-200)
+				var(--md-sys-motion-easing-standard),
+			background-color var(--md-sys-motion-duration-200)
+				var(--md-sys-motion-easing-standard);
 	}
 
-	.spotlight__panel .eyebrow {
-		margin-bottom: 0;
+	.spotlight__panel--cool {
+		--spotlight-glow: rgb(167 139 250 / 0.14);
+	}
+
+	/* A quiet architectural glow, warm on the safety card and cool violet on
+	   the learning card. No hue touches the interface tokens. */
+	.spotlight__panel::before {
+		content: "";
+		position: absolute;
+		right: -80px;
+		top: -120px;
+		width: 320px;
+		height: 320px;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle at 50% 50%,
+			var(--spotlight-glow),
+			transparent 68%
+		);
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.spotlight__panel > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.spotlight__panel:hover {
+		transform: translateY(-4px);
+		border-color: rgb(255 255 255 / 0.14);
+		background: var(--md-sys-color-surface-container);
 	}
 
 	.spotlight__panel h2 {
-		font-size: var(--text-h2);
-		line-height: 1.25;
+		max-width: 18ch;
+		color: var(--md-sys-color-on-surface);
+		font-size: clamp(24px, 1.4vw + 15px, 28px);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-wrap: pretty;
 	}
 
 	.spotlight__panel p {
+		max-width: 42ch;
 		color: var(--md-sys-color-on-surface-variant);
-		max-width: 46ch;
+		font-size: var(--text-body);
+		line-height: 1.65;
+		text-wrap: pretty;
 	}
 
-	.spotlight__link {
-		margin-top: var(--space-1);
+	.spotlight__cta {
+		align-self: flex-start;
+		margin-top: auto;
 	}
 
-	@media (min-width: 900px) {
+	.spotlight__cta:hover {
+		text-decoration: none;
+	}
+
+	@media (min-width: 768px) {
 		.spotlight__panel {
-			padding: var(--space-10) var(--space-12);
+			padding: var(--space-12);
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.spotlight__panel {
+			padding: var(--space-14);
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.spotlight__panel {
+			padding: var(--space-16);
 		}
 	}
 
@@ -87,9 +155,15 @@ const panels = [
 		.spotlight {
 			grid-template-columns: 1fr;
 		}
+	}
 
-		.spotlight__panel + .spotlight__panel {
-			border: 0;
+	@media (prefers-reduced-motion: reduce) {
+		.spotlight__panel {
+			transition: none;
+		}
+
+		.spotlight__panel:hover {
+			transform: none;
 		}
 	}
 </style>

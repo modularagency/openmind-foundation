@@ -103,6 +103,8 @@ const homeChecks = [
 	["building image", "/images/home/building-for-everyone.avif"],
 	["spotlight safety", "Spot a scam in two minutes"],
 	["spotlight courses", "Start with one short course"],
+	["spotlight scam cta", "Try the scam check"],
+	["spotlight course cta", "Browse the courses"],
 	["featured course", "Your First Hour with AI"],
 	["tool directory", "Tools worth knowing"],
 	["scam preview", "Would you spot it?"],
@@ -129,6 +131,10 @@ for (const [label, needle] of homeChecks) {
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");
+
+home.body.includes("Safety first") || home.body.includes("Then confidence")
+	? fail("home: spotlight eyebrows still present")
+	: pass("home: spotlight eyebrows removed");
 
 (home.body.match(/class="card course-card"/g)?.length ?? 0) >= 9 &&
 home.body.includes("Spotting AI Scams") &&
