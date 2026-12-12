@@ -1,0 +1,266 @@
+---
+interface Props {
+	variant?:
+		| "hero"
+		| "waves"
+		| "ribbon"
+		| "arches"
+		| "orb"
+		| "motif-a"
+		| "motif-b"
+		| "motif-c";
+	class?: string;
+}
+
+type Blob = { cx: number; cy: number; rx: number; ry: number };
+
+const { variant = "motif-a", class: className } = Astro.props;
+
+const viewBoxes: Record<NonNullable<Props["variant"]>, string> = {
+	hero: "0 0 600 600",
+	waves: "0 0 1200 420",
+	ribbon: "0 0 1200 420",
+	arches: "0 0 600 420",
+	orb: "0 0 600 600",
+	"motif-a": "0 0 320 160",
+	"motif-b": "0 0 320 160",
+	"motif-c": "0 0 320 160",
+};
+
+const blob = ({ cx, cy, rx, ry }: Blob) =>
+	[
+		`M ${cx - rx} ${cy}`,
+		`C ${cx - rx * 0.96} ${cy - ry * 0.74} ${cx - rx * 0.44} ${cy - ry * 1.04} ${cx + rx * 0.04} ${cy - ry * 0.96}`,
+		`C ${cx + rx * 0.62} ${cy - ry * 0.88} ${cx + rx * 1.02} ${cy - ry * 0.38} ${cx + rx * 0.96} ${cy + ry * 0.08}`,
+		`C ${cx + rx * 0.9} ${cy + ry * 0.64} ${cx + rx * 0.46} ${cy + ry * 1.02} ${cx - rx * 0.02} ${cy + ry * 0.96}`,
+		`C ${cx - rx * 0.58} ${cy + ry * 0.9} ${cx - rx * 0.98} ${cy + ry * 0.46} ${cx - rx} ${cy}`,
+		"Z",
+	].join(" ");
+
+const heroBlobs: Blob[] = [
+	{ cx: 300, cy: 82, rx: 66, ry: 58 },
+	{ cx: 300, cy: 170, rx: 110, ry: 68 },
+	{ cx: 292, cy: 286, rx: 146, ry: 74 },
+	{ cx: 306, cy: 420, rx: 170, ry: 76 },
+	{ cx: 300, cy: 552, rx: 148, ry: 70 },
+	{ cx: 430, cy: 344, rx: 70, ry: 42 },
+	{ cx: 174, cy: 232, rx: 60, ry: 38 },
+];
+
+const motifA: Blob[] = [
+	{ cx: 92, cy: 80, rx: 58, ry: 46 },
+	{ cx: 168, cy: 86, rx: 44, ry: 34 },
+	{ cx: 236, cy: 74, rx: 52, ry: 40 },
+];
+
+const motifB: Blob[] = [
+	{ cx: 82, cy: 74, rx: 54, ry: 44 },
+	{ cx: 158, cy: 88, rx: 58, ry: 48 },
+	{ cx: 246, cy: 70, rx: 56, ry: 38 },
+	{ cx: 200, cy: 108, rx: 34, ry: 24 },
+];
+
+const motifC: Blob[] = [
+	{ cx: 68, cy: 92, rx: 46, ry: 38 },
+	{ cx: 130, cy: 68, rx: 40, ry: 36 },
+	{ cx: 194, cy: 90, rx: 54, ry: 44 },
+	{ cx: 264, cy: 72, rx: 42, ry: 34 },
+];
+
+const motifSets = {
+	"motif-a": motifA,
+	"motif-b": motifB,
+	"motif-c": motifC,
+};
+
+const activeMotif = motifSets[variant as keyof typeof motifSets] ?? motifA;
+
+const orbBlobs: Blob[] = [
+	{ cx: 298, cy: 302, rx: 214, ry: 206 },
+	{ cx: 324, cy: 282, rx: 158, ry: 150 },
+	{ cx: 270, cy: 320, rx: 96, ry: 92 },
+	{ cx: 322, cy: 286, rx: 40, ry: 38 },
+];
+---
+
+<svg
+	class:list={["pm-art", `pm-art--${variant}`, className]}
+	viewBox={viewBoxes[variant]}
+	preserveAspectRatio="xMidYMid slice"
+	aria-hidden="true"
+	focusable="false"
+>
+	{
+		variant === "hero" && (
+			<>
+				<rect width="600" height="600" fill="var(--pm-indigo)" />
+				<g
+					fill="var(--pm-cyan)"
+					style="filter: drop-shadow(14px 16px 0 rgb(47 63 202 / 0.62))"
+				>
+					{heroBlobs.map((item) => (
+						<path d={blob(item)} />
+					))}
+					<ellipse cx="294" cy="232" rx="54" ry="20" />
+					<ellipse cx="300" cy="354" rx="50" ry="20" />
+					<ellipse cx="302" cy="486" rx="48" ry="20" />
+				</g>
+				<g fill="var(--pm-cyan-bright)" opacity="0.22">
+					{heroBlobs.slice(1, 5).map((item) => (
+						<path d={blob({ ...item, cx: item.cx - 10, cy: item.cy - 8, rx: item.rx * 0.86, ry: item.ry * 0.82 })} />
+					))}
+				</g>
+			</>
+		)
+	}
+	{
+		variant === "waves" && (
+			<>
+				<rect width="1200" height="420" fill="var(--pm-indigo)" />
+				<path
+					d="M0 128 C180 38 320 206 540 116 C760 26 900 190 1200 86 L1200 234 C960 320 810 176 580 264 C350 352 200 210 0 286 Z"
+					fill="var(--pm-indigo-shadow)"
+					opacity="0.7"
+					transform="translate(12 14)"
+				/>
+				<path
+					d="M0 116 C180 30 320 196 540 108 C760 20 900 182 1200 78 L1200 238 C960 326 810 182 580 270 C350 358 200 216 0 294 Z"
+					fill="var(--pm-cyan)"
+				/>
+				<path
+					d="M0 188 C210 112 350 250 580 178 C810 106 960 236 1200 160 L1200 244 C980 312 820 200 590 268 C360 336 200 224 0 292 Z"
+					fill="var(--pm-cyan-bright)"
+					opacity="0.36"
+				/>
+				<g fill="var(--pm-indigo-deep)" opacity="0.55">
+					<path d={blob({ cx: 670, cy: 90, rx: 150, ry: 54 })} />
+					<path d={blob({ cx: 220, cy: 330, rx: 170, ry: 58 })} />
+				</g>
+			</>
+		)
+	}
+	{
+		variant === "ribbon" && (
+			<>
+				<rect width="1200" height="420" fill="var(--pm-indigo)" />
+				<path
+					d="M-60 330 C180 110 320 430 540 238 C760 48 900 360 1260 128"
+					fill="none"
+					stroke="var(--pm-indigo-shadow)"
+					stroke-width="132"
+					stroke-linecap="round"
+					opacity="0.7"
+					transform="translate(14 16)"
+				/>
+				<path
+					d="M-60 320 C180 100 320 420 540 228 C760 38 900 350 1260 118"
+					fill="none"
+					stroke="var(--pm-cyan)"
+					stroke-width="128"
+					stroke-linecap="round"
+				/>
+				<path
+					d="M-40 300 C190 96 330 400 550 212 C770 24 910 330 1260 104"
+					fill="none"
+					stroke="var(--pm-cyan-bright)"
+					stroke-width="34"
+					stroke-linecap="round"
+					opacity="0.5"
+				/>
+				<path
+					d="M-60 360 C180 150 330 466 550 280 C770 94 910 390 1260 168"
+					fill="none"
+					stroke="var(--pm-indigo-deep)"
+					stroke-width="22"
+					stroke-linecap="round"
+					opacity="0.75"
+				/>
+			</>
+		)
+	}
+	{
+		variant === "arches" && (
+			<>
+				<rect width="600" height="420" fill="var(--pm-indigo)" />
+				<g
+					fill="none"
+					stroke-linecap="round"
+					transform="translate(14 12)"
+					opacity="0.64"
+				>
+					<path
+						d="M82 420 C82 204 176 104 300 104 C424 104 518 204 518 420"
+						stroke="var(--pm-indigo-shadow)"
+						stroke-width="88"
+					/>
+					<path
+						d="M172 420 C172 276 230 208 300 208 C370 208 428 276 428 420"
+						stroke="var(--pm-indigo-shadow)"
+						stroke-width="46"
+					/>
+				</g>
+				<g fill="none" stroke-linecap="round">
+					<path
+						d="M82 420 C82 204 176 104 300 104 C424 104 518 204 518 420"
+						stroke="var(--pm-cyan)"
+						stroke-width="88"
+					/>
+					<path
+						d="M172 420 C172 276 230 208 300 208 C370 208 428 276 428 420"
+						stroke="var(--pm-indigo-deep)"
+						stroke-width="46"
+						opacity="0.72"
+					/>
+					<path
+						d="M40 420 C40 168 156 54 300 54 C444 54 560 168 560 420"
+						stroke="var(--pm-cyan-bright)"
+						stroke-width="18"
+						opacity="0.46"
+					/>
+				</g>
+			</>
+		)
+	}
+	{
+		variant === "orb" && (
+			<>
+				<rect width="600" height="600" fill="var(--pm-indigo)" />
+				<g transform="translate(16 16)" fill="var(--pm-indigo-shadow)" opacity="0.65">
+					{orbBlobs.map((item) => (
+						<path d={blob(item)} />
+					))}
+				</g>
+				<path d={blob(orbBlobs[0])} fill="var(--pm-cyan)" />
+				<path d={blob(orbBlobs[1])} fill="var(--pm-indigo-deep)" opacity="0.88" />
+				<path d={blob(orbBlobs[2])} fill="var(--pm-cyan)" />
+				<path d={blob(orbBlobs[3])} fill="var(--pm-cyan-bright)" />
+				<g fill="none" stroke="var(--pm-cyan-bright)" stroke-width="8" opacity="0.42">
+					<path d="M104 178 C210 86 414 96 502 224" stroke-linecap="round" />
+					<path d="M116 420 C224 514 420 500 500 380" stroke-linecap="round" />
+				</g>
+			</>
+		)
+	}
+	{
+		variant.startsWith("motif") && (
+			<>
+				<rect width="320" height="160" rx="16" fill="var(--pm-indigo)" />
+				<g fill="var(--pm-indigo-shadow)" opacity="0.62" transform="translate(8 6)">
+					{activeMotif.map((item) => (
+						<path d={blob(item)} />
+					))}
+				</g>
+				<g fill="var(--pm-cyan)">
+					{activeMotif.map((item) => (
+						<path d={blob(item)} />
+					))}
+				</g>
+				<path
+					d={blob({ cx: 166, cy: 88, rx: 28, ry: 18 })}
+					fill="var(--pm-cyan-bright)"
+					opacity="0.45"
+				/>
+			</>
+		)
+	}
+</svg>

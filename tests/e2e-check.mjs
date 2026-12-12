@@ -222,7 +222,11 @@ if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF
 
 const promptsPage = await get("/prompts");
 promptsPage.body.includes("Prompts that work") &&
-	promptsPage.body.includes("Prompts for everyday life") &&
+	promptsPage.body.includes("Everyday writing") &&
+	promptsPage.body.includes("Safer AI habits") &&
+	promptsPage.body.includes("Browse everyday prompts") &&
+	promptsPage.body.includes('class="pm-tabs"') &&
+	promptsPage.body.includes("pm-art") &&
 	promptsPage.body.includes("Copy prompt") &&
 	(promptsPage.body.match(/class="pm-prompt"/g)?.length ?? 0) >= 9
 	? pass("prompts: editorial library with copy actions")
