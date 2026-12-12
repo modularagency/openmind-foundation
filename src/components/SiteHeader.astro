@@ -480,8 +480,12 @@ const compactLinks = [
 		display: flex;
 		flex-direction: column;
 		width: min(620px, calc(100vw - 2 * var(--gutter-desktop)));
-		height: min(600px, calc(100vh - 112px));
-		padding: var(--space-8);
+		max-height: calc(100vh - var(--header-height) - var(--space-4));
+		max-height: calc(100dvh - var(--header-height) - var(--space-4));
+		overflow-y: auto;
+		overflow-x: hidden;
+		overscroll-behavior: contain;
+		padding: var(--space-10);
 		background: transparent;
 		-webkit-backdrop-filter: blur(var(--glass-blur))
 			saturate(var(--glass-saturate));
@@ -542,11 +546,9 @@ const compactLinks = [
 
 	.mega__grid {
 		display: grid;
-		flex: 1;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		grid-auto-rows: 1fr;
-		gap: var(--space-5);
-		min-height: 0;
+		grid-auto-rows: 160px;
+		gap: var(--space-6);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -560,7 +562,6 @@ const compactLinks = [
 	.mega__link {
 		display: grid;
 		align-content: center;
-		height: 100%;
 		gap: var(--space-1);
 		padding: var(--space-6) calc(var(--space-6) + var(--space-1));
 		border-radius: var(--md-sys-shape-corner-md);
@@ -587,7 +588,6 @@ const compactLinks = [
 	.mega__note {
 		display: grid;
 		align-content: center;
-		height: 100%;
 		max-width: 30ch;
 		padding: var(--space-6) calc(var(--space-6) + var(--space-1));
 		border-radius: var(--md-sys-shape-corner-md);
@@ -780,12 +780,6 @@ const compactLinks = [
 		.mega__panel,
 		.menu__panel {
 			background: #1c1c1f;
-		}
-	}
-
-	@media (min-width: 1280px) {
-		.mega__panel {
-			padding: var(--space-8);
 		}
 	}
 
