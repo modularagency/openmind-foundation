@@ -287,6 +287,15 @@ educatorsBleedPage.body.includes("data-fe-reveal")
 	? pass("for educators: selective right bleed and reveal")
 	: fail("for educators: selective bleed markup missing");
 
+const cheatSheetsPage = await get("/cheat-sheets");
+(cheatSheetsPage.body.match(/class="cheat-band[^"]*"/g)?.length ?? 0) >= 6 &&
+cheatSheetsPage.body.includes("cheat-band--bleed") &&
+cheatSheetsPage.body.includes("The three-question scam check") &&
+cheatSheetsPage.body.includes("Print all sheets") &&
+(cheatSheetsPage.body.match(/data-print/g)?.length ?? 0) >= 8
+	? pass("cheat sheets: alternating bands and print actions")
+	: fail("cheat sheets: editorial bands missing");
+
 const reposPage = await get("/repos");
 (reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 11 &&
 reposPage.body.includes("Top repos") &&

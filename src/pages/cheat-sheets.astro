@@ -1,16 +1,653 @@
 ---
-import SectionPreview from "../components/SectionPreview.astro";
+import Base from "../layouts/Base.astro";
+import { studioVisuals } from "../data/studio-visuals";
+
+const layoutSeed = 1;
+
+const sheets = [
+	{
+		slug: "scam-check",
+		short: "Scam check",
+		title: "The three-question scam check",
+		intro: "A text, a call or a link. Three questions slow the moment down before you reply or pay.",
+		visual: studioVisuals.studio14,
+		steps: [
+			{
+				title: "Does it want urgency?",
+				body: "A deadline, a threat or a small fee is there to stop you checking. Treat the hurry as the first warning sign.",
+			},
+			{
+				title: "Can I check it somewhere else?",
+				body: "Open the organisation's own app, or ring the number on your card. Never use the link or number in the message.",
+			},
+			{
+				title: "Who can I ask?",
+				body: "A second person is enough. Read the message aloud and ask what they would do next.",
+			},
+		],
+	},
+	{
+		slug: "never-type",
+		short: "Never type",
+		title: "What never to type into a chatbot",
+		intro: "A chatbot is a conversation, not a locked filing cabinet. These details stay out, every time.",
+		visual: studioVisuals.studio34,
+		steps: [
+			{
+				title: "Passwords and one-time codes",
+				body: "No password, PIN or code belongs in a chat window. A real support person will not ask for one there.",
+			},
+			{
+				title: "Bank and card numbers",
+				body: "Keep account numbers, sort codes and card details out. Use the bank's own app or phone line instead.",
+			},
+			{
+				title: "Your full address",
+				body: "A town or postcode area is usually enough. Leave the house number and full street out.",
+			},
+			{
+				title: "Medical records",
+				body: "Prescriptions, diagnoses and appointment letters are private. Ask about the general question, not the person.",
+			},
+			{
+				title: "Other people's details",
+				body: "You can share your own story, not someone else's name, health or family situation.",
+			},
+		],
+	},
+	{
+		slug: "phone-settings",
+		short: "Phone settings",
+		title: "Five phone settings worth changing",
+		intro: "Ten quiet minutes makes a phone harder to misuse and easier to recover if something goes wrong.",
+		visual: studioVisuals.studio16,
+		steps: [
+			{
+				title: "Turn off lock-screen previews",
+				body: "A code or a private message should not be readable by someone holding the phone.",
+			},
+			{
+				title: "Add a screen lock and a second factor",
+				body: "Use a PIN or passcode, then add two-step verification to the accounts that offer it.",
+			},
+			{
+				title: "Review app permissions",
+				body: "Turn off location, microphone and photo access for apps that do not need it.",
+			},
+			{
+				title: "Turn on automatic updates",
+				body: "Security fixes matter more than a new icon. Let the phone update overnight.",
+			},
+			{
+				title: "Check the backup",
+				body: "Make sure photos and contacts are backed up somewhere you can reach, and that you know the recovery route.",
+			},
+		],
+	},
+	{
+		slug: "source-check",
+		short: "Check a source",
+		title: "How to check a source in thirty seconds",
+		intro: "A confident answer is not the same as a checked one. Four quick questions do most of the work.",
+		visual: studioVisuals.studio09,
+		steps: [
+			{
+				title: "Who published it?",
+				body: "Look for a named organisation, author and contact route. A page with no owner is a weak source.",
+			},
+			{
+				title: "When was it published?",
+				body: "An old story can be true and still be out of date. Check the date before you repeat it.",
+			},
+			{
+				title: "Can you find it elsewhere?",
+				body: "Look for the same claim in a second, independent place. One page repeating itself is not a second source.",
+			},
+			{
+				title: "What evidence is linked?",
+				body: "Open the original report or document. If there is no evidence, say what you know and what you do not.",
+			},
+		],
+	},
+	{
+		slug: "first-prompt",
+		short: "First prompt",
+		title: "A first prompt you can keep",
+		intro: "A useful prompt is a clear brief. Start with these three parts, then add one check at the end.",
+		visual: studioVisuals.studio28,
+		example:
+			"You are helping me [task].\nContext: [the facts only I know].\nGive me [the format you want] in [length].\nDo not invent [what to leave out]. Mark anything uncertain with [check].",
+		steps: [
+			{
+				title: "Context",
+				body: "Say who it is for and what they already know. Leave out names, addresses and account numbers.",
+			},
+			{
+				title: "Task",
+				body: "Name one output: a draft, a list, a plan or a shorter version of something you already have.",
+			},
+			{
+				title: "Boundaries",
+				body: "Set the length, tone and what not to guess. Ask for anything uncertain to be marked.",
+			},
+			{
+				title: "One check",
+				body: "Compare the answer with the original facts before you send it. The final judgement stays with you.",
+			},
+		],
+	},
+	{
+		slug: "leave-a-note",
+		short: "Leave a note",
+		title: "Leave a note for the next person",
+		intro: "If you help someone with a phone or an account, a short written note is more useful than a perfect explanation.",
+		visual: studioVisuals.studio31,
+		steps: [
+			{
+				title: "What changed",
+				body: "Write down the setting, the account or the app you changed, in plain words.",
+			},
+			{
+				title: "What to check",
+				body: "Add the one thing they should look at next time, such as a backup or a login alert.",
+			},
+			{
+				title: "Who to ask",
+				body: "Leave a name and a number for the person or organisation that can help.",
+			},
+			{
+				title: "Where the recovery kit is",
+				body: "Say where the password manager recovery kit or written codes are kept, without writing the secrets on the note.",
+			},
+		],
+	},
+];
+
+const withLayout = sheets.map((sheet, index) => ({
+	...sheet,
+	layout: (index + layoutSeed) % 2 === 0 ? "center" : "bleed",
+}));
 ---
 
-<SectionPreview
-	eyebrow="Cheat sheets"
-	title="One page you can print"
-	intro="Single-page reminders for the moments that matter: a suspicious text, a bank call, a first attempt at a chatbot. Designed to print cleanly in black and white."
-	items={[
-		"The three-question scam check",
-		"What never to type into a chatbot",
-		"Five phone settings worth changing",
-		"How to check a source in thirty seconds",
-	]}
-	mailSubject="Tell me when the cheat sheets open"
-/>
+<Base
+	title="Cheat sheets"
+	description="Printable, plain-English cheat sheets for spotting scams, keeping private details safe and getting a clearer first answer from AI."
+>
+	<div class="cheat-page">
+		<script is:inline>
+			if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+				document.currentScript?.parentElement?.classList.add("is-animated");
+			}
+		</script>
+
+		<header class="cheat-hero">
+			<div class="container cheat-hero__inner">
+				<h1>Cheat sheets</h1>
+				<p class="cheat-hero__lead">
+					The useful bits, on one page. Keep a sheet by the phone, print one
+					for a group, or read the steps aloud when a message feels off.
+				</p>
+				<div class="cheat-hero__actions">
+					<button class="btn btn--filled" type="button" data-print>
+						Print all sheets
+					</button>
+					<a class="btn btn--tonal" href="#scam-check">Start with a scam check</a>
+				</div>
+			</div>
+
+			<nav class="container cheat-index" aria-label="Cheat sheets">
+				{
+					sheets.map((sheet) => (
+						<a class="chip" href={`#${sheet.slug}`} aria-label={sheet.title}>
+							{sheet.short}
+						</a>
+					))
+				}
+			</nav>
+		</header>
+
+		<main class="cheat-main">
+			{
+				withLayout.map((sheet, index) => (
+					<section
+						class:list={[
+							"cheat-band",
+							sheet.layout === "bleed" && "cheat-band--bleed",
+						]}
+						id={sheet.slug}
+						data-cheat-reveal
+						aria-labelledby={`${sheet.slug}-title`}
+					>
+						<div class="container cheat-band__grid">
+							<div class="cheat-copy">
+								<span class="cheat-number">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<h2 id={`${sheet.slug}-title`}>{sheet.title}</h2>
+								<p class="cheat-intro">{sheet.intro}</p>
+
+								{sheet.example && (
+									<pre class="cheat-example">{sheet.example}</pre>
+								)}
+
+								<ol class="cheat-steps">
+									{sheet.steps.map((step, stepIndex) => (
+										<li>
+											<span class="cheat-step__num">
+												{String(stepIndex + 1).padStart(2, "0")}
+											</span>
+											<div>
+												<h3>{step.title}</h3>
+												<p>{step.body}</p>
+											</div>
+										</li>
+									))}
+								</ol>
+
+								<div class="cheat-actions">
+									<button
+										class="btn btn--tonal"
+										type="button"
+										data-print
+									>
+										Print this sheet
+									</button>
+								</div>
+							</div>
+
+							<figure class="cheat-visual">
+								<img
+									src={sheet.visual.src}
+									alt={sheet.visual.alt}
+									width={sheet.visual.width}
+									height={sheet.visual.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+						</div>
+					</section>
+				))
+			}
+
+			<section class="cheat-close" aria-labelledby="cheat-close-title">
+				<div class="container cheat-close__inner">
+					<h2 id="cheat-close-title">Print the ones you need</h2>
+					<p>
+						Start with the scam check and the never-type list. Add the rest
+						when a phone, a source or a first prompt feels worth keeping
+						nearby.
+					</p>
+					<button class="btn btn--filled" type="button" data-print>
+						Print all sheets
+					</button>
+				</div>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		const cheatPage = document.querySelector<HTMLElement>(".cheat-page");
+
+		if (
+			cheatPage &&
+			!window.matchMedia("(prefers-reduced-motion: reduce)").matches
+		) {
+			cheatPage.classList.add("is-animated");
+			const targets = cheatPage.querySelectorAll<HTMLElement>(
+				"[data-cheat-reveal]",
+			);
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach((entry) => {
+						if (!entry.isIntersecting) return;
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					});
+				},
+				{ rootMargin: "140px 0px" },
+			);
+			targets.forEach((target) => observer.observe(target));
+		}
+
+		document.querySelectorAll<HTMLButtonElement>("[data-print]").forEach((button) => {
+			button.addEventListener("click", () => window.print());
+		});
+	</script>
+</Base>
+
+<style>
+	.cheat-page {
+		overflow-x: clip;
+	}
+
+	.cheat-page.is-animated [data-cheat-reveal] {
+		opacity: 0;
+		transform: translate3d(0, 24px, 0);
+		transition: opacity var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			transform var(--md-sys-motion-duration-600)
+				var(--md-sys-motion-easing-emphasized-decelerate);
+	}
+
+	.cheat-page.is-animated [data-cheat-reveal].is-visible {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.cheat-hero {
+		padding-block: var(--space-24) var(--space-8);
+	}
+
+	.cheat-hero__inner {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		max-width: 820px;
+	}
+
+	.cheat-hero h1 {
+		font-size: clamp(52px, 6vw + 10px, 88px);
+		line-height: 0.96;
+		letter-spacing: -0.045em;
+		font-weight: 500;
+	}
+
+	.cheat-hero__lead {
+		max-width: 56ch;
+		color: var(--text-excerpt);
+		font-size: var(--text-lead);
+		line-height: 1.7;
+	}
+
+	.cheat-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-1);
+	}
+
+	.cheat-index {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-10);
+		padding-top: var(--space-5);
+		border-top: var(--hairline) solid rgb(255 255 255 / 0.08);
+	}
+
+	.cheat-main {
+		display: grid;
+	}
+
+	.cheat-band {
+		padding-block: var(--space-24);
+		scroll-margin-top: 112px;
+	}
+
+	.cheat-band--bleed {
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.cheat-band__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		gap: var(--space-16);
+		align-items: start;
+	}
+
+	.cheat-copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		max-width: 58ch;
+	}
+
+	.cheat-number {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.08em;
+	}
+
+	.cheat-copy h2 {
+		max-width: 18ch;
+		font-size: clamp(34px, 3vw + 10px, 52px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		text-wrap: pretty;
+	}
+
+	.cheat-intro {
+		max-width: 54ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body);
+		line-height: 1.65;
+	}
+
+	.cheat-steps {
+		display: grid;
+		gap: 0;
+		margin: var(--space-3) 0 0;
+		padding: 0;
+		list-style: none;
+		width: 100%;
+	}
+
+	.cheat-steps li {
+		display: grid;
+		grid-template-columns: 36px minmax(0, 1fr);
+		gap: var(--space-3);
+		padding-block: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.cheat-steps li:last-child {
+		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.cheat-step__num {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.cheat-steps h3 {
+		font-size: var(--text-body);
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.cheat-steps p {
+		margin-top: var(--space-1);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.cheat-example {
+		width: 100%;
+		margin: var(--space-2) 0 0;
+		padding: var(--space-4);
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-lowest);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.cheat-actions {
+		margin-top: var(--space-4);
+	}
+
+	.cheat-visual {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		border-radius: 24px;
+		background: var(--md-sys-color-surface-container-forum);
+	}
+
+	.cheat-visual img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		transition: transform var(--md-sys-motion-duration-500)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.cheat-visual:hover img {
+		transform: scale(1.02);
+	}
+
+	.cheat-close {
+		padding-block: var(--space-24);
+	}
+
+	.cheat-close__inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+		max-width: 680px;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.cheat-close h2 {
+		font-size: clamp(32px, 3vw + 8px, 48px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.cheat-close p {
+		max-width: 52ch;
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	@media (min-width: 1024px) {
+		.cheat-band--bleed .cheat-visual {
+			margin-right: calc(
+				-1 *
+					(
+						var(--gutter-desktop) +
+							max(0px, (100vw - var(--content-max)) / 2)
+					)
+			);
+			border-radius: 24px 0 0 24px;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.cheat-band__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-8);
+		}
+
+		.cheat-visual {
+			order: 0;
+		}
+
+		.cheat-band {
+			padding-block: var(--space-16);
+		}
+
+		.cheat-band--bleed {
+			background: transparent;
+		}
+
+		.cheat-index {
+			margin-top: var(--space-8);
+		}
+	}
+
+	@media (max-width: 760px) {
+		.cheat-hero {
+			padding-block: var(--space-16) var(--space-6);
+		}
+
+		.cheat-hero__actions .btn {
+			width: 100%;
+		}
+
+		.cheat-copy h2 {
+			font-size: clamp(30px, 8vw, 40px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.cheat-page.is-animated [data-cheat-reveal] {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.cheat-visual img {
+			transition: none;
+		}
+
+		.cheat-visual:hover img {
+			transform: none;
+		}
+	}
+
+	@media print {
+		.site-header,
+		.site-footer,
+		.chat-widget,
+		.cheat-hero__actions,
+		.cheat-index,
+		.cheat-actions,
+		.cheat-visual {
+			display: none !important;
+		}
+
+		.cheat-page {
+			background: #ffffff;
+			color: #111111;
+		}
+
+		.cheat-hero,
+		.cheat-band,
+		.cheat-close {
+			padding-block: 24px;
+			background: #ffffff !important;
+		}
+
+		.cheat-band {
+			break-inside: avoid;
+		}
+
+		.cheat-band__grid {
+			display: block;
+		}
+
+		.cheat-copy,
+		.cheat-copy h2,
+		.cheat-intro,
+		.cheat-steps h3,
+		.cheat-steps p,
+		.cheat-close h2,
+		.cheat-close p {
+			color: #111111 !important;
+		}
+
+		.cheat-number,
+		.cheat-step__num {
+			color: #555555 !important;
+		}
+
+		.cheat-steps li {
+			border-color: #dddddd !important;
+		}
+
+		.cheat-example {
+			background: #f4f4f4 !important;
+			color: #111111 !important;
+		}
+	}
+</style>
