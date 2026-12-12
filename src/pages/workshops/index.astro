@@ -53,7 +53,7 @@ const dateParts = (value: string) => {
 	description="Hands-on AI and digital safety sessions across the Highlands, with fixed tickets, pay-what-you-can places and free community RSVPs."
 >
 	<section class="workshops-hero">
-		<div class="container">
+		<div class="container workshops-hero__copy">
 			<h1>Sessions you can walk into</h1>
 			<p class="workshops-hero__lead">
 				Real rooms, real tea, and someone beside you when a question sounds
@@ -187,11 +187,21 @@ const dateParts = (value: string) => {
 		padding-block: var(--space-20) var(--space-12);
 	}
 
+	.workshops-hero__copy {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-5);
+		max-width: 760px;
+		margin-inline: auto;
+		text-align: center;
+	}
+
 	.workshops-hero h1 {
 		font-size: clamp(40px, 5vw + 10px, 72px);
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
-		max-width: 18ch;
+		max-width: 20ch;
+		margin-inline: auto;
 	}
 
 	.workshops-hero__lead {
@@ -199,7 +209,7 @@ const dateParts = (value: string) => {
 		font-size: var(--text-body-lg);
 		line-height: 1.65;
 		max-width: 56ch;
-		margin-top: var(--space-5);
+		margin-inline: auto;
 	}
 
 	.workshops-flow {
