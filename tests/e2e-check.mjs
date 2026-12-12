@@ -248,6 +248,13 @@ course.body.includes("On this page") &&
 course.body.includes("data-course-rail")
 	? pass("course detail: lesson cards and on-this-page rail")
 	: fail("course detail: lesson cards or rail missing");
+
+course.body.includes("course-hero__track") &&
+course.body.includes("Begin the course") &&
+course.body.includes("course-rail__back") &&
+course.body.includes("All courses")
+	? pass("course detail: split hero and visual showcase")
+	: fail("course detail: split hero or showcase missing");
 course.body.includes("Free") && course.body.includes("For anyone who has heard about AI")
 	? pass("course detail: pricing and reassurance note")
 	: fail("course detail: pricing or reassurance note missing");

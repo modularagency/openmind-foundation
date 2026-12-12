@@ -214,9 +214,10 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
-- Course detail: right-edge hero with a pill crumb, a full-bleed lesson card
-  track, then an editorial stream with a sticky "On this page" rail, a tonal
-  outcomes panel and an open start band.
+- Course detail: split hero header (title left, summary right), a right-bleed
+  visual showcase track with a start block beneath the primary frame, then a
+  full-bleed lesson card track and an editorial stream with a sticky
+  "On this page" rail, a tonal outcomes panel and an open start band.
 - Workshops: statement hero, M featured session, dated rows for later dates,
   G discovery. Detail: N hero, facts strip, description with an aside card,
   booking panel, with fixed, pay-what-you-can and free variants.

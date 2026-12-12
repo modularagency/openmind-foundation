@@ -116,15 +116,54 @@ const railItems = [
 		? { collection: "courses", id: result.entry.data.id, slug }
 		: undefined}
 >
-	<section class="course-hero">
-		<div class="container course-hero__grid">
-			<div class="course-hero__copy">
-				<a class="course-crumb" href="/courses">← All courses</a>
-				<h1>{course.title}</h1>
-				<p class="course-hero__lead">{course.summary}</p>
-				{hasMeta && <p class="course-hero__meta">{meta}</p>}
+	<section class="course-hero" data-rail-group>
+		<div class="container course-hero__head">
+			<h1>{course.title}</h1>
+			<p class="course-hero__summary">{course.summary}</p>
+		</div>
+
+		<div class="container">
+			<div
+				class="course-hero__track"
+				data-rail
+				tabindex="0"
+				aria-label={`${course.title} course visuals`}
+			>
+				<figure class="course-hero__frame course-hero__frame--primary">
+					<img
+						src={heroImage.src}
+						alt={heroImage.alt}
+						width={heroImage.width}
+						height={heroImage.height}
+						loading="eager"
+						decoding="async"
+					/>
+				</figure>
+
+				{lessonVisuals
+					.filter((visual) => visual.src !== heroImage.src)
+					.slice(0, 3)
+					.map((visual) => (
+						<figure class="course-hero__frame">
+							<img
+								src={visual.src}
+								alt={visual.alt}
+								width="1200"
+								height="750"
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+					))}
+			</div>
+		</div>
+
+		<div class="container course-hero__foot">
+			<div class="course-hero__start">
+				<h2>Begin the course</h2>
+				{hasMeta && <p>{meta}</p>}
 				<a
-					class="btn btn--filled course-hero__action"
+					class="btn btn--filled"
 					href={cta.href}
 					target={externalCta ? "_blank" : undefined}
 					rel={externalCta ? "noopener noreferrer" : undefined}
@@ -133,18 +172,30 @@ const railItems = [
 					<Icon name="arrow_forward" size={20} />
 				</a>
 			</div>
-		</div>
 
-		<figure class="course-hero__media">
-			<img
-				src={heroImage.src}
-				alt={heroImage.alt}
-				width={heroImage.width}
-				height={heroImage.height}
-				loading="eager"
-				decoding="async"
-			/>
-		</figure>
+			<div class="rail-controls course-hero__controls">
+				<button
+					class="rail-button"
+					type="button"
+					data-rail-prev
+					aria-label="Scroll visuals left"
+				>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M15 18l-6-6 6-6"></path>
+					</svg>
+				</button>
+				<button
+					class="rail-button"
+					type="button"
+					data-rail-next
+					aria-label="Scroll visuals right"
+				>
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M9 6l6 6-6 6"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
 	</section>
 
 	{
@@ -365,6 +416,7 @@ const railItems = [
 		</div>
 
 		<nav class="course-rail" aria-label="On this page" data-course-rail>
+			<a class="course-rail__back" href="/courses">← All courses</a>
 			<p class="course-rail__title">On this page</p>
 			<ul class="course-rail__links">
 				{railItems.map((item) => (
@@ -524,74 +576,103 @@ const railItems = [
 
 <style>
 	.course-hero {
+		--course-hero-primary: clamp(560px, 62vw, 920px);
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-8);
 		padding-block: var(--space-16) var(--space-12);
+		overflow-x: clip;
 	}
 
-	.course-hero__copy {
+	.course-hero > .container {
+		min-width: 0;
+	}
+
+	.course-hero__head {
 		display: grid;
-		justify-items: start;
 		gap: var(--space-5);
-		max-width: 52ch;
-	}
-
-	.course-crumb {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
-		padding: 0 var(--space-4);
-		border: 1px solid var(--outline-pill);
-		border-radius: var(--radius-pill);
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
-		text-decoration: none;
-		transition: background-color 150ms
-				var(--md-sys-motion-easing-standard),
-			color 150ms var(--md-sys-motion-easing-standard);
-	}
-
-	.course-crumb:hover,
-	.course-crumb:focus-visible {
-		background: var(--md-sys-color-surface-container-high);
-		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
 	}
 
 	.course-hero h1 {
-		font-size: clamp(42px, 5vw + 10px, 76px);
+		font-size: clamp(44px, 5vw + 10px, 76px);
 		line-height: 1.02;
 		letter-spacing: var(--tracking-display);
-		max-width: 16ch;
+		max-width: 15ch;
 	}
 
-	.course-hero__lead {
+	.course-hero__summary {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
 		line-height: 1.65;
 		max-width: 52ch;
 	}
 
-	.course-hero__meta {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-label);
+	.course-hero__track {
+		display: flex;
+		gap: var(--space-6);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		margin-right: calc(-1 * var(--container-padding-mobile));
+		padding-right: var(--container-padding-mobile);
+		padding-bottom: var(--space-2);
 	}
 
-	.course-hero__action {
-		margin-top: var(--space-1);
+	.course-hero__track::-webkit-scrollbar {
+		display: none;
 	}
 
-	.course-hero__media {
+	.course-hero__frame {
+		flex: none;
+		width: clamp(280px, 38vw, 560px);
+		aspect-ratio: 16 / 10;
 		margin: 0;
-		padding-inline: var(--gutter-mobile);
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+		scroll-snap-align: start;
 	}
 
-	.course-hero__media img {
+	.course-hero__frame--primary {
+		width: var(--course-hero-primary);
+	}
+
+	.course-hero__frame img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 16 / 11;
+		height: 100%;
 		object-fit: cover;
-		border-radius: var(--radius-card);
+	}
+
+	.course-hero__foot {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: var(--space-6);
+	}
+
+	.course-hero__start {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-3);
+		max-width: var(--course-hero-primary);
+	}
+
+	.course-hero__start h2 {
+		font-size: clamp(24px, 1.6vw + 12px, 32px);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.course-hero__start p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+	}
+
+	.course-hero__controls {
+		margin-left: auto;
 	}
 
 	.course-lessons {
@@ -844,6 +925,29 @@ const railItems = [
 		min-width: 0;
 	}
 
+	.course-rail__back {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		min-height: 36px;
+		padding: 0 var(--space-4);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		text-decoration: none;
+		transition: background-color 150ms
+				var(--md-sys-motion-easing-standard),
+			color 150ms var(--md-sys-motion-easing-standard);
+	}
+
+	.course-rail__back:hover,
+	.course-rail__back:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
 	.course-rail__title {
 		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-ui);
@@ -916,6 +1020,11 @@ const railItems = [
 			padding-block: var(--space-20) var(--space-16);
 		}
 
+		.course-hero__track {
+			margin-right: calc(-1 * var(--container-padding-tablet));
+			padding-right: var(--container-padding-tablet);
+		}
+
 		.course-track-rail {
 			margin-right: calc(-1 * var(--container-padding-tablet));
 			padding-right: var(--container-padding-tablet);
@@ -949,21 +1058,23 @@ const railItems = [
 
 	@media (min-width: 1024px) {
 		.course-hero {
-			grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-			align-items: center;
 			gap: var(--space-10);
 			padding-block: var(--space-24) var(--space-20);
 		}
 
-		.course-hero__media {
-			margin-right: calc(50% - 50vw);
-			padding-inline: 0;
+		.course-hero__head {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+			gap: var(--space-16);
+			align-items: start;
 		}
 
-		.course-hero__media img {
-			height: 600px;
-			aspect-ratio: auto;
-			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		.course-hero__summary {
+			padding-top: var(--space-2);
+		}
+
+		.course-hero__track {
+			margin-right: calc(-1 * var(--container-padding-desktop));
+			padding-right: var(--container-padding-desktop);
 		}
 
 		.course-track-rail {
@@ -991,6 +1102,12 @@ const railItems = [
 	}
 
 	@media (min-width: 1320px) {
+		.course-hero__track {
+			margin-right: calc(
+				-1 * (var(--container-padding-desktop) + (100vw - var(--content-max)) / 2)
+			);
+		}
+
 		.course-track-rail {
 			margin-right: calc(
 				-1 * (var(--container-padding-desktop) + (100vw - var(--content-max)) / 2)
@@ -1021,6 +1138,14 @@ const railItems = [
 	}
 
 	@media (max-width: 720px) {
+		.course-hero {
+			--course-hero-primary: 86vw;
+		}
+
+		.course-hero__frame {
+			width: 72vw;
+		}
+
 		.course-track-rail {
 			grid-auto-columns: clamp(288px, 88vw, 340px);
 		}
@@ -1031,7 +1156,7 @@ const railItems = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.course-crumb,
+		.course-rail__back,
 		.course-rail__links a {
 			transition: none;
 		}
