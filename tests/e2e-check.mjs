@@ -244,11 +244,33 @@ course.body.includes("Free") && course.body.includes("For anyone who has heard a
 	: fail("course detail: pricing or reassurance note missing");
 
 const courseIndex = await get("/courses");
-courseIndex.body.includes("level-beginner") &&
-courseIndex.body.includes("level-confident") &&
-courseIndex.body.includes("See the bundle")
-	? pass("courses index: level groups and bundle")
-	: fail("courses index: level groups or bundle missing");
+for (const [label, marker] of [
+	["AI basics band", 'id="ai-basics"'],
+	["everyday band", 'id="everyday-skills"'],
+	["teaching band", 'id="teaching-communities"'],
+	["jump bar", 'aria-label="On this page"'],
+	["spotlight band", "The fake message is the lesson"],
+	["takeaways", 'id="takeaways"'],
+	["FAQ accordion", "Questions people ask before starting"],
+	["bundle card", "See the bundle"],
+]) {
+	courseIndex.body.includes(marker)
+		? pass(`courses index: ${label}`)
+		: fail(`courses index: ${label} missing`);
+}
+
+courseIndex.body.match(/course-card__media/g)?.length >= 4
+	? pass("courses index: a picture on every course card")
+	: fail("courses index: course card pictures missing");
+
+courseIndex.body.includes('alt="A woman in a lime jumpsuit') &&
+	courseIndex.body.includes('alt="A man in red dungarees')
+	? pass("courses index: descriptive picture alt text")
+	: fail("courses index: picture alt text missing");
+
+courseIndex.body.includes("<details") && courseIndex.body.includes("faq__summary")
+	? pass("courses index: disclosures for questions")
+	: fail("courses index: disclosure markup missing");
 
 const bundle = await get("/courses/full-programme");
 bundle.body.includes("What&#39;s included") || bundle.body.includes("What's included")

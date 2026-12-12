@@ -1,0 +1,94 @@
+---
+import CourseCard from "../CourseCard.astro";
+import type { CourseView } from "../../lib/types";
+
+interface Props {
+	/** Anchor id, also used for the heading relationship. */
+	id: string;
+	title: string;
+	description: string;
+	courses: CourseView[];
+}
+const { id, title, description, courses } = Astro.props;
+---
+
+<section class="course-band" id={id} data-rail-group aria-labelledby={`${id}-title`}>
+	<header class="course-band__head">
+		<div class="course-band__copy">
+			<h2 id={`${id}-title`}>{title}</h2>
+			<p>{description}</p>
+		</div>
+
+		<div class="rail-controls course-band__controls">
+			<button class="rail-button" type="button" data-rail-prev aria-label={`Scroll ${title} left`}>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M15 18l-6-6 6-6"></path>
+				</svg>
+			</button>
+			<button class="rail-button" type="button" data-rail-next aria-label={`Scroll ${title} right`}>
+				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M9 6l6 6-6 6"></path>
+				</svg>
+			</button>
+		</div>
+	</header>
+
+	<div class="course-band__rail card-rail" data-rail>
+		{courses.map((course) => <CourseCard course={course} />)}
+	</div>
+</section>
+
+<style>
+	.course-band {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.course-band__head {
+		display: grid;
+		gap: var(--space-4) var(--space-8);
+		align-items: end;
+	}
+
+	.course-band__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 62ch;
+	}
+
+	.course-band__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.course-band__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		max-width: 56ch;
+		line-height: 1.7;
+	}
+
+	.course-band__controls {
+		justify-content: flex-start;
+	}
+
+	.course-band__rail {
+		grid-auto-columns: minmax(280px, 360px);
+	}
+
+	@media (min-width: 768px) {
+		.course-band__head {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.course-band__controls {
+			justify-content: flex-end;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.course-band__rail {
+			grid-auto-columns: minmax(260px, 86vw);
+		}
+	}
+</style>

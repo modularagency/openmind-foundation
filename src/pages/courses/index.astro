@@ -1,55 +1,113 @@
 ---
 import Base from "../../layouts/Base.astro";
-import CourseCard from "../../components/CourseCard.astro";
 import Icon from "../../components/Icon.astro";
+import CourseBand from "../../components/editorial/CourseBand.astro";
+import FaqList from "../../components/editorial/FaqList.astro";
 import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
 import { loadCourses } from "../../lib/content";
-import {
-	COURSE_LEVEL_LABELS,
-	type CourseLevel,
-} from "../../lib/types";
-
-const levelParam = Astro.url.searchParams.get("level");
-const activeLevel: CourseLevel | "all" =
-	levelParam === "beginner" ||
-	levelParam === "confident" ||
-	levelParam === "teaching"
-		? levelParam
-		: "all";
+import type { CourseLevel } from "../../lib/types";
 
 const all = await loadCourses();
 
-const groups: Array<{
+const bands: Array<{
+	id: string;
 	level: CourseLevel;
-	intro: string;
+	title: string;
+	description: string;
 }> = [
 	{
+		id: "ai-basics",
 		level: "beginner",
-		intro: "Start here if the words are new. Short lessons, nothing assumed.",
+		title: "AI basics",
+		description:
+			"Start here if the words are new. Short lessons, nothing assumed.",
 	},
 	{
+		id: "everyday-skills",
 		level: "confident",
-		intro: "For when you can get around a chatbot and want to use it well.",
+		title: "Everyday skills",
+		description:
+			"For when you can get around a chatbot and want to use it well.",
 	},
 	{
+		id: "teaching-communities",
 		level: "teaching",
-		intro: "For people who will explain this to a group, calmly.",
+		title: "Teaching and communities",
+		description:
+			"For people who will explain this to a group, calmly.",
 	},
 ];
 
-const visibleGroups = groups
-	.filter((group) => activeLevel === "all" || group.level === activeLevel)
-	.map((group) => ({
-		...group,
-		courses: all.filter((course) => course.level === group.level),
+const withCourses = bands
+	.map((band) => ({
+		...band,
+		courses: all.filter((course) => course.level === band.level),
 	}))
-	.filter((group) => group.courses.length > 0);
+	.filter((band) => band.courses.length > 0);
 
-const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
-	{ label: "All courses", value: "all" },
-	{ label: "Beginner", value: "beginner" },
-	{ label: "Getting confident", value: "confident" },
-	{ label: "For teachers", value: "teaching" },
+const bandById = (id: string) => withCourses.find((band) => band.id === id);
+const basics = bandById("ai-basics");
+const everyday = bandById("everyday-skills");
+const teaching = bandById("teaching-communities");
+
+/** Jumps follow the page's reading order, not the band list. */
+const jumps = [
+	...(basics ? [{ label: basics.title, target: basics.id }] : []),
+	...(everyday ? [{ label: everyday.title, target: everyday.id }] : []),
+	{ label: "What you leave with", target: "takeaways" },
+	...(teaching ? [{ label: teaching.title, target: teaching.id }] : []),
+	{ label: "Questions", target: "questions" },
+];
+
+const takeaways = [
+	{
+		line: "The words stop being scary",
+		support:
+			"A plain-English grip on what AI is, what it is not, and where it turns up in an ordinary week.",
+	},
+	{
+		line: "One safe thing to try",
+		support:
+			"A short list of things worth trying with a chatbot, and the personal details to keep out of it.",
+	},
+	{
+		line: "A way to check a message",
+		support:
+			"The signs that a message, a call or a voice note is not from who it says it is.",
+	},
+];
+
+const faqs = [
+	{
+		question: "Do I need to know anything about AI first?",
+		answer:
+			"No. The first course starts with the words themselves: what a model is, what it is not, and what happens to what you type.",
+	},
+	{
+		question: "How long does a course take?",
+		answer:
+			"Each course is a handful of short lessons. Most people get through one over a couple of cups of tea, and you can stop and come back whenever you like.",
+	},
+	{
+		question: "Do I need an account or an app?",
+		answer:
+			"No account is needed to read any course. When a lesson suggests trying a tool, we point at the free option and say what not to type into it.",
+	},
+	{
+		question: "Is it really free?",
+		answer:
+			"Every course on this page is free to read. Group sessions and one-to-one help, when we run them, are priced separately and the cost is shown before you book.",
+	},
+	{
+		question: "Can I bring a group from work or a community centre?",
+		answer:
+			"Yes. The teaching and communities course is written for libraries, community centres and workplaces. Book a class and we will start from wherever your group is.",
+	},
+	{
+		question: "What if I get stuck?",
+		answer:
+			"Ask in the community forum, or bring the question to a class. There is no such thing as a silly question here.",
+	},
 ];
 ---
 
@@ -57,55 +115,129 @@ const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 	title="Courses"
 	description="Short, beginner-friendly AI and digital safety courses. No jargon, no account needed to read."
 >
-	<section class="section">
-		<div class="container">
-			<span class="eyebrow">Courses</span>
+	<section class="courses-hero">
+		<div class="container courses-hero__inner">
 			<h1>Small lessons, <span class="accent-coral">real confidence</span></h1>
-			<p class="lead" style="margin-top: var(--space-4)">
+			<p class="courses-hero__lead">
 				Each course is a handful of short lessons you can finish over a cup of
 				tea. Start anywhere; nothing assumes you have done this before.
 			</p>
-
-			<nav class="chips" aria-label="Filter courses by confidence level">
-				{
-					chips.map((chip) => (
-						<a
-							class="chip chip--filter"
-							href={chip.value === "all" ? "/courses" : `/courses?level=${chip.value}`}
-							aria-current={activeLevel === chip.value ? "page" : undefined}
-						>
-							<Icon name="check" size={16} />
-							{chip.label}
-						</a>
-					))
-				}
-			</nav>
-
-			{
-				visibleGroups.length === 0 ? (
-					<p class="muted">
-						No courses at this level yet. <a href="/courses">See all courses</a>.
-					</p>
-				) : (
-					visibleGroups.map((group) => (
-						<section class="level-group" aria-labelledby={`level-${group.level}`}>
-							<header class="level-group__head">
-								<h2 id={`level-${group.level}`}>
-									{COURSE_LEVEL_LABELS[group.level]}
-								</h2>
-								<p class="muted">{group.intro}</p>
-							</header>
-							<div class="grid-3">
-								{group.courses.map((course) => (
-									<CourseCard course={course} />
-								))}
-							</div>
-						</section>
-					))
-				)
-			}
+			<a class="btn btn--filled courses-hero__action" href="/courses/first-hour-ai">
+				Start the free course
+				<Icon name="arrow_forward" size={20} />
+			</a>
 		</div>
 	</section>
+
+	<nav class="courses-jumps" aria-label="On this page">
+		<div class="container courses-jumps__inner">
+			{
+				jumps.map((jump) => (
+					<a class="courses-jumps__pill" href={`#${jump.target}`}>
+						{jump.label}
+					</a>
+				))
+			}
+		</div>
+	</nav>
+
+	<div class="courses-flow">
+		{
+			basics && (
+				<div class="container">
+					<CourseBand
+						id={basics.id}
+						title={basics.title}
+						description={basics.description}
+						courses={basics.courses}
+					/>
+				</div>
+			)
+		}
+
+		<section class="course-spotlight" aria-labelledby="course-spotlight-title">
+			<div class="container">
+				<div class="course-spotlight__panel">
+					<figure class="course-spotlight__media">
+						<img
+							src="/images/home/scams-safety.avif"
+							alt="A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background, standing in for an AI-generated voice on the other end of a call."
+							width="2688"
+							height="1512"
+							loading="lazy"
+							decoding="async"
+						/>
+					</figure>
+					<div class="course-spotlight__copy">
+						<h2 id="course-spotlight-title">The fake message is the lesson</h2>
+						<p>
+							Most scams now arrive as a friendly message, an urgent email or a
+							cloned voice. One short exercise shows you the three signs that
+							give a fake away.
+						</p>
+						<a class="btn btn--tonal" href="/scam-checker">
+							Try the scam check
+							<Icon name="arrow_forward" size={16} />
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		{
+			everyday && (
+				<div class="container">
+					<CourseBand
+						id={everyday.id}
+						title={everyday.title}
+						description={everyday.description}
+						courses={everyday.courses}
+					/>
+				</div>
+			)
+		}
+
+		<section class="takeaways" id="takeaways" aria-labelledby="takeaways-title">
+			<div class="container">
+				<header class="takeaways__head">
+					<h2 id="takeaways-title">What you leave with</h2>
+					<p>
+						Not certificates and not jargon. Three things that stay with you
+						after the last lesson.
+					</p>
+				</header>
+				<ul class="takeaways__grid">
+					{
+						takeaways.map((item) => (
+							<li class="takeaway">
+								<p class="takeaway__line">{item.line}</p>
+								<p class="takeaway__support">{item.support}</p>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		{
+			teaching && (
+				<div class="container">
+					<CourseBand
+						id={teaching.id}
+						title={teaching.title}
+						description={teaching.description}
+						courses={teaching.courses}
+					/>
+				</div>
+			)
+		}
+	</div>
+
+	<FaqList
+		title="Questions people ask before starting"
+		intro="If yours is not here, the forum is the fastest place to get it answered."
+		items={faqs}
+	/>
 
 	<DiscoveryBand
 		title="Not sure where to start?"
@@ -119,57 +251,222 @@ const chips: Array<{ label: string; value: CourseLevel | "all" }> = [
 </Base>
 
 <style>
-	.chips {
+	.courses-hero {
+		padding-block: var(--space-20) var(--space-10);
+	}
+
+	.courses-hero__inner {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-6);
+	}
+
+	.courses-hero h1 {
+		font-size: clamp(40px, 5.4vw + 8px, 76px);
+		line-height: 1.03;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.courses-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+		max-width: 54ch;
+	}
+
+	.courses-hero__action {
+		margin-top: var(--space-2);
+	}
+
+	.courses-jumps {
+		padding-bottom: var(--space-12);
+	}
+
+	.courses-jumps__inner {
 		display: flex;
-		flex-wrap: wrap;
 		gap: var(--space-2);
-		margin-block: var(--space-6) var(--space-8);
+		overflow-x: auto;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
 	}
 
-	.level-group + .level-group {
-		margin-top: var(--space-16);
+	.courses-jumps__inner::-webkit-scrollbar {
+		display: none;
 	}
 
-	.level-group__head {
+	.courses-jumps__pill {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+		font-weight: 500;
+		line-height: var(--leading-ui);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.courses-jumps__pill:hover,
+	.courses-jumps__pill:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.courses-flow {
+		display: grid;
+		gap: var(--section-gap-sm);
+	}
+
+	/* Spotlight: a tinted, image-led band between two course tracks. */
+	.course-spotlight__panel {
+		display: grid;
+		overflow: hidden;
+		border-radius: var(--radius-hero);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.course-spotlight__media {
+		margin: 0;
+	}
+
+	.course-spotlight__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 240px;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.course-spotlight__copy {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: var(--space-4);
+		padding: var(--space-8);
+	}
+
+	.course-spotlight__copy h2 {
+		font-size: clamp(28px, 3vw + 6px, 46px);
+		line-height: 1.08;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.course-spotlight__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+		max-width: 46ch;
+	}
+
+	/* Takeaways: three plain statements, no buttons, no attribution. */
+	.takeaways__head {
 		display: grid;
 		gap: var(--space-3);
+		max-width: 52ch;
 		margin-bottom: var(--space-8);
 	}
 
-	.level-group__head h2 {
-		font-size: var(--text-h3);
+	.takeaways__head h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
 	}
 
-	.grid-3 {
+	.takeaways__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.takeaways__grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.next-steps {
-		max-width: 760px;
-	}
-
-	.next-steps h2 {
-		font-size: var(--text-h3);
-	}
-
-	.next-steps__actions {
-		display: flex;
-		flex-wrap: wrap;
+	.takeaway {
+		display: grid;
+		align-content: start;
 		gap: var(--space-3);
-		justify-self: start;
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
 	}
 
-	@media (max-width: 1200px) {
-		.grid-3 {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	.takeaway__line {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		max-width: 22ch;
+	}
+
+	.takeaway__support {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	@media (min-width: 768px) {
+		.courses-hero {
+			padding-block: var(--space-24) var(--space-12);
+		}
+
+		.courses-jumps {
+			padding-bottom: var(--space-16);
+		}
+
+		.courses-flow {
+			gap: var(--section-gap-md);
+		}
+
+		.course-spotlight__copy {
+			padding: var(--space-12);
 		}
 	}
 
-	@media (max-width: 720px) {
-		.grid-3 {
-			grid-template-columns: 1fr;
+	@media (min-width: 1024px) {
+		.courses-hero {
+			padding-block: var(--space-28) var(--space-12);
+		}
+
+		.courses-flow {
+			gap: var(--section-gap-lg);
+		}
+
+		.course-spotlight__panel {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		.course-spotlight__media img {
+			aspect-ratio: auto;
+			min-height: 100%;
+		}
+
+		.course-spotlight__copy {
+			padding: var(--space-16) var(--space-12);
+		}
+
+		.takeaways__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.courses-jumps__pill {
+			transition: none;
 		}
 	}
 </style>

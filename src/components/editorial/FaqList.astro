@@ -1,0 +1,154 @@
+---
+interface FaqItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	id?: string;
+	title: string;
+	intro?: string;
+	items: FaqItem[];
+}
+
+const { id = "questions", title, intro, items } = Astro.props;
+---
+
+<section class="section faq" id={id} aria-labelledby={`${id}-title`}>
+	<div class="container faq__grid">
+		<header class="faq__head">
+			<h2 id={`${id}-title`}>{title}</h2>
+			{intro && <p>{intro}</p>}
+		</header>
+
+		<div class="faq__list">
+			{
+				items.map((item) => (
+					<details class="faq__item">
+						<summary class="faq__summary">
+							<span class="faq__question">{item.question}</span>
+							<span class="faq__sign" aria-hidden="true" />
+						</summary>
+						<div class="faq__answer">
+							<p>{item.answer}</p>
+						</div>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.faq__head {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		max-width: 44ch;
+	}
+
+	.faq__head h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.faq__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.faq__list {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.faq__item {
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--radius-card);
+		padding-inline: var(--space-6);
+	}
+
+	.faq__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		min-height: var(--space-16);
+		padding-block: var(--space-4);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: 1.5;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.faq__summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq__summary:focus-visible {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: -2px;
+		border-radius: var(--space-1);
+	}
+
+	/* A functional plus/minus mark, drawn from two hairlines. */
+	.faq__sign {
+		position: relative;
+		flex: none;
+		width: 16px;
+		height: 16px;
+	}
+
+	.faq__sign::before,
+	.faq__sign::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		top: calc(50% - 0.5px);
+		height: 1px;
+		background: var(--md-sys-color-on-surface-variant);
+		transition: transform var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.faq__sign::after {
+		transform: rotate(90deg);
+	}
+
+	.faq__item[open] .faq__sign::after {
+		transform: rotate(0deg);
+	}
+
+	.faq__answer {
+		padding-bottom: var(--space-5);
+	}
+
+	.faq__answer p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+		max-width: 60ch;
+	}
+
+	@media (min-width: 1024px) {
+		.faq__grid {
+			grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq__sign::before,
+		.faq__sign::after {
+			transition: none;
+		}
+	}
+</style>

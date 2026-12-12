@@ -70,6 +70,12 @@ Cards use `--card-pad-md` (or `--card-pad-lg` for lead and feature cards),
 hover and one tier again inside tinted bands. Actions sit at the bottom of the
 card as borderless pills on `surface-container-highest`, with white labels.
 
+Course cards carry a picture above the title: a 4:3 frame at `--radius-card`,
+`object-fit: cover`, descriptive alt text, inside the card's own padding. The
+card then holds only title, summary and one pill. No meta rows, links or text
+sit under that pill. Pictures come from `src/data/course-images.ts`, which maps
+slugs and falls back to the course pathway so CMS courses never render empty.
+
 ## Rules
 
 - No green or blue accents, gradients or fallbacks.
@@ -158,6 +164,8 @@ No page places the same archetype or density back to back.
 | E, index feed | `IndexFeed` | unboxed rows with date, topic, title, summary and arrow |
 | F, scrub story | `ScrubStory` | media and copy with a slow scroll-linked image drift |
 | G, discovery band | `DiscoveryBand` | closing callout with next-step pills |
+| H, course band | `CourseBand` | band heading, short description, rail controls and a picture-led course track |
+| I, disclosure list | `FaqList` | two-column heading plus a stack of native `details` questions |
 
 Page sequences:
 
@@ -166,7 +174,9 @@ Page sequences:
 - Journal: B hero statement, E index feed, G discovery.
 - About: A hero, media story, B band, media story, B band, C carousel,
   B quote, D video, G discovery.
-- Courses: B header, filter utility, level groups, G discovery.
+- Courses: typographic hero with one pill and a jump bar, H AI basics,
+  A scam spotlight, H everyday skills, takeaway statement cards,
+  H teaching and communities, I questions, G discovery.
 - Tools: B introduction, D directory, G discovery.
 - Scam checker: A split, G discovery.
 - Forum: B header, category grid, E thread feed, guidelines, G discovery.

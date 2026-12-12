@@ -1,5 +1,6 @@
 ---
 import Icon from "./Icon.astro";
+import { courseImage } from "../data/course-images";
 import type { CourseView } from "../lib/types";
 
 interface Props {
@@ -14,18 +15,20 @@ const cta = course.bundle
 		? { label: "Start course", href: `/courses/${course.slug}` }
 		: { label: "Book a session", href: bookHref };
 
-const initials = course.title
-	.split(/\s+/)
-	.filter(Boolean)
-	.slice(0, 2)
-	.map((word) => word[0]?.toUpperCase() ?? "")
-	.join("");
+const image = courseImage(course);
 ---
 
 <article class="card course-card">
-	<span class={`course-card__mark course-card__mark--${course.pathway}`} aria-hidden="true">
-		{initials}
-	</span>
+	<figure class="course-card__media">
+		<img
+			src={image.src}
+			alt={image.alt}
+			width={image.width}
+			height={image.height}
+			loading="lazy"
+			decoding="async"
+		/>
+	</figure>
 
 	<h3>
 		<a class="course-card__title" href={`/courses/${course.slug}`}>
@@ -33,16 +36,6 @@ const initials = course.title
 		</a>
 	</h3>
 	<p>{course.summary}</p>
-
-	<span class="card__footer">
-		{course.duration && <span>{course.duration}</span>}
-		{course.lessonCount > 0 && (
-			<span>
-				{course.lessonCount} {course.lessonCount === 1 ? "lesson" : "lessons"}
-			</span>
-		)}
-		{course.priceLabel && <span class="course-card__price">{course.priceLabel}</span>}
-	</span>
 
 	<a
 		class="btn btn--tonal course-card__action"
@@ -56,30 +49,22 @@ const initials = course.title
 </article>
 
 <style>
-	.course-card__mark {
-		display: grid;
-		place-items: center;
-		width: 96px;
-		height: 96px;
-		border-radius: var(--md-sys-shape-corner-lg);
-		font-size: 28px;
-		font-weight: 700;
-		letter-spacing: -0.02em;
+	.course-card {
+		gap: var(--space-4);
 	}
 
-	.course-card__mark--everyday {
-		background: var(--accent-violet-soft);
-		color: #dcd2ff;
+	.course-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-high);
 	}
 
-	.course-card__mark--work {
-		background: var(--accent-amber-soft);
-		color: #ffe3ba;
-	}
-
-	.course-card__mark--community {
-		background: var(--accent-coral-soft);
-		color: #ffcaca;
+	.course-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
 	}
 
 	.course-card__title {
@@ -94,13 +79,8 @@ const initials = course.title
 		text-decoration-color: var(--md-sys-color-outline);
 	}
 
-	.course-card__price {
-		font-weight: 500;
-		color: var(--md-sys-color-on-surface);
-	}
-
 	.course-card__action {
 		align-self: flex-start;
+		margin-top: auto;
 	}
-
 </style>
