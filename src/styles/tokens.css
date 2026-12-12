@@ -38,7 +38,6 @@
 
 	/* Floating section bar: one step lighter than cards so it reads as a layer. */
 	--pill-bar-surface: rgb(28 28 31 / 0.95);
-	--pill-bar-border: rgb(255 255 255 / 0.14);
 	--pill-bar-hover: #2b2b2e;
 
 	/* Editorial accents, used sparingly on dark surfaces. */

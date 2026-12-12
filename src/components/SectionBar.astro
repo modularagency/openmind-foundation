@@ -8,8 +8,6 @@ const items = [
 ];
 ---
 
-<div class="section-bar-anchor" data-section-sentinel aria-hidden="true"></div>
-
 <div class="section-bar" data-section-bar>
 	<nav class="section-bar__track" aria-label="Page sections">
 		{
@@ -29,9 +27,8 @@ const items = [
 
 <script>
 	const bar = document.querySelector<HTMLElement>("[data-section-bar]");
-	const sentinel = document.querySelector<HTMLElement>("[data-section-sentinel]");
 
-	if (bar && sentinel) {
+	if (bar) {
 		const links = Array.from(
 			bar.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
 		);
@@ -47,19 +44,6 @@ const items = [
 				link.setAttribute("aria-current", active ? "location" : "false");
 			}
 		};
-
-		let frame = 0;
-		const updateDock = () => {
-			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(() => {
-				const docked = sentinel.getBoundingClientRect().top <= 16;
-				bar.classList.toggle("is-docked", docked);
-			});
-		};
-
-		window.addEventListener("scroll", updateDock, { passive: true });
-		window.addEventListener("resize", updateDock);
-		updateDock();
 
 		const hasIntersectionObserver =
 			typeof IntersectionObserver !== "undefined";
@@ -98,11 +82,6 @@ const items = [
 </script>
 
 <style>
-	.section-bar-anchor {
-		height: 1px;
-		margin-bottom: -1px;
-	}
-
 	.section-bar {
 		position: sticky;
 		top: calc(var(--header-height) + var(--space-4));
@@ -125,23 +104,16 @@ const items = [
 		background: var(--pill-bar-surface);
 		-webkit-backdrop-filter: blur(16px);
 		backdrop-filter: blur(16px);
-		border: 1px solid var(--pill-bar-border);
+		border: 0;
 		border-radius: var(--md-sys-shape-corner-full);
-		box-shadow: 0 10px 30px -18px rgb(0 0 0 / 0.85);
 		overflow-x: auto;
 		scrollbar-width: none;
 		-ms-overflow-style: none;
-		transition: box-shadow var(--duration-medium) var(--easing-standard),
-			background-color var(--duration-medium) var(--easing-standard);
+		transition: background-color var(--duration-medium) var(--easing-standard);
 	}
 
 	.section-bar__track::-webkit-scrollbar {
 		display: none;
-	}
-
-	.section-bar.is-docked .section-bar__track {
-		box-shadow: var(--md-sys-elevation-floating),
-			0 10px 30px -18px rgb(0 0 0 / 0.85);
 	}
 
 	.section-bar__pill {
