@@ -134,6 +134,12 @@ for (const [label, needle] of homeChecks) {
 	home.body.includes(needle) ? pass(`home: ${label}`) : fail(`home: missing ${label}`);
 }
 
+(home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
+home.body.includes("For work &amp; time") &&
+home.body.includes("For teaching &amp; communities")
+	? pass("home: work and teaching cards lead with the image")
+	: fail("home: image-first feature cards missing");
+
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");

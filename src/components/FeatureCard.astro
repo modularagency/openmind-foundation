@@ -18,9 +18,11 @@ const {
 	image,
 	imageAlt,
 } = Astro.props;
+
+const imageFirst = Boolean(image) && (variant === "tools" || variant === "groups");
 ---
 
-<article class="feature-card">
+<article class:list={["feature-card", imageFirst && "feature-card--image-first"]}>
 	<div class="feature-card__head">
 		<h3>{title}</h3>
 		<p>{body}</p>
@@ -204,6 +206,22 @@ const {
 
 	.feature-card:hover .feature-card__image {
 		transform: scale(1.02);
+	}
+
+	.feature-card.feature-card--image-first {
+		gap: 0;
+	}
+
+	.feature-card--image-first .feature-card__visual {
+		order: -1;
+	}
+
+	.feature-card--image-first .feature-card__head {
+		padding-top: var(--space-6);
+	}
+
+	.feature-card--image-first .feature-card__foot {
+		padding-top: var(--space-6);
 	}
 
 	.feature-card__foot {
@@ -470,6 +488,11 @@ const {
 			gap: var(--space-8);
 			padding: var(--card-padding-featured);
 			border-radius: var(--md-sys-shape-corner-xl);
+		}
+
+		.feature-card--image-first .feature-card__head,
+		.feature-card--image-first .feature-card__foot {
+			padding-top: var(--space-8);
 		}
 	}
 
