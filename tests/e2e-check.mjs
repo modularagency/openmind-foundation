@@ -251,13 +251,17 @@ heroBackdropRule.includes("scale(.92)") &&
 	? pass("cutouts: colour fields tightened without scaling the images")
 	: fail("cutouts: colour field tightening missing");
 
-(home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 4 &&
+(home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 6 &&
 home.body.includes("For everyday confidence") &&
 home.body.includes("For online safety") &&
 home.body.includes("For work &amp; time") &&
-home.body.includes("For teaching &amp; communities")
-	? pass("home: all four feature cards lead with the image")
-	: fail("home: image-first feature cards missing");
+home.body.includes("For teaching &amp; communities") &&
+home.body.includes("For families &amp; older relatives") &&
+home.body.includes("For quick answers") &&
+home.body.includes("data-feature-track") &&
+home.body.includes("data-feature-next")
+	? pass("home: six image-first feature cards sit on one horizontal track")
+	: fail("home: image-first feature cards or track missing");
 
 (home.body.match(/studio-23\.avif/g)?.length ?? 0) === 1 &&
 !home.body.includes("Unknown sender") &&
