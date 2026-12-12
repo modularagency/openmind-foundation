@@ -1,6 +1,4 @@
 ---
-import Icon from "./Icon.astro";
-
 const year = new Date().getFullYear();
 
 const columns = [
@@ -13,6 +11,7 @@ const columns = [
 			{ label: "Prompts", href: "/prompts" },
 			{ label: "Glossary", href: "/glossary" },
 		],
+		primary: { label: "Explore courses", href: "/courses" },
 	},
 	{
 		heading: "Tools & Safety",
@@ -21,7 +20,9 @@ const columns = [
 			{ label: "AI Tool Directory", href: "/tools" },
 			{ label: "Scam Checker", href: "/scam-checker" },
 			{ label: "Cheat sheets", href: "/cheat-sheets" },
+			{ label: "Knowledge base", href: "/knowledge-base" },
 		],
+		primary: { label: "Explore tools", href: "/tools" },
 	},
 	{
 		heading: "News & Community",
@@ -29,10 +30,9 @@ const columns = [
 		links: [
 			{ label: "News", href: "/news" },
 			{ label: "Community forum", href: "/forum" },
-			{ label: "Knowledge base", href: "/knowledge-base" },
-			{ label: "For educators", href: "/educators" },
 			{ label: "Book a class", href: "/book" },
 		],
+		primary: { label: "Visit forum", href: "/forum" },
 	},
 	{
 		heading: "Foundation",
@@ -44,29 +44,30 @@ const columns = [
 			{ label: "Contact", href: "/contact" },
 			{ label: "Admin", href: "/admin" },
 		],
+		primary: { label: "About the foundation", href: "/about" },
+	},
+	{
+		heading: "Get involved",
+		subtitle: "Learn together, host a session or bring a group",
+		links: [
+			{ label: "For educators", href: "/for-educators" },
+			{ label: "Workshops", href: "/workshops" },
+			{ label: "First hour course", href: "/courses/first-hour-ai" },
+			{ label: "Teaching AI safety", href: "/courses/teaching-ai-safety" },
+		],
+		primary: { label: "Find a session", href: "/workshops" },
 	},
 ];
 ---
 
 <footer class="site-footer">
 	<div class="container">
-		<div class="footer-top">
-			<div class="footer-brand">
-				<a class="footer-brand__mark" href="/" aria-label="OpenMind Foundation home">
-					<span class="footer-brand__wordmark">
-						<span class="footer-brand__openmind">
-							OpenMind<span class="footer-brand__tm" aria-hidden="true">™</span>
-						</span>
-						<span class="footer-brand__foundation">Foundation</span>
-					</span>
-				</a>
-
-				<p class="footer-brand__mission">
+		<div class="footer-main">
+			<div class="footer-lede">
+				<p class="footer-lede__statement">
 					Plain-English AI skills and digital safety for everyone
 				</p>
-
-				<a class="footer-brand__contact" href="mailto:hello@openmind.foundation">
-					<Icon name="mail" size={20} />
+				<a class="footer-lede__contact" href="mailto:hello@openmind.foundation">
 					hello@openmind.foundation
 				</a>
 			</div>
@@ -84,6 +85,9 @@ const columns = [
 									</li>
 								))}
 							</ul>
+							<a class="footer-nav__primary" href={column.primary.href}>
+								{column.primary.label}
+							</a>
 						</div>
 					))
 				}
@@ -91,15 +95,26 @@ const columns = [
 		</div>
 
 		<div class="footer-bottom">
-			<nav class="footer-legal" aria-label="Legal">
-				<a href="/privacy">Privacy</a>
-				<a href="/accessibility">Accessibility</a>
-				<a href="/contact">Contact</a>
-			</nav>
-			<p class="footer-disclosure">
-				John Douglas MacKay trading as Open Mind Foundation
-			</p>
-			<p class="footer-copy">© {year} Open Mind Foundation</p>
+			<a class="footer-brand__mark" href="/" aria-label="OpenMind Foundation home">
+				<span class="footer-brand__wordmark">
+					<span class="footer-brand__openmind">
+						OpenMind<span class="footer-brand__tm" aria-hidden="true">™</span>
+					</span>
+					<span class="footer-brand__foundation">Foundation</span>
+				</span>
+			</a>
+
+			<div class="footer-bottom__items">
+				<nav class="footer-legal" aria-label="Legal">
+					<a href="/privacy">Privacy</a>
+					<a href="/accessibility">Accessibility</a>
+					<a href="/contact">Contact</a>
+				</nav>
+				<p class="footer-disclosure">
+					John Douglas MacKay trading as Open Mind Foundation
+				</p>
+				<p class="footer-copy">© {year} Open Mind Foundation</p>
+			</div>
 		</div>
 	</div>
 </footer>
@@ -108,24 +123,125 @@ const columns = [
 	.site-footer {
 		margin-top: var(--space-16);
 		padding-block: var(--space-16) var(--space-10);
-		background: var(--md-sys-color-surface-container-low);
+		border-top: var(--hairline) solid rgb(255 255 255 / 0.08);
+		background: var(--md-sys-color-background);
 		font-size: var(--text-small);
 		line-height: var(--leading-ui);
 	}
 
-	.footer-top {
+	.footer-main {
 		display: grid;
-		grid-template-columns: minmax(240px, 1fr) minmax(0, 2.4fr);
-		gap: var(--space-10) var(--space-12);
+		grid-template-columns: minmax(0, 0.84fr) minmax(0, 2.16fr);
+		gap: var(--space-12);
 		padding-bottom: var(--space-12);
 	}
 
-	.footer-brand {
+	.footer-lede {
 		display: grid;
 		align-content: start;
 		justify-items: start;
-		gap: var(--space-4);
-		max-width: 34ch;
+		gap: var(--space-6);
+		max-width: 28ch;
+	}
+
+	.footer-lede__statement {
+		color: var(--md-sys-color-on-surface);
+		font-size: clamp(24px, 2vw, 28px);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-wrap: pretty;
+	}
+
+	.footer-lede__contact {
+		color: var(--footer-link);
+		font-size: var(--text-small);
+		line-height: var(--leading-ui);
+		text-decoration: none;
+	}
+
+	.footer-lede__contact:hover {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.footer-nav {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-10) var(--space-8);
+	}
+
+	.footer-nav__column {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+	}
+
+	.footer-nav h2 {
+		margin-bottom: var(--space-1);
+		color: var(--md-sys-color-on-surface);
+		font-size: 15px;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: 0;
+	}
+
+	.footer-nav__subtitle {
+		min-height: 40px;
+		max-width: 30ch;
+		margin-bottom: var(--space-5);
+		color: var(--footer-muted);
+		font-size: 13px;
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+
+	.footer-nav ul {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer-nav li a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 20px;
+		color: var(--footer-link);
+		font-size: 13px;
+		line-height: 1.45;
+		text-decoration: none;
+	}
+
+	.footer-nav a:hover,
+	.footer-nav a:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.footer-nav__primary {
+		margin-top: var(--space-5);
+		color: var(--md-sys-color-on-surface);
+		font-size: 13px;
+		font-weight: 500;
+		line-height: 1.45;
+		text-decoration: none;
+	}
+
+	.footer-nav__primary:hover,
+	.footer-nav__primary:focus-visible {
+		color: var(--footer-link);
+		text-decoration: none;
+	}
+
+	.footer-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4) var(--space-10);
+		padding-top: var(--space-6);
+		border-top: var(--hairline) solid rgb(255 255 255 / 0.08);
 	}
 
 	.footer-brand__mark {
@@ -174,138 +290,59 @@ const columns = [
 		font-weight: 400;
 	}
 
-	.footer-brand__mission {
-		font-size: var(--text-body-lg);
-		line-height: 1.5;
-		color: var(--md-sys-color-on-surface);
-		text-wrap: pretty;
-	}
-
-	.footer-brand__contact {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: var(--control-height-compact);
-		padding: var(--space-2) var(--space-4);
-		margin-left: calc(-1 * var(--space-4));
-		border-radius: var(--md-sys-shape-corner-full);
-		color: var(--md-sys-color-primary);
-		font-weight: 500;
-		text-decoration: none;
-		transition: background-color var(--duration-short) var(--easing-standard);
-	}
-
-	.footer-brand__contact:hover {
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
-		text-decoration: none;
-	}
-
-	.footer-nav {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: var(--space-8) var(--space-6);
-	}
-
-	.footer-nav__column {
-		display: grid;
-		align-content: start;
-		gap: var(--space-2);
-	}
-
-	.footer-nav h2 {
-		font-size: var(--text-label);
-		font-weight: 600;
-		line-height: var(--leading-ui);
-		letter-spacing: 0;
-		color: var(--md-sys-color-on-surface);
-	}
-
-	.footer-nav__subtitle {
-		font-size: var(--text-caption);
-		line-height: 1.45;
-		color: var(--md-sys-color-on-surface-variant);
-		min-height: calc(var(--space-5) * 2);
-	}
-
-	.footer-nav ul {
-		list-style: none;
-		padding: 0;
-		margin-top: var(--space-2);
-		display: grid;
-		gap: var(--space-1);
-	}
-
-	.footer-nav li a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--space-8);
-		padding-block: var(--space-1);
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
-		text-decoration: none;
-		border-radius: var(--md-sys-shape-corner-xs);
-		transition: color var(--duration-short) var(--easing-standard);
-	}
-
-	.footer-nav a:hover {
-		color: var(--md-sys-color-primary);
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
-	}
-
-	.footer-bottom {
+	.footer-bottom__items {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: flex-end;
 		gap: var(--space-3) var(--space-8);
-		padding-top: var(--space-6);
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-caption);
-		line-height: var(--leading-ui);
+		margin-left: auto;
+		color: var(--footer-muted);
+		font-size: 13px;
+		line-height: 1.45;
 	}
 
 	.footer-legal {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-3);
+		gap: var(--space-3) var(--space-6);
 	}
 
 	.footer-legal a {
-		color: var(--md-sys-color-on-surface-variant);
+		color: var(--footer-link);
 		text-decoration: none;
-		padding-block: var(--space-1);
 	}
 
-	.footer-legal a:hover {
-		color: var(--md-sys-color-primary);
-		text-decoration: underline;
+	.footer-legal a:hover,
+	.footer-legal a:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
 	}
 
 	.footer-disclosure {
-		flex: 1 1 260px;
-		text-align: center;
+		color: var(--footer-muted);
 	}
 
 	.footer-copy {
-		text-align: right;
+		color: var(--footer-muted);
+		white-space: nowrap;
 	}
 
 	@media (min-width: 1024px) {
 		.site-footer {
-			padding-block: var(--space-20) var(--space-16);
+			padding-block: var(--space-20) var(--space-12);
 		}
 	}
 
 	@media (max-width: 1023px) {
-		.footer-top {
+		.footer-main {
 			grid-template-columns: 1fr;
+			gap: var(--space-10);
 		}
 
-		.footer-brand {
-			max-width: 44ch;
+		.footer-lede {
+			max-width: 40ch;
 		}
 
 		.footer-nav {
@@ -316,16 +353,24 @@ const columns = [
 		.footer-nav__subtitle {
 			min-height: 0;
 		}
-	}
 
-	@media (max-width: 560px) {
-		.footer-bottom {
+		.footer-bottom__items {
+			margin-left: 0;
 			justify-content: flex-start;
 		}
+	}
 
-		.footer-disclosure,
+	@media (max-width: 640px) {
+		.footer-nav {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.footer-bottom {
+			align-items: flex-start;
+		}
+
 		.footer-copy {
-			text-align: left;
+			white-space: normal;
 		}
 	}
 </style>

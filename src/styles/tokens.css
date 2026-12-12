@@ -26,6 +26,10 @@
 	   token, so 19px hero text reads at the same weight as 15px section
 	   intros. Contrast on the canvas is 9.4:1. */
 	--text-excerpt: #b7bab8;
+	/* Footer typography follows the lighter Google-style neutral pair: muted
+	   descriptions and legal copy, with a slightly brighter link ink. */
+	--footer-muted: #9aa0a6;
+	--footer-link: #e8eaed;
 	--md-sys-color-outline: #8e918f;
 	--md-sys-color-outline-variant: #3b3b40;
 
