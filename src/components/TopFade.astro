@@ -1,0 +1,47 @@
+<div class="top-fade" aria-hidden="true">
+	<div class="top-fade__blur"></div>
+</div>
+
+<style>
+	/* A soft charcoal shelf under the sticky header. Page content dissolves
+	   into it as it scrolls up, while the header, mega panels, section bar,
+	   chat and dialogs all sit above it. The mask lives on the wrapper so
+	   Chromium keeps the inner backdrop blur. */
+	.top-fade {
+		position: fixed;
+		top: var(--header-height);
+		left: 0;
+		right: 0;
+		z-index: 25;
+		height: clamp(56px, 7vw, 104px);
+		pointer-events: none;
+		-webkit-mask-image: linear-gradient(
+			to bottom,
+			#000 0%,
+			#000 18%,
+			rgb(0 0 0 / 0.68) 54%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to bottom,
+			#000 0%,
+			#000 18%,
+			rgb(0 0 0 / 0.68) 54%,
+			transparent 100%
+		);
+	}
+
+	.top-fade__blur {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to bottom,
+			rgb(19 19 20 / 0.9) 0%,
+			rgb(19 19 20 / 0.78) 26%,
+			rgb(19 19 20 / 0.44) 60%,
+			rgb(19 19 20 / 0) 100%
+		);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+	}
+</style>

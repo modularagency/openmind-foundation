@@ -169,6 +169,19 @@ movingButtonHover.length === 0
 	? pass("buttons: hover states are colour-only")
 	: fail(`buttons: ${movingButtonHover.length} hover rules still move or glow`);
 
+const fadeRule =
+	hoverCss.match(/\.top-fade(?:\[[^\]]*\])?\{[^}]*\}/)?.[0] ?? "";
+const fadeBlurRule =
+	hoverCss.match(/\.top-fade__blur(?:\[[^\]]*\])?\{[^}]*\}/)?.[0] ?? "";
+home.body.includes('class="top-fade"') &&
+learnPage.body.includes('class="top-fade"') &&
+fadeRule.includes("pointer-events:none") &&
+fadeRule.includes("z-index:25") &&
+fadeRule.includes("mask-image") &&
+fadeBlurRule.includes("backdrop-filter:blur")
+	? pass("layout: top fade is present, masked and click-through")
+	: fail("layout: top fade markup or styles missing");
+
 (home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
 home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities")
