@@ -4,14 +4,24 @@ interface Props {
 	title?: string;
 	/** Let the rail run to the right viewport edge, keeping the left gutter. */
 	bleed?: boolean;
+	/** Render the arrow controls above the rail (off when they live in a header). */
+	controls?: boolean;
+	/** Mark this section as the rail group (off when a parent owns the group). */
+	group?: boolean;
 }
-const { label, title, bleed = false } = Astro.props;
+const {
+	label,
+	title,
+	bleed = false,
+	controls = true,
+	group = true,
+} = Astro.props;
 ---
 
 <section
 	class:list={["editorial-track", bleed && "editorial-track--bleed"]}
 	data-editorial-track
-	data-rail-group
+	data-rail-group={group ? "true" : undefined}
 	aria-label={title ?? label}
 >
 	{
@@ -22,35 +32,37 @@ const { label, title, bleed = false } = Astro.props;
 		)
 	}
 	<div class="editorial-track__body">
-		<div class="editorial-track__controls rail-controls">
-			<button
-				class="rail-button"
-				type="button"
-				data-rail-prev
-				aria-label="Scroll left"
-			>
-				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="M15 18l-6-6 6-6"></path>
-				</svg>
-			</button>
-			<button
-				class="rail-button"
-				type="button"
-				data-rail-next
-				aria-label="Scroll right"
-			>
-				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-					<path d="M9 6l6 6-6 6"></path>
-				</svg>
-			</button>
-		</div>
+		{
+			controls && (
+				<div class="editorial-track__controls rail-controls">
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-prev
+						aria-label="Scroll left"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 18l-6-6 6-6"></path>
+						</svg>
+					</button>
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-next
+						aria-label="Scroll right"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M9 6l6 6-6 6"></path>
+						</svg>
+					</button>
+				</div>
+			)
+		}
 		<div class="editorial-track__rail" data-rail>
 			<slot />
 		</div>
 	</div>
 </section>
-
-
 
 <style>
 	.editorial-track {
@@ -100,7 +112,6 @@ const { label, title, bleed = false } = Astro.props;
 		justify-content: flex-end;
 		gap: var(--space-2);
 	}
-
 
 	@media (min-width: 768px) {
 		.editorial-track--bleed .editorial-track__rail {

@@ -4,23 +4,28 @@ interface Props {
 	intro?: string;
 	href?: string;
 	linkLabel?: string;
+	/** Pull the header closer to the content below it. */
+	tight?: boolean;
 }
 
-const { title, intro, href, linkLabel } = Astro.props;
+const { title, intro, href, linkLabel, tight = false } = Astro.props;
 ---
 
-<div class="section-heading">
+<div class:list={["section-heading", tight && "section-heading--tight"]}>
 	<div class="section-heading__text">
 		<h2>{title}</h2>
 		{intro && <p class="muted">{intro}</p>}
 	</div>
-	{
-		href && linkLabel && (
-			<a class="btn btn--text section-heading__link" href={href}>
-				{linkLabel}
-			</a>
-		)
-	}
+	<div class="section-heading__actions">
+		{
+			href && linkLabel && (
+				<a class="btn btn--text section-heading__link" href={href}>
+					{linkLabel}
+				</a>
+			)
+		}
+		<slot name="actions" />
+	</div>
 </div>
 
 <style>
@@ -33,6 +38,10 @@ const { title, intro, href, linkLabel } = Astro.props;
 		margin-bottom: var(--space-12);
 	}
 
+	.section-heading--tight {
+		margin-bottom: var(--space-8);
+	}
+
 	.section-heading__text {
 		max-width: var(--rail-text-max);
 	}
@@ -40,6 +49,15 @@ const { title, intro, href, linkLabel } = Astro.props;
 	.section-heading h2 {
 		margin-bottom: var(--space-4);
 		font-size: var(--text-h2);
+	}
+
+	.section-heading__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-4);
+		/* Keep the cluster on the right even when it wraps under the copy. */
+		margin-left: auto;
 	}
 
 	.section-heading__link {

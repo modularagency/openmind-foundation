@@ -83,15 +83,39 @@ const starter = starterCourse?.view ?? null;
 		</div>
 	</section>
 
-	<section class="section" id="courses">
+	<section class="section" id="courses" data-rail-group>
 		<div class="container">
 			<SectionHeading
 				title="Start with something small"
 				intro="Each course is a handful of short lessons you can finish over a cup of tea."
 				href="/courses"
 				linkLabel="All courses →"
-			/>
-			<EditorialTrack label="Courses" bleed>
+				tight
+			>
+				<div class="rail-controls" slot="actions">
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-prev
+						aria-label="Scroll courses left"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 18l-6-6 6-6"></path>
+						</svg>
+					</button>
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-next
+						aria-label="Scroll courses right"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M9 6l6 6-6 6"></path>
+						</svg>
+					</button>
+				</div>
+			</SectionHeading>
+			<EditorialTrack label="Courses" bleed controls={false} group={false}>
 				{courses.map((course) => <CourseCard course={course} />)}
 			</EditorialTrack>
 		</div>
