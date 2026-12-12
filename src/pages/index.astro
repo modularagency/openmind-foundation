@@ -322,6 +322,8 @@ const starter = starterCourse?.view ?? null;
 		border-radius: 24px 0 0 24px;
 		background: #e6407d;
 		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
+		transform: scale(0.92);
+		transform-origin: right center;
 	}
 
 	.hero__cutout {
@@ -394,6 +396,7 @@ const starter = starterCourse?.view ?? null;
 		.hero__backdrop {
 			inset: 0;
 			border-radius: 24px;
+			transform-origin: center;
 		}
 
 		.hero__cutout {
@@ -506,8 +509,16 @@ const starter = starterCourse?.view ?? null;
 		aspect-ratio: 1 / 1;
 		overflow: visible;
 		border-radius: 24px;
+	}
+
+	.door__media::before {
+		content: "";
+		position: absolute;
+		inset: 5%;
+		border-radius: inherit;
 		background: #f7c600;
 		box-shadow: 0 24px 80px -40px rgb(247 198 0 / 0.45);
+		pointer-events: none;
 	}
 
 	.door__cutout {

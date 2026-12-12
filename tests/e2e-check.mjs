@@ -205,6 +205,19 @@ grainRule.includes("pointer-events:none")
 	? pass("canvas: grain is raised to 6% soft-light")
 	: fail("canvas: grain overlay styles missing");
 
+const heroBackdropRule =
+	hoverCss.match(/\.hero__backdrop[^{]*\{[^}]*\}/)?.[0] ?? "";
+const doorFieldRule =
+	hoverCss.match(/\.door__media[^{]*:before\{[^}]*\}/)?.[0] ?? "";
+const scrubFieldRule =
+	hoverCss.match(/\.scrub__media--cutout[^{]*:before\{[^}]*\}/)?.[0] ?? "";
+heroBackdropRule.includes("scale(.92)") &&
+	heroBackdropRule.includes("transform-origin:100%") &&
+	doorFieldRule.includes("inset:5%") &&
+	scrubFieldRule.includes("inset:5%")
+	? pass("cutouts: colour fields tightened without scaling the images")
+	: fail("cutouts: colour field tightening missing");
+
 (home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
 home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities")

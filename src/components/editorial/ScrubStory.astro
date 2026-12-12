@@ -169,11 +169,20 @@ const {
 		overflow: visible;
 		aspect-ratio: 16 / 10;
 		border-radius: 24px;
-		background: #e6407d;
-		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
+		background: transparent;
 	}
 
-	.scrub__media--violet {
+	.scrub__media--cutout::before {
+		content: "";
+		position: absolute;
+		inset: 5%;
+		border-radius: inherit;
+		background: #e6407d;
+		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
+		pointer-events: none;
+	}
+
+	.scrub__media--violet::before {
 		background: linear-gradient(
 			140deg,
 			#8a4bff 0%,
