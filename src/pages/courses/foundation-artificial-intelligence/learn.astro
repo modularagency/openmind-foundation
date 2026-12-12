@@ -271,7 +271,7 @@ const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].to
 
 <style>
 	.learn {
-		padding-bottom: var(--section-gap-sm);
+		padding-bottom: var(--space-20);
 	}
 
 	.learn__bar {
@@ -546,6 +546,10 @@ const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].to
 	}
 
 	@media (min-width: 1024px) {
+		.learn {
+			padding-bottom: var(--space-30);
+		}
+
 		.learn__grid {
 			grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
 			gap: var(--space-12);

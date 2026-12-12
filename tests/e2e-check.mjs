@@ -350,6 +350,31 @@ course.body.includes("data-course-rail")
 	? pass("course detail: lesson cards and on-this-page rail")
 	: fail("course detail: lesson cards or rail missing");
 
+const aiWork = await get("/courses/ai-at-work");
+const anchorIds = [
+	"overview",
+	"lessons",
+	"what-you-will-learn",
+	"who-it-is-for",
+	"start-this-course",
+];
+anchorIds.every(
+	(id) => aiWork.body.split(`id="${id}"`).length - 1 === 1,
+) &&
+	aiWork.body.includes('href="#lessons"') &&
+	(aiWork.body.match(/lesson-card[^-_]/g)?.length ?? 0) >= 5
+	? pass("ai at work: unique anchors and five lesson cards")
+	: fail("ai at work: anchor ids or lesson cards wrong");
+
+aiWork.body.includes("Drafting an email that sounds like you") &&
+	aiWork.body.includes("Summarising a long document") &&
+	aiWork.body.includes("Tidying meeting notes") &&
+	aiWork.body.includes("Checking the output before you send") &&
+	aiWork.body.includes("Confidentiality and attribution") &&
+	aiWork.body.includes("About 50 minutes")
+	? pass("ai at work: five plain-English lessons and duration")
+	: fail("ai at work: lesson copy or duration missing");
+
 course.body.includes("course-hero__track") &&
 course.body.includes("Begin the course") &&
 course.body.includes("course-rail__back") &&

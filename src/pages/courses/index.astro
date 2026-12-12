@@ -124,6 +124,7 @@ const faqs = [
 	title="Courses"
 	description="Short, beginner-friendly AI and digital safety courses. No jargon, no account needed to read."
 >
+	<div class="courses-page">
 	<section class="courses-hero">
 		<div class="container courses-hero__inner">
 			<h1>Small lessons, <span class="accent-coral">real confidence</span></h1>
@@ -304,9 +305,14 @@ const faqs = [
 			{ label: "Ask a question", href: "/forum" },
 		]}
 	/>
+	</div>
 </Base>
 
 <style>
+	.courses-page {
+		padding-bottom: var(--space-20);
+	}
+
 	.courses-hero {
 		padding-block: var(--space-20) var(--space-10);
 	}
@@ -594,6 +600,10 @@ const faqs = [
 	}
 
 	@media (min-width: 1024px) {
+		.courses-page {
+			padding-bottom: var(--space-30);
+		}
+
 		.courses-hero {
 			padding-block: var(--space-28) var(--space-12);
 		}

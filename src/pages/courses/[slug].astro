@@ -84,10 +84,10 @@ const railItems = [
 		? [{ id: "lessons", label: "Lessons" }]
 		: []),
 	...(course.outcomes && course.outcomes.length > 0
-		? [{ id: "outcomes", label: "What you will learn" }]
+		? [{ id: "what-you-will-learn", label: "What you will learn" }]
 		: []),
-	...(course.whoFor ? [{ id: "who-for", label: "Who it is for" }] : []),
-	{ id: "start-course", label: "Start this course" },
+	...(course.whoFor ? [{ id: "who-it-is-for", label: "Who it is for" }] : []),
+	{ id: "start-this-course", label: "Start this course" },
 ];
 ---
 
@@ -105,6 +105,7 @@ const railItems = [
 		? { collection: "courses", id: result.entry.data.id, slug }
 		: undefined}
 >
+	<div class="course-page">
 	<section class="course-hero" data-rail-group>
 		<div class="container course-hero__head">
 			<h1>{course.title}</h1>
@@ -304,7 +305,7 @@ const railItems = [
 				course.outcomes && course.outcomes.length > 0 && (
 					<section
 						class="course-section course-panel"
-						id="outcomes"
+						id="what-you-will-learn"
 						aria-labelledby="outcomes-title"
 					>
 						<h2 id="outcomes-title">What you will learn</h2>
@@ -319,7 +320,7 @@ const railItems = [
 				course.whoFor && (
 					<section
 						class="course-section course-who"
-						id="who-for"
+						id="who-it-is-for"
 						aria-labelledby="who-title"
 					>
 						<div class="course-who__copy">
@@ -352,7 +353,7 @@ const railItems = [
 
 			<section
 				class="course-section course-start"
-				id="start-course"
+				id="start-this-course"
 				aria-labelledby="start-title"
 			>
 				<div class="course-start__copy">
@@ -418,6 +419,7 @@ const railItems = [
 			</section>
 		)
 	}
+	</div>
 </Base>
 
 <script>
@@ -491,6 +493,18 @@ const railItems = [
 		const sections = ids
 			.map((id) => document.getElementById(id))
 			.filter((section): section is HTMLElement => Boolean(section));
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		const scrollToTarget = (id: string) => {
+			const target = document.getElementById(id);
+			if (!target) return;
+			target.scrollIntoView({
+				behavior: reduceMotion ? "auto" : "smooth",
+				block: "start",
+			});
+		};
 
 		const setActive = (id: string) => {
 			for (const link of links) {
@@ -527,14 +541,65 @@ const railItems = [
 			{ passive: true },
 		);
 		window.addEventListener("resize", pick);
-		window.addEventListener("hashchange", pick);
 
 		for (const link of links) {
-			link.addEventListener("click", () => {
+			link.addEventListener("click", (event) => {
+				event.preventDefault();
 				const id = link.dataset.railLink;
-				if (id) setActive(id);
+				if (!id) return;
+				setActive(id);
+				scrollToTarget(id);
+				history.pushState(null, "", `#${id}`);
 			});
 		}
+
+		const alignHash = (behavior: ScrollBehavior = "instant") => {
+			const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+			const target = id ? document.getElementById(id) : null;
+			if (!target) return;
+			target.scrollIntoView({ behavior, block: "start" });
+		};
+
+		if (location.hash) {
+			let settled = false;
+			const settle = () => {
+				if (settled) return;
+				settled = true;
+				alignHash("instant");
+			};
+			const cancel = () => {
+				settled = true;
+			};
+			const waitForScroll = () => {
+				if (settled) return;
+				let last = -1;
+				let stable = 0;
+				const started = performance.now();
+				const tick = () => {
+					if (settled) return;
+					if (Math.abs(window.scrollY - last) < 1) stable += 1;
+					else stable = 0;
+					last = window.scrollY;
+					if (stable >= 5 || performance.now() - started > 2400) {
+						settle();
+						return;
+					}
+					requestAnimationFrame(tick);
+				};
+				tick();
+			};
+			const startWait = () => window.setTimeout(waitForScroll, 200);
+			if (document.readyState === "complete") startWait();
+			else window.addEventListener("load", startWait, { once: true });
+			for (const type of ["wheel", "touchstart", "keydown"]) {
+				window.addEventListener(type, cancel, { once: true, passive: true });
+			}
+		}
+
+		window.addEventListener("hashchange", () => {
+			alignHash();
+			pick();
+		});
 
 		pick();
 	}
@@ -754,6 +819,10 @@ const railItems = [
 		background: var(--md-sys-color-primary);
 		border-color: var(--md-sys-color-primary);
 		color: var(--md-sys-color-on-primary);
+	}
+
+	.course-page {
+		padding-bottom: var(--space-20);
 	}
 
 	.course-body {
@@ -1049,6 +1118,10 @@ const railItems = [
 			gap: var(--space-16);
 			align-items: start;
 			padding-block: var(--space-16) var(--space-24);
+		}
+
+		.course-page {
+			padding-bottom: var(--space-30);
 		}
 
 		.course-rail {

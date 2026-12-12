@@ -574,9 +574,9 @@
 					"summary": "Drafting, summarising and tidying up dull admin — plus when to keep a human firmly in the loop.",
 					"level": "beginner",
 					"pathway": "work",
-					"duration": "About 40 minutes",
+					"duration": "About 50 minutes",
 					"format": "self-paced",
-					"lesson_count": 4,
+					"lesson_count": 5,
 					"featured": true,
 					"body": [
 						{
@@ -609,7 +609,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "The last lesson covers the awkward bits: confidentiality, accuracy, and what to say when your boss assumes the AI did more than it did.",
+									"text": "The last lessons cover the awkward bits: confidentiality, accuracy, attribution, and what to say when your boss assumes the AI did more than it did.",
 									"_key": "k5"
 								}
 							],
@@ -657,28 +657,44 @@
 					],
 					"modules": [
 						{
-							"title": "Drafting and summarising",
-							"summary": "Where AI saves real time, and where it quietly costs you.",
-							"outcome": "Use AI for a first draft without handing over the thinking.",
-							"guide": "Read the worked example of turning rough notes into a short email.",
-							"exercise": "Turn three bullet points into a paragraph, then rewrite one sentence in your own words.",
-							"tip": "Keep your own opening and closing sentences."
+							"title": "Drafting an email that sounds like you",
+							"summary": "Turn a rough point into a short, human email.",
+							"outcome": "Draft a clear email and rewrite it in your own voice.",
+							"guide": "Read the email brief and the before-and-after example.",
+							"exercise": "Draft a three-line email asking for a meeting, then rewrite it in your own words.",
+							"tip": "Use AI for the shape, then put the warmth and the facts back yourself."
 						},
 						{
-							"title": "Checking the output",
-							"summary": "A simple rule for accuracy before anything is sent.",
-							"outcome": "Check a draft for invented facts before it leaves your desk.",
-							"guide": "Read the accuracy checklist and the two-minute example.",
-							"exercise": "Ask for a summary of a public document, then check two claims against the original.",
-							"tip": "If it names a source, open the source."
+							"title": "Summarising a long document",
+							"summary": "Pull out the decisions, dates and open questions without losing the detail.",
+							"outcome": "Summarise a long document with every date and decision intact.",
+							"guide": "Read the three-pass summary method.",
+							"exercise": "Summarise a real document into five points and check every date against the original.",
+							"tip": "A short summary is only useful if the facts are right."
 						},
 						{
-							"title": "Confidentiality",
-							"summary": "What not to paste, and what to ask before you do.",
-							"outcome": "Decide what never goes into a work chatbot.",
-							"guide": "Read the short list of what counts as personal or confidential data.",
-							"exercise": "Look at your last five work documents and mark which you would not paste in.",
-							"tip": "Ask which tools are approved before you use one, not after."
+							"title": "Tidying meeting notes",
+							"summary": "Turn scattered notes into a short record with clear actions.",
+							"outcome": "Produce a clean note with decisions, actions and owners.",
+							"guide": "Read the meeting-note template.",
+							"exercise": "Turn a messy page of notes into six lines and one action list.",
+							"tip": "Keep the owners and dates; cut the play-by-play."
+						},
+						{
+							"title": "Checking the output before you send",
+							"summary": "Three quick checks for accuracy, tone and confidentiality.",
+							"outcome": "Check a draft against the original before it leaves your desk.",
+							"guide": "Read the three-check routine.",
+							"exercise": "Run the accuracy, tone and confidentiality checks on a draft you already wrote.",
+							"tip": "The final judgement stays with the person who signs the email."
+						},
+						{
+							"title": "Confidentiality and attribution",
+							"summary": "What not to paste, what to label, and how to credit the tool.",
+							"outcome": "Name what stays out of the chat and when to disclose AI help.",
+							"guide": "Read the confidentiality and attribution note.",
+							"exercise": "Rewrite one work request with names and figures replaced by labels.",
+							"tip": "If the tool helped shape the work, say so plainly."
 						}
 					],
 					"who_for": "For people whose work has started mentioning AI. You do not need to be technical, and you do not need permission to start small.",
