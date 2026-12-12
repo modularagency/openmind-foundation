@@ -120,6 +120,12 @@ internal padding and two low-opacity radial glows (violet top-left, amber
 bottom-right). The copy column is kicker, display headline, one summary and two
 actions; the preview card is the only other element.
 
+The cut-out figure sits at `top: calc(50% + 1.2%)` inside the purple frame, so
+his head clears the top edge a touch more without lifting the trainers out of
+the bottom. Focal position is documented as `center 42%`; the offset does the
+work while the image stays `object-fit: contain`, and the purple backdrop fills
+the frame edge to edge.
+
 ## Motion
 
 `src/scripts/motion.ts` initialises GSAP with ScrollTrigger once per page:

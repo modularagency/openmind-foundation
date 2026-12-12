@@ -243,13 +243,16 @@ const starter = starterCourse?.view ?? null;
 
 	.hero__jumper {
 		position: absolute;
-		top: 50%;
+		/* Sit the cut-out a touch lower in the purple frame, so the space above
+		   his head reads closer to the space under his trainers. */
+		top: calc(50% + 1.2%);
 		left: 50%;
 		height: 112%;
 		width: auto;
 		max-width: none;
 		transform: translate(-50%, -50%);
 		object-fit: contain;
+		object-position: center 42%;
 		filter: drop-shadow(0 30px 42px rgb(0 0 0 / 0.45));
 	}
 
