@@ -76,6 +76,14 @@ for (const route of routes) {
 	}
 }
 
+const edsLogoResponse = await fetch(`${BASE}/images/brand/eds-logo.svg`);
+const edsLogoText = edsLogoResponse.ok ? await edsLogoResponse.text() : "";
+edsLogoResponse.ok &&
+	(edsLogoResponse.headers.get("content-type") ?? "").includes("svg") &&
+	edsLogoText.includes('viewBox="0 0 89 34"')
+	? pass("footer: Edinburgh Design Studio mark served as SVG")
+	: fail("footer: Edinburgh Design Studio mark missing");
+
 const learnPage = await get("/learn");
 (learnPage.body.match(/class="library__hero"/g)?.length ?? 0) === 1 &&
 	learnPage.body.includes('class="library__media"') &&
@@ -150,6 +158,9 @@ const homeChecks = [
 	["news card action", 'class="btn btn--tonal news-card__action"'],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
 	["contact address", "hello@openmind.foundation"],
+	["design credit link", 'href="https://edinburghdesignstudio.com"'],
+	["design credit logo", "/images/brand/eds-logo.svg"],
+	["design credit label", "Site design by"],
 	["feature card everyday", "For everyday confidence"],
 	["feature card safety", "For online safety"],
 	["feature card work", "For work &amp; time"],
@@ -263,6 +274,12 @@ pmDocRule.length > 0 &&
 	pmRailLink.includes("padding-block:var(--space-3)")
 	? pass("prompts: on-this-page rail has clear hierarchy and spacing")
 	: fail("prompts: on-this-page rail hierarchy missing");
+
+const footerMarkRule =
+	hoverCss.match(/\.footer-credit__mark\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+footerMarkRule.includes("height:28px")
+	? pass("footer: design credit mark is 28px tall")
+	: fail("footer: design credit mark sizing missing");
 
 const megaPanelRule =
 	hoverCss.match(/\.mega__panel\[[^\]]*\]\{[^}]*padding:var\(--space-10\)[^}]*\}/)?.[0] ?? "";

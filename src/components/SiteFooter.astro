@@ -114,6 +114,22 @@ const columns = [
 				<p class="footer-disclosure">
 					John Douglas MacKay trading as Open Mind Foundation
 				</p>
+				<a
+					class="footer-credit"
+					href="https://edinburghdesignstudio.com"
+					aria-label="Site design by Edinburgh Design Studio"
+				>
+					<span class="footer-credit__label">Site design by</span>
+					<img
+						class="footer-credit__mark"
+						src="/images/brand/eds-logo.svg"
+						alt="Edinburgh Design Studio"
+						width="89"
+						height="34"
+						loading="lazy"
+						decoding="async"
+					/>
+				</a>
 				<p class="footer-copy">© {year} Open Mind Foundation</p>
 			</div>
 		</div>
@@ -328,6 +344,28 @@ const columns = [
 	.footer-copy {
 		color: var(--footer-muted);
 		white-space: nowrap;
+	}
+
+	.footer-credit {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--footer-muted);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.footer-credit:hover,
+	.footer-credit:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.footer-credit__mark {
+		display: block;
+		flex: none;
+		width: auto;
+		height: 28px;
 	}
 
 	@media (min-width: 1024px) {
