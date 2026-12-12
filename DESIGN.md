@@ -216,6 +216,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- Pathways: split hero, a centered four-route jump bar, then four repeating
+  pathway bands (split header, wide showcase and caption with one pill, three
+  course cards) and a closing band.
 - For educators: centered hero with a wide showcase, two pillar groups of
   split header, showcase and caption plus three cards, two alternating split
   rows, a centered principle quote, a split closing section and a resource row.

@@ -1,75 +1,576 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
+
+const jumpLinks = [
+	{ label: "Starting Out at Home", target: "starting-out" },
+	{ label: "Practical Work & Admin", target: "practical-work" },
+	{ label: "Community & Group Hosts", target: "community-hosts" },
+	{ label: "The Full Route", target: "full-route" },
+];
 
 const pathways = [
 	{
-		title: "Everyday Basics & Online Safety",
-		body: "What AI is, how to try it without giving yourself away, and how to spot a scam that sounds human.",
-		href: "/courses?pathway=everyday",
+		id: "starting-out",
+		title: "Starting Out at Home",
+		overview:
+			"The basics in the order that makes sense at home: what AI is, a safe first prompt, and the scam signs worth knowing.",
+		showcase: {
+			src: "/images/home/building-for-everyone.avif",
+			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
+		},
+		caption: {
+			title: "For anyone starting from zero",
+			body: "No account, no jargon, no pressure. A handful of short lessons you can finish over a cup of tea, at your own pace.",
+			cta: { label: "Start with the first hour", href: "/courses/first-hour-ai" },
+		},
+		cards: [
+			{
+				title: "Your First Hour with AI",
+				body: "What AI actually is, what it is not, and three ways to try it safely.",
+				href: "/courses/first-hour-ai",
+				label: "Open the course",
+				image: {
+					src: "/images/home/work-and-time.avif",
+					alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
+				},
+			},
+			{
+				title: "Spotting a scam",
+				body: "Four realistic messages and the signs that give each one away.",
+				href: "/scam-checker",
+				label: "Run the check",
+				image: {
+					src: "/images/home/scams-safety.avif",
+					alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
+				},
+			},
+			{
+				title: "What not to paste in",
+				body: "The details that should never leave your device, and safer ways to ask.",
+				href: "/knowledge-base",
+				label: "Longer answer",
+				image: {
+					src: "/images/about/hero.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+		],
 	},
 	{
-		title: "Practical Skills for Work",
-		body: "Drafting, summarising and taming admin — with a clear line between helpful and risky.",
-		href: "/courses?pathway=work",
+		id: "practical-work",
+		title: "Practical Work & Admin",
+		overview:
+			"Drafting, summarising and tidying dull admin, with a clear line between helpful and confidential.",
+		showcase: {
+			src: "/images/about/community-wide.jpg",
+			alt: "An abstract wide backdrop with soft red, violet and gold light.",
+		},
+		caption: {
+			title: "For people whose work has started mentioning AI",
+			body: "Start with one task you repeat each week, and keep client names, figures and staff notes out of the chat.",
+			cta: { label: "Open the work course", href: "/courses/ai-at-work" },
+		},
+		cards: [
+			{
+				title: "AI at Work, Without the Hype",
+				body: "Drafting, summarising and admin, plus when to keep a human in the loop.",
+				href: "/courses/ai-at-work",
+				label: "Open the course",
+				image: {
+					src: "/images/news/ai-at-work-boundaries.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Prompts for the dull parts",
+				body: "Copy-and-adapt prompts for letters, summaries and agendas.",
+				href: "/prompts",
+				label: "Browse prompts",
+				image: {
+					src: "/images/about/testing.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Tools worth knowing",
+				body: "Plain-English notes on costs, privacy and what not to put in.",
+				href: "/tools",
+				label: "Tool directory",
+				image: {
+					src: "/images/news/what-ai-labels-mean.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+		],
 	},
 	{
-		title: "Teaching & Community Groups",
-		body: "Ready-to-run sessions for libraries, community centres, unions and classrooms.",
-		href: "/for-educators",
+		id: "community-hosts",
+		title: "Community & Group Hosts",
+		overview:
+			"Ready-to-run sessions for libraries, community centres, unions and classrooms, with the handouts included.",
+		showcase: {
+			src: "/images/home/community-workshops.avif",
+			alt: "A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop.",
+		},
+		caption: {
+			title: "For people who will explain this to a group",
+			body: "The plan, the slides and the pace are written for a room of beginners, and tested with beginners first.",
+			cta: {
+				label: "See the teaching course",
+				href: "/courses/teaching-ai-safety",
+			},
+		},
+		cards: [
+			{
+				title: "Teaching AI Safety in Your Community",
+				body: "A ready-to-use session plan for libraries, community centres and classrooms.",
+				href: "/courses/teaching-ai-safety",
+				label: "Open the course",
+				image: {
+					src: "/images/about/slide-community.jpg",
+					alt: "An abstract backdrop with soft red and violet light.",
+				},
+			},
+			{
+				title: "For educators and groups",
+				body: "Formats, handouts and what a session covers.",
+				href: "/for-educators",
+				label: "For educators",
+				image: {
+					src: "/images/about/slide-accessibility.jpg",
+					alt: "An abstract backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Book a local session",
+				body: "In-person workshops and meetups across the Highlands and beyond.",
+				href: "/workshops",
+				label: "Find a session",
+				image: {
+					src: "/images/about/slide-principles.jpg",
+					alt: "An abstract backdrop with soft violet and amber light.",
+				},
+			},
+		],
+	},
+	{
+		id: "full-route",
+		title: "The Full Route",
+		overview:
+			"Every course in one programme, from the first hour to teaching others, with the whole foundation in one place.",
+		showcase: {
+			src: "/images/news/policy-plain-english.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+		caption: {
+			title: "For a workplace or group that wants the whole picture",
+			body: "Everyday confidence first, then work practice, then teaching others. One payment, lifetime access, and progress that follows you.",
+			cta: {
+				label: "See the full programme",
+				href: "/courses/full-programme",
+			},
+		},
+		cards: [
+			{
+				title: "The Full Programme",
+				body: "All twelve lessons across everyday basics, work and teaching.",
+				href: "/courses/full-programme",
+				label: "See the bundle",
+				image: {
+					src: "/images/about/video-poster.jpg",
+					alt: "An abstract dark backdrop with a soft violet glow.",
+				},
+			},
+			{
+				title: "Community & Impact",
+				body: "The people, partners and practical checks behind the foundation.",
+				href: "/community-and-impact",
+				label: "Our community",
+				image: {
+					src: "/images/about/community-wide.jpg",
+					alt: "An abstract wide backdrop with soft red, violet and gold light.",
+				},
+			},
+			{
+				title: "The knowledge base",
+				body: "The longer answers on privacy, work and what to do after a scam.",
+				href: "/knowledge-base",
+				label: "Read the guides",
+				image: {
+					src: "/images/news/phone-settings-worth-changing.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+		],
 	},
 ];
 ---
 
 <Base
 	title="Pathways"
-	description="Three routes through the courses: everyday basics, practical work skills, and teaching community groups."
+	description="Four routes through the courses and sessions: starting out at home, practical work and admin, community and group hosts, and the full programme."
 >
-	<section class="section">
-		<div class="container">
-			<span class="eyebrow">Pathways</span>
-			<h1>Choose the route that fits your week</h1>
-			<p class="lead" style="margin-top: var(--space-4)">
-				Each pathway groups courses by what you actually want to do, not by how
-				technical it sounds. You can switch at any time.
-			</p>
-
-			<div class="pathways">
-				{
-					pathways.map((pathway, index) => (
-						<a class="card pathway" href={pathway.href}>
-							<span class="badge badge--quiet">Pathway {index + 1}</span>
-							<h2>{pathway.title}</h2>
-							<p>{pathway.body}</p>
-							<span class="btn btn--tonal pathway__link">Start here <span aria-hidden="true">→</span></span>
-						</a>
-					))
-				}
+	<section class="pw-hero">
+		<div class="container pw-hero__grid">
+			<div class="pw-hero__copy">
+				<h1>Pathways</h1>
+				<p class="pw-hero__lead">
+					Four routes through the courses and sessions, grouped by what you
+					actually want to do rather than how technical it sounds. Switch at any
+					time.
+				</p>
 			</div>
+			<figure class="pw-hero__media">
+				<img
+					src="/images/home/first-steps.avif"
+					alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways."
+					width="2688"
+					height="1512"
+					loading="eager"
+					decoding="async"
+				/>
+			</figure>
 		</div>
 	</section>
+
+	<nav class="pw-jumps" aria-label="On this page">
+		<div class="container pw-jumps__inner">
+			{
+				jumpLinks.map((link) => (
+					<a class="pw-jump" href={`#${link.target}`}>{link.label}</a>
+				))
+			}
+		</div>
+	</nav>
+
+	{
+		pathways.map((pathway) => (
+			<section class="section pw-pillar" id={pathway.id} aria-labelledby={`${pathway.id}-title`}>
+				<div class="container">
+					<header class="pw-pillar__head">
+						<h2 id={`${pathway.id}-title`}>{pathway.title}</h2>
+						<p class="pw-pillar__overview">{pathway.overview}</p>
+					</header>
+
+					<figure class="pw-pillar__showcase">
+						<img
+							src={pathway.showcase.src}
+							alt={pathway.showcase.alt}
+							width="2000"
+							height="900"
+							loading="lazy"
+							decoding="async"
+						/>
+					</figure>
+
+					<div class="pw-caption">
+						<h3>{pathway.caption.title}</h3>
+						<p>{pathway.caption.body}</p>
+						<a class="btn btn--tonal" href={pathway.caption.cta.href}>
+							{pathway.caption.cta.label}
+							<Icon name="arrow_forward" size={16} />
+						</a>
+					</div>
+
+					<ul class="pw-cards">
+						{pathway.cards.map((card) => (
+							<li class="pw-card">
+								<figure class="pw-card__media">
+									<img
+										src={card.image.src}
+										alt={card.image.alt}
+										width="1200"
+										height="750"
+										loading="lazy"
+										decoding="async"
+									/>
+								</figure>
+								<div class="pw-card__body">
+									<h3>{card.title}</h3>
+									<p>{card.body}</p>
+								</div>
+								<a class="pw-card__link" href={card.href}>
+									{card.label}
+									<span aria-hidden="true">→</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		))
+	}
+
+	<DiscoveryBand
+		title="Not sure which route?"
+		body="Start with the first hour, or ask us to point you at the right place."
+		links={[
+			{ label: "Start the free course", href: "/courses/first-hour-ai" },
+			{ label: "All courses", href: "/courses" },
+			{ label: "Ask a question", href: "/forum" },
+		]}
+	/>
 </Base>
 
 <style>
-	.pathways {
+	.pw-hero {
+		padding-block: var(--space-24) var(--space-12);
+	}
+
+	.pw-hero__grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-8);
+		align-items: center;
+	}
+
+	.pw-hero__copy {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.pw-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 12ch;
+	}
+
+	.pw-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+	}
+
+	.pw-hero__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.pw-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		object-fit: cover;
+	}
+
+	.pw-jumps {
+		padding-block: 0 var(--space-12);
+	}
+
+	.pw-jumps__inner {
+		display: flex;
+		justify-content: center;
+		gap: var(--space-2);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.pw-jumps__inner::-webkit-scrollbar {
+		display: none;
+	}
+
+	.pw-jump {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color 150ms var(--md-sys-motion-easing-standard),
+			color 150ms var(--md-sys-motion-easing-standard);
+	}
+
+	.pw-jump:hover,
+	.pw-jump:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.pw-pillar__head {
+		display: grid;
+		gap: var(--space-4);
+		margin-bottom: var(--space-10);
+	}
+
+	.pw-pillar__head h2 {
+		font-size: clamp(34px, 3.4vw + 8px, 56px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+		max-width: 16ch;
+	}
+
+	.pw-pillar__overview {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 52ch;
+	}
+
+	.pw-pillar__showcase {
+		margin: 0 0 var(--space-8);
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.pw-pillar__showcase img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.pw-caption {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 62ch;
+		margin-bottom: var(--space-10);
+	}
+
+	.pw-caption h3 {
+		font-size: clamp(28px, 2.4vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 22ch;
+	}
+
+	.pw-caption p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.pw-cards {
+		display: grid;
 		gap: var(--grid-gap);
-		margin-top: var(--space-8);
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.pathway h2 {
-		font-size: var(--text-h4);
+	.pw-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
 	}
 
-	.pathway__link {
-		align-self: start;
+	.pw-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.pw-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.pw-card__body {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.pw-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.pw-card__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.pw-card__link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
 		margin-top: auto;
+		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-small);
+		font-weight: 500;
+		text-decoration: none;
 	}
 
-	@media (max-width: 900px) {
-		.pathways {
-			grid-template-columns: 1fr;
+	.pw-card__link:hover,
+	.pw-card__link:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	@media (max-width: 767px) {
+		.pw-jumps__inner {
+			justify-content: flex-start;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.pw-cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.pw-hero {
+			padding-block: var(--space-30) var(--space-16);
+		}
+
+		.pw-hero__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			gap: var(--space-20);
+		}
+
+		.pw-hero__media img {
+			height: 560px;
+			aspect-ratio: auto;
+		}
+
+		.pw-pillar__head {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+			align-items: start;
+			gap: var(--space-20);
+		}
+
+		.pw-pillar__showcase img {
+			aspect-ratio: 21 / 9;
+		}
+
+		.pw-cards {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.pw-pillar {
+			padding-block: var(--space-24);
+		}
+
+		.pw-pillar + .pw-pillar {
+			padding-top: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pw-jump {
+			transition: none;
 		}
 	}
 </style>

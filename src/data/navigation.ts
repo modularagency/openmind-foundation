@@ -86,8 +86,8 @@ export const megaMenus: MegaMenu[] = [
 		id: "pathways",
 		label: "Pathways",
 		title: "A route through the courses",
-		href: "/courses",
-		cta: "All courses",
+		href: "/pathways",
+		cta: "See all pathways",
 		items: [
 			{
 				title: "Starting out at home",

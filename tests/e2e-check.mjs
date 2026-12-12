@@ -328,6 +328,20 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const pathwaysPage = await get("/pathways");
+pathwaysPage.body.includes('href="#starting-out"') &&
+pathwaysPage.body.includes('href="#practical-work"') &&
+pathwaysPage.body.includes('href="#community-hosts"') &&
+pathwaysPage.body.includes('href="#full-route"') &&
+pathwaysPage.body.includes("pw-pillar__showcase")
+	? pass("pathways: jump bar and four pathway bands")
+	: fail("pathways: jump bar or bands missing");
+
+pathwaysPage.body.match(/class="pw-card"/g)?.length >= 12 &&
+pathwaysPage.body.includes("Not sure which route?")
+	? pass("pathways: twelve cards and closing band")
+	: fail("pathways: cards or closing band missing");
+
 const educatorsPage = await get("/for-educators");
 educatorsPage.body.includes("Sessions that work for real groups") &&
 educatorsPage.body.includes("What a session covers") &&
