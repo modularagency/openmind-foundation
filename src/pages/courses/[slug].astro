@@ -26,6 +26,32 @@ if (!result) {
 const course = result.view;
 const allCourses = await loadCourses();
 
+const textFromBlocks = (blocks: unknown[] | undefined): string[] =>
+	(blocks ?? [])
+		.map((block) => {
+			if (!block || typeof block !== "object") return "";
+			const children = (
+				block as { children?: Array<{ text?: string }> }
+			).children;
+			return (children ?? [])
+				.map((child) => child.text ?? "")
+				.join("")
+				.trim();
+		})
+		.filter(Boolean);
+
+const outcomeItems = textFromBlocks(course.outcomes);
+const glanceItems = [
+	course.duration ? { label: "Duration", value: course.duration } : null,
+	{
+		label: "Pace",
+		value:
+			course.format === "self-paced" ? "At your own pace" : "Scheduled",
+	},
+	{ label: "Format", value: COURSE_FORMAT_LABELS[course.format] },
+	{ label: "Cost", value: course.priceLabel ?? "Free to read" },
+].filter((item): item is { label: string; value: string } => Boolean(item));
+
 if (Astro.cache?.enabled && result.cacheHint) {
 	Astro.cache.set(result.cacheHint as never);
 }
@@ -287,31 +313,58 @@ const railItems = [
 
 	<div class="container course-body" data-course-body>
 		<div class="course-stream">
-			<section class="course-section" id="overview" aria-labelledby="overview-title">
+			<section class="course-section course-overview" id="overview" aria-labelledby="overview-title">
 				<h2 id="overview-title">Overview</h2>
-				{course.body && course.body.length > 0 ? (
-					<div class="prose">
-						<PortableText value={course.body as never} />
-					</div>
-				) : (
-					<p class="course-section__lead">
-						This course is being written up at the moment. The summary above is
-						an honest description of what it covers.
-					</p>
-				)}
+				<div class="course-overview__grid">
+					{course.body && course.body.length > 0 ? (
+						<div class="prose">
+							<PortableText value={course.body as never} />
+						</div>
+					) : (
+						<p class="course-section__lead">
+							This course is being written up at the moment. The summary above
+							is an honest description of what it covers.
+						</p>
+					)}
+
+					<aside class="course-glance" aria-label="At a glance">
+						<h3>At a glance</h3>
+						<dl>
+							{glanceItems.map((item) => (
+								<div>
+									<dt>{item.label}</dt>
+									<dd>{item.value}</dd>
+								</div>
+							))}
+						</dl>
+					</aside>
+				</div>
 			</section>
 
 			{
 				course.outcomes && course.outcomes.length > 0 && (
 					<section
-						class="course-section course-panel"
+						class="course-section course-outcomes"
 						id="what-you-will-learn"
 						aria-labelledby="outcomes-title"
 					>
 						<h2 id="outcomes-title">What you will learn</h2>
-						<div class="prose">
-							<PortableText value={course.outcomes as never} />
-						</div>
+						{outcomeItems.length > 0 ? (
+							<ol class="course-outcomes__grid">
+								{outcomeItems.map((item, index) => (
+									<li>
+										<span class="course-outcomes__num">
+											{String(index + 1).padStart(2, "0")}
+										</span>
+										<p>{item}</p>
+									</li>
+								))}
+							</ol>
+						) : (
+							<div class="prose">
+								<PortableText value={course.outcomes as never} />
+							</div>
+						)}
 					</section>
 				)
 			}
@@ -323,30 +376,21 @@ const railItems = [
 						id="who-it-is-for"
 						aria-labelledby="who-title"
 					>
-						<div class="course-who__copy">
-							<h2 id="who-title">Who it is for</h2>
-							<p>{course.whoFor}</p>
+						<h2 id="who-title">Who it is for</h2>
+						<div class="course-who__grid">
+							<article class="course-who__card">
+								<h3>A good fit if...</h3>
+								<p>{course.whoFor}</p>
+							</article>
+							<article class="course-who__card">
+								<h3>What you do not need</h3>
+								<ul>
+									<li>No technical background</li>
+									<li>No prior AI knowledge</li>
+									<li>Nothing to install before you start</li>
+								</ul>
+							</article>
 						</div>
-						<aside class="course-who__aside">
-							<dl>
-								<div>
-									<dt>Format</dt>
-									<dd>{COURSE_FORMAT_LABELS[course.format]}</dd>
-								</div>
-								{course.duration && (
-									<div>
-										<dt>Time</dt>
-										<dd>{course.duration}</dd>
-									</div>
-								)}
-								{course.lessonCount > 0 && (
-									<div>
-										<dt>Lessons</dt>
-										<dd>{course.lessonCount}</dd>
-									</div>
-								)}
-							</dl>
-						</aside>
 					</section>
 				)
 			}
@@ -720,9 +764,9 @@ const railItems = [
 	}
 
 	.course-lessons__copy h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: clamp(28px, 1.6vw + 8px, 32px);
+		line-height: 1.15;
+		letter-spacing: -0.02em;
 	}
 
 	.course-lessons__copy p {
@@ -844,10 +888,10 @@ const railItems = [
 	}
 
 	.course-section h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
-		max-width: 20ch;
+		font-size: clamp(28px, 1.6vw + 8px, 32px);
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		max-width: 22ch;
 	}
 
 	.course-section__lead {
@@ -857,6 +901,11 @@ const railItems = [
 	}
 
 	/* Body subheads sit below the section titles so the hierarchy reads. */
+	.course-stream .prose {
+		max-width: 64ch;
+		line-height: 1.65;
+	}
+
 	.course-stream .prose :global(h2) {
 		font-size: var(--text-h3);
 		line-height: 1.25;
@@ -868,55 +917,128 @@ const railItems = [
 		margin-top: 0;
 	}
 
-	.course-panel {
-		padding: var(--space-6);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.course-who {
-		gap: var(--space-6);
-	}
-
-	.course-who__copy {
+	.course-overview__grid {
 		display: grid;
-		gap: var(--space-3);
-		max-width: 58ch;
+		gap: var(--space-8);
 	}
 
-	.course-who__copy p {
-		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+	.course-glance {
+		align-self: start;
 	}
 
-	.course-who__aside {
-		padding: var(--space-6);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
+	.course-glance h3 {
+		margin: 0 0 var(--space-2);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		font-weight: 500;
+		line-height: 1.3;
 	}
 
-	.course-who__aside dl {
+	.course-glance dl {
 		display: grid;
-		gap: var(--space-3);
+		gap: 0;
 		margin: 0;
 	}
 
-	.course-who__aside div {
+	.course-glance dl div {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--space-4);
+		padding-block: var(--space-3);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
 	}
 
-	.course-who__aside dt {
+	.course-glance dt {
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-small);
 	}
 
-	.course-who__aside dd {
+	.course-glance dd {
 		margin: 0;
-		font-size: var(--text-ui);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
 		text-align: right;
+	}
+
+	.course-outcomes__grid {
+		display: grid;
+		gap: var(--space-6);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.course-outcomes__grid li {
+		display: grid;
+		gap: var(--space-2);
+		padding-top: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.course-outcomes__num {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
+	}
+
+	.course-outcomes__grid p {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		line-height: 1.55;
+	}
+
+	.course-who__grid {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.course-who__card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		height: 100%;
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.course-who__card:nth-child(2) {
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.course-who__card h3 {
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+	}
+
+	.course-who__card p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.65;
+	}
+
+	.course-who__card ul {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.course-who__card li {
+		padding-block: var(--space-3);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.course-who__card li:first-child {
+		border-top: 0;
+		padding-top: 0;
 	}
 
 	.course-start {
@@ -941,7 +1063,7 @@ const railItems = [
 
 	.course-start__price {
 		color: var(--md-sys-color-on-surface) !important;
-		font-size: var(--text-h3);
+		font-size: 20px;
 		font-weight: 500;
 	}
 
@@ -1133,6 +1255,14 @@ const railItems = [
 			padding-block: var(--space-16) var(--space-24);
 		}
 
+		.course-stream {
+			gap: var(--space-20);
+		}
+
+		.course-who__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
 		.course-page {
 			padding-bottom: var(--space-30);
 		}
@@ -1141,11 +1271,23 @@ const railItems = [
 			position: sticky;
 			top: calc(var(--header-height) + var(--space-8));
 		}
+	}
 
-		.course-who {
-			grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+	@media (min-width: 768px) {
+		.course-outcomes__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.course-overview__grid {
+			grid-template-columns: minmax(0, 1fr) 220px;
+			gap: var(--space-12);
 			align-items: start;
-			gap: var(--space-16);
+		}
+
+		.course-outcomes__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 
