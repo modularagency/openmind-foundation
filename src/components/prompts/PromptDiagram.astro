@@ -1,0 +1,497 @@
+---
+interface Props {
+	variant: "anatomy" | "context" | "base" | "turns" | "vague" | "clear";
+}
+
+const { variant } = Astro.props;
+---
+
+<div class:list={["pd", `pd--${variant}`]}>
+	{
+		variant === "anatomy" && (
+			<div class="pd__anatomy">
+				<div class="pd__parts">
+					<div class="pd__part">
+						<span class="pd__num">1</span>
+						<div>
+							<h4>Context</h4>
+							<p>Who it is for, and the facts only you know.</p>
+							<span class="pd__sample">You are helping a busy parent.</span>
+						</div>
+					</div>
+					<div class="pd__part">
+						<span class="pd__num">2</span>
+						<div>
+							<h4>Task</h4>
+							<p>The one thing you want back.</p>
+							<span class="pd__sample">Draft a 150-word reply.</span>
+						</div>
+					</div>
+					<div class="pd__part">
+						<span class="pd__num">3</span>
+						<div>
+							<h4>Boundaries</h4>
+							<p>Length, tone and what to leave out.</p>
+							<span class="pd__sample">Do not invent dates.</span>
+						</div>
+					</div>
+				</div>
+
+				<span class="pd__arrow" aria-hidden="true">→</span>
+
+				<div class="pd__result">
+					<span class="pd__result-label">Clear prompt</span>
+					<div class="pd__bars">
+						<span class="pd__bar pd__bar--blue">Context</span>
+						<span class="pd__bar pd__bar--teal">Task</span>
+						<span class="pd__bar pd__bar--ink">Boundaries</span>
+					</div>
+					<p>
+						One brief the tool can follow without guessing who it is for or
+						what to leave out.
+					</p>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		variant === "context" && (
+			<div class="pd__context">
+				<div class="pd__stack">
+					<div class="pd__stack-row">
+						<span class="pd__num">1</span>
+						<div>
+							<h4>Who</h4>
+							<p>A busy parent who has never used an AI tool.</p>
+						</div>
+					</div>
+					<div class="pd__stack-row">
+						<span class="pd__num">2</span>
+						<div>
+							<h4>What they know</h4>
+							<p>They have the letter, but not the vocabulary.</p>
+						</div>
+					</div>
+					<div class="pd__stack-row">
+						<span class="pd__num">3</span>
+						<div>
+							<h4>What matters</h4>
+							<p>The dates must stay exact and the tone calm.</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="pd__preview">
+					<span class="pd__result-label">With context</span>
+					<p>
+						You are helping a parent reply to a school letter. They are
+						worried, and they need the dates kept exact. Draft a short,
+						calm reply that asks one clear question.
+					</p>
+					<div class="pd__tags">
+						<span>Audience</span>
+						<span>Facts</span>
+						<span>Limits</span>
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		variant === "base" && (
+			<div class="pd__base">
+				<div class="pd__base-bar">
+					<span class="pd__badge">Task</span>
+					<p>Summarise this letter into three points.</p>
+				</div>
+				<div class="pd__base-result">
+					<span class="pd__result-label">Answer</span>
+					<p>
+						Three points, with the dates kept exact and no added advice.
+					</p>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		variant === "turns" && (
+			<div class="pd__turns">
+				<div class="pd__turn">
+					<span class="pd__num">1</span>
+					<p>Draft a 150-word reply.</p>
+				</div>
+				<span class="pd__arrow pd__arrow--down" aria-hidden="true">→</span>
+				<div class="pd__turn">
+					<span class="pd__num">2</span>
+					<p>Make it warmer, but keep the one ask.</p>
+				</div>
+				<span class="pd__arrow pd__arrow--down" aria-hidden="true">→</span>
+				<div class="pd__turn pd__turn--result">
+					<span class="pd__badge">Result</span>
+					<p>A calm reply with the dates intact.</p>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		variant === "vague" && (
+			<div class="pd__example-card">
+				<span class="pd__example-label">Vague</span>
+				<p class="pd__example-text">
+					"Write something about my council letter."
+				</p>
+				<p class="pd__example-note">
+					No audience, no facts and no shape. The tool has to guess.
+				</p>
+			</div>
+		)
+	}
+
+	{
+		variant === "clear" && (
+			<div class="pd__example-card pd__example-card--clear">
+				<span class="pd__example-label">Clear</span>
+				<div class="pd__example-lines">
+					<p><strong>Context:</strong> I am a tenant replying to a rent review.</p>
+					<p><strong>Task:</strong> Draft a 180-word reply asking for a meeting.</p>
+					<p><strong>Boundaries:</strong> Keep the dates exact and do not invent a figure.</p>
+				</div>
+				<p class="pd__example-note">
+					The tool knows who it is for, what to produce and what to leave
+					out.
+				</p>
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.pd {
+		--pd-blue: #4b5dff;
+		--pd-navy: #2f3fca;
+		--pd-teal: #0b9daa;
+		--pd-teal-bright: #47f2ff;
+		--pd-ink: #1b1b1f;
+		--pd-muted: #5a5f78;
+		--pd-surface: #eef0ff;
+		--pd-card: #f9faff;
+		--pd-line: #d8dcff;
+		padding: var(--space-8);
+		overflow: hidden;
+		border: var(--hairline) solid var(--pd-line);
+		border-radius: 24px;
+		background: var(--pd-surface);
+		color: var(--pd-ink);
+	}
+
+	.pd h4 {
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.pd p {
+		font-size: 13px;
+		line-height: 1.55;
+		color: var(--pd-muted);
+	}
+
+	.pd__num {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		width: 26px;
+		height: 26px;
+		border-radius: 50%;
+		background: var(--pd-blue);
+		color: #ffffff;
+		font-size: 12px;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.pd__arrow {
+		color: var(--pd-blue);
+		font-size: 22px;
+		font-weight: 500;
+	}
+
+	.pd__anatomy {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.9fr);
+		align-items: center;
+		gap: var(--space-6);
+	}
+
+	.pd__parts {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.pd__part {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+	}
+
+	.pd__part h4 {
+		margin-bottom: 2px;
+	}
+
+	.pd__sample {
+		display: inline-block;
+		margin-top: var(--space-1);
+		padding: 2px 8px;
+		border-radius: 6px;
+		background: #ffffff;
+		color: var(--pd-navy);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.pd__result {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-5);
+		border: var(--hairline) solid var(--pd-line);
+		border-radius: 18px;
+		background: var(--pd-card);
+	}
+
+	.pd__result-label,
+	.pd__example-label {
+		color: var(--pd-blue);
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+	}
+
+	.pd__bars {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.pd__bar {
+		padding: 8px 12px;
+		border-radius: 8px;
+		color: #ffffff;
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.pd__bar--blue {
+		background: var(--pd-blue);
+	}
+
+	.pd__bar--teal {
+		background: var(--pd-teal);
+	}
+
+	.pd__bar--ink {
+		background: var(--pd-ink);
+	}
+
+	.pd__context {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+		gap: var(--space-6);
+		align-items: center;
+	}
+
+	.pd__stack {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.pd__stack-row {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-3);
+	}
+
+	.pd__stack-row h4 {
+		margin-bottom: 2px;
+	}
+
+	.pd__preview {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-5);
+		border-radius: 18px;
+		background: var(--pd-card);
+		border: var(--hairline) solid var(--pd-line);
+	}
+
+	.pd__preview p {
+		color: var(--pd-ink);
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+	.pd__tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.pd__tags span {
+		padding: 3px 9px;
+		border-radius: 9999px;
+		background: rgb(75 93 255 / 0.1);
+		color: var(--pd-navy);
+		font-size: 11px;
+		font-weight: 500;
+	}
+
+	.pd__base {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: var(--space-5);
+		align-items: center;
+	}
+
+	.pd__base-bar {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-4);
+		border-radius: 14px;
+		background: #ffffff;
+		border: var(--hairline) solid var(--pd-line);
+	}
+
+	.pd__base-bar p {
+		color: var(--pd-ink);
+		font-size: 14px;
+	}
+
+	.pd__badge {
+		flex: none;
+		padding: 4px 10px;
+		border-radius: 9999px;
+		background: var(--pd-teal);
+		color: #ffffff;
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.pd__base-result {
+		display: grid;
+		gap: var(--space-2);
+		padding: var(--space-4);
+		border-radius: 14px;
+		background: var(--pd-ink);
+	}
+
+	.pd__base-result p {
+		color: #e8eaff;
+	}
+
+	.pd__turns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-2);
+	}
+
+	.pd__turn {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		padding: var(--space-4);
+		border-radius: 14px;
+		background: #ffffff;
+		border: var(--hairline) solid var(--pd-line);
+	}
+
+	.pd__turn p {
+		color: var(--pd-ink);
+		font-size: 13px;
+	}
+
+	.pd__turn--result {
+		display: grid;
+		gap: var(--space-2);
+		background: var(--pd-ink);
+		border-color: var(--pd-ink);
+	}
+
+	.pd__turn--result p {
+		color: #e8eaff;
+	}
+
+	.pd__arrow--down {
+		justify-self: center;
+		transform: rotate(90deg);
+	}
+
+	.pd--vague,
+	.pd--clear {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		overflow: visible;
+	}
+
+	.pd__example-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		height: 100%;
+		padding: var(--space-6);
+		border-radius: 20px;
+		background: #f3f1ef;
+		border: var(--hairline) solid #ddd8d2;
+	}
+
+	.pd__example-card--clear {
+		background: var(--pd-surface);
+		border-color: var(--pd-line);
+	}
+
+	.pd__example-text {
+		color: var(--pd-ink);
+		font-size: 18px;
+		line-height: 1.4;
+	}
+
+	.pd__example-lines {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.pd__example-lines p {
+		color: var(--pd-ink);
+		font-size: 13px;
+		line-height: 1.55;
+	}
+
+	.pd__example-note {
+		color: var(--pd-muted);
+		font-size: 13px;
+		line-height: 1.5;
+	}
+
+	@media (max-width: 760px) {
+		.pd {
+			padding: var(--space-5);
+		}
+
+		.pd__anatomy,
+		.pd__context,
+		.pd__base,
+		.pd__turns {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.pd__arrow {
+			transform: rotate(90deg);
+			justify-self: center;
+		}
+	}
+</style>
