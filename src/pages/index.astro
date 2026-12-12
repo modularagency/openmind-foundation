@@ -19,7 +19,7 @@ import { loadCourse, loadCourses, loadNews, loadTools } from "../lib/content";
 const [courses, tools, news, starterCourse] = await Promise.all([
 	loadCourses(3),
 	loadTools(),
-	loadNews(3),
+	loadNews(9),
 	loadCourse("first-hour-ai"),
 ]);
 

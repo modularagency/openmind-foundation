@@ -107,6 +107,8 @@ const homeChecks = [
 	["tool directory", "Tools worth knowing"],
 	["scam preview", "Would you spot it?"],
 	["news", "happening, without the waffle"],
+	["news card image", 'class="news-card__media"'],
+	["news card action", 'class="btn btn--tonal news-card__action"'],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
 	["contact address", "hello@openmind.foundation"],
 	["feature card everyday", "For everyday confidence"],
@@ -123,6 +125,10 @@ const homeChecks = [
 for (const [label, needle] of homeChecks) {
 	home.body.includes(needle) ? pass(`home: ${label}`) : fail(`home: missing ${label}`);
 }
+
+home.body.includes("news-card__topic")
+	? fail("home: news cards still show topic eyebrows")
+	: pass("home: news cards have no topic eyebrows");
 
 home.body.includes("btn--assistant") === false
 	? pass("header: Ask Andromeda pill removed")

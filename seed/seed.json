@@ -1276,6 +1276,218 @@
 						}
 					]
 				}
+			},
+			{
+				"id": "six-scam-messages-this-month",
+				"slug": "six-scam-messages-this-month",
+				"status": "published",
+				"data": {
+					"title": "Six scam messages doing the rounds this month",
+					"standfirst": "The wording changes, but the pattern does not. Six examples, and the small detail that gives each one away.",
+					"topic": "safety-scams",
+					"read_time": "4 min read",
+					"featured": true,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Scams rarely arrive as an obvious threat. They arrive as a delivery, a refund, a family member or a bank that already knows your name. The details change; the pressure does not.",
+									"_key": "s1"
+								}
+							],
+							"_key": "s1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "This month the common ones are parcel fees, unpaid tolls, fake bank alerts, a 'new number' from a relative, a tax refund and a streaming subscription that never existed.",
+									"_key": "s2"
+								}
+							],
+							"_key": "s2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Slow down at the link. Open the organisation's own app or ring the number on your card, and never pay from a message.",
+									"_key": "s3"
+								}
+							],
+							"_key": "s3b"
+						}
+					],
+					"what_happened": "Six repeat scam messages are circulating again, each with a different story and the same urgency.",
+					"why_it_matters": "The stories are designed to make you act before you check, and a small fee or a family emergency is enough to catch most people once.",
+					"practical_takeaway": "Use one route you already trust: the courier app, the bank number on your card, or a call to the person on a number you already have."
+				}
+			},
+			{
+				"id": "the-kitchen-table-start",
+				"slug": "the-kitchen-table-start",
+				"status": "published",
+				"data": {
+					"title": "The kitchen-table start: AI without the setup",
+					"standfirst": "No accounts, no new apps. One small task, one careful prompt, and a clear line around what you share.",
+					"topic": "everyday-tools",
+					"read_time": "4 min read",
+					"featured": true,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You do not need a paid account or a pile of new tools to start. Pick one dull task you already do each week, such as turning notes into a list or shortening a letter.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ask for a structure rather than a finished answer. Then rewrite the parts that matter in your own words, using the facts only you know.",
+									"_key": "k2"
+								}
+							],
+							"_key": "k2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Leave names, addresses, account numbers and anything confidential out of the prompt. The habit is more useful than the tool.",
+									"_key": "k3"
+								}
+							],
+							"_key": "k3b"
+						}
+					],
+					"what_happened": "Most beginner guides assume you want to set up an account, compare models and learn a new interface before you get anything useful.",
+					"why_it_matters": "A small, familiar task is the quickest way to see what these tools are good at, and where they still need a person to check the result.",
+					"practical_takeaway": "Choose one task, remove the private details, ask for a structure, and keep the final judgement for yourself."
+				}
+			},
+			{
+				"id": "running-a-beginners-session",
+				"slug": "running-a-beginners-session",
+				"status": "published",
+				"data": {
+					"title": "Running a beginners session that actually lands",
+					"standfirst": "Start with a real scam message, leave the jargon until the end, and plan for the person who came for a friend.",
+					"topic": "work-skills",
+					"read_time": "5 min read",
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The first five minutes decide the room. Open with a real-looking message and ask what people notice, rather than starting with a definition of artificial intelligence.",
+									"_key": "r1"
+								}
+							],
+							"_key": "r1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Assume at least one person came because a friend brought them. Give everyone a printed example to hold, and leave space for the question they are too polite to ask.",
+									"_key": "r2"
+								}
+							],
+							"_key": "r2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Finish with one habit people can use that evening: check the source, keep private details out, and ask a person when the answer matters.",
+									"_key": "r3"
+								}
+							],
+							"_key": "r3b"
+						}
+					],
+					"what_happened": "Community sessions work best when they begin with something concrete and familiar, not with a slide of vocabulary.",
+					"why_it_matters": "People remember the scam example and the conversation long after they forget the difference between a model and a chatbot.",
+					"practical_takeaway": "Open with a real message, keep the jargon for the final ten minutes, and send everyone home with one habit."
+				}
+			},
+			{
+				"id": "work-notes-out-of-the-chat",
+				"slug": "work-notes-out-of-the-chat",
+				"status": "published",
+				"data": {
+					"title": "Keeping work notes out of the chat",
+					"standfirst": "The useful middle ground between refusing to use AI and pasting in a client file.",
+					"topic": "work-skills",
+					"read_time": "3 min read",
+					"featured": false,
+					"body": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "You can get the time saving without handing over a client's name, address or figures. Replace the identifying details with labels such as Client A, then put the real details back yourself.",
+									"_key": "w1"
+								}
+							],
+							"_key": "w1b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Round the numbers before you ask for a structure, and keep the final draft in your own system. The chat is for shape, not storage.",
+									"_key": "w2"
+								}
+							],
+							"_key": "w2b"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "If the task cannot be separated from the confidential detail, do that part yourself. That is a boundary, not a failure.",
+									"_key": "w3"
+								}
+							],
+							"_key": "w3b"
+						}
+					],
+					"what_happened": "More people are using AI for admin, and the awkward question is how to get the benefit without putting confidential notes into a chat window.",
+					"why_it_matters": "A small amount of redaction keeps the useful part of the tool while protecting the people whose information you hold.",
+					"practical_takeaway": "Remove names and identifying figures, ask for a structure, and keep the real details in your own system."
+				}
 			}
 		]
 	}

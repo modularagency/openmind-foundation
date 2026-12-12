@@ -21,10 +21,14 @@ const entryId = (entry: SeedEntry) => entry.slug ?? entry.id;
 
 /** The seed carries no publication dates; these give the fallback a stable order. */
 const STARTER_NEWS_DATES: Record<string, string> = {
+	"six-scam-messages-this-month": "2026-12-10T09:00:00.000Z",
 	"what-ai-labels-mean": "2026-12-06T09:00:00.000Z",
+	"the-kitchen-table-start": "2026-12-04T09:00:00.000Z",
 	"phone-settings-worth-changing": "2026-12-02T09:00:00.000Z",
 	"why-ai-makes-things-up": "2026-11-28T09:00:00.000Z",
+	"running-a-beginners-session": "2026-11-26T09:00:00.000Z",
 	"ai-at-work-boundaries": "2026-11-20T09:00:00.000Z",
+	"work-notes-out-of-the-chat": "2026-11-18T09:00:00.000Z",
 	"policy-plain-english": "2026-11-14T09:00:00.000Z",
 };
 
@@ -36,8 +40,8 @@ export const STARTER_TOOLS: ToolView[] = (content.ai_tools ?? []).map(
 	(entry) => toToolView({ id: entry.id, data: entry.data }),
 );
 
-export const STARTER_NEWS: NewsView[] = (content.news_posts ?? []).map(
-	(entry) => {
+export const STARTER_NEWS: NewsView[] = (content.news_posts ?? [])
+	.map((entry) => {
 		const slug = entryId(entry);
 		return toNewsView({
 			id: slug,
@@ -46,5 +50,9 @@ export const STARTER_NEWS: NewsView[] = (content.news_posts ?? []).map(
 				publishedAt: STARTER_NEWS_DATES[slug],
 			},
 		});
-	},
-);
+	})
+	.sort(
+		(a, b) =>
+			Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+			(b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
+	);
