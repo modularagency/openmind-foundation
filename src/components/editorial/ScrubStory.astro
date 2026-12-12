@@ -7,26 +7,59 @@ interface Props {
 	href?: string;
 	label?: string;
 	side?: "left" | "right";
+	cutout?: boolean;
 }
-const { image, alt, title, body, href, label, side = "left" } = Astro.props;
+const {
+	image,
+	alt,
+	title,
+	body,
+	href,
+	label,
+	side = "left",
+	cutout = false,
+} = Astro.props;
 ---
 
 <section
-	class:list={["section", "scrub", side === "right" && "scrub--reverse"]}
+	class:list={[
+		"section",
+		"scrub",
+		side === "right" && "scrub--reverse",
+		cutout && "scrub--cutout",
+	]}
 	data-scrub-story
+	data-cutout-story={cutout ? "" : undefined}
 >
 	<div class="container scrub__grid">
-		<figure class="scrub__media">
-			<img
-				src={image}
-				alt={alt}
-				width="1920"
-				height="1080"
-				loading="lazy"
-				decoding="async"
-				data-scrub-image
-			/>
-		</figure>
+		{
+			cutout ? (
+				<figure class="scrub__media scrub__media--cutout">
+					<img
+						class="scrub__cutout"
+						src={image}
+						alt={alt}
+						width="1600"
+						height="723"
+						loading="lazy"
+						decoding="async"
+						data-cutout-image
+					/>
+				</figure>
+			) : (
+				<figure class="scrub__media">
+					<img
+						src={image}
+						alt={alt}
+						width="1920"
+						height="1080"
+						loading="lazy"
+						decoding="async"
+						data-scrub-image
+					/>
+				</figure>
+			)
+		}
 		<div class="scrub__copy">
 			<h2>{title}</h2>
 			<p>{body}</p>
@@ -35,7 +68,62 @@ const { image, alt, title, body, href, label, side = "left" } = Astro.props;
 	</div>
 </section>
 
+<script>
+	const cutoutStory = document.querySelector<HTMLElement>(
+		"[data-cutout-story]",
+	);
+	const cutoutImage =
+		cutoutStory?.querySelector<HTMLElement>("[data-cutout-image]");
+
+	if (
+		cutoutStory &&
+		cutoutImage &&
+		!window.matchMedia("(prefers-reduced-motion: reduce)").matches
+	) {
+		let active = false;
+		let ticking = false;
+
+		const update = () => {
+			const rect = cutoutStory.getBoundingClientRect();
+			const viewport = window.innerHeight;
+			const depth = window.innerWidth < 960 ? 24 : 70;
+			const progress = Math.min(
+				1,
+				Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
+			);
+			const y = (0.5 - progress) * depth;
+			cutoutImage.style.transform = `translate3d(0, ${y}px, 0)`;
+		};
+
+		const onScroll = () => {
+			if (!active || ticking) return;
+			ticking = true;
+			window.requestAnimationFrame(() => {
+				update();
+				ticking = false;
+			});
+		};
+
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				active = entry?.isIntersecting ?? false;
+				if (active) update();
+			},
+			{ rootMargin: "160px 0px" },
+		);
+
+		observer.observe(cutoutStory);
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+		update();
+	}
+</script>
+
 <style>
+	.scrub {
+		overflow-x: clip;
+	}
+
 	.scrub__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -64,6 +152,27 @@ const { image, alt, title, body, href, label, side = "left" } = Astro.props;
 		will-change: transform;
 	}
 
+	.scrub__media--cutout {
+		position: relative;
+		overflow: visible;
+		aspect-ratio: 16 / 10;
+		border-radius: 24px;
+		background: #e6407d;
+		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
+	}
+
+	.scrub__media--cutout .scrub__cutout {
+		position: absolute;
+		left: -4%;
+		bottom: -6%;
+		width: 108%;
+		max-width: none;
+		height: auto;
+		object-fit: contain;
+		will-change: transform;
+		filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
+	}
+
 	.scrub__copy {
 		display: grid;
 		justify-items: start;
@@ -89,6 +198,22 @@ const { image, alt, title, body, href, label, side = "left" } = Astro.props;
 
 		.scrub--reverse .scrub__media {
 			order: 0;
+		}
+
+		.scrub__media--cutout {
+			width: 100%;
+		}
+
+		.scrub__media--cutout .scrub__cutout {
+			left: 0;
+			bottom: 0;
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.scrub__cutout {
+			transform: none !important;
 		}
 	}
 </style>

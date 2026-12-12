@@ -202,13 +202,14 @@ const starter = starterCourse?.view ?? null;
 	</section>
 
 	<ScrubStory
-		image="/images/home/building-for-everyone.avif"
-		alt="Colourful translucent spheres scattered across a magenta background, illustrating many perspectives in AI design."
+		image="/images/home/ai-built-with-communities.png"
+		alt="A pile of glossy, colourful spheres in orange, pink, purple and cream, representing many voices in AI design."
 		title="Built with communities, not just for them"
 		body="Every course and session starts with the questions people actually ask. We test the wording with beginners, rewrite what does not land, and share the result openly."
 		href="/about"
 		label="Read about our approach"
 		side="left"
+		cutout
 	/>
 
 	{starter && <CoursePreview course={starter} />}
