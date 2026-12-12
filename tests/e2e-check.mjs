@@ -93,6 +93,19 @@ const learnPage = await get("/learn");
 	? pass("learn: split hero with a single studio image")
 	: fail("learn: split hero or hero image missing");
 
+learnPage.body.includes('class="library__rail"') &&
+	learnPage.body.includes('class="library__dashboard"') &&
+	learnPage.body.includes('role="progressbar"') &&
+	learnPage.body.includes("Lessons completed") &&
+	learnPage.body.includes("Saved prompts") &&
+	learnPage.body.includes("Scam checks tried") &&
+	learnPage.body.includes("Pick up where you left off") &&
+	learnPage.body.includes("Saved for later") &&
+	learnPage.body.includes("The three-question scam check") &&
+	learnPage.body.includes("Next session")
+	? pass("learn: dashboard preview with progress, stats and resume")
+	: fail("learn: dashboard preview missing");
+
 const promptsPage = await get("/prompts");
 promptsPage.body.includes("data-prompt-tabbar") &&
 	promptsPage.body.includes("scrollend") &&
@@ -263,6 +276,13 @@ promptTabActive.includes("surface-container-highest") &&
 	!promptRailActive.includes("pm-cyan")
 	? pass("prompts: active tabs and rail links use neutral tones")
 	: fail("prompts: blue active tints still present");
+
+const dashboardMotion = [
+	...hoverCss.matchAll(/([^{}]*library__dashboard[^{}]*)\{([^}]*)\}/g),
+].filter((match) => /transform|animation/.test(match[2]));
+dashboardMotion.length === 0
+	? pass("learn: dashboard has no motion choreography")
+	: fail("learn: dashboard still has motion");
 
 const pmDocRule =
 	hoverCss.match(/\.pm-doc\[[^\]]*\]\{[^}]*gap:var\(--space-20\)[^}]*\}/)?.[0] ?? "";

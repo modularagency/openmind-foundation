@@ -24,17 +24,40 @@ if (db && email) {
 
 const activeRows = rows.filter((row) => row.enrollment.status === "active");
 
-const totals = activeRows.reduce(
-	(sum, row) => ({
-		lessons: sum.lessons + row.outline.lessonCount,
-		completed: sum.completed + row.outline.completedCount,
-	}),
-	{ lessons: 0, completed: 0 },
-);
-const averagePercent =
-	totals.lessons === 0
-		? 0
-		: Math.round((totals.completed / totals.lessons) * 100);
+const dashboardRow = activeRows[0] ?? null;
+const dashboardOutline = dashboardRow?.outline ?? null;
+const dashboardLessons =
+	dashboardOutline?.modules.flatMap((module) => module.lessons) ?? [];
+const dashboardResume =
+	dashboardLessons.find(
+		(lesson) => lesson.id === dashboardOutline?.resumeLessonId,
+	) ??
+	dashboardLessons[0] ??
+	null;
+const dashboardPercent = dashboardOutline?.percent ?? 38;
+const dashboardCompleted = dashboardOutline?.completedCount ?? 3;
+const dashboardLessonCount = dashboardOutline?.lessonCount ?? 8;
+const dashboardRemainingMinutes = dashboardOutline
+	? Math.max(
+			0,
+			Math.round(
+				dashboardOutline.totalMinutes * (1 - dashboardPercent / 100),
+			),
+		)
+	: 25;
+const dashboardTitle = dashboardRow?.course.title ?? "Your First Hour with AI";
+const dashboardResumeTitle =
+	dashboardResume?.title ??
+	(dashboardRow ? "Start the course" : "Spotting a fake message");
+const dashboardResumeMinutes = dashboardResume?.minutes ?? 8;
+const dashboardResumeHref = dashboardRow
+	? `/courses/${dashboardRow.course.slug}/learn${
+			dashboardResume ? `?lesson=${dashboardResume.id}` : ""
+		}`
+	: "/courses/first-hour-ai";
+const dashboardCta = dashboardRow
+	? { label: "Continue learning", href: dashboardResumeHref }
+	: { label: "Find a session", href: "/workshops" };
 ---
 
 <Base
@@ -52,40 +75,90 @@ const averagePercent =
 					</p>
 				</div>
 
-				<figure class="library__media">
-					<img
-						src={studioVisuals.studio27.src}
-						alt={studioVisuals.studio27.alt}
-						width={studioVisuals.studio27.width}
-						height={studioVisuals.studio27.height}
-						loading="eager"
-						decoding="async"
-					/>
-				</figure>
-			</header>
+				<div class="library__rail">
+					<figure class="library__media">
+						<img
+							src={studioVisuals.studio27.src}
+							alt={studioVisuals.studio27.alt}
+							width={studioVisuals.studio27.width}
+							height={studioVisuals.studio27.height}
+							loading="eager"
+							decoding="async"
+						/>
+					</figure>
 
-			{
-				email && activeRows.length > 0 && (
-					<aside class="library__summary" aria-label="Learning summary">
-						<dl class="library__summary-list">
+					<aside class="library__dashboard" aria-label="Student dashboard">
+						<div class="library__dashboard-course-row">
+							<p class="library__dashboard-course">{dashboardTitle}</p>
+							<span class="library__dashboard-percent">{dashboardPercent}%</span>
+						</div>
+
+						<div
+							class="library__dashboard-track"
+							role="progressbar"
+							aria-label={`${dashboardTitle} progress`}
+							aria-valuenow={dashboardPercent}
+							aria-valuemin="0"
+							aria-valuemax="100"
+						>
+							<span style={`width:${dashboardPercent}%`}></span>
+						</div>
+						<p class="library__dashboard-meta">
+							{dashboardCompleted} of {dashboardLessonCount} lessons completed · ~{
+								dashboardRemainingMinutes
+							} mins left
+						</p>
+
+						<dl class="library__dashboard-stats">
 							<div>
-								<dt>Courses</dt>
-								<dd>{activeRows.length}</dd>
+								<dt>Lessons completed</dt>
+								<dd>{dashboardCompleted}</dd>
 							</div>
 							<div>
-								<dt>Lessons complete</dt>
-								<dd>
-									{totals.completed} of {totals.lessons}
-								</dd>
+								<dt>Saved prompts &amp; sheets</dt>
+								<dd>4</dd>
 							</div>
 							<div>
-								<dt>Average progress</dt>
-								<dd>{averagePercent}%</dd>
+								<dt>Scam checks tried</dt>
+								<dd>2</dd>
 							</div>
 						</dl>
+
+						<div class="library__dashboard-resume">
+							<p class="library__dashboard-label">Pick up where you left off</p>
+							<a class="library__dashboard-resume-link" href={dashboardResumeHref}>
+								<span class="library__dashboard-resume-title">
+									{dashboardResumeTitle}
+								</span>
+								<span class="library__dashboard-resume-meta">
+									{dashboardResumeMinutes} min
+								</span>
+								<Icon name="arrow_forward" size={16} />
+							</a>
+						</div>
+
+						<div class="library__dashboard-saved">
+							<p class="library__dashboard-label">Saved for later</p>
+							<p class="library__dashboard-saved-title">
+								The three-question scam check
+							</p>
+							<p class="library__dashboard-saved-meta">
+								Cheat sheet · 4 min read
+							</p>
+						</div>
+
+						<div class="library__dashboard-foot">
+							<p class="library__dashboard-session">
+								Next session · none booked
+							</p>
+							<a class="btn btn--tonal" href={dashboardCta.href}>
+								{dashboardCta.label}
+								<Icon name="arrow_forward" size={16} />
+							</a>
+						</div>
 					</aside>
-				)
-			}
+				</div>
+			</header>
 
 			{
 				!email && (
@@ -217,37 +290,172 @@ const averagePercent =
 		object-position: center;
 	}
 
-	.library__summary {
+	.library__rail {
+		display: grid;
+		gap: var(--space-8);
+		align-content: start;
+	}
+
+	.library__dashboard {
 		display: grid;
 		gap: var(--space-4);
-		margin-bottom: var(--space-12);
 		padding: var(--space-6);
+		border: var(--hairline) solid rgb(255 255 255 / 0.06);
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container-low);
 	}
 
-	.library__summary-list {
-		display: grid;
-		gap: var(--space-4);
-		margin: 0;
-	}
-
-	.library__summary-list div {
+	.library__dashboard-course-row {
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: var(--space-4);
 	}
 
-	.library__summary-list dt {
-		color: var(--md-sys-color-outline);
-		font-size: var(--text-small);
+	.library__dashboard-course {
+		min-width: 0;
+		color: var(--md-sys-color-on-surface);
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
 	}
 
-	.library__summary-list dd {
-		margin: 0;
-		font-size: var(--text-ui);
+	.library__dashboard-percent {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
 		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.library__dashboard-track {
+		height: 4px;
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-high);
+		overflow: hidden;
+	}
+
+	.library__dashboard-track span {
+		display: block;
+		height: 100%;
+		border-radius: inherit;
+		background: var(--md-sys-color-on-surface);
+	}
+
+	.library__dashboard-meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.library__dashboard-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-2);
+		margin: 0;
+	}
+
+	.library__dashboard-stats div {
+		display: grid;
+		grid-template-rows: 1fr auto;
+		gap: var(--space-1);
+		padding: var(--space-3);
+		border-radius: 12px;
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.library__dashboard-stats dt {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 12px;
+		line-height: 1.35;
+	}
+
+	.library__dashboard-stats dd {
+		margin: 0;
+		color: var(--md-sys-color-on-surface);
+		font-size: 20px;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.library__dashboard-resume,
+	.library__dashboard-saved {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.library__dashboard-label {
+		color: var(--md-sys-color-outline);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.library__dashboard-resume-link {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: var(--space-3);
+		border-radius: 12px;
+		background: var(--md-sys-color-surface-container);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.library__dashboard-resume-link:hover {
+		background: var(--md-sys-color-surface-container-high);
+		text-decoration: none;
+	}
+
+	.library__dashboard-resume-title {
+		flex: 1;
+		min-width: 0;
+		font-size: var(--text-ui);
+		line-height: 1.4;
+	}
+
+	.library__dashboard-resume-meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		white-space: nowrap;
+	}
+
+	.library__dashboard-resume-link .icon {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.library__dashboard-saved-title {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		line-height: 1.4;
+	}
+
+	.library__dashboard-saved-meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.library__dashboard-foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-top: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.library__dashboard-session {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.library__dashboard-foot .btn {
+		flex: none;
 	}
 
 	.library__empty {
@@ -348,38 +556,15 @@ const averagePercent =
 		justify-self: start;
 	}
 
-	@media (min-width: 768px) {
-		.library__summary-list {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: var(--space-8);
-		}
-
-		.library__summary-list div {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: var(--space-1);
-		}
-
-		.library__summary-list dd {
-			font-size: var(--text-h3);
-			line-height: 1.15;
-		}
-	}
-
 	@media (min-width: 1024px) {
 		.library__hero {
 			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 			gap: var(--space-16);
-			align-items: stretch;
+			align-items: start;
 		}
 
-		.library__media {
-			aspect-ratio: auto;
-			min-height: clamp(320px, 27vw, 408px);
-		}
-
-		.library__summary {
-			padding: var(--space-8);
+		.library__intro {
+			padding-top: var(--space-10);
 		}
 
 		.library__row {
