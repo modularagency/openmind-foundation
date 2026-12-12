@@ -1,7 +1,7 @@
 # Open Mind Foundation
 
 The public site for [openmind.foundation](https://openmind.foundation): free,
-plain-English AI literacy and digital safety training.
+plain-English AI literacy and digital safety guidance.
 
 Built with **Astro** and **EmDash** (an Astro-native CMS), deployed to
 **Cloudflare Workers** with **D1** for content and **R2** for media.

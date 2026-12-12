@@ -89,7 +89,7 @@ const homeChecks = [
 	["tablet nav", "nav-compact"],
 	["rail controls", "rail-button"],
 	["header brand foundation", "Foundation"],
-	["hero headline", "AI Training for everyone."],
+	["hero headline", "AI learning for everyone."],
 	["hero image", "/images/home/hero-jumper.png"],
 	["first steps image", "/images/home/first-steps.avif"],
 	["work image", "/images/home/work-and-time.avif"],

@@ -3,12 +3,12 @@
 	"version": "1",
 	"meta": {
 		"name": "OpenMind™ Foundation",
-		"description": "Plain-English AI literacy and digital safety training",
+		"description": "Plain-English AI literacy and digital safety guidance",
 		"author": "Open Mind Foundation"
 	},
 	"settings": {
 		"title": "OpenMind™ Foundation",
-		"tagline": "Plain-English AI and digital safety training",
+		"tagline": "Plain-English AI skills and digital safety",
 		"timezone": "Europe/London",
 		"postsPerPage": 12
 	},

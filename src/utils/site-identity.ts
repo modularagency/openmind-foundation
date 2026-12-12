@@ -13,7 +13,7 @@ export interface StarterSiteIdentitySettings {
 }
 
 const DEFAULT_SITE_TITLE = "OpenMind™ Foundation";
-const DEFAULT_SITE_TAGLINE = "Plain-English AI and digital safety training";
+const DEFAULT_SITE_TAGLINE = "Plain-English AI skills and digital safety";
 
 export function resolveStarterSiteIdentity(settings?: StarterSiteIdentitySettings) {
 	return {
