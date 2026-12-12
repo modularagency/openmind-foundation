@@ -100,6 +100,12 @@ backdrop so Chromium cannot composite page text over the panel. The mobile drawe
 `--glass-surface-mobile` at the same opacity and blur. White titles and #c4c7c5
 descriptions stay above 12:1 on the panel, and hover uses #27272a.
 
+Mega panels pad at 32px, keep a 24px gap under the title row, and use compact
+link rows with 8px vertical and 12px horizontal hover padding. An odd final
+link cell is either filled by a calm note (Learning) or spans both columns, and
+the tablet drawer lets its third group span both columns so no grid slot is
+left empty.
+
 The header fill and its own blur sit on `.site-header::before`, never on the
 header element itself: an ancestor with `backdrop-filter` caps the backdrop
 root, which would stop the mega panel from sampling and blurring the page

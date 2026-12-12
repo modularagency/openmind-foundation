@@ -454,6 +454,11 @@ for (const id of ["pathways", "courses", "tools", "scam-checker", "news"]) {
 		: fail(`home section #${id} missing`);
 }
 
+home.body.includes('mega__note') &&
+home.body.includes("New to the words?")
+	? pass("mega menu: balanced odd-cell note")
+	: fail("mega menu: balanced note missing");
+
 home.body.includes("data-section-bar") && home.body.includes("Page sections")
 	? pass("floating section bar present")
 	: fail("floating section bar missing");

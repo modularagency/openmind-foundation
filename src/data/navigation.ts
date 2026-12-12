@@ -11,6 +11,8 @@ export interface MegaMenu {
 	href: string;
 	cta: string;
 	items: MegaMenuLink[];
+	/** Optional calm note that fills an odd final grid cell. */
+	note?: string;
 }
 
 export const megaMenus: MegaMenu[] = [
@@ -47,6 +49,7 @@ export const megaMenus: MegaMenu[] = [
 				href: "/glossary",
 			},
 		],
+		note: "New to the words? The free first hour course takes about fifty minutes.",
 	},
 	{
 		id: "tools-safety",
