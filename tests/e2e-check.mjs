@@ -510,6 +510,13 @@ home.body.includes("Start with something small")
 	? pass("home: course rail bleeds to the right edge")
 	: fail("home: course rail bleed missing");
 
+home.body.includes("A route through the courses") &&
+home.body.includes("Community and impact") &&
+home.body.includes("Community &amp; Impact") &&
+home.body.includes("Pathways")
+	? pass("header: pathways and community menus")
+	: fail("header: pathways or community menu missing");
+
 home.body.includes('mega__note') &&
 home.body.includes("New to the words?")
 	? pass("mega menu: balanced odd-cell note")

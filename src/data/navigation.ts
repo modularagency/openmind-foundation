@@ -7,6 +7,8 @@ export interface MegaMenuLink {
 export interface MegaMenu {
 	id: string;
 	label: string;
+	/** Shorter label for the desktop bar when the full name is too wide. */
+	navLabel?: string;
 	title: string;
 	href: string;
 	cta: string;
@@ -77,6 +79,65 @@ export const megaMenus: MegaMenu[] = [
 				title: "Knowledge base",
 				description: "The longer answers, settings and how-tos.",
 				href: "/knowledge-base",
+			},
+		],
+	},
+	{
+		id: "pathways",
+		label: "Pathways",
+		title: "A route through the courses",
+		href: "/courses",
+		cta: "All courses",
+		items: [
+			{
+				title: "Starting out at home",
+				description: "The basics, at your own pace, from the very first prompt.",
+				href: "/courses/first-hour-ai",
+			},
+			{
+				title: "Practical work and admin",
+				description: "Drafting, summarising and keeping work confidential.",
+				href: "/courses/ai-at-work",
+			},
+			{
+				title: "Community and group hosts",
+				description: "A ready-to-run session for libraries and classrooms.",
+				href: "/courses/teaching-ai-safety",
+			},
+			{
+				title: "Prompts and cheat sheets",
+				description: "Copy-and-adapt prompts for everyday tasks.",
+				href: "/prompts",
+			},
+		],
+	},
+	{
+		id: "community",
+		label: "Community & Impact",
+		navLabel: "Community",
+		title: "Community and impact",
+		href: "/forum",
+		cta: "Join the forum",
+		items: [
+			{
+				title: "Local sessions",
+				description: "In-person workshops and meetups across the Highlands and beyond.",
+				href: "/workshops",
+			},
+			{
+				title: "Community partners",
+				description: "Libraries, community centres and workplaces we run sessions with.",
+				href: "/for-educators",
+			},
+			{
+				title: "Real stories and guides",
+				description: "Plain-English news, explainers and learner stories.",
+				href: "/news",
+			},
+			{
+				title: "About the foundation",
+				description: "Who runs it, how it is funded, and what we stand for.",
+				href: "/about",
 			},
 		],
 	},

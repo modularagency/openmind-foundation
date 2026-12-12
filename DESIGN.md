@@ -100,7 +100,9 @@ backdrop so Chromium cannot composite page text over the panel. The mobile drawe
 `--glass-surface-mobile` at the same opacity and blur. White titles and #c4c7c5
 descriptions stay above 12:1 on the panel, and hover uses #222226.
 
-Mega panels pad at 32px, keep a 24px gap under the title row, and use compact
+The desktop bar carries Learning, Tools & Safety, Pathways, Community (full
+label from 1360px) and Foundation. Below 1280px the same menus live in the
+tablet drawer. Mega panels pad at 32px, keep a 24px gap under the title row, and use compact
 link rows with 8px vertical and 12px horizontal hover padding. An odd final
 link cell is either filled by a calm note (Learning) or spans both columns, and
 the tablet drawer lets its third group span both columns so no grid slot is
