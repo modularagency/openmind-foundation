@@ -1,5 +1,6 @@
 ---
 import FeatureCard from "./FeatureCard.astro";
+import { studioVisuals } from "../data/studio-visuals";
 
 const cards = [
 	{
@@ -7,9 +8,8 @@ const cards = [
 		body: "Build calm, practical AI habits with zero jargon",
 		href: "/courses",
 		variant: "lessons" as const,
-		image: "/images/home/first-steps.avif",
-		imageAlt:
-			"A person climbing bright blue steps between purple and lime arches on a vivid orange set, representing a first step into practical AI learning.",
+		image: studioVisuals.studio31.src,
+		imageAlt: studioVisuals.studio31.alt,
 	},
 	{
 		title: "For online safety",
@@ -22,18 +22,16 @@ const cards = [
 		body: "Find helpful tools for everyday tasks and clearer workflows",
 		href: "/tools",
 		variant: "tools" as const,
-		image: "/images/home/work-and-time.avif",
-		imageAlt:
-			"A person in a bright blue and pink tracksuit holding a compact camera against a yellow backdrop, illustrating practical tools for work and time.",
+		image: studioVisuals.studio32.src,
+		imageAlt: studioVisuals.studio32.alt,
 	},
 	{
 		title: "For teaching & communities",
 		body: "Run local sessions and share trusted guides with others",
 		href: "/educators",
 		variant: "groups" as const,
-		image: "/images/home/community-workshops.avif",
-		imageAlt:
-			"A person in a red outfit sitting on a stool and holding yellow glasses against a teal backdrop, illustrating a community learning session.",
+		image: studioVisuals.studio33.src,
+		imageAlt: studioVisuals.studio33.alt,
 	},
 ];
 ---

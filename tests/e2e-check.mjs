@@ -98,10 +98,10 @@ const homeChecks = [
 	["hero headline", "AI learning for everyone."],
 	["hero image", "/images/home/ai-built-with-communities.png"],
 	["hero cutout", "hero__cutout"],
-	["first steps image", "/images/home/first-steps.avif"],
-	["work image", "/images/home/work-and-time.avif"],
-	["scam image", "/images/home/scams-safety.avif"],
-	["workshops image", "/images/home/community-workshops.avif"],
+	["first steps image", "/images/studio/studio-31.avif"],
+	["work image", "/images/studio/studio-32.avif"],
+	["scam image", "/images/studio/studio-34.avif"],
+	["workshops image", "/images/studio/studio-33.avif"],
 	["spotlight safety", "Spot a scam in two minutes"],
 	["spotlight courses", "Start with one short course"],
 	["spotlight scam cta", "Try the scam check"],
@@ -137,6 +137,13 @@ for (const [label, needle] of homeChecks) {
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");
+
+(() => {
+	const studio = [...home.body.matchAll(/\/images\/studio\/studio-\d+\.avif/g)].map((match) => match[0]);
+	return new Set(studio).size >= 22;
+})()
+	? pass("home: distinct studio visuals across cards")
+	: fail("home: studio visual distribution missing");
 
 home.body.includes("Safety first") || home.body.includes("Then confidence")
 	? fail("home: spotlight eyebrows still present")
@@ -364,8 +371,8 @@ courseIndex.body.match(/course-card__media/g)?.length >= 4
 	? pass("courses index: a picture on every course card")
 	: fail("courses index: course card pictures missing");
 
-courseIndex.body.includes('alt="A smiling woman in a pink shirt working at a laptop') &&
-	courseIndex.body.includes('alt="A facilitator speaking to a seated group')
+courseIndex.body.includes('alt="A woman with long dark hair in a sunlit-yellow jacket') &&
+	courseIndex.body.includes('alt="A woman with silver hair in a sunlit-yellow blouse')
 	? pass("courses index: descriptive picture alt text")
 	: fail("courses index: picture alt text missing");
 

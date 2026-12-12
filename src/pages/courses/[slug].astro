@@ -5,7 +5,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { loadCourse, loadCourses } from "../../lib/content";
 import { courseImage } from "../../data/course-images";
-import { editorialVisuals } from "../../data/editorial-visuals";
+import { studioVisuals } from "../../data/studio-visuals";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
 import { COURSE_FORMAT_LABELS } from "../../lib/types";
 
@@ -65,14 +65,14 @@ const next =
 const heroImage = courseImage(course);
 
 const lessonVisuals = [
-	editorialVisuals.coursePrompt,
-	editorialVisuals.courseCheck,
-	editorialVisuals.knowledgeWords,
-	editorialVisuals.pathwaysSteps,
-	editorialVisuals.scamsSignals,
-	editorialVisuals.knowledgeSafety,
-	editorialVisuals.courseCommunity,
-	editorialVisuals.knowledgePartners,
+	studioVisuals.studio21,
+	studioVisuals.studio22,
+	studioVisuals.studio23,
+	studioVisuals.studio24,
+	studioVisuals.studio25,
+	studioVisuals.studio26,
+	studioVisuals.studio27,
+	studioVisuals.studio28,
 ];
 
 const bundleCourseFor = (title: string) =>
@@ -137,8 +137,8 @@ const railItems = [
 							<img
 								src={visual.src}
 								alt={visual.alt}
-								width="1200"
-								height="750"
+								width={visual.width}
+								height={visual.height}
 								loading="lazy"
 								decoding="async"
 							/>
@@ -238,8 +238,8 @@ const railItems = [
 										<img
 											src={included ? courseImage(included).src : visual.src}
 											alt={included ? courseImage(included).alt : visual.alt}
-											width="1200"
-											height="750"
+											width={included ? courseImage(included).width : visual.width}
+											height={included ? courseImage(included).height : visual.height}
 											loading="lazy"
 											decoding="async"
 										/>

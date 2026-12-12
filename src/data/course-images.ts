@@ -1,5 +1,5 @@
 import type { CourseView, Pathway } from "../lib/types";
-import { editorialVisuals } from "./editorial-visuals";
+import { studioVisuals } from "./studio-visuals";
 
 /**
  * Pictures for course cards. The seed has no image field yet, so slugs are
@@ -15,15 +15,15 @@ export interface CourseImage {
 }
 
 const BY_SLUG: Record<string, CourseImage> = {
-	"first-hour-ai": editorialVisuals.courseHero,
-	"ai-at-work": editorialVisuals.coursePrompt,
-	"teaching-ai-safety": editorialVisuals.educatorsGroup,
-	"full-programme": editorialVisuals.courseCommunity,
-	"spotting-ai-scams-deepfakes": editorialVisuals.scamsSignals,
-	"ai-everyday-planning-lists": editorialVisuals.courseCheck,
-	"privacy-never-paste": editorialVisuals.knowledgeSafety,
-	"helping-parents-older-relatives": editorialVisuals.knowledgePartners,
-	"writing-better-prompts": editorialVisuals.knowledgeWords,
+	"first-hour-ai": studioVisuals.studio06,
+	"ai-at-work": studioVisuals.studio04,
+	"teaching-ai-safety": studioVisuals.studio19,
+	"full-programme": studioVisuals.studio02,
+	"spotting-ai-scams-deepfakes": studioVisuals.studio08,
+	"ai-everyday-planning-lists": studioVisuals.studio11,
+	"privacy-never-paste": studioVisuals.studio10,
+	"helping-parents-older-relatives": studioVisuals.studio17,
+	"writing-better-prompts": studioVisuals.studio12,
 };
 
 const BY_PATHWAY: Record<Pathway, CourseImage> = {

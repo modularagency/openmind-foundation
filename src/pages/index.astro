@@ -10,6 +10,7 @@ import FeatureCards from "../components/FeatureCards.astro";
 import SpotlightBand from "../components/SpotlightBand.astro";
 import SectionBar from "../components/SectionBar.astro";
 import TopReposShowcase from "../components/repos/TopReposShowcase.astro";
+import { studioVisuals } from "../data/studio-visuals";
 import Icon from "../components/Icon.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
@@ -146,10 +147,10 @@ const starter = starterCourse?.view ?? null;
 			<div class="scam-section__copy">
 				<img
 					class="scam-section__media"
-					src="/images/home/scams-safety.avif"
-					alt="A glossy orange robot bird with yellow feet on a deep blue background, illustrating the AI-generated messages used in the scam check."
-					width="2688"
-					height="1512"
+					src={studioVisuals.studio34.src}
+					alt={studioVisuals.studio34.alt}
+					width={studioVisuals.studio34.width}
+					height={studioVisuals.studio34.height}
 					loading="lazy"
 					decoding="async"
 				/>

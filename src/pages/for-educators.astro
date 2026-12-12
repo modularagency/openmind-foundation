@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import { editorialVisuals } from "../data/editorial-visuals";
+import { studioVisuals } from "../data/studio-visuals";
 
 const covers = [
 	{
@@ -9,21 +10,21 @@ const covers = [
 		body: "A short, honest explanation with no science fiction. People leave able to describe it in one sentence.",
 		href: "/courses/first-hour-ai",
 		label: "Read the lesson",
-		image: editorialVisuals.courseHero,
+		image: studioVisuals.studio01,
 	},
 	{
 		title: "Spotting a scam",
 		body: "Live examples, including the new-number message and the parcel fee. We practise the three-question check together.",
 		href: "/scam-checker",
 		label: "Run the scam check",
-		image: editorialVisuals.courseCheck,
+		image: studioVisuals.studio13,
 	},
 	{
 		title: "Deciding for yourself",
 		body: "What people are comfortable using, what to keep private, and where to get help afterwards.",
 		href: "/knowledge-base",
 		label: "Longer answers",
-		image: editorialVisuals.knowledgeWords,
+		image: studioVisuals.studio29,
 	},
 ];
 
@@ -33,7 +34,7 @@ const formats = [
 		body: "A single session for a group of any size, in person or online.",
 		href: "/book",
 		label: "Ask about it",
-		image: editorialVisuals.coursePrompt,
+		image: studioVisuals.studio30,
 	},
 	{
 		title: "Three-session course",
