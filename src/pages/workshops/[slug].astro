@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
 import { workshopDb } from "../../lib/workshops/schema";
 import {
 	getWorkshopBySlug,
@@ -268,6 +269,18 @@ const buttonLabel =
 			</div>
 		</div>
 	</section>
+
+	<DiscoveryBand
+		title="Prefer to learn at your own pace?"
+		body="The same material runs online as a twelve-lesson course, with saved progress and the option to revisit any lesson."
+		links={[
+			{
+				label: "See the online course",
+				href: "/courses/foundation-artificial-intelligence",
+			},
+			{ label: "All sessions", href: "/workshops" },
+		]}
+	/>
 </Base>
 
 <script>

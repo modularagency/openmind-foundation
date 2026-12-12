@@ -192,10 +192,14 @@ Page sequences:
 - Tools: B introduction, D directory, G discovery.
 - Scam checker: A split, G discovery.
 - Forum: B header, category grid, E thread feed, guidelines, G discovery.
-- Paid course: K right-edge hero, three outcome cards, offset syllabus with a
-  sticky facts column, wide enrol band, G discovery.
-- Learner: L workspace with the syllabus rail, lesson body, one filled progress
-  pill and outline previous/next. No entrance animation over lesson text.
+- Paid course: K right-edge hero, asymmetric outcome rows on the open canvas,
+  offset syllabus with a sticky facts column, wide enrol band, G discovery.
+- Learner: split heading with a progress summary panel, then enrolled course
+  rows; the player is an L workspace with the syllabus rail, lesson body, one
+  filled progress pill and outline previous/next. No entrance animation over
+  lesson text.
+- Checkout and workshop confirmations use a reversed split: editorial copy on
+  the left, receipt, price or booking status panel on the right.
 - Workshops: statement hero, M featured session, dated rows for later dates,
   G discovery. Detail: N hero, facts strip, description with an aside card,
   booking panel, with fixed, pay-what-you-can and free variants.

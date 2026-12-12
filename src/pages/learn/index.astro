@@ -22,6 +22,18 @@ if (db && email) {
 }
 
 const activeRows = rows.filter((row) => row.enrollment.status === "active");
+
+const totals = activeRows.reduce(
+	(sum, row) => ({
+		lessons: sum.lessons + row.outline.lessonCount,
+		completed: sum.completed + row.outline.completedCount,
+	}),
+	{ lessons: 0, completed: 0 },
+);
+const averagePercent =
+	totals.lessons === 0
+		? 0
+		: Math.round((totals.completed / totals.lessons) * 100);
 ---
 
 <Base
@@ -31,11 +43,36 @@ const activeRows = rows.filter((row) => row.enrollment.status === "active");
 	<section class="section library">
 		<div class="container">
 			<header class="library__head">
-				<h1>Your learning</h1>
-				<p>
-					Every course you own, with the next lesson ready to pick up. Progress
-					is saved as you go.
-				</p>
+				<div class="library__intro">
+					<h1>Your learning</h1>
+					<p>
+						Every course you own, with the next lesson ready to pick up. Progress
+						is saved as you go.
+					</p>
+				</div>
+
+				{
+					email && activeRows.length > 0 && (
+						<aside class="library__summary">
+							<dl class="library__summary-list">
+								<div>
+									<dt>Courses</dt>
+									<dd>{activeRows.length}</dd>
+								</div>
+								<div>
+									<dt>Lessons complete</dt>
+									<dd>
+										{totals.completed} of {totals.lessons}
+									</dd>
+								</div>
+								<div>
+									<dt>Average progress</dt>
+									<dd>{averagePercent}%</dd>
+								</div>
+							</dl>
+						</aside>
+					)
+				}
 			</header>
 
 			{
@@ -126,9 +163,14 @@ const activeRows = rows.filter((row) => row.enrollment.status === "active");
 
 	.library__head {
 		display: grid;
+		gap: var(--space-6);
+		margin-bottom: var(--space-12);
+	}
+
+	.library__intro {
+		display: grid;
 		gap: var(--space-3);
 		max-width: 52ch;
-		margin-bottom: var(--space-12);
 	}
 
 	.library__head h1 {
@@ -141,6 +183,38 @@ const activeRows = rows.filter((row) => row.enrollment.status === "active");
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
 		line-height: 1.65;
+	}
+
+	.library__summary {
+		display: grid;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.library__summary-list {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+	}
+
+	.library__summary-list div {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
+	.library__summary-list dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.library__summary-list dd {
+		margin: 0;
+		font-size: var(--text-ui);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.library__empty {
@@ -242,6 +316,16 @@ const activeRows = rows.filter((row) => row.enrollment.status === "active");
 	}
 
 	@media (min-width: 1024px) {
+		.library__head {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr);
+			gap: var(--space-20);
+			align-items: end;
+		}
+
+		.library__summary {
+			padding: var(--space-8);
+		}
+
 		.library__row {
 			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) auto;
 			align-items: center;

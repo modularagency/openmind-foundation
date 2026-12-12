@@ -133,7 +133,7 @@ const firstPreview = outline.modules
 	</section>
 
 	<section class="section outcomes">
-		<div class="container">
+		<div class="container outcomes__grid">
 			<header class="outcomes__head">
 				<h2>What changes after twelve lessons</h2>
 				<p>
@@ -141,16 +141,22 @@ const firstPreview = outline.modules
 					making you careless.
 				</p>
 			</header>
-			<ul class="outcomes__grid">
+
+			<ol class="outcomes__list">
 				{
-					outcomes.map((outcome) => (
+					outcomes.map((outcome, index) => (
 						<li class="outcome">
-							<h3>{outcome.title}</h3>
-							<p>{outcome.body}</p>
+							<span class="outcome__index" aria-hidden="true">
+								{String(index + 1).padStart(2, "0")}
+							</span>
+							<div class="outcome__copy">
+								<h3>{outcome.title}</h3>
+								<p>{outcome.body}</p>
+							</div>
 						</li>
 					))
 				}
-			</ul>
+			</ol>
 		</div>
 	</section>
 
@@ -251,6 +257,7 @@ const firstPreview = outline.modules
 		body="The first two lessons are free to read, and the rest of the library is open without an account."
 		links={[
 			{ label: "Preview a lesson", href: `/courses/${course.slug}/learn?lesson=${firstPreview?.id ?? ""}` },
+			{ label: "In-person sessions", href: "/workshops" },
 			{ label: "Browse the courses", href: "/courses" },
 			{ label: "Ask a question", href: "/forum" },
 		]}
@@ -328,8 +335,8 @@ const firstPreview = outline.modules
 	.outcomes__head {
 		display: grid;
 		gap: var(--space-3);
-		max-width: 52ch;
-		margin-bottom: var(--space-8);
+		align-content: start;
+		max-width: 40ch;
 	}
 
 	.outcomes__head h2,
@@ -349,7 +356,11 @@ const firstPreview = outline.modules
 
 	.outcomes__grid {
 		display: grid;
-		gap: var(--grid-gap);
+		gap: var(--space-8);
+	}
+
+	.outcomes__list {
+		display: grid;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -357,11 +368,27 @@ const firstPreview = outline.modules
 
 	.outcome {
 		display: grid;
-		align-content: start;
-		gap: var(--space-3);
-		padding: var(--space-8);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-5);
+		align-items: start;
+		padding-block: var(--space-6);
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+	}
+
+	.outcome:last-child {
+		border-bottom: 1px solid var(--md-sys-color-outline-variant);
+	}
+
+	.outcome__index {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+		padding-top: 6px;
+	}
+
+	.outcome__copy {
+		display: grid;
+		gap: var(--space-2);
 	}
 
 	.outcome h3 {
@@ -372,7 +399,8 @@ const firstPreview = outline.modules
 	.outcome p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: 1.65;
+		max-width: 52ch;
 	}
 
 	.syllabus__grid {
@@ -516,10 +544,6 @@ const firstPreview = outline.modules
 			padding-block: var(--space-20) var(--space-16);
 		}
 
-		.outcomes__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-
 		.enrol__panel {
 			grid-template-columns: minmax(0, 1.2fr) auto;
 			align-items: center;
@@ -550,6 +574,12 @@ const firstPreview = outline.modules
 			height: 620px;
 			aspect-ratio: auto;
 			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		}
+
+		.outcomes__grid {
+			grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+			gap: var(--space-20);
+			align-items: start;
 		}
 
 		.syllabus__grid {
