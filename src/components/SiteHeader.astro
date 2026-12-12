@@ -71,7 +71,7 @@ const compactLinks = [
 							)}
 						</button>
 
-						<div class="mega" id={`mega-${menu.id}`} data-mega-panel hidden>
+						<div class="mega" id={`mega-${menu.id}`} data-mega-panel aria-hidden="true">
 							<div class="mega__panel">
 								<div class="mega__head">
 									<h2>{menu.title}</h2>
@@ -164,15 +164,13 @@ const compactLinks = [
 			openGroup = group;
 			group.classList.add("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "true");
-			const panel = panelOf(group);
-			if (panel) panel.hidden = false;
+			panelOf(group)?.setAttribute("aria-hidden", "false");
 		};
 
 		const closeMenu = (group: HTMLElement) => {
 			group.classList.remove("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "false");
-			const panel = panelOf(group);
-			if (panel) panel.hidden = true;
+			panelOf(group)?.setAttribute("aria-hidden", "true");
 			if (openGroup === group) openGroup = null;
 		};
 
@@ -193,7 +191,7 @@ const compactLinks = [
 			closeTimer = window.setTimeout(() => {
 				if (group.contains(document.activeElement)) return;
 				closeMenu(group);
-			}, 200);
+			}, 140);
 		};
 
 		for (const group of groups) {
@@ -230,6 +228,10 @@ const compactLinks = [
 				if (openGroup === group && (!next || !group.contains(next))) {
 					closeMenu(group);
 				}
+			});
+
+			panelOf(group)?.addEventListener("pointerenter", () => {
+				if (hoverable.matches) window.clearTimeout(closeTimer);
 			});
 
 			panelOf(group)?.addEventListener("click", (event) => {
@@ -468,10 +470,36 @@ const compactLinks = [
 		justify-content: center;
 		padding-top: var(--space-2);
 		pointer-events: none;
+		opacity: 0;
+		visibility: hidden;
+		transform: translate3d(0, -6px, 0);
+		transition:
+			opacity 170ms cubic-bezier(0.4, 0, 1, 1),
+			transform 170ms cubic-bezier(0.4, 0, 1, 1),
+			visibility 0s linear 170ms;
 	}
 
-	.mega[hidden] {
-		display: none;
+	/* An invisible bridge spans the gap between the nav pill and the panel,
+	   so moving the pointer down does not briefly leave the group. */
+	.mega::before {
+		content: "";
+		position: absolute;
+		top: calc(-1 * var(--space-3));
+		left: 50%;
+		width: min(620px, calc(100vw - 2 * var(--gutter-desktop)));
+		height: var(--space-5);
+		transform: translateX(-50%);
+		pointer-events: auto;
+	}
+
+	.mega-group.is-open .mega {
+		opacity: 1;
+		visibility: visible;
+		transform: translate3d(0, 0, 0);
+		transition:
+			opacity 220ms cubic-bezier(0.2, 0, 0, 1),
+			transform 220ms cubic-bezier(0.2, 0, 0, 1),
+			visibility 0s linear 0s;
 	}
 
 	.mega__panel {
@@ -490,8 +518,6 @@ const compactLinks = [
 		box-shadow: var(--md-sys-elevation-menu),
 			inset 0 1px 0 var(--glass-highlight);
 		isolation: isolate;
-		animation: mega-in var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard);
 	}
 
 	/* The fill sits above the blurred backdrop. Chromium otherwise composites
@@ -503,17 +529,6 @@ const compactLinks = [
 		z-index: -1;
 		border-radius: inherit;
 		background: var(--glass-surface);
-	}
-
-	@keyframes mega-in {
-		from {
-			opacity: 0;
-			transform: translateY(-4px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
 	}
 
 	.mega__head {
@@ -860,8 +875,18 @@ const compactLinks = [
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.mega__panel {
-			animation: none;
+		.mega {
+			transform: none !important;
+			transition:
+				opacity 120ms linear,
+				visibility 0s linear 120ms;
+		}
+
+		.mega-group.is-open .mega {
+			transform: none;
+			transition:
+				opacity 120ms linear,
+				visibility 0s linear 0s;
 		}
 
 		.nav__trigger,

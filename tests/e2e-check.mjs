@@ -331,6 +331,21 @@ megaPanelRule.length > 0 &&
 	? pass("mega menu: auto height and uniform 160px tiles")
 	: fail("mega menu: fixed height or tile stretching remains");
 
+const megaClosedRule =
+	hoverCss.match(/\.mega\[[^\]]*\]\{[^}]*opacity:0[^}]*visibility:hidden[^}]*\}/)?.[0] ?? "";
+const megaOpenRule =
+	hoverCss.match(/\.mega-group\[[^\]]*\]\.is-open \.mega\[[^\]]*\]\{[^}]*opacity:1[^}]*\}/)?.[0] ?? "";
+const megaBridgeRule =
+	hoverCss.match(/\.mega\[[^\]]*\]:before\{[^}]*pointer-events:auto[^}]*\}/)?.[0] ?? "";
+(home.body.match(/class="mega"/g)?.length ?? 0) === 5 &&
+	!home.body.includes("data-mega-panel hidden") &&
+	megaClosedRule.includes(".17s") &&
+	megaClosedRule.includes("visibility 0s linear .17s") &&
+	megaOpenRule.includes(".22s") &&
+	megaBridgeRule.length > 0
+	? pass("header: mega panels animate in place with a hover bridge")
+	: fail("header: mega panel transition or hover bridge missing");
+
 const heroShellRule =
 	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
 heroShellRule.includes("var(--gutter-desktop)") &&
