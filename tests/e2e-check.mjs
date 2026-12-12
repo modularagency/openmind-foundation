@@ -63,7 +63,7 @@ for (const route of routes) {
 
 const home = await get("/");
 const homeChecks = [
-	["header logo", "/images/openmind-foundation-logo.png"],
+	["logo asset", "/images/openmind-foundation-logo.png"],
 	["header book action", 'class="btn btn--header" href="/book"'],
 	["header login action", 'href="/_emdash/admin/"'],
 	["chat widget trigger", "data-chat-trigger"],
@@ -76,7 +76,8 @@ const homeChecks = [
 	["mega learning title", "Pick up a practical skill"],
 	["mega tools title", "Tools worth knowing, scams worth spotting"],
 	["mega foundation title", "Open, transparent and local"],
-	["header logo alt", 'alt="Open Mind Foundation"'],
+	["header brand", "OpenMind"],
+	["header brand foundation", "Foundation"],
 	["hero headline", "AI Training for everyone."],
 	["hero image", "/images/home/hero-jumper.png"],
 	["first steps image", "/images/home/first-steps.avif"],
