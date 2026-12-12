@@ -1785,6 +1785,566 @@
 					"safety_note": "Chats are anonymised, but anything you type still leaves your device. Treat it as public.",
 					"featured": true
 				}
+			},
+			{
+				"id": "quillbot",
+				"status": "published",
+				"data": {
+					"name": "QuillBot",
+					"summary": "Rewrites, shortens and grammar-checks a draft so it reads more clearly.",
+					"category": "writing",
+					"url": "https://quillbot.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with a word limit; paid plans remove it.",
+					"safety_note": "Do not paste unpublished client work or personal records.",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-flow",
+				"status": "published",
+				"data": {
+					"name": "Google Flow",
+					"summary": "Google Labs tool for turning prompts and reference images into short video scenes.",
+					"category": "images-design",
+					"url": "https://labs.google/flow",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Labs experiments can change or close. Check availability before you rely on one.",
+					"featured": false
+				}
+			},
+			{
+				"id": "pomelli",
+				"status": "published",
+				"data": {
+					"name": "Pomelli",
+					"summary": "Google Labs tool for turning a brand's look into campaign images and copy.",
+					"category": "images-design",
+					"url": "https://labs.google/pomelli",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Only upload brand material you have permission to use.",
+					"featured": false
+				}
+			},
+			{
+				"id": "stitch",
+				"status": "published",
+				"data": {
+					"name": "Stitch",
+					"summary": "Google Labs tool for turning a plain-English idea into a screen design.",
+					"category": "images-design",
+					"url": "https://stitch.withgoogle.com/",
+					"pricing": "free",
+					"cost_note": "Free with a Google account; limits may apply.",
+					"safety_note": "Do not paste private user data into a design prompt.",
+					"featured": false
+				}
+			},
+			{
+				"id": "opal",
+				"status": "published",
+				"data": {
+					"name": "Opal",
+					"summary": "Google Labs tool for building small AI-powered apps from simple steps.",
+					"category": "work-productivity",
+					"url": "https://opal.withgoogle.com/",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Test anything you build before sharing it with other people.",
+					"featured": false
+				}
+			},
+			{
+				"id": "mixboard",
+				"status": "published",
+				"data": {
+					"name": "Mixboard",
+					"summary": "Google Labs board for collecting images, notes and visual ideas in one place.",
+					"category": "images-design",
+					"url": "https://labs.google/mixboard",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Keep client material and unreleased work out of shared boards.",
+					"featured": false
+				}
+			},
+			{
+				"id": "disco",
+				"status": "published",
+				"data": {
+					"name": "Disco",
+					"summary": "Google Labs experiment that turns open tabs into a focused, guided reading view.",
+					"category": "research-study",
+					"url": "https://labs.google/disco",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Check the original page before repeating a summary.",
+					"featured": false
+				}
+			},
+			{
+				"id": "learn-your-way",
+				"status": "published",
+				"data": {
+					"name": "Learn Your Way",
+					"summary": "Google Labs experiment that turns study notes into interactive lessons.",
+					"category": "research-study",
+					"url": "https://labs.google/learnyourway",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Use it to practise, then check the facts against your own material.",
+					"featured": false
+				}
+			},
+			{
+				"id": "pillowfort",
+				"status": "published",
+				"data": {
+					"name": "Pillowfort",
+					"summary": "Google Labs experiment for shared visual boards and collaborative idea work.",
+					"category": "images-design",
+					"url": "https://labs.google/pillowfort",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Do not put personal details on a shared board.",
+					"featured": false
+				}
+			},
+			{
+				"id": "playground",
+				"status": "published",
+				"data": {
+					"name": "Playground",
+					"summary": "Google Labs collection of small experiments for images, words and quick creative tests.",
+					"category": "images-design",
+					"url": "https://labs.google/playground",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Labs tools are experiments; export anything you want to keep.",
+					"featured": false
+				}
+			},
+			{
+				"id": "stax",
+				"status": "published",
+				"data": {
+					"name": "Stax",
+					"summary": "Google Labs experiment for turning notes into structured study cards.",
+					"category": "research-study",
+					"url": "https://labs.google/stax",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "Check each card against the original notes before revising from it.",
+					"featured": false
+				}
+			},
+			{
+				"id": "vantage",
+				"status": "published",
+				"data": {
+					"name": "Vantage",
+					"summary": "Google Labs experiment for comparing viewpoints on a question or decision.",
+					"category": "research-study",
+					"url": "https://labs.google/vantage",
+					"pricing": "free",
+					"cost_note": "Free while in Google Labs; access varies by country.",
+					"safety_note": "A comparison is a starting point, not a balanced verdict.",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-ai-edge-eloquent",
+				"status": "published",
+				"data": {
+					"name": "Google AI Edge Eloquent",
+					"summary": "Google AI Edge app for tidying spoken notes and transcripts on your device.",
+					"category": "writing",
+					"url": "https://ai.google.dev/edge",
+					"pricing": "free",
+					"cost_note": "Free from Google AI Edge; features vary by device.",
+					"safety_note": "Check the transcript before you rely on it, especially names and numbers.",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-ai-edge-foresight",
+				"status": "published",
+				"data": {
+					"name": "Google AI Edge Foresight",
+					"summary": "Google AI Edge experiment for exploring signals and likely outcomes on a device.",
+					"category": "work-productivity",
+					"url": "https://ai.google.dev/edge",
+					"pricing": "free",
+					"cost_note": "Free from Google AI Edge; features vary by device.",
+					"safety_note": "A forecast is not a fact; keep a human check in the loop.",
+					"featured": false
+				}
+			},
+			{
+				"id": "gemini-science-literature",
+				"status": "published",
+				"data": {
+					"name": "Gemini for Science and Literature",
+					"summary": "Gemini tools for exploring scientific literature and surfacing relevant papers.",
+					"category": "research-study",
+					"url": "https://gemini.google.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; paid plans add newer models and more use.",
+					"safety_note": "Open the cited papers yourself. Do not treat a summary as a literature review.",
+					"featured": false
+				}
+			},
+			{
+				"id": "claude",
+				"status": "published",
+				"data": {
+					"name": "Claude",
+					"summary": "A calm conversational assistant for drafting, explaining and thinking through a problem.",
+					"category": "writing",
+					"url": "https://claude.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with limits; paid plans add more use.",
+					"safety_note": "Keep names, addresses and confidential documents out of the chat.",
+					"featured": false
+				}
+			},
+			{
+				"id": "deepl",
+				"status": "published",
+				"data": {
+					"name": "DeepL",
+					"summary": "Translation and writing help that keeps sentences natural in the target language.",
+					"category": "writing",
+					"url": "https://www.deepl.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with a text limit; paid plans add more.",
+					"safety_note": "Do not paste confidential documents unless your plan allows it.",
+					"featured": false
+				}
+			},
+			{
+				"id": "adobe-firefly",
+				"status": "published",
+				"data": {
+					"name": "Adobe Firefly",
+					"summary": "Image generation and editing inside Adobe's creative tools.",
+					"category": "images-design",
+					"url": "https://firefly.adobe.com/",
+					"pricing": "freemium",
+					"cost_note": "Free credits; paid plans add more generations.",
+					"safety_note": "Check the licence before using an image commercially.",
+					"featured": false
+				}
+			},
+			{
+				"id": "midjourney",
+				"status": "published",
+				"data": {
+					"name": "Midjourney",
+					"summary": "Image generation with a strong visual style, run through Discord or the web.",
+					"category": "images-design",
+					"url": "https://www.midjourney.com/",
+					"pricing": "paid",
+					"cost_note": "Paid subscription; no free tier for regular use.",
+					"safety_note": "Check the licence and avoid copying a living artist's style.",
+					"featured": false
+				}
+			},
+			{
+				"id": "figma-ai",
+				"status": "published",
+				"data": {
+					"name": "Figma AI",
+					"summary": "Design help inside Figma for layouts, copy and quick mockups.",
+					"category": "images-design",
+					"url": "https://www.figma.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; paid plans add team features.",
+					"safety_note": "Do not upload client files you are not allowed to share.",
+					"featured": false
+				}
+			},
+			{
+				"id": "notion-ai",
+				"status": "published",
+				"data": {
+					"name": "Notion AI",
+					"summary": "Writing, summarising and search help inside a Notion workspace.",
+					"category": "work-productivity",
+					"url": "https://www.notion.com/product/ai",
+					"pricing": "freemium",
+					"cost_note": "Free trial; paid plans add ongoing use.",
+					"safety_note": "Check workspace permissions before asking it to search private pages.",
+					"featured": false
+				}
+			},
+			{
+				"id": "otter-ai",
+				"status": "published",
+				"data": {
+					"name": "Otter.ai",
+					"summary": "Records meetings and turns them into notes and action points.",
+					"category": "work-productivity",
+					"url": "https://otter.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with minutes; paid plans add more recording time.",
+					"safety_note": "Ask everyone in the meeting before you record.",
+					"featured": false
+				}
+			},
+			{
+				"id": "descript",
+				"status": "published",
+				"data": {
+					"name": "Descript",
+					"summary": "Edits audio and video by editing the transcript.",
+					"category": "images-design",
+					"url": "https://www.descript.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with limits; paid plans add exports and hours.",
+					"safety_note": "Get consent before publishing someone's recorded voice.",
+					"featured": false
+				}
+			},
+			{
+				"id": "elevenlabs",
+				"status": "published",
+				"data": {
+					"name": "ElevenLabs",
+					"summary": "Text-to-speech and voice tools for narration and audio drafts.",
+					"category": "images-design",
+					"url": "https://elevenlabs.io/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with a character limit; paid plans add voices and use.",
+					"safety_note": "Do not clone a voice without clear permission from that person.",
+					"featured": false
+				}
+			},
+			{
+				"id": "runway",
+				"status": "published",
+				"data": {
+					"name": "Runway",
+					"summary": "Video generation and editing tools for short scenes and effects.",
+					"category": "images-design",
+					"url": "https://runwayml.com/",
+					"pricing": "freemium",
+					"cost_note": "Free credits; paid plans add more generations.",
+					"safety_note": "Check the licence before using a clip commercially.",
+					"featured": false
+				}
+			},
+			{
+				"id": "suno",
+				"status": "published",
+				"data": {
+					"name": "Suno",
+					"summary": "Turns a text description into a short song or music draft.",
+					"category": "images-design",
+					"url": "https://suno.com/",
+					"pricing": "freemium",
+					"cost_note": "Free credits; paid plans add more songs and rights.",
+					"safety_note": "Check the terms before releasing a track publicly.",
+					"featured": false
+				}
+			},
+			{
+				"id": "khanmigo",
+				"status": "published",
+				"data": {
+					"name": "Khanmigo",
+					"summary": "A learning assistant from Khan Academy that asks questions instead of giving answers.",
+					"category": "research-study",
+					"url": "https://www.khanmigo.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free for some learners; paid plans for families and teachers.",
+					"safety_note": "Use it to practise, not to hand in an answer you did not check.",
+					"featured": false
+				}
+			},
+			{
+				"id": "elicit",
+				"status": "published",
+				"data": {
+					"name": "Elicit",
+					"summary": "Searches research papers and pulls out findings into a table.",
+					"category": "research-study",
+					"url": "https://elicit.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with limits; paid plans add more searches.",
+					"safety_note": "Read the papers before quoting a table row.",
+					"featured": false
+				}
+			},
+			{
+				"id": "consensus",
+				"status": "published",
+				"data": {
+					"name": "Consensus",
+					"summary": "Answers questions with summaries of published research.",
+					"category": "research-study",
+					"url": "https://consensus.app/",
+					"pricing": "freemium",
+					"cost_note": "Free searches; paid plans add more use.",
+					"safety_note": "Check the studies and sample sizes, not just the summary.",
+					"featured": false
+				}
+			},
+			{
+				"id": "bitwarden",
+				"status": "published",
+				"data": {
+					"name": "Bitwarden",
+					"summary": "Open-source password manager with a free tier and sharing options.",
+					"category": "safety-privacy",
+					"url": "https://bitwarden.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier; paid plans add sharing and advanced login options.",
+					"safety_note": "Keep your recovery kit offline and never send it in a message.",
+					"featured": false
+				}
+			},
+			{
+				"id": "1password",
+				"status": "published",
+				"data": {
+					"name": "1Password",
+					"summary": "Password manager for families and teams with passkeys and breach alerts.",
+					"category": "safety-privacy",
+					"url": "https://1password.com/",
+					"pricing": "paid",
+					"cost_note": "Paid subscription; family and team plans available.",
+					"safety_note": "Keep the emergency kit somewhere safe and offline.",
+					"featured": false
+				}
+			},
+			{
+				"id": "have-i-been-pwned",
+				"status": "published",
+				"data": {
+					"name": "Have I Been Pwned",
+					"summary": "Checks whether an email address appears in a known data breach.",
+					"category": "safety-privacy",
+					"url": "https://haveibeenpwned.com/",
+					"pricing": "free",
+					"cost_note": "Free to check an address.",
+					"safety_note": "Use it to check, not to share your password with anyone.",
+					"featured": false
+				}
+			},
+			{
+				"id": "pi",
+				"status": "published",
+				"data": {
+					"name": "Pi",
+					"summary": "A conversational assistant built for calm, everyday back-and-forth.",
+					"category": "everyday-help",
+					"url": "https://pi.ai/",
+					"pricing": "free",
+					"cost_note": "Free to use.",
+					"safety_note": "Do not share personal details with any chatbot.",
+					"featured": false
+				}
+			},
+			{
+				"id": "goblin-tools",
+				"status": "published",
+				"data": {
+					"name": "Goblin Tools",
+					"summary": "Breaks a task into small steps and estimates how long each one takes.",
+					"category": "everyday-help",
+					"url": "https://goblin.tools/",
+					"pricing": "free",
+					"cost_note": "Free to use; optional tip jar.",
+					"safety_note": "Use it as a planning aid, not a guarantee that the day will go to plan.",
+					"featured": false
+				}
+			},
+			{
+				"id": "speechify",
+				"status": "published",
+				"data": {
+					"name": "Speechify",
+					"summary": "Reads documents and web pages aloud in a range of voices.",
+					"category": "everyday-help",
+					"url": "https://speechify.com/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with a listening limit; paid plans add voices and hours.",
+					"safety_note": "Check what is uploaded on the free tier before using a private document.",
+					"featured": false
+				}
+			},
+			{
+				"id": "zapier-ai",
+				"status": "published",
+				"data": {
+					"name": "Zapier AI",
+					"summary": "Connects apps and builds simple automations from a plain-English request.",
+					"category": "work-productivity",
+					"url": "https://zapier.com/ai",
+					"pricing": "freemium",
+					"cost_note": "Free tier with limited tasks; paid plans add more automations.",
+					"safety_note": "Only connect accounts you are happy to automate.",
+					"featured": false
+				}
+			},
+			{
+				"id": "gamma",
+				"status": "published",
+				"data": {
+					"name": "Gamma",
+					"summary": "Turns notes or an outline into a presentation or document.",
+					"category": "work-productivity",
+					"url": "https://gamma.app/",
+					"pricing": "freemium",
+					"cost_note": "Free credits; paid plans add exports and more use.",
+					"safety_note": "Check every fact and figure before you present it.",
+					"featured": false
+				}
+			},
+			{
+				"id": "fireflies-ai",
+				"status": "published",
+				"data": {
+					"name": "Fireflies.ai",
+					"summary": "Joins meetings, records them and produces notes and action items.",
+					"category": "work-productivity",
+					"url": "https://fireflies.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free tier with limited minutes; paid plans add more.",
+					"safety_note": "Tell everyone the meeting is being recorded and where the notes go.",
+					"featured": false
+				}
+			},
+			{
+				"id": "readwise-reader",
+				"status": "published",
+				"data": {
+					"name": "Readwise Reader",
+					"summary": "A reading app that saves articles and highlights and resurfaces them later.",
+					"category": "research-study",
+					"url": "https://readwise.io/read",
+					"pricing": "paid",
+					"cost_note": "Paid subscription; discounts for students.",
+					"safety_note": "Keep paywalled files private and check sharing settings.",
+					"featured": false
+				}
+			},
+			{
+				"id": "scite",
+				"status": "published",
+				"data": {
+					"name": "Scite",
+					"summary": "Shows how a research paper has been cited and whether later work supports it.",
+					"category": "research-study",
+					"url": "https://scite.ai/",
+					"pricing": "freemium",
+					"cost_note": "Free searches; paid plans add alerts and full reports.",
+					"safety_note": "Read the citing paper before relying on a support or dispute label.",
+					"featured": false
+				}
 			}
 		],
 		"news_posts": [

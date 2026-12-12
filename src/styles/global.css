@@ -1051,29 +1051,10 @@ a.card:hover {
 }
 
 .chip--discover {
-	transition: transform var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard),
-		background-color var(--md-sys-motion-duration-150)
+	transition: background-color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard),
 		color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard);
-}
-
-.chip--discover:nth-child(3n + 1) {
-	transform: rotate(-1.4deg);
-}
-
-.chip--discover:nth-child(3n + 2) {
-	transform: rotate(0.9deg);
-}
-
-.chip--discover:nth-child(3n) {
-	transform: rotate(-0.5deg);
-}
-
-.chip--discover:hover,
-.chip--discover[aria-pressed="true"] {
-	transform: none;
 }
 
 .directory__chips {

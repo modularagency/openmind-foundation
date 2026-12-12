@@ -246,6 +246,15 @@ promptsPage.body.includes("Prompts that work") &&
 	? pass("prompts: editorial library with copy actions")
 	: fail("prompts: library missing");
 
+const toolsExpandedPage = await get("/tools");
+(toolsExpandedPage.body.match(/class="card tool-card"/g)?.length ?? 0) >= 48 &&
+toolsExpandedPage.body.includes("QuillBot") &&
+toolsExpandedPage.body.includes("Google Flow") &&
+toolsExpandedPage.body.includes("Pomelli") &&
+toolsExpandedPage.body.includes("Google AI Edge Eloquent")
+	? pass("tools: expanded directory with 48 entries")
+	: fail("tools: expanded directory missing");
+
 const forum = await get("/forum");
 forum.body.includes("Community Forum") &&
 	forum.body.includes("Find your area") &&
