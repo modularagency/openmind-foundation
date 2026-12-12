@@ -252,6 +252,18 @@ promptTabActive.includes("surface-container-highest") &&
 	? pass("prompts: active tabs and rail links use neutral tones")
 	: fail("prompts: blue active tints still present");
 
+const pmDocRule =
+	hoverCss.match(/\.pm-doc\[[^\]]*\]\{[^}]*gap:var\(--space-20\)[^}]*\}/)?.[0] ?? "";
+const pmRailHeading =
+	hoverCss.match(/\.pm-rail\[[^\]]*\] h2\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+const pmRailLink =
+	hoverCss.match(/\.pm-rail\[[^\]]*\] a\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+pmDocRule.length > 0 &&
+	pmRailHeading.includes("font-size:var(--text-h3)") &&
+	pmRailLink.includes("padding-block:var(--space-3)")
+	? pass("prompts: on-this-page rail has clear hierarchy and spacing")
+	: fail("prompts: on-this-page rail hierarchy missing");
+
 const heroShellRule =
 	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
 heroShellRule.includes("var(--gutter-desktop)") &&

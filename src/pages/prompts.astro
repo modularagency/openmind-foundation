@@ -1012,7 +1012,7 @@ const safetyRules = [
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 220px;
 		align-items: start;
-		gap: var(--space-16);
+		gap: var(--space-20);
 		padding-block: var(--space-10) var(--space-24);
 	}
 
@@ -1419,26 +1419,32 @@ const safetyRules = [
 
 	.pm-rail__inner {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 	}
 
 	.pm-rail__label {
+		margin: 0;
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
+		line-height: 1.4;
 	}
 
 	.pm-rail h2 {
-		font-size: var(--text-h4);
+		margin: 0 0 var(--space-2);
+		font-size: var(--text-h3);
 		line-height: 1.2;
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.pm-rail nav {
 		display: grid;
-		gap: var(--space-2);
-		margin-top: var(--space-2);
+		gap: 0;
+		margin-top: 0;
 	}
 
 	.pm-rail a {
+		display: block;
+		padding-block: var(--space-3);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
 		line-height: 1.45;
@@ -1466,7 +1472,7 @@ const safetyRules = [
 
 		.pm-doc {
 			grid-template-columns: minmax(0, 1fr) 190px;
-			gap: var(--space-8);
+			gap: var(--space-12);
 		}
 
 		.pm-explain-grid {
