@@ -1,16 +1,819 @@
 ---
-import SectionPreview from "../components/SectionPreview.astro";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
+import { editorialVisuals } from "../data/editorial-visuals";
+
+const jumpLinks = [
+	{ label: "How prompts work", href: "#how" },
+	{ label: "Everyday prompts", href: "#everyday" },
+	{ label: "Work prompts", href: "#work" },
+	{ label: "Hosts and sessions", href: "#hosts" },
+	{ label: "Safety note", href: "#safety" },
+];
+
+const principles = [
+	{
+		title: "Say what you want back",
+		body: "A letter, a list, three bullet points, a shorter version. Name the shape before you describe the task.",
+	},
+	{
+		title: "Give it the facts",
+		body: "The useful details are the ones only you know: dates, names of organisations, what you have already tried.",
+	},
+	{
+		title: "Ask it to check itself",
+		body: "Ask for anything uncertain to be marked, then compare the answer with the original document.",
+	},
+];
+
+const promptSections = [
+	{
+		id: "everyday",
+		title: "Prompts for everyday life",
+		intro: "Letters, replies and paperwork. These are the prompts for the tasks that sit on the kitchen table for a week.",
+		image: editorialVisuals.courseHero,
+		note: "Replace the square brackets with your own facts. Keep account numbers, full addresses and other people's names out of the chat.",
+		prompts: [
+			{
+				title: "The letter you have been putting off",
+				when: "A complaint, a request or a follow-up you keep rewriting.",
+				text: `You are helping me draft a short, polite letter.
+
+The situation: [what happened, in two or three sentences]
+What I want: [the outcome]
+Facts to include: [dates, reference numbers, names of organisations]
+Tone: calm, direct, plain English.
+Length: under 250 words.
+
+Draft the letter with a clear opening and one ask. Do not invent any facts. Mark anything you are unsure about with [check].`,
+			},
+			{
+				title: "Turn a long letter into what matters",
+				when: "A council letter, insurance reply or school email with too many paragraphs.",
+				text: `Read the text below and give me:
+
+1. What they are asking me to do.
+2. Every date and deadline.
+3. Anything that is still unclear.
+4. One question I should ask next.
+
+Use plain English and do not guess. Quote the sentence that supports each point.
+
+Text: [paste the letter]`,
+			},
+			{
+				title: "Check a reply before you send it",
+				when: "You have written something while annoyed and want a second pair of eyes.",
+				text: `Check the message below before I send it.
+
+Tell me:
+- where the tone sounds sharper than I intended
+- any sentence that could be misread
+- anything I have promised but not meant to
+- one shorter version that keeps the same meaning
+
+Do not add new facts. Message: [paste your draft]`,
+			},
+		],
+	},
+	{
+		id: "work",
+		title: "Prompts for work",
+		intro: "Updates, long threads and the email you need to decline. Keep client names and figures out, then put the real details back yourself.",
+		image: editorialVisuals.knowledgePartners,
+		note: "Swap names and identifying figures for labels such as Client A, then restore them in your own document. The chat is for shape, not storage.",
+		prompts: [
+			{
+				title: "Rough notes into a clear update",
+				when: "You have a page of notes and need a short update for a team.",
+				text: `Turn these rough notes into a concise update for [audience].
+
+Include:
+- what changed
+- what is still open
+- who needs to act next
+- one line on the risk or delay
+
+Keep it under 200 words. Use plain English. Do not invent owners or dates.
+
+Notes: [paste notes]`,
+			},
+			{
+				title: "Summarise a thread without losing the decision",
+				when: "A long email chain has buried the actual decision.",
+				text: `Summarise the thread below for someone who was not copied in.
+
+Give me:
+- the decision, if one was made
+- the options that were rejected and why
+- the open questions
+- the next action and owner
+
+Quote the message that supports each point. If a decision is not clear, say so.
+
+Thread: [paste the thread]`,
+			},
+			{
+				title: "Draft a polite no",
+				when: "You need to decline work, a meeting or a request without over-explaining.",
+				text: `Help me write a short, polite no.
+
+Context: [what is being asked]
+Reason I am declining: [brief, share only what you are comfortable with]
+Relationship: [colleague, client, volunteer, friend]
+What I can offer instead: [optional]
+
+Keep it under 120 words, warm and direct. Do not invent a reason or apologise more than once.`,
+			},
+		],
+	},
+	{
+		id: "hosts",
+		title: "Prompts for hosts and sessions",
+		intro: "Planning a room, rewriting a slide and making a scam example that teaches the signs without frightening people.",
+		image: editorialVisuals.workshopsSession,
+		note: "Use these to plan the room, not to write the session for you. The best examples still come from the group in front of you.",
+		prompts: [
+			{
+				title: "Plan a one-hour beginners session",
+				when: "You have a room, a mixed group and no slides yet.",
+				text: `Plan a one-hour beginner session about AI and online safety for [group] in [venue].
+
+Assume people are curious but suspicious. Include:
+- a five-minute opening with a real scam example
+- three short activities with timings
+- one plain-English explanation of what AI is and is not
+- a closing habit people can use that evening
+- a short list of what to print
+
+No jargon unless you explain it in the same sentence.`,
+			},
+			{
+				title: "Rewrite a slide in plain English",
+				when: "The draft is accurate but sounds like a policy document.",
+				text: `Rewrite the slide text below for a room of beginners.
+
+Keep the meaning and the numbers. Use short sentences. Replace jargon with everyday words. Give me:
+- a headline under eight words
+- three points under fifteen words each
+- one sentence I can say out loud
+
+Slide text: [paste]`,
+			},
+			{
+				title: "Make a scam example for the room",
+				when: "You need a realistic message that shows the warning signs.",
+				text: `Create a realistic but fictional scam message for a beginner session.
+
+Use a [parcel / bank / family emergency] story. Include two warning signs and one detail that looks genuine. Do not use a real company link, phone number or account.
+
+After the message, list the signs the group should notice and one safe next step.`,
+			},
+		],
+	},
+];
+
+const safetyRules = [
+	{
+		title: "Swap the details",
+		body: "Replace names, addresses, account numbers and client references with labels such as [name] or Client A.",
+	},
+	{
+		title: "Keep the check",
+		body: "Ask the tool to mark anything it is unsure about, then check the original document yourself.",
+	},
+	{
+		title: "Use the right route",
+		body: "If a message asks for a password or payment, stop and use the organisation's own app or the number on your card.",
+	},
+];
 ---
 
-<SectionPreview
-	eyebrow="Prompts"
+<Base
 	title="Prompts that work"
-	intro="A small library of prompts for real tasks — drafting an email, checking a letter, planning a session — with a note on what to change and what to leave out."
-	items={[
-		"Draft an email without sounding like a robot",
-		"Summarise a long letter and keep the dates",
-		"Ask a better follow-up question",
-		"Check a reply before you send it",
-	]}
-	mailSubject="Tell me when the prompts library opens"
-/>
+	description="A plain-English library of prompts for everyday tasks, work admin and community sessions, with a safety note on what to keep out of the chat."
+>
+	<div class="pm-page">
+		<header class="pm-hero">
+			<div class="container pm-hero__grid">
+				<div class="pm-hero__copy">
+					<h1>Prompts that work</h1>
+					<p class="pm-hero__lead">
+						A small library for real tasks: drafting a letter, untangling a
+						long thread, planning a session. Copy one, replace the brackets
+						with your own facts, and keep private details out.
+					</p>
+					<div class="pm-hero__actions">
+						<a class="btn btn--filled" href="#everyday">
+							Start with an everyday prompt
+							<Icon name="arrow_forward" size={20} />
+						</a>
+						<a class="btn btn--tonal" href="#how">How prompts work</a>
+					</div>
+				</div>
+
+				<figure class="pm-hero__media">
+					<img
+						src={editorialVisuals.knowledgeWords.src}
+						alt={editorialVisuals.knowledgeWords.alt}
+						width={editorialVisuals.knowledgeWords.width}
+						height={editorialVisuals.knowledgeWords.height}
+						loading="eager"
+						decoding="async"
+					/>
+				</figure>
+			</div>
+
+			<nav class="container pm-jump" aria-label="Prompt sections">
+				{
+					jumpLinks.map((link) => (
+						<a href={link.href}>
+							{link.label}
+							<span aria-hidden="true">→</span>
+						</a>
+					))
+				}
+			</nav>
+		</header>
+
+		<section class="pm-section" id="how" aria-labelledby="how-title">
+			<div class="container">
+				<div class="pm-split">
+					<h2 id="how-title">A good prompt is a clear brief</h2>
+					<p>
+						You do not need a magic sentence. You need to say what the task
+						is, give the facts only you know, and name the shape of the
+						answer you want back. Everything else is trimming.
+					</p>
+				</div>
+
+				<figure class="pm-media pm-media--wide">
+					<img
+						src={editorialVisuals.coursePrompt.src}
+						alt={editorialVisuals.coursePrompt.alt}
+						width={editorialVisuals.coursePrompt.width}
+						height={editorialVisuals.coursePrompt.height}
+						loading="lazy"
+						decoding="async"
+					/>
+					<a class="btn btn--filled pm-media__pill" href="#everyday">
+						See the everyday prompts
+					</a>
+				</figure>
+
+				<div class="pm-note">
+					<p>
+						Every prompt below is a starting point. Change the wording to
+						sound like you, and leave out anything you would not say to a
+						stranger.
+					</p>
+					<a href="#safety">Read the safety note</a>
+				</div>
+
+				<div class="pm-grid pm-grid--3">
+					{
+						principles.map((item, index) => (
+							<article class="pm-principle">
+								<span class="pm-principle__num">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<h3>{item.title}</h3>
+								<p>{item.body}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		{
+			promptSections.map((section) => (
+				<section
+					class="pm-section"
+					id={section.id}
+					aria-labelledby={`${section.id}-title`}
+				>
+					<div class="container">
+						<div class="pm-split">
+							<h2 id={`${section.id}-title`}>{section.title}</h2>
+							<p>{section.intro}</p>
+						</div>
+
+						<figure class="pm-media">
+							<img
+								src={section.image.src}
+								alt={section.image.alt}
+								width={section.image.width}
+								height={section.image.height}
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+
+						<div class="pm-note">
+							<p>{section.note}</p>
+						</div>
+
+						<div class="pm-grid pm-grid--3">
+							{section.prompts.map((prompt, index) => {
+								const target = `prompt-${section.id}-${index}`;
+								return (
+									<article class="pm-prompt">
+										<div class="pm-prompt__head">
+											<span class="pm-prompt__num">
+												{String(index + 1).padStart(2, "0")}
+											</span>
+											<h3>{prompt.title}</h3>
+										</div>
+										<p class="pm-prompt__when">{prompt.when}</p>
+										<pre class="pm-prompt__text" id={target}>{prompt.text}</pre>
+										<button
+											type="button"
+											class="btn btn--tonal pm-prompt__copy"
+											data-copy-target={target}
+										>
+											Copy prompt
+										</button>
+									</article>
+								);
+							})}
+						</div>
+					</div>
+				</section>
+			))
+		}
+
+		<section class="pm-section pm-safety" id="safety" aria-labelledby="safety-title">
+			<div class="container pm-safety__grid">
+				<div class="pm-safety__copy">
+					<h2 id="safety-title">Keep private details out</h2>
+					<p>
+						A prompt is a conversation, not a confidential filing cabinet.
+						These three habits keep the useful part of the tool without
+						handing over information about other people.
+					</p>
+
+					<div class="pm-rules">
+						{
+							safetyRules.map((rule) => (
+								<div class="pm-rule">
+									<h3>{rule.title}</h3>
+									<p>{rule.body}</p>
+								</div>
+							))
+						}
+					</div>
+
+					<a class="btn btn--tonal" href="/scam-checker">
+						Check a suspicious message
+					</a>
+				</div>
+
+				<figure class="pm-safety__media">
+					<img
+						src={editorialVisuals.knowledgeSafety.src}
+						alt={editorialVisuals.knowledgeSafety.alt}
+						width={editorialVisuals.knowledgeSafety.width}
+						height={editorialVisuals.knowledgeSafety.height}
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
+			</div>
+		</section>
+
+		<DiscoveryBand
+			title="Put a prompt to work"
+			body="The library is a start. A short course gives you the habit, and the scam checker gives you a second opinion before you send anything."
+			links={[
+				{ label: "Take the free first course", href: "/courses/first-hour-ai" },
+				{ label: "Check a message", href: "/scam-checker" },
+				{ label: "Find a local session", href: "/workshops" },
+			]}
+		/>
+	</div>
+</Base>
+
+<script>
+	const copyButtons =
+		document.querySelectorAll<HTMLButtonElement>("[data-copy-target]");
+
+	const selectPrompt = (target: HTMLElement) => {
+		const range = document.createRange();
+		range.selectNodeContents(target);
+		const selection = window.getSelection();
+		selection?.removeAllRanges();
+		selection?.addRange(range);
+	};
+
+	copyButtons.forEach((button) => {
+		button.addEventListener("click", () => {
+			const target = document.getElementById(
+				button.dataset.copyTarget ?? "",
+			);
+			const text = target?.textContent?.trim();
+			if (!text) return;
+
+			const label = button.textContent?.trim() || "Copy prompt";
+
+			button.textContent = "Copied";
+			window.setTimeout(() => {
+				button.textContent = label;
+			}, 1800);
+
+			const copy = navigator.clipboard?.writeText?.(text);
+			if (copy) {
+				copy.catch(() => {
+					if (target) selectPrompt(target);
+				});
+			} else if (target) {
+				selectPrompt(target);
+			}
+		});
+	});
+</script>
+
+<style>
+	.pm-page a {
+		text-decoration: none;
+	}
+
+	.pm-page a:hover,
+	.pm-page a:focus-visible {
+		text-decoration: none;
+	}
+
+	.pm-hero {
+		padding-block: var(--space-24) var(--space-10);
+	}
+
+	.pm-hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+		align-items: center;
+		gap: var(--space-16);
+	}
+
+	.pm-hero__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+	}
+
+	.pm-hero h1 {
+		font-size: clamp(52px, 6.4vw, 96px);
+		line-height: 0.96;
+		letter-spacing: -0.045em;
+		font-weight: 500;
+		max-width: 10ch;
+	}
+
+	.pm-hero__lead {
+		max-width: 52ch;
+		color: var(--text-excerpt);
+		font-size: var(--text-lead);
+		line-height: 1.7;
+	}
+
+	.pm-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-1);
+	}
+
+	.pm-hero__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		aspect-ratio: 5 / 4;
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.pm-hero__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.pm-jump {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3) var(--space-8);
+		margin-top: var(--space-12);
+		padding-block: var(--space-4);
+		border-top: var(--hairline) solid rgb(255 255 255 / 0.08);
+		border-bottom: var(--hairline) solid rgb(255 255 255 / 0.08);
+	}
+
+	.pm-jump a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 32px;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		transition: color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.pm-jump a:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.pm-jump a span {
+		font-size: 13px;
+		opacity: 0.7;
+	}
+
+	.pm-section {
+		padding-block: var(--space-24);
+	}
+
+	.pm-section + .pm-section {
+		border-top: var(--hairline) solid rgb(255 255 255 / 0.06);
+	}
+
+	.pm-split {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		align-items: start;
+		gap: var(--space-8) var(--space-16);
+		margin-bottom: var(--space-10);
+	}
+
+	.pm-split h2 {
+		max-width: 18ch;
+		font-size: clamp(34px, 3vw + 10px, 54px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+		text-wrap: pretty;
+	}
+
+	.pm-split p {
+		max-width: 54ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		text-wrap: pretty;
+	}
+
+	.pm-media {
+		position: relative;
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		aspect-ratio: 2.05 / 1;
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.pm-media--wide {
+		aspect-ratio: 2.2 / 1;
+	}
+
+	.pm-media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.pm-media__pill {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.pm-note {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-3) var(--space-8);
+		padding-block: var(--space-5) var(--space-8);
+	}
+
+	.pm-note p {
+		max-width: 64ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.pm-note a {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	.pm-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--grid-gap);
+	}
+
+	.pm-principle,
+	.pm-prompt {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border: var(--hairline) solid rgb(255 255 255 / 0.06);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-forum);
+	}
+
+	.pm-principle {
+		gap: var(--space-2);
+	}
+
+	.pm-principle__num,
+	.pm-prompt__num {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.04em;
+	}
+
+	.pm-principle h3 {
+		font-size: var(--text-h4);
+		line-height: 1.3;
+	}
+
+	.pm-principle p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.pm-prompt__head {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-3);
+	}
+
+	.pm-prompt h3 {
+		font-size: var(--text-h4);
+		line-height: 1.25;
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.pm-prompt__when {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.pm-prompt__text {
+		margin: var(--space-1) 0 0;
+		padding: var(--space-4);
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-lowest);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	.pm-prompt__copy {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	.pm-safety {
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.pm-safety__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		align-items: center;
+		gap: var(--space-16);
+	}
+
+	.pm-safety__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+	}
+
+	.pm-safety h2 {
+		max-width: 16ch;
+		font-size: clamp(36px, 3.2vw + 10px, 56px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.pm-safety__copy > p {
+		max-width: 52ch;
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.pm-rules {
+		display: grid;
+		gap: var(--space-4);
+		width: 100%;
+	}
+
+	.pm-rule {
+		display: grid;
+		gap: var(--space-1);
+		padding-bottom: var(--space-4);
+		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.pm-rule:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.pm-rule h3 {
+		font-size: var(--text-body);
+		font-weight: 600;
+	}
+
+	.pm-rule p {
+		max-width: 56ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.pm-safety__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		aspect-ratio: 4 / 3;
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.pm-safety__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	@media (max-width: 1100px) {
+		.pm-hero__grid,
+		.pm-safety__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-10);
+		}
+
+		.pm-hero__media {
+			max-width: 640px;
+			aspect-ratio: 16 / 10;
+		}
+
+		.pm-split {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-4);
+		}
+
+		.pm-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.pm-safety__media {
+			max-width: 640px;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.pm-hero {
+			padding-block: var(--space-16) var(--space-8);
+		}
+
+		.pm-section {
+			padding-block: var(--space-16);
+		}
+
+		.pm-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.pm-media,
+		.pm-media--wide {
+			aspect-ratio: 4 / 3;
+		}
+
+		.pm-hero__actions .btn {
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pm-jump a {
+			transition: none;
+		}
+	}
+</style>

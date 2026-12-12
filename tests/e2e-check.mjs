@@ -220,6 +220,14 @@ if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF
 	fail(`booking request endpoint: ${booking.status} ${bookingLocation}`);
 }
 
+const promptsPage = await get("/prompts");
+promptsPage.body.includes("Prompts that work") &&
+	promptsPage.body.includes("Prompts for everyday life") &&
+	promptsPage.body.includes("Copy prompt") &&
+	(promptsPage.body.match(/class="pm-prompt"/g)?.length ?? 0) >= 9
+	? pass("prompts: editorial library with copy actions")
+	: fail("prompts: library missing");
+
 const forum = await get("/forum");
 forum.body.includes("Community Forum") &&
 	forum.body.includes("Find your area") &&
