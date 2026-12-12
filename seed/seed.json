@@ -1779,10 +1779,10 @@
 				"id": "notebooklm",
 				"status": "published",
 				"data": {
-					"name": "NotebookLM",
+					"name": "Google Notebook",
 					"summary": "Upload your own notes or documents and ask questions about them. Answers stay grounded in what you gave it.",
 					"category": "research-study",
-					"url": "https://notebooklm.google.com/",
+					"url": "https://notebook.google.com",
 					"pricing": "free",
 					"cost_note": "Free with a Google account at the time of writing.",
 					"safety_note": "Uploads are stored in your Google account. Keep confidential documents out."
