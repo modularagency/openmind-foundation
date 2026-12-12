@@ -528,8 +528,10 @@ a.card:hover {
 .directory__search input {
 	width: 100%;
 	padding: var(--space-3) var(--space-4);
-	border: var(--hairline) solid var(--md-sys-color-outline);
+	border: var(--hairline) solid var(--md-sys-color-outline-variant);
 	border-radius: var(--md-sys-shape-corner-full);
+	outline: none;
+	box-shadow: none;
 	background: var(--md-sys-color-surface-container-low);
 	font-size: var(--text-body);
 	color: var(--md-sys-color-on-surface);
@@ -541,10 +543,16 @@ a.card:hover {
 	opacity: 0.8;
 }
 
+.directory__search input:hover {
+	border-color: rgb(255 255 255 / 0.28);
+}
+
+/* One inset ring, no outline and no outer glow: no double border, no bloom. */
+.directory__search input:focus,
 .directory__search input:focus-visible {
-	outline: 2px solid var(--md-sys-color-primary);
-	outline-offset: 2px;
-	border-color: var(--md-sys-color-primary);
+	outline: none;
+	border-color: transparent;
+	box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.62);
 }
 
 .directory__filters {
