@@ -116,8 +116,8 @@ export const megaMenus: MegaMenu[] = [
 		label: "Community & Impact",
 		navLabel: "Community",
 		title: "Community and impact",
-		href: "/forum",
-		cta: "Join the forum",
+		href: "/community-and-impact",
+		cta: "Our community",
 		items: [
 			{
 				title: "Local sessions",

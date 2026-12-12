@@ -1,0 +1,570 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
+
+const jumpLinks = [
+	{ label: "Local Sessions", target: "local-sessions" },
+	{ label: "Community Partners", target: "community-partners" },
+	{ label: "Real Stories & Guides", target: "real-stories" },
+	{ label: "Practical Safety", target: "practical-safety" },
+];
+
+const pillars = [
+	{
+		id: "local-sessions",
+		title: "Local sessions",
+		overview:
+			"In-person workshops and meetups from Inverness to the wider Highlands, in rooms with tea and someone beside you.",
+		showcase: {
+			src: "/images/home/first-steps.avif",
+			alt: "A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways.",
+		},
+		caption: {
+			title: "A room, a screen and an hour",
+			body: "We bring the plan, the handouts and the tea. You bring the questions, and nobody is put on the spot.",
+			cta: { label: "See upcoming sessions", href: "/workshops" },
+		},
+		cards: [
+			{
+				title: "Inverness and the Highlands",
+				body: "Full-day courses, library drop-ins and family mornings at Eden Court.",
+				href: "/workshops",
+				label: "See the diary",
+				image: {
+					src: "/images/about/community-wide.jpg",
+					alt: "An abstract wide backdrop with soft red, violet and gold light.",
+				},
+			},
+			{
+				title: "Edinburgh and the Central Belt",
+				body: "Weekday workshops and evening meetups in the city centre.",
+				href: "/workshops",
+				label: "Find a date",
+				image: {
+					src: "/images/news/ai-at-work-boundaries.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Host a session",
+				body: "Tell us where you are and how many people you have. We will bring the rest.",
+				href: "/book",
+				label: "Ask about a session",
+				image: {
+					src: "/images/home/work-and-time.avif",
+					alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
+				},
+			},
+		],
+	},
+	{
+		id: "community-partners",
+		title: "Community partners",
+		overview:
+			"Libraries, community centres, unions and workplaces that host sessions and help shape the wording before it runs.",
+		showcase: {
+			src: "/images/about/community-wide.jpg",
+			alt: "An abstract wide backdrop with soft red, violet and gold light.",
+		},
+		caption: {
+			title: "Built with the room, not just for it",
+			body: "Every session is adapted with the host group and tested with beginners first. The people who use the material help write it.",
+			cta: { label: "Work with us", href: "/for-educators" },
+		},
+		cards: [
+			{
+				title: "Libraries and community centres",
+				body: "Free sessions, with handouts you can photocopy and keep.",
+				href: "/for-educators",
+				label: "Plan a session",
+				image: {
+					src: "/images/about/slide-community.jpg",
+					alt: "An abstract backdrop with soft red and violet light.",
+				},
+			},
+			{
+				title: "Workplaces and teams",
+				body: "Practical workshops around the tools and policies you already use.",
+				href: "/book",
+				label: "Book a workshop",
+				image: {
+					src: "/images/about/testing.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Schools and colleges",
+				body: "A calm introduction for staff and older students, with the plan included.",
+				href: "/for-educators",
+				label: "For educators",
+				image: {
+					src: "/images/about/slide-accessibility.jpg",
+					alt: "An abstract backdrop with soft violet and amber light.",
+				},
+			},
+		],
+	},
+	{
+		id: "real-stories",
+		title: "Real stories and guides",
+		overview:
+			"Plain-English explainers and stories from the sessions, without the hype or the sales pitch.",
+		showcase: {
+			src: "/images/home/building-for-everyone.avif",
+			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
+		},
+		caption: {
+			title: "What people ask after the session",
+			body: "The questions that come up again and again, answered in one sitting and written for someone who has not read a tech article before.",
+			cta: { label: "Read the latest", href: "/news" },
+		},
+		cards: [
+			{
+				title: "Why an answer can sound certain and still be wrong",
+				body: "Fluency is a writing style, not evidence. Three checks before you trust a reply.",
+				href: "/news/why-ai-makes-things-up",
+				label: "Read the guide",
+				image: {
+					src: "/images/news/why-ai-makes-things-up.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Privacy settings worth changing this week",
+				body: "The handful of switches that decide what a tool keeps and who can see it.",
+				href: "/news/phone-settings-worth-changing",
+				label: "Read the guide",
+				image: {
+					src: "/images/news/phone-settings-worth-changing.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "The labels on AI images, in plain English",
+				body: "Disclosure labels, watermarks and the question to ask before sharing a picture.",
+				href: "/news/what-ai-labels-mean",
+				label: "Read the guide",
+				image: {
+					src: "/images/news/what-ai-labels-mean.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+		],
+	},
+	{
+		id: "practical-safety",
+		title: "Practical safety",
+		overview:
+			"The habits that keep personal details, money and passwords out of the wrong hands, practised before they are needed.",
+		showcase: {
+			src: "/images/home/scams-safety.avif",
+			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
+		},
+		caption: {
+			title: "The pause that catches most of them",
+			body: "Urgency, a change of payment and a request for a code are the three signs worth knowing by heart. The rest is a habit of checking.",
+			cta: { label: "Run the scam check", href: "/scam-checker" },
+		},
+		cards: [
+			{
+				title: "What not to paste into a chat",
+				body: "The details that should never leave your device, and a safer way to describe a situation.",
+				href: "/knowledge-base",
+				label: "Longer answer",
+				image: {
+					src: "/images/news/policy-plain-english.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "Spotting a scam message",
+				body: "Four realistic examples and the signs that give each one away.",
+				href: "/scam-checker",
+				label: "Try the check",
+				image: {
+					src: "/images/news/what-ai-labels-mean.jpg",
+					alt: "An abstract dark backdrop with soft violet and amber light.",
+				},
+			},
+			{
+				title: "After a scam attempt",
+				body: "The first hour: change the password, call the bank, and keep the message.",
+				href: "/knowledge-base",
+				label: "What to do",
+				image: {
+					src: "/images/about/video-poster.jpg",
+					alt: "An abstract dark backdrop with a soft violet glow.",
+				},
+			},
+		],
+	},
+];
+---
+
+<Base
+	title="Community & Impact"
+	description="Local sessions, community partners, plain-English guides and practical safety from Open Mind Foundation."
+>
+	<section class="ci-hero">
+		<div class="container ci-hero__grid">
+			<div class="ci-hero__copy">
+				<h1>Community &amp; Impact</h1>
+				<p class="ci-hero__lead">
+					The rooms, the people and the practical checks behind Open Mind
+					Foundation: local sessions, community partners, plain-English guides
+					and the safety habits that travel with them.
+				</p>
+			</div>
+			<figure class="ci-hero__media">
+				<img
+					src="/images/home/community-workshops.avif"
+					alt="A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop."
+					width="1920"
+					height="1080"
+					loading="eager"
+					decoding="async"
+				/>
+			</figure>
+		</div>
+	</section>
+
+	<nav class="ci-jumps" aria-label="On this page">
+		<div class="container ci-jumps__inner">
+			{
+				jumpLinks.map((link) => (
+					<a class="ci-jump" href={`#${link.target}`}>{link.label}</a>
+				))
+			}
+		</div>
+	</nav>
+
+	{
+		pillars.map((pillar) => (
+			<section class="section ci-pillar" id={pillar.id} aria-labelledby={`${pillar.id}-title`}>
+				<div class="container">
+					<header class="ci-pillar__head">
+						<h2 id={`${pillar.id}-title`}>{pillar.title}</h2>
+						<p class="ci-pillar__overview">{pillar.overview}</p>
+					</header>
+
+					<figure class="ci-pillar__showcase">
+						<img
+							src={pillar.showcase.src}
+							alt={pillar.showcase.alt}
+							width="2000"
+							height="900"
+							loading="lazy"
+							decoding="async"
+						/>
+					</figure>
+
+					<div class="ci-caption">
+						<h3>{pillar.caption.title}</h3>
+						<p>{pillar.caption.body}</p>
+						<a class="btn btn--tonal" href={pillar.caption.cta.href}>
+							{pillar.caption.cta.label}
+							<Icon name="arrow_forward" size={16} />
+						</a>
+					</div>
+
+					<ul class="ci-cards">
+						{pillar.cards.map((card) => (
+							<li class="ci-card">
+								<figure class="ci-card__media">
+									<img
+										src={card.image.src}
+										alt={card.image.alt}
+										width="1200"
+										height="750"
+										loading="lazy"
+										decoding="async"
+									/>
+								</figure>
+								<div class="ci-card__body">
+									<h3>{card.title}</h3>
+									<p>{card.body}</p>
+								</div>
+								<a class="ci-card__link" href={card.href}>
+									{card.label}
+									<span aria-hidden="true">→</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+		))
+	}
+
+	<DiscoveryBand
+		title="Take part"
+		body="Come to a session, host one, or start with a short course at home."
+		links={[
+			{ label: "Find a session", href: "/workshops" },
+			{ label: "Host a session", href: "/book" },
+			{ label: "Browse courses", href: "/courses" },
+		]}
+	/>
+</Base>
+
+<style>
+	.ci-hero {
+		padding-block: var(--space-24) var(--space-12);
+	}
+
+	.ci-hero__grid {
+		display: grid;
+		gap: var(--space-8);
+		align-items: center;
+	}
+
+	.ci-hero__copy {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.ci-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 14ch;
+	}
+
+	.ci-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+	}
+
+	.ci-hero__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.ci-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		object-fit: cover;
+	}
+
+	.ci-jumps {
+		padding-block: 0 var(--space-12);
+	}
+
+	.ci-jumps__inner {
+		display: flex;
+		justify-content: center;
+		gap: var(--space-2);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.ci-jumps__inner::-webkit-scrollbar {
+		display: none;
+	}
+
+	.ci-jump {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+		border: 1px solid var(--outline-pill);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color 150ms var(--md-sys-motion-easing-standard),
+			color 150ms var(--md-sys-motion-easing-standard);
+	}
+
+	.ci-jump:hover,
+	.ci-jump:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.ci-pillar__head {
+		display: grid;
+		gap: var(--space-4);
+		margin-bottom: var(--space-10);
+	}
+
+	.ci-pillar__head h2 {
+		font-size: clamp(34px, 3.4vw + 8px, 56px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+		max-width: 16ch;
+	}
+
+	.ci-pillar__overview {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 52ch;
+	}
+
+	.ci-pillar__showcase {
+		margin: 0 0 var(--space-8);
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.ci-pillar__showcase img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.ci-caption {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 62ch;
+		margin-bottom: var(--space-10);
+	}
+
+	.ci-caption h3 {
+		font-size: clamp(28px, 2.4vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 22ch;
+	}
+
+	.ci-caption p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.ci-cards {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ci-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.ci-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.ci-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.ci-card__body {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.ci-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.ci-card__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.ci-card__link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		margin-top: auto;
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.ci-card__link:hover,
+	.ci-card__link:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	@media (max-width: 767px) {
+		.ci-jumps__inner {
+			justify-content: flex-start;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.ci-cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.ci-hero {
+			padding-block: var(--space-30) var(--space-16);
+		}
+
+		.ci-hero__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			gap: var(--space-20);
+		}
+
+		.ci-hero__media img {
+			height: 560px;
+			aspect-ratio: auto;
+		}
+
+		.ci-pillar__head {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+			align-items: start;
+			gap: var(--space-20);
+		}
+
+		.ci-pillar__showcase img {
+			aspect-ratio: 21 / 9;
+		}
+
+		.ci-cards {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.ci-pillar {
+			padding-block: var(--space-24);
+		}
+
+		.ci-pillar + .ci-pillar {
+			padding-top: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ci-jump {
+			transition: none;
+		}
+	}
+</style>

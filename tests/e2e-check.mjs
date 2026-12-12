@@ -28,6 +28,7 @@ const routes = [
 	"/accessibility",
 	"/contact",
 	"/about",
+	"/community-and-impact",
 	"/ask-andromeda",
 	"/forum",
 	"/forum/getting-started",
@@ -326,6 +327,21 @@ const reportsApi = await fetch(`${BASE}/api/reports/course/foundation-artificial
 reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
+
+const impactPage = await get("/community-and-impact");
+impactPage.body.includes("Community &amp; Impact") &&
+impactPage.body.includes('href="#local-sessions"') &&
+impactPage.body.includes('href="#community-partners"') &&
+impactPage.body.includes('href="#real-stories"') &&
+impactPage.body.includes('href="#practical-safety"')
+	? pass("community impact: hero, jump bar and four pillars")
+	: fail("community impact: hero or jump bar missing");
+
+impactPage.body.match(/class="ci-card"/g)?.length >= 12 &&
+impactPage.body.match(/ci-pillar__showcase/g)?.length >= 4 &&
+impactPage.body.includes("Take part")
+	? pass("community impact: four showcases, twelve cards and closing")
+	: fail("community impact: showcases or cards missing");
 
 const scamPage = await get("/scam-checker");
 scamPage.body.includes("Would you spot the scam?") &&

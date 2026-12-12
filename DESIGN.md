@@ -216,6 +216,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- Community & Impact: split hero with a rounded visual, a centered four-pillar
+  jump bar, then four repeating pillars (split header, wide showcase and caption
+  with one pill, three supporting cards) and a closing band.
 - Scam checker: centered hero, four kind-of-scam cards with sample pills, a
   wide text-checker panel, a four-column red-flag row, a right-bleed example
   track and a centered closing quote with one pill.
