@@ -695,6 +695,26 @@ a.card:hover {
 	margin-top: auto;
 }
 
+/* The action is always a pill, never a text link: no underline can appear in
+   any state, including on the label and arrow inside it. */
+.tool-card a.tool-card__action,
+.tool-card a.tool-card__action:link,
+.tool-card a.tool-card__action:visited,
+.tool-card a.tool-card__action:hover,
+.tool-card a.tool-card__action:focus,
+.tool-card a.tool-card__action:focus-visible,
+.tool-card a.tool-card__action:active,
+.tool-card a.tool-card__action span {
+	text-decoration: none;
+}
+
+.tool-card a.tool-card__action:hover,
+.tool-card a.tool-card__action:focus-visible {
+	background: var(--md-sys-color-surface-container-highest);
+	border-color: rgb(255 255 255 / 0.22);
+	color: var(--md-sys-color-on-surface);
+}
+
 .directory__empty {
 	display: grid;
 	justify-items: start;
