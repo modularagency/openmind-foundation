@@ -214,8 +214,7 @@ const starter = starterCourse?.view ?? null;
 	.hero__copy {
 		position: relative;
 		z-index: 1;
-		padding-left: var(--gutter-mobile);
-		padding-right: var(--space-6);
+		padding: var(--space-8) var(--gutter-mobile);
 	}
 
 	.hero__visual {
@@ -259,16 +258,19 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	.hero h1 {
-		font-size: clamp(44px, 4vw + 16px, 64px);
-		line-height: var(--leading-display);
+		font-size: clamp(36px, 3vw, 44px);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
 		margin-bottom: var(--space-4);
 	}
 
 	.hero__lead {
-		font-size: var(--text-lead);
-		color: var(--text-excerpt);
-		max-width: 52ch;
+		max-width: 46ch;
 		margin-bottom: var(--space-6);
+		color: var(--text-excerpt);
+		font-size: var(--text-body);
+		line-height: 1.65;
 	}
 
 	.hero__actions {
@@ -290,14 +292,19 @@ const starter = starterCourse?.view ?? null;
 
 	@media (min-width: 768px) {
 		.hero__copy {
-			padding-left: var(--gutter-tablet);
+			padding: var(--space-10) var(--gutter-tablet);
 		}
 	}
 
 	@media (min-width: 1024px) {
 		.hero__copy {
-			padding-left: var(--gutter-desktop);
-			padding-right: var(--space-6);
+			padding: var(--space-16);
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.hero__copy {
+			padding: var(--space-20);
 		}
 	}
 
