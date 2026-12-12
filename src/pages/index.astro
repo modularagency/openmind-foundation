@@ -371,14 +371,20 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	@media (min-width: 1024px) {
+		.hero__shell {
+			padding-left: calc(
+				var(--gutter-desktop) + max(0px, (100% - var(--content-max)) / 2)
+			);
+		}
+
 		.hero__copy {
-			padding: var(--space-16);
+			padding: var(--space-16) var(--space-16) var(--space-16) 0;
 		}
 	}
 
 	@media (min-width: 1280px) {
 		.hero__copy {
-			padding: var(--space-20);
+			padding: var(--space-20) var(--space-16) var(--space-20) 0;
 		}
 	}
 

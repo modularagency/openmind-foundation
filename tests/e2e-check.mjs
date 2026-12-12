@@ -232,6 +232,15 @@ home.body.includes("For teaching &amp; communities")
 	? pass("home: online safety uses its own image, not the message mockup")
 	: fail("home: online safety image or mockup removal missing");
 
+const heroShellRule =
+	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
+heroShellRule.includes("var(--gutter-desktop)") &&
+	heroShellRule.includes("var(--content-max)") &&
+	heroShellRule.includes("100%") &&
+	hoverCss.includes("padding:var(--space-20) var(--space-16) var(--space-20) 0")
+	? pass("home: hero copy aligns to the content container")
+	: fail("home: hero copy container alignment missing");
+
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");
