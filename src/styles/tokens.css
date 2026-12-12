@@ -165,6 +165,9 @@
 	--anchor-offset: 160px;
 	--control-height: 44px;
 	--control-height-compact: 40px;
+	/* Roomier control used by the chat composer, where 16px text sets the
+	   optical size and the send pill has to match it exactly. */
+	--control-height-lg: 48px;
 	/* Icons sit on the same 4px grid as everything else. */
 	--icon-size-xs: 16px;
 	--icon-size-sm: 20px;
@@ -239,6 +242,9 @@
 	--text-caption: 13px;
 	--text-eyebrow: 13px;
 	--leading-ui: 1.35;
+	/* Chat reads at conversation size, one step up from UI chrome. */
+	--text-chat: 16px;
+	--text-chat-ui: 15px;
 
 	/* ----------------------------------------------------------- Motion */
 	--md-sys-motion-duration-50: 50ms;
