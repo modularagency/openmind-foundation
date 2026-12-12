@@ -1,0 +1,566 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { getCourseOutline, getPublishedCourse } from "../../lib/learning/catalog";
+import { findActiveEnrollment } from "../../lib/learning/enrollment";
+import { learningDb } from "../../lib/learning/schema";
+import { readLearnerEmail } from "../../lib/learning/session";
+import {
+	formatMinutes,
+	formatPrice,
+	LESSON_TYPE_LABELS,
+} from "../../lib/learning/types";
+import { mergeEnv } from "../../lib/payments";
+import { workerBindings } from "../../lib/worker-env";
+
+const SLUG = "foundation-artificial-intelligence";
+
+const db = learningDb();
+const course = db ? await getPublishedCourse(db, SLUG) : null;
+
+if (!course || !db) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const env = mergeEnv(workerBindings);
+const email = await readLearnerEmail(Astro.cookies, env.LEARNING_SESSION_SECRET);
+const enrollment = email
+	? await findActiveEnrollment(db, email, course.id)
+	: null;
+const outline = await getCourseOutline(db, course.id, email ?? undefined);
+
+const price = formatPrice(course.price_gbp, course.currency);
+const params = Astro.url.searchParams;
+const error = params.get("error");
+const notice =
+	error === "config"
+		? "Card payments are not switched on yet. Please try again later."
+		: error === "stripe"
+			? "The payment page could not open. Nothing has been charged."
+			: error === "unavailable"
+				? "This course is not open for enrolment right now."
+				: null;
+
+const outcomes = [
+	{
+		title: "Explain AI in one sentence",
+		body: "Know what a model is doing, why it sounds certain, and which parts of the answer need checking.",
+	},
+	{
+		title: "Get a useful first draft",
+		body: "Turn rough notes into a letter, a summary or an agenda in minutes, in a voice that still sounds like you.",
+	},
+	{
+		title: "Keep yourself out of it",
+		body: "A short list of what never goes into a chat, and the three signs that a message or a voice is a fake.",
+	},
+];
+
+const firstPreview = outline.modules
+	.flatMap((module) => module.lessons)
+	.find((lesson) => lesson.preview);
+---
+
+<Base
+	title={course.title}
+	description={course.subtitle ??
+		"A twelve-lesson starter course in artificial intelligence, from the plain-English basics to safe everyday use."}
+>
+	<section class="paid-hero">
+		<div class="container paid-hero__grid">
+			<div class="paid-hero__copy">
+				<h1>{course.title}</h1>
+				<p class="paid-hero__lead">
+					{course.subtitle ??
+						"A twelve-lesson starter course for anyone who has been told they should understand AI and would like to do it without a sales pitch."}
+				</p>
+				<p class="paid-hero__meta">
+					{outline.lessonCount} lessons, {formatMinutes(outline.totalMinutes)},
+					self-paced
+				</p>
+
+				{
+					notice && (
+						<p class="paid-hero__notice" role="status">
+							{notice}
+						</p>
+					)
+				}
+
+				<div class="paid-hero__actions">
+					{enrollment ? (
+						<a
+							class="btn btn--filled"
+							href={`/courses/${course.slug}/learn`}
+						>
+							{outline.completedCount > 0 ? "Continue learning" : "Start learning"}
+							<Icon name="arrow_forward" size={20} />
+						</a>
+					) : (
+						<form method="POST" action="/api/learning/checkout">
+							<input type="hidden" name="course_slug" value={course.slug} />
+							<button class="btn btn--filled" type="submit">
+								Enrol for {price}
+								<Icon name="arrow_forward" size={20} />
+							</button>
+						</form>
+					)}
+
+					{firstPreview && !enrollment && (
+						<a
+							class="btn btn--outlined"
+							href={`/courses/${course.slug}/learn?lesson=${firstPreview.id}`}
+						>
+							Preview a lesson
+						</a>
+					)}
+				</div>
+			</div>
+		</div>
+
+		<figure class="paid-hero__media">
+			<img
+				src="/images/home/building-for-everyone.avif"
+				alt="A heap of glossy multicoloured spheres and clear bubbles on a hot pink background, standing in for many kinds of AI in one place."
+				width="1920"
+				height="1080"
+				loading="eager"
+				decoding="async"
+			/>
+		</figure>
+	</section>
+
+	<section class="section outcomes">
+		<div class="container">
+			<header class="outcomes__head">
+				<h2>What changes after twelve lessons</h2>
+				<p>
+					Three habits, practised on real tasks, that make AI useful without
+					making you careless.
+				</p>
+			</header>
+			<ul class="outcomes__grid">
+				{
+					outcomes.map((outcome) => (
+						<li class="outcome">
+							<h3>{outcome.title}</h3>
+							<p>{outcome.body}</p>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section syllabus">
+		<div class="container syllabus__grid">
+			<aside class="syllabus__aside">
+				<h2>The full syllabus</h2>
+				<p>
+					{outline.modules.length} modules, {outline.lessonCount} lessons, about{" "}
+					{formatMinutes(outline.totalMinutes)} of learning. Every lesson is one
+					idea, one example and one thing to try.
+				</p>
+				<dl class="syllabus__facts">
+					<div>
+						<dt>Access</dt>
+						<dd>Lifetime, with progress saved</dd>
+					</div>
+					<div>
+						<dt>Format</dt>
+						<dd>Reading and practice, on any device</dd>
+					</div>
+					<div>
+						<dt>Price</dt>
+						<dd>{price} once, no subscription</dd>
+					</div>
+				</dl>
+			</aside>
+
+			<div class="syllabus__modules">
+				{
+					outline.modules.map((module, index) => (
+						<section class="syllabus__module">
+							<header class="syllabus__module-head">
+								<span class="syllabus__index" aria-hidden="true">
+									{String(index + 1).padStart(2, "0")}
+								</span>
+								<div>
+									<h3>{module.title}</h3>
+									{module.summary && <p>{module.summary}</p>}
+								</div>
+							</header>
+							<ul class="syllabus__lessons">
+								{module.lessons.map((lesson) => (
+									<li class="syllabus__lesson">
+										<span class="syllabus__lesson-title">{lesson.title}</span>
+										<span class="syllabus__lesson-meta">
+											{LESSON_TYPE_LABELS[lesson.type]}
+											{lesson.preview ? ", preview" : ""}
+										</span>
+										<span class="syllabus__lesson-time">
+											{lesson.minutes} min
+										</span>
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section enrol">
+		<div class="container">
+			<div class="enrol__panel">
+				<div class="enrol__copy">
+					<h2>Start with the whole foundation</h2>
+					<p>
+						One payment, every module, and progress that follows you between
+						devices. If something goes wrong, reply to the receipt and a
+						person answers.
+					</p>
+				</div>
+				<div class="enrol__price">
+					<span class="enrol__amount">{price}</span>
+					<span class="enrol__once">one payment</span>
+					{enrollment ? (
+						<a class="btn btn--filled" href={`/courses/${course.slug}/learn`}>
+							Continue learning
+							<Icon name="arrow_forward" size={20} />
+						</a>
+					) : (
+						<form method="POST" action="/api/learning/checkout">
+							<input type="hidden" name="course_slug" value={course.slug} />
+							<button class="btn btn--filled" type="submit">
+								Enrol for {price}
+								<Icon name="arrow_forward" size={20} />
+							</button>
+						</form>
+					)}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<DiscoveryBand
+		title="Not ready to buy?"
+		body="The first two lessons are free to read, and the rest of the library is open without an account."
+		links={[
+			{ label: "Preview a lesson", href: `/courses/${course.slug}/learn?lesson=${firstPreview?.id ?? ""}` },
+			{ label: "Browse the courses", href: "/courses" },
+			{ label: "Ask a question", href: "/forum" },
+		]}
+	/>
+</Base>
+
+<style>
+	.paid-hero {
+		display: grid;
+		gap: var(--space-8);
+		padding-block: var(--space-16) var(--space-12);
+		overflow: hidden;
+	}
+
+	.paid-hero__grid {
+		display: grid;
+	}
+
+	.paid-hero__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		max-width: 44ch;
+	}
+
+	.paid-hero h1 {
+		font-size: clamp(40px, 5vw + 10px, 72px);
+		line-height: 1.03;
+		letter-spacing: var(--tracking-display);
+		max-width: 15ch;
+	}
+
+	.paid-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+		max-width: 48ch;
+	}
+
+	.paid-hero__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+	}
+
+	.paid-hero__notice {
+		color: var(--md-sys-color-on-surface);
+		background: var(--md-sys-color-surface-container-high);
+		border-radius: var(--md-sys-shape-corner-md);
+		padding: var(--space-3) var(--space-4);
+		font-size: var(--text-ui);
+	}
+
+	.paid-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+	}
+
+	.paid-hero__media {
+		margin: 0;
+		padding-inline: var(--gutter-mobile);
+	}
+
+	.paid-hero__media img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-height: 420px;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+	}
+
+	.outcomes__head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 52ch;
+		margin-bottom: var(--space-8);
+	}
+
+	.outcomes__head h2,
+	.syllabus__aside h2,
+	.enrol__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.outcomes__head p,
+	.syllabus__aside > p,
+	.enrol__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.outcomes__grid {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.outcome {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.outcome h3 {
+		font-size: var(--text-h3);
+		line-height: 1.2;
+	}
+
+	.outcome p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.syllabus__grid {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.syllabus__aside {
+		display: grid;
+		align-content: start;
+		gap: var(--space-4);
+	}
+
+	.syllabus__facts {
+		display: grid;
+		gap: var(--space-3);
+		margin: var(--space-2) 0 0;
+	}
+
+	.syllabus__facts div {
+		display: grid;
+		gap: var(--space-1);
+		padding-block: var(--space-2);
+	}
+
+	.syllabus__facts dt {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.syllabus__facts dd {
+		margin: 0;
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+	}
+
+	.syllabus__modules {
+		display: grid;
+		gap: var(--space-8);
+	}
+
+	.syllabus__module {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.syllabus__module-head {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-4);
+		align-items: start;
+	}
+
+	.syllabus__module-head h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.syllabus__module-head p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		margin-top: var(--space-1);
+	}
+
+	.syllabus__index {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+		padding-top: 6px;
+	}
+
+	.syllabus__lessons {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.syllabus__lesson {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: var(--space-4);
+		padding: var(--space-4);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.syllabus__lesson-title {
+		font-size: var(--text-ui);
+	}
+
+	.syllabus__lesson-meta,
+	.syllabus__lesson-time {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		white-space: nowrap;
+	}
+
+	.enrol__panel {
+		display: grid;
+		gap: var(--space-6);
+		padding: var(--space-8);
+		border-radius: var(--radius-hero);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.enrol__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 52ch;
+	}
+
+	.enrol__price {
+		display: grid;
+		align-content: center;
+		justify-items: start;
+		gap: var(--space-2);
+	}
+
+	.enrol__amount {
+		font-size: clamp(40px, 4vw + 8px, 64px);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.enrol__once {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+	}
+
+	.enrol__price form {
+		margin-top: var(--space-2);
+	}
+
+	@media (min-width: 768px) {
+		.paid-hero {
+			padding-block: var(--space-20) var(--space-16);
+		}
+
+		.outcomes__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.enrol__panel {
+			grid-template-columns: minmax(0, 1.2fr) auto;
+			align-items: center;
+			padding: var(--space-10);
+		}
+
+		.enrol__price {
+			justify-items: end;
+			text-align: right;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.paid-hero {
+			grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+			align-items: center;
+			gap: var(--space-10);
+			padding-block: var(--space-24) var(--space-20);
+		}
+
+		.paid-hero__media {
+			margin-right: calc(50% - 50vw);
+			padding-inline: 0;
+		}
+
+		.paid-hero__media img {
+			max-height: 620px;
+			height: 620px;
+			aspect-ratio: auto;
+			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		}
+
+		.syllabus__grid {
+			grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+
+		.syllabus__aside {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-8));
+		}
+	}
+</style>

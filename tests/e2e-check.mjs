@@ -8,6 +8,11 @@ const routes = [
 	"/courses",
 	"/courses/first-hour-ai",
 	"/courses/ai-at-work",
+	"/courses/foundation-artificial-intelligence",
+	"/courses/foundation-artificial-intelligence/learn",
+	"/learn",
+	"/checkout/success",
+	"/checkout/cancelled",
 	"/tools",
 	"/news",
 	"/news/why-ai-makes-things-up",
@@ -65,7 +70,7 @@ const home = await get("/");
 const homeChecks = [
 	["logo asset", "/images/openmind-foundation-logo.png"],
 	["header book action", 'class="btn btn--header" href="/book"'],
-	["header login action", 'href="/_emdash/admin/"'],
+	["header login action", 'href="/learn"'],
 	["chat widget trigger", "data-chat-trigger"],
 	["chat starter prompts", "complete beginner"],
 	["forum nav link", 'href="/forum"'],
@@ -271,6 +276,45 @@ courseIndex.body.includes('alt="A woman in a lime jumpsuit') &&
 courseIndex.body.includes("<details") && courseIndex.body.includes("faq__summary")
 	? pass("courses index: disclosures for questions")
 	: fail("courses index: disclosure markup missing");
+
+const paidCourse = await get("/courses/foundation-artificial-intelligence");
+paidCourse.body.includes("Enrol for £49") &&
+paidCourse.body.includes("The full syllabus") &&
+paidCourse.body.includes("Foundation Artificial Intelligence") &&
+paidCourse.body.includes("12 lessons")
+	? pass("paid course: price, syllabus and enrol CTA")
+	: fail("paid course: price, syllabus or CTA missing");
+
+paidCourse.body.match(/syllabus__lesson"/g)?.length >= 12
+	? pass("paid course: twelve seeded lessons")
+	: fail("paid course: seeded lessons missing");
+
+const paidLesson = await get(
+	"/courses/foundation-artificial-intelligence/learn?lesson=les_fai_1_1",
+);
+paidLesson.body.includes("Free preview") &&
+paidLesson.body.includes("Where AI quietly lives in your week") &&
+paidLesson.body.includes("Enrol for £49")
+	? pass("paid course: free preview lesson")
+	: fail("paid course: preview lesson missing");
+
+const lockedLesson = await fetch(
+	`${BASE}/courses/foundation-artificial-intelligence/learn?lesson=les_fai_2_1`,
+	{ redirect: "manual" },
+);
+lockedLesson.status === 303
+	? pass("paid course: paid lessons are locked")
+	: fail(`paid course: paid lesson returned ${lockedLesson.status}`);
+
+const reportingLocked = await get("/reporting");
+reportingLocked.status === 404
+	? pass("reporting: hidden without a token")
+	: fail(`reporting: expected 404, got ${reportingLocked.status}`);
+
+const reportsApi = await fetch(`${BASE}/api/reports/course/foundation-artificial-intelligence`);
+reportsApi.status === 401 || reportsApi.status === 503
+	? pass("reporting: API requires a token")
+	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
 const bundle = await get("/courses/full-programme");
 bundle.body.includes("What&#39;s included") || bundle.body.includes("What's included")

@@ -167,6 +167,8 @@ No page places the same archetype or density back to back.
 | H, course band | `CourseBand` | band heading, short description, rail controls and a picture-led course track |
 | I, disclosure list | `FaqList` | two-column heading plus a stack of native `details` questions |
 | J, offset syllabus preview | `CoursePreview` | copy on the left and a tabbed lesson preview card dropped 64px on the right |
+| K, right-edge hero | paid course page | copy in the container and a full-bleed image clipped to the right viewport edge with a 32px inner radius |
+| L, learner workspace | learn page | sticky syllabus on the left, lesson body and progress controls on the right |
 
 Page sequences:
 
@@ -182,6 +184,10 @@ Page sequences:
 - Tools: B introduction, D directory, G discovery.
 - Scam checker: A split, G discovery.
 - Forum: B header, category grid, E thread feed, guidelines, G discovery.
+- Paid course: K right-edge hero, three outcome cards, offset syllabus with a
+  sticky facts column, wide enrol band, G discovery.
+- Learner: L workspace with the syllabus rail, lesson body, one filled progress
+  pill and outline previous/next. No entrance animation over lesson text.
 
 Motion stays sparse: one entrance per editorial rail, one scrub drift per
 story, and section-level reveals only. Cards are no longer animated

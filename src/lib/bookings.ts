@@ -8,6 +8,7 @@ export interface BookingDatabase {
 
 export interface CheckoutSessionSummary {
 	id: string;
+	payment_intent?: string | { id?: string } | null;
 	amount_total?: number | null;
 	currency?: string | null;
 	customer_email?: string | null;

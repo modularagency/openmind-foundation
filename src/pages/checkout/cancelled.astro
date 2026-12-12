@@ -1,0 +1,124 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import { getPublishedCourse } from "../../lib/learning/catalog";
+import { learningDb } from "../../lib/learning/schema";
+import { formatPrice } from "../../lib/learning/types";
+
+const SLUG = "foundation-artificial-intelligence";
+const requested = Astro.url.searchParams.get("course") ?? SLUG;
+
+const db = learningDb();
+const course = db
+	? await getPublishedCourse(db, /^[a-z0-9-]+$/.test(requested) ? requested : SLUG)
+	: null;
+---
+
+<Base
+	title="Checkout cancelled"
+	description="Nothing has been charged. The course is here whenever you are ready."
+>
+	<section class="section cancelled">
+		<div class="container cancelled__grid">
+			<div class="cancelled__copy">
+				<h1>Nothing has been charged</h1>
+				<p class="cancelled__lead">
+					You closed the payment page before it finished, so the enrolment was
+					not created. The course stays where you left it, and the preview
+					lessons are still free to read.
+				</p>
+				<a
+					class="btn btn--filled"
+					href={`/courses/${course?.slug ?? SLUG}`}
+				>
+					Return to the course
+					<Icon name="arrow_forward" size={20} />
+				</a>
+			</div>
+
+			{
+				course && (
+					<aside class="cancelled__panel">
+						<p class="cancelled__course">{course.title}</p>
+						<p class="cancelled__price">
+							{formatPrice(course.price_gbp, course.currency)}
+						</p>
+						<p class="cancelled__note">
+							One payment. Lifetime access. No subscription.
+						</p>
+					</aside>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.cancelled {
+		padding-block: var(--space-24) var(--space-20);
+	}
+
+	.cancelled__grid {
+		display: grid;
+		gap: var(--space-8);
+		max-width: 1080px;
+	}
+
+	.cancelled__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		max-width: 50ch;
+	}
+
+	.cancelled h1 {
+		font-size: clamp(38px, 4.2vw + 10px, 64px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.cancelled__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.65;
+	}
+
+	.cancelled__panel {
+		display: grid;
+		gap: var(--space-3);
+		align-content: start;
+		padding: var(--space-8);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.cancelled__course {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.cancelled__price {
+		font-size: clamp(32px, 3vw + 8px, 44px);
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.cancelled__note {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	@media (min-width: 1024px) {
+		.cancelled__grid {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+			gap: var(--space-16);
+			align-items: start;
+		}
+
+		.cancelled__panel {
+			margin-top: var(--space-10);
+		}
+	}
+</style>

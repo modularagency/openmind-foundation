@@ -1,0 +1,575 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Icon from "../../../components/Icon.astro";
+import {
+	getCourseOutline,
+	getLesson,
+	getPublishedCourse,
+	neighbouringLessons,
+} from "../../../lib/learning/catalog";
+import { findActiveEnrollment } from "../../../lib/learning/enrollment";
+import { renderMarkdown } from "../../../lib/learning/markdown";
+import { getLessonProgress } from "../../../lib/learning/progress";
+import { learningDb } from "../../../lib/learning/schema";
+import { readLearnerEmail } from "../../../lib/learning/session";
+import {
+	formatMinutes,
+	formatPrice,
+	LESSON_TYPE_LABELS,
+} from "../../../lib/learning/types";
+import { mergeEnv } from "../../../lib/payments";
+import { workerBindings } from "../../../lib/worker-env";
+
+const SLUG = "foundation-artificial-intelligence";
+const db = learningDb();
+const course = db ? await getPublishedCourse(db, SLUG) : null;
+
+if (!course || !db) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const env = mergeEnv(workerBindings);
+const email = await readLearnerEmail(Astro.cookies, env.LEARNING_SESSION_SECRET);
+const enrollment = email
+	? await findActiveEnrollment(db, email, course.id)
+	: null;
+const enrolled = Boolean(enrollment);
+
+const outline = await getCourseOutline(db, course.id, email ?? undefined);
+const requested = Astro.url.searchParams.get("lesson");
+
+const firstPreview = outline.modules
+	.flatMap((module) => module.lessons)
+	.find((lesson) => lesson.preview);
+
+const fallbackLesson = enrolled
+	? (outline.resumeLessonId ?? firstPreview?.id ?? null)
+	: (firstPreview?.id ?? null);
+
+const lessonId = requested ?? fallbackLesson;
+const loaded = lessonId ? await getLesson(db, course.id, lessonId) : null;
+
+if (!loaded) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const { lesson, module } = loaded;
+const previewOnly = lesson.is_preview === 1;
+const allowed = enrolled || previewOnly;
+
+if (!allowed) {
+	// Locked lesson: send the learner to the course page rather than a dead end.
+	return Astro.redirect(`/courses/${course.slug}?locked=1`, 303);
+}
+
+const progress = email
+	? await getLessonProgress(db, email, lesson.id)
+	: null;
+const completed = progress?.completed === 1;
+const neighbours = neighbouringLessons(outline, lesson.id);
+const markdown = renderMarkdown(lesson.content_markdown);
+const saved = Astro.url.searchParams.get("saved") === "1";
+const price = formatPrice(course.price_gbp, course.currency);
+
+const moduleIndex =
+	outline.modules.findIndex((item) => item.id === module.id) + 1;
+const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].toLowerCase()}, ${formatMinutes(lesson.duration_minutes)}`;
+---
+
+<Base
+	title={`${lesson.title} — ${course.title}`}
+	description={course.subtitle ?? course.title}
+>
+	<section class="learn">
+		<div class="learn__bar">
+			<div class="container learn__bar-inner">
+				<a class="learn__course" href={`/courses/${course.slug}`}>
+					{course.title}
+				</a>
+
+				{
+					enrolled ? (
+						<div class="learn__progress" aria-label="Course progress">
+							<span class="learn__progress-label">
+								{outline.completedCount} of {outline.lessonCount} lessons
+							</span>
+							<span class="learn__progress-track" aria-hidden="true">
+								<span
+									class="learn__progress-fill"
+									style={`width:${outline.percent}%`}
+								/>
+							</span>
+							<span class="learn__progress-percent">{outline.percent}%</span>
+						</div>
+					) : (
+						<span class="learn__preview-tag">Free preview</span>
+					)
+				}
+			</div>
+		</div>
+
+		<div class="container learn__grid">
+			<aside class="learn__aside">
+				<details class="learn__syllabus">
+					<summary>
+						<span>Lessons</span>
+						<span class="learn__syllabus-count">{outline.lessonCount}</span>
+					</summary>
+
+					<ol class="learn__modules">
+						{
+							outline.modules.map((item, index) => (
+								<li>
+									<p class="learn__module-title">
+										<span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+										{item.title}
+									</p>
+									<ol class="learn__lesson-list">
+										{item.lessons.map((entry, lessonIndex) => {
+											const accessible = enrolled || entry.preview;
+											const href = `/courses/${course.slug}/learn?lesson=${entry.id}`;
+											return (
+												<li>
+													{accessible ? (
+														<a
+															class="learn__lesson"
+															href={href}
+															aria-current={entry.id === lesson.id ? "page" : undefined}
+														>
+															<span class="learn__lesson-mark" aria-hidden="true">
+																{entry.completed ? (
+																	<Icon name="check" size={16} />
+																) : (
+																	String(lessonIndex + 1).padStart(2, "0")
+																)}
+															</span>
+															<span class="learn__lesson-name">{entry.title}</span>
+															<span class="learn__lesson-time">{entry.minutes}</span>
+														</a>
+													) : (
+														<span class="learn__lesson learn__lesson--locked">
+															<span class="learn__lesson-mark" aria-hidden="true">
+																{String(lessonIndex + 1).padStart(2, "0")}
+															</span>
+															<span class="learn__lesson-name">{entry.title}</span>
+															<span class="learn__lesson-time">{entry.minutes}</span>
+														</span>
+													)}
+												</li>
+											);
+										})}
+									</ol>
+								</li>
+							))
+						}
+					</ol>
+				</details>
+			</aside>
+
+			<main class="learn__main">
+				<header class="learn__head">
+					<p class="learn__meta">{meta}</p>
+					<h1>{lesson.title}</h1>
+					{
+						completed && (
+							<p class="learn__done">
+								<Icon name="check_circle" size={16} /> Completed
+							</p>
+						)
+					}
+					{
+						saved && (
+							<p class="learn__saved" role="status">
+								Progress saved.
+							</p>
+						)
+					}
+				</header>
+
+				<article class="learn__body" set:html={markdown} />
+
+				{
+					!enrolled && (
+						<p class="learn__gate">
+							The preview ends here. Enrolling opens all {outline.lessonCount}{" "}
+							lessons and saves your progress.
+						</p>
+					)
+				}
+
+				<div class="learn__actions">
+					{
+						enrolled ? (
+							<form method="POST" action="/api/learning/progress">
+								<input type="hidden" name="course_slug" value={course.slug} />
+								<input type="hidden" name="course_id" value={course.id} />
+								<input type="hidden" name="lesson_id" value={lesson.id} />
+								<input
+									type="hidden"
+									name="completed"
+									value={completed ? "0" : "1"}
+								/>
+								<button
+									class={`btn ${completed ? "btn--tonal" : "btn--filled"}`}
+									type="submit"
+								>
+									{completed ? "Mark as not done" : "Mark complete"}
+									{!completed && <Icon name="check" size={16} />}
+								</button>
+							</form>
+						) : (
+							<form method="POST" action="/api/learning/checkout">
+								<input type="hidden" name="course_slug" value={course.slug} />
+								<button class="btn btn--filled" type="submit">
+									Enrol for {price}
+									<Icon name="arrow_forward" size={20} />
+								</button>
+							</form>
+						)
+					}
+
+					<div class="learn__nav">
+						{
+							neighbours.previous && (
+								<a
+									class="btn btn--outlined"
+									href={`/courses/${course.slug}/learn?lesson=${neighbours.previous}`}
+								>
+									Previous
+								</a>
+							)
+						}
+						{
+							neighbours.next && (
+								<a
+									class="btn btn--outlined"
+									href={`/courses/${course.slug}/learn?lesson=${neighbours.next}`}
+								>
+									Next
+									<Icon name="arrow_forward" size={16} />
+								</a>
+							)
+						}
+					</div>
+				</div>
+
+			</main>
+		</div>
+	</section>
+</Base>
+
+<script>
+	const syllabus = document.querySelector<HTMLDetailsElement>(
+		".learn__syllabus",
+	);
+	if (syllabus && window.matchMedia("(min-width: 1024px)").matches) {
+		syllabus.open = true;
+	}
+</script>
+
+<style>
+	.learn {
+		padding-bottom: var(--section-gap-sm);
+	}
+
+	.learn__bar {
+		position: sticky;
+		top: var(--header-height);
+		z-index: 20;
+		background: rgb(18 18 20 / 0.92);
+		-webkit-backdrop-filter: blur(16px);
+		backdrop-filter: blur(16px);
+	}
+
+	.learn__bar-inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		padding-block: var(--space-3);
+	}
+
+	.learn__course {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.learn__course:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.learn__progress {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		min-width: 0;
+	}
+
+	.learn__progress-label,
+	.learn__progress-percent {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		white-space: nowrap;
+	}
+
+	.learn__progress-track {
+		position: relative;
+		width: clamp(80px, 14vw, 180px);
+		height: 4px;
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-high);
+		overflow: hidden;
+	}
+
+	.learn__progress-fill {
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		background: var(--md-sys-color-on-surface);
+	}
+
+	.learn__preview-tag {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.learn__grid {
+		display: grid;
+		gap: var(--space-8);
+		padding-top: var(--space-8);
+	}
+
+	.learn__syllabus summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		min-height: var(--control-height);
+		padding-inline: var(--space-4);
+		border-radius: var(--radius-pill);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.learn__syllabus summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.learn__syllabus-count {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.learn__modules {
+		display: grid;
+		gap: var(--space-6);
+		margin: var(--space-6) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.learn__module-title {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-3);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		margin-bottom: var(--space-2);
+	}
+
+	.learn__lesson-list {
+		display: grid;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.learn__lesson {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--space-3);
+		min-height: var(--control-height);
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-md);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		text-decoration: none;
+	}
+
+	.learn__lesson:hover,
+	.learn__lesson[aria-current="page"] {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__lesson--locked {
+		opacity: 0.55;
+	}
+
+	.learn__lesson-mark {
+		display: grid;
+		place-items: center;
+		min-width: 16px;
+		height: 16px;
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.learn__lesson[aria-current="page"] .learn__lesson-mark {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__lesson-time {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.learn__main {
+		display: grid;
+		gap: var(--space-6);
+		max-width: 76ch;
+	}
+
+	.learn__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.learn__head {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.learn__head h1 {
+		font-size: clamp(32px, 3.4vw + 10px, 52px);
+		line-height: 1.08;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.learn__done {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+	}
+
+	.learn__saved {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.learn__body {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.learn__body :global(h2) {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-h3);
+		margin-top: var(--space-8);
+		margin-bottom: var(--space-3);
+	}
+
+	.learn__body :global(h3) {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 600;
+		margin-top: var(--space-6);
+		margin-bottom: var(--space-2);
+	}
+
+	.learn__body :global(p) {
+		margin-bottom: var(--space-4);
+	}
+
+	.learn__body :global(strong) {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__body :global(a) {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__body :global(ul),
+	.learn__body :global(ol) {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0 0 var(--space-4);
+		padding-left: var(--space-6);
+	}
+
+	.learn__body :global(blockquote) {
+		margin: 0 0 var(--space-4);
+		padding: var(--space-4) var(--space-6);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__body :global(code) {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.learn__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3);
+		padding-top: var(--space-6);
+	}
+
+	.learn__nav {
+		display: flex;
+		gap: var(--space-2);
+		margin-left: auto;
+	}
+
+	.learn__gate {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		max-width: 52ch;
+	}
+
+	@media (min-width: 1024px) {
+		.learn__grid {
+			grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+			gap: var(--space-12);
+			padding-top: var(--space-10);
+		}
+
+		.learn__syllabus summary {
+			pointer-events: none;
+			background: transparent;
+		}
+
+		.learn__aside {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-16));
+			align-self: start;
+			max-height: calc(100dvh - var(--header-height) - var(--space-20));
+			overflow-y: auto;
+			padding-right: var(--space-2);
+			scrollbar-width: none;
+			-ms-overflow-style: none;
+		}
+
+		.learn__aside::-webkit-scrollbar {
+			display: none;
+		}
+	}
+</style>
