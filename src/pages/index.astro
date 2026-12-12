@@ -98,6 +98,36 @@ const starter = starterCourse?.view ?? null;
 		</div>
 	</section>
 
+	<section class="section door" data-door aria-labelledby="door-title">
+		<div class="container door__grid">
+			<div class="door__copy">
+				<h2 id="door-title">Open the door to AI learning</h2>
+				<p class="door__lead">
+					A short, friendly first course for anyone who has ever felt this was
+					not meant for them. One lesson at a time, with no jargon and nothing
+					sold to you.
+				</p>
+				<a class="btn btn--filled" href="/courses/first-hour-ai">
+					Take the first hour
+					<Icon name="arrow_forward" size={20} />
+				</a>
+			</div>
+
+			<figure class="door__media">
+				<img
+					class="door__cutout"
+					data-door-cutout
+					src="/images/home/open-the-door-to-ai-learning.png"
+					alt="A man in a colourful jacket climbing blue steps through a tall blue arch, representing a first confident step into AI learning."
+					width="1280"
+					height="1216"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+		</div>
+	</section>
+
 	<section class="section section--tint" id="tools">
 		<div class="container">
 			<SectionHeading
@@ -191,6 +221,54 @@ const starter = starterCourse?.view ?? null;
 			{ label: "Ask a question", href: "/forum" },
 		]}
 	/>
+
+	<script>
+		const door = document.querySelector<HTMLElement>("[data-door]");
+		const doorCutout = door?.querySelector<HTMLElement>("[data-door-cutout]");
+		const reduceMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+
+		if (door && doorCutout && !reduceMotion) {
+			let inView = false;
+			let ticking = false;
+
+			const update = () => {
+				const rect = door.getBoundingClientRect();
+				const viewport = window.innerHeight;
+				const start = viewport + 80;
+				const end = viewport * 0.35;
+				const progress = Math.min(
+					1,
+					Math.max(0, (start - rect.top) / (start - end)),
+				);
+				const offset = (1 - progress) * 72;
+				doorCutout.style.transform = `translate3d(0, ${offset}px, 0)`;
+			};
+
+			const onScroll = () => {
+				if (!inView || ticking) return;
+				ticking = true;
+				window.requestAnimationFrame(() => {
+					update();
+					ticking = false;
+				});
+			};
+
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					inView = entry?.isIntersecting ?? false;
+					if (inView) update();
+				},
+				{ rootMargin: "160px 0px" },
+			);
+
+			observer.observe(door);
+			window.addEventListener("scroll", onScroll, { passive: true });
+			window.addEventListener("resize", onScroll);
+			update();
+		}
+	</script>
 </Base>
 
 <style>
@@ -387,6 +465,98 @@ const starter = starterCourse?.view ?? null;
 
 	.scam-section__copy .btn {
 		margin-top: 0;
+	}
+
+	.door {
+		overflow-x: clip;
+		padding-block: var(--space-24);
+	}
+
+	.door__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		align-items: center;
+		gap: var(--space-16);
+	}
+
+	.door__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-5);
+		max-width: 48ch;
+	}
+
+	.door__copy h2 {
+		max-width: 16ch;
+		font-size: clamp(36px, 3vw + 10px, 54px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+		text-wrap: pretty;
+	}
+
+	.door__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 48ch;
+	}
+
+	.door__copy .btn {
+		margin-top: var(--space-1);
+	}
+
+	.door__media {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 1 / 1;
+		overflow: visible;
+		border-radius: 24px;
+		background: #f7c600;
+		box-shadow: 0 24px 80px -40px rgb(247 198 0 / 0.45);
+	}
+
+	.door__cutout {
+		position: absolute;
+		left: -6%;
+		bottom: -4%;
+		width: 112%;
+		max-width: none;
+		height: auto;
+		will-change: transform;
+		filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
+	}
+
+	@media (max-width: 1100px) {
+		.door__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-10);
+		}
+
+		.door__copy {
+			max-width: 60ch;
+		}
+
+		.door__media {
+			width: min(100%, 620px);
+		}
+	}
+
+	@media (max-width: 760px) {
+		.door {
+			padding-block: var(--space-16);
+		}
+
+		.door__cutout {
+			left: 0;
+			bottom: 0;
+			width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.door__cutout {
+			transform: none !important;
+		}
 	}
 
 	.building-band {
