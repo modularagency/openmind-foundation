@@ -148,7 +148,7 @@ const homeChecks = [
 	["rail controls", "rail-button"],
 	["header brand foundation", "Foundation"],
 	["hero headline", "AI learning for everyone."],
-	["hero image", "/images/home/ai-built-with-communities.png"],
+	["hero image", "/images/home/ai-built-with-communities-v2.png"],
 	["hero cutout", "hero__cutout"],
 	["first steps image", "/images/studio/studio-31.avif"],
 	["work image", "/images/studio/studio-32.avif"],
