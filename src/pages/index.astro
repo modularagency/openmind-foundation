@@ -135,7 +135,7 @@ const starter = starterCourse?.view ?? null;
 				href="/tools"
 				linkLabel="Browse all tools →"
 			/>
-			<ToolDirectory client:visible tools={tools} />
+			<ToolDirectory client:load tools={tools} collapsible />
 		</div>
 	</section>
 

@@ -616,6 +616,75 @@ a.card:hover {
 	display: flex;
 }
 
+/* Progressive disclosure: the grid is clipped at the peek line while the
+   curtain dissolves the next row into the section surface. */
+.directory__frame {
+	position: relative;
+}
+
+.directory__grid {
+	transition: max-height 420ms var(--md-sys-motion-easing-standard);
+}
+
+.directory__grid[data-clipped="true"] {
+	overflow: hidden;
+}
+
+.directory__cell--peeking {
+	pointer-events: none;
+}
+
+.directory__curtain {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	height: 200px;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.directory__curtain-blur,
+.directory__curtain-tint {
+	position: absolute;
+	inset: 0;
+}
+
+.directory__curtain-blur {
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
+	mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
+}
+
+.directory__curtain-tint {
+	background: linear-gradient(
+		to bottom,
+		transparent 0%,
+		var(--md-sys-color-surface-container-low) 94%,
+		var(--md-sys-color-surface-container-low) 100%
+	);
+}
+
+.directory__toggle {
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 2;
+	display: flex;
+	justify-content: center;
+	padding-bottom: var(--space-1);
+}
+
+.directory__toggle--inline {
+	position: static;
+	padding-top: var(--space-8);
+	padding-bottom: 0;
+}
+
+.directory__toggle-btn {
+	min-width: 240px;
+}
+
 .tool-card {
 	gap: var(--space-5);
 	padding: var(--card-padding);

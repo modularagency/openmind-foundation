@@ -265,6 +265,14 @@ home.body.includes("For teaching &amp; communities")
 	? pass("home: online safety uses its own image, not the message mockup")
 	: fail("home: online safety image or mockup removal missing");
 
+(home.body.match(/class="card tool-card"/g)?.length ?? 0) === 9 &&
+home.body.includes("Show all 59 tools") &&
+home.body.includes("Showing 6 of 59 tools") &&
+home.body.includes('class="directory__curtain"') &&
+home.body.includes("directory__grid")
+	? pass("home: tool directory clips after six cards with a curtain")
+	: fail("home: tool directory curtain missing");
+
 const promptTabActive =
 	hoverCss.match(/\.pm-tab[^{]*\.is-active\{[^}]*\}/)?.[0] ?? "";
 const promptRailActive =
@@ -522,6 +530,11 @@ toolsExpandedPage.body.includes("T3 Code") &&
 toolsExpandedPage.body.includes("Draw Things")
 	? pass("tools: expanded directory with 59 entries")
 	: fail("tools: expanded directory missing");
+
+!toolsExpandedPage.body.includes("directory__curtain") &&
+!toolsExpandedPage.body.includes("directory__toggle-btn")
+	? pass("tools: dedicated directory stays fully expanded")
+	: fail("tools: dedicated directory should not collapse");
 
 const educatorsBleedPage = await get("/for-educators");
 educatorsBleedPage.body.includes('class="fe-page"') &&
