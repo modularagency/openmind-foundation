@@ -741,6 +741,13 @@ a.card:hover {
 	opacity: 1;
 }
 
+/* Andromeda is our own helper, so its badge carries the chat launcher's
+   speech-bubble mark rather than a site favicon. */
+.tool-logo__mark {
+	opacity: 1;
+	color: var(--md-sys-color-on-surface);
+}
+
 .tool-card__price {
 	padding: 4px 12px;
 	border-radius: var(--radius-pill);
