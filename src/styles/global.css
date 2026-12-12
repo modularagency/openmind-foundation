@@ -542,7 +542,8 @@ a.card:hover {
 
 .directory__search input {
 	width: 100%;
-	padding: var(--space-3) var(--space-4);
+	min-height: 52px;
+	padding: 0 var(--space-6);
 	border: var(--hairline) solid var(--md-sys-color-outline-variant);
 	border-radius: var(--md-sys-shape-corner-full);
 	outline: none;
