@@ -182,6 +182,15 @@ fadeBlurRule.includes("backdrop-filter:blur")
 	? pass("layout: top fade is present, masked and click-through")
 	: fail("layout: top fade markup or styles missing");
 
+const grainRule =
+	hoverCss.match(/body::?after\{[^}]*opacity[^}]*\}/)?.[0] ?? "";
+grainRule.includes("opacity:.06") &&
+grainRule.includes("mix-blend-mode:soft-light") &&
+grainRule.includes("z-index:9999") &&
+grainRule.includes("pointer-events:none")
+	? pass("canvas: grain is raised to 6% soft-light")
+	: fail("canvas: grain overlay styles missing");
+
 (home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 2 &&
 home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities")
