@@ -193,7 +193,7 @@ for (const [label, needle] of homeChecks) {
 const hoverStylesheets = new Set(
 	[...home.body.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((match) => match[1]),
 );
-for (const path of ["/forum", "/courses", "/prompts"]) {
+for (const path of ["/forum", "/courses", "/courses/ai-at-work", "/prompts"]) {
 	const { body } = await get(path);
 	for (const match of body.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)) {
 		hoverStylesheets.add(match[1]);
@@ -283,6 +283,21 @@ const dashboardMotion = [
 dashboardMotion.length === 0
 	? pass("learn: dashboard has no motion choreography")
 	: fail("learn: dashboard still has motion");
+
+const railTitleRule =
+	hoverCss.match(/\.course-rail__title\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+const railLinkRule =
+	hoverCss.match(/\.course-rail__links\[[^\]]*\] a\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
+const railActiveRule =
+	hoverCss.match(/\.course-rail__links\[[^\]]*\] a\[[^\]]*\]\[aria-current=location\]\{[^}]*\}/)?.[0] ?? "";
+railTitleRule.includes("font-size:16px") &&
+	railTitleRule.includes("font-weight:600") &&
+	railLinkRule.includes("padding:var(--space-2) 0") &&
+	!railLinkRule.includes("background") &&
+	railActiveRule.includes("color:var(--md-sys-color-on-surface)") &&
+	!railActiveRule.includes("background")
+	? pass("course rail: single text axis and neutral active state")
+	: fail("course rail: alignment or active state missing");
 
 const pmDocRule =
 	hoverCss.match(/\.pm-doc\[[^\]]*\]\{[^}]*gap:var\(--space-20\)[^}]*\}/)?.[0] ?? "";
