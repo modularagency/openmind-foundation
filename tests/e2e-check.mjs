@@ -275,6 +275,13 @@ pmDocRule.length > 0 &&
 	? pass("prompts: on-this-page rail has clear hierarchy and spacing")
 	: fail("prompts: on-this-page rail hierarchy missing");
 
+const footerHeadingRule =
+	hoverCss.match(/\.footer-nav[^{]*h2[^{]*\{[^}]*font-size:18px[^}]*\}/)?.[0] ?? "";
+footerHeadingRule.includes("font-weight:500") &&
+	footerHeadingRule.includes("margin-bottom:var(--space-2)")
+	? pass("footer: column headings use the 18px scale")
+	: fail("footer: column heading scale missing");
+
 const footerMarkRule =
 	hoverCss.match(/\.footer-credit__mark\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
 footerMarkRule.includes("height:28px")
