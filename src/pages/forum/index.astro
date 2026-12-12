@@ -1,196 +1,173 @@
 ---
 import Base from "../../layouts/Base.astro";
-import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
-import Icon from "../../components/Icon.astro";
+import ForumApp from "../../components/forum/ForumApp";
+import { editorialVisuals } from "../../data/editorial-visuals";
 import {
+	forumAreas,
 	forumCategories,
-	getForumCategory,
-	replyCount,
-	threadsForCategory,
 	forumThreads,
 } from "../../data/forum";
+import "../../styles/forum.css";
 
-const params = Astro.url.searchParams;
-const active = params.get("category") ?? "all";
-const activeCategory = getForumCategory(active);
-const threads = activeCategory
-	? threadsForCategory(activeCategory.slug)
-	: forumThreads;
+const initialArea = Astro.url.searchParams.get("area");
+const initialTopic = Astro.url.searchParams.get("topic");
+
+const featured = [
+	{
+		tag: "Local hub",
+		title: "Teaching hubs in the north",
+		body: "Library sessions, village halls and meetups across Inverness, Nairn, Elgin and the west coast.",
+		href: "/forum?area=inverness-highland",
+		cta: "Open the Highland hub",
+		image: editorialVisuals.workshopsSession,
+	},
+	{
+		tag: "Pinned thread",
+		title: "Where do I actually start?",
+		body: "The pinned thread for anyone who has never opened an AI tool and does not want a lecture.",
+		href: "/forum/thread/where-do-i-actually-start",
+		cta: "Read the pinned thread",
+		image: editorialVisuals.courseHero,
+	},
+	{
+		tag: "Starter topic",
+		title: "Scam spotting, without the panic",
+		body: "Real messages, the small signals that give them away, and what to do next.",
+		href: "/forum?topic=scams-safety",
+		cta: "Browse safety threads",
+		image: editorialVisuals.scamsSignals,
+	},
+	{
+		tag: "Local hub",
+		title: "Edinburgh and Central Belt meetups",
+		body: "Quiet library groups, evening sessions and room bookings from Edinburgh to Glasgow.",
+		href: "/forum?area=edinburgh-central-belt",
+		cta: "Find a meetup",
+		image: editorialVisuals.educatorsGroup,
+	},
+	{
+		tag: "Online",
+		title: "Join from home",
+		body: "Video clinics and phone help for anyone who cannot travel to a room.",
+		href: "/forum?area=online-remote",
+		cta: "See online sessions",
+		image: editorialVisuals.courseCommunity,
+	},
+	{
+		tag: "Venues",
+		title: "Host a session in your hall",
+		body: "Notes from librarians, community centres and partner organisations on running a good room.",
+		href: "/forum?area=community-venues",
+		cta: "Visit the venue hub",
+		image: editorialVisuals.knowledgePartners,
+	},
+];
 ---
 
 <Base
-	title="Community forum"
-	description="A calm place to ask beginner questions about AI and online safety, share what worked, and talk about the courses."
+	title="Community Forum — Local teaching hub"
+	description="Ask a beginner question, find a local session near you, and share what worked. A wide, plain-English forum for learners, hosts and community venues."
 >
-	<section class="section">
-		<div class="container">
-			<span class="eyebrow">Community</span>
-			<h1>A calm place to ask</h1>
-			<p class="lead" style="margin-top: var(--space-4)">
-				Everyone here started somewhere. Ask the question you think is too
-				basic, share a suspicious message, or tell us what worked.
-			</p>
-
-			<div class="guidelines">
-				<h2>House rules, briefly</h2>
-				<ul>
-					<li>Be kind. Nobody is born knowing this.</li>
-					<li>No personal details, passwords or screenshots with names.</li>
-					<li>No selling, no affiliate links, no politics.</li>
-					<li>Plain English welcome. Jargon optional.</li>
-				</ul>
+	<header class="forum-hero">
+		<div class="container forum-hero__grid">
+			<h1>Community Forum</h1>
+			<div class="forum-hero__summary">
+				<p>
+					Ask the question you think is too basic, find a session in your area,
+					and share the note that would have helped you last week. Keep full
+					names, addresses, passwords and bank details out of posts; a first
+					name and the rough area are plenty.
+				</p>
 			</div>
-
-			<div class="categories">
-				{
-					forumCategories.map((category) => (
-						<a class="card category" href={`/forum?category=${category.slug}`}>
-							<h2>{category.title}</h2>
-							<p>{category.description}</p>
-							<span class="category__meta">
-								{threadsForCategory(category.slug).length} threads
-							</span>
-						</a>
-					))
-				}
-			</div>
-
-			<nav class="chips" aria-label="Filter threads by category">
-				<a
-					class="chip chip--filter"
-					href="/forum"
-					aria-current={active === "all" ? "page" : undefined}
-				>
-					<Icon name="check" size={16} />
-					All
-				</a>
-				{
-					forumCategories.map((category) => (
-						<a
-							class="chip chip--filter"
-							href={`/forum?category=${category.slug}`}
-							aria-current={active === category.slug ? "page" : undefined}
-						>
-							<Icon name="check" size={16} />
-							{category.title}
-						</a>
-					))
-				}
-			</nav>
-
-			<div class="threads">
-				{
-					threads.map((thread) => (
-						<article class="card thread">
-							<span class="badge badge--quiet">
-								{getForumCategory(thread.category)?.title}
-							</span>
-							<h3>
-								<a href={`/forum/thread/${thread.slug}`}>{thread.title}</a>
-							</h3>
-							<p>{thread.excerpt}</p>
-							<span class="card__footer">
-								<span>{thread.author}</span>
-								<span>
-									{replyCount(thread)} {replyCount(thread) === 1 ? "reply" : "replies"}
-								</span>
-								<span>{thread.lastActivity}</span>
-							</span>
-						</article>
-					))
-				}
-			</div>
-
-			<p class="muted forum-note">
-				Posting is being switched on. In the meantime, email{" "}
-				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
-				if you would like a question added.
-			</p>
 		</div>
+	</header>
+
+	<section class="forum-featured" aria-labelledby="forum-featured-title">
+		<div class="container">
+			<header class="forum-featured__head">
+				<h2 id="forum-featured-title">Start here, or near you</h2>
+				<p>
+					Pinned threads, starter topics and the local hubs where sessions
+					happen.
+				</p>
+			</header>
+		</div>
+
+		<ul class="forum-featured__rail" role="list">
+			{
+				featured.map((card) => (
+					<li>
+						<article class="forum-feature">
+							<figure class="forum-feature__media">
+								<img
+									src={card.image.src}
+									alt={card.image.alt}
+									width={card.image.width}
+									height={card.image.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="forum-feature__body">
+								<span class="forum-feature__tag">{card.tag}</span>
+								<h3>{card.title}</h3>
+								<p>{card.body}</p>
+								<a class="btn btn--tonal" href={card.href}>
+									{card.cta}
+								</a>
+							</div>
+						</article>
+					</li>
+				))
+			}
+		</ul>
 	</section>
 
-	<DiscoveryBand
-		title="Keep learning"
-		body="The forum is one part of the work. Short courses and plain-English guides are free to read."
-		links={[
-			{ label: "Browse courses", href: "/courses" },
-			{ label: "Read the journal", href: "/news" },
-			{ label: "Book a Class", href: "/book" },
-		]}
+	<ForumApp
+		threads={forumThreads}
+		categories={forumCategories}
+		areas={forumAreas}
+		initialArea={initialArea}
+		initialTopic={initialTopic}
+		client:load
 	/>
+
+	<section class="forum-house" aria-labelledby="forum-house-title">
+		<div class="container forum-house__grid">
+			<div class="forum-house__copy">
+				<h2 id="forum-house-title">House rules</h2>
+				<p>
+					Four things keep this place useful. They apply to every area hub and
+					every thread, including the ones about a difficult experience.
+				</p>
+			</div>
+			<div class="forum-house__rules">
+				<div class="forum-house__rule">
+					<h3>Be kind</h3>
+					<p>Nobody is born knowing this, and the question is welcome here.</p>
+				</div>
+				<div class="forum-house__rule">
+					<h3>Keep personal details out</h3>
+					<p>
+						No full names, addresses, passwords, bank details or screenshots
+						with names. A first name and the rough area are plenty.
+					</p>
+				</div>
+				<div class="forum-house__rule">
+					<h3>No selling, no politics</h3>
+					<p>
+						No affiliate links or promotions, and no party politics. A
+						recommendation for a local room is fine.
+					</p>
+				</div>
+				<div class="forum-house__rule">
+					<h3>Plain English welcome</h3>
+					<p>
+						Jargon is optional. If a word is useful, explain it once in a
+						sentence.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
 </Base>
-
-<style>
-	.guidelines {
-		display: grid;
-		gap: var(--space-3);
-		margin-block: var(--space-8);
-		padding: var(--card-padding-featured);
-		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-lg);
-	}
-
-	.guidelines h2 {
-		font-size: var(--text-h3);
-	}
-
-	.guidelines ul {
-		display: grid;
-		gap: var(--space-2);
-		padding-left: 1.2em;
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.categories {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--grid-gap);
-		margin-bottom: var(--space-8);
-	}
-
-	.category h2 {
-		font-size: var(--text-h4);
-	}
-
-	.category__meta {
-		margin-top: auto;
-		font-size: var(--text-label);
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.chips {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-block: var(--space-6) var(--space-6);
-	}
-
-	.threads {
-		display: grid;
-		gap: var(--space-3);
-	}
-
-	.thread h3 {
-		font-size: var(--text-h4);
-	}
-
-	.thread h3 a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.thread h3 a:hover {
-		color: var(--md-sys-color-primary);
-	}
-
-	.forum-note {
-		margin-top: var(--space-6);
-		font-size: var(--text-small);
-	}
-
-	@media (max-width: 760px) {
-		.categories {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>

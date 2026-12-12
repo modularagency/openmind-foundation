@@ -13,6 +13,9 @@
 	--md-sys-color-surface-bright: #2a2a2d;
 	--md-sys-color-surface-container-lowest: #101011;
 	--md-sys-color-surface-container-low: #18181a;
+	/* Forum cards sit one step above the canvas without reaching the lighter
+	   panel tone used for controls and menus. */
+	--md-sys-color-surface-container-forum: #1b1b1d;
 	--md-sys-color-surface-container: #1c1c1f;
 	--md-sys-color-surface-container-high: #222226;
 	--md-sys-color-surface-container-highest: #2a2a2d;

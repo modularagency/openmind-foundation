@@ -32,7 +32,10 @@ const routes = [
 	"/ask-andromeda",
 	"/forum",
 	"/forum/getting-started",
+	"/forum/local-sessions",
 	"/forum/scams-safety",
+	"/forum/everyday-work",
+	"/forum/educators-hosts",
 	"/forum/everyday",
 	"/forum/course-discussions",
 	"/forum/thread/where-do-i-actually-start",
@@ -211,13 +214,18 @@ if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF
 }
 
 const forum = await get("/forum");
-forum.body.includes("Nervous Questions") && forum.body.includes("House rules")
-	? pass("forum: categories and guidelines")
-	: fail("forum: categories missing");
+forum.body.includes("Community Forum") &&
+	forum.body.includes("Find your area") &&
+	forum.body.includes("House rules") &&
+	forum.body.includes("Search your area or keyword")
+	? pass("forum: wide hub, area search and guidelines")
+	: fail("forum: hub sections missing");
 
 const forumThread = await get("/forum/thread/where-do-i-actually-start");
-forumThread.body.includes("Posting is being switched on")
-	? pass("forum: thread view")
+forumThread.body.includes("Post a reply") &&
+	forumThread.body.includes("Helpful") &&
+	forumThread.body.includes("Oldest first")
+	? pass("forum: thread detail view")
 	: fail("forum: thread view missing");
 
 const newsPage = await get("/news");
