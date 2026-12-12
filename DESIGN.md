@@ -216,6 +216,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- For educators: centered hero with a wide showcase, two pillar groups of
+  split header, showcase and caption plus three cards, two alternating split
+  rows, a centered principle quote, a split closing section and a resource row.
 - Community & Impact: split hero with a rounded visual, a centered four-pillar
   jump bar, then four repeating pillars (split header, wide showcase and caption
   with one pill, three supporting cards) and a closing band.

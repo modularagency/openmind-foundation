@@ -8,9 +8,14 @@ const isActive = (href: string) =>
 		? path === "/"
 		: path === href || path.startsWith(`${href}/`);
 
+// One current menu only: a menu's own page wins over a shared item link.
+const currentMenuId =
+	megaMenus.find((menu) => isActive(menu.href))?.id ??
+	megaMenus.find((menu) => menu.items.some((item) => isActive(item.href)))?.id ??
+	null;
+
 const isMenuCurrent = (menu: (typeof megaMenus)[number]) =>
-	isActive(menu.href) ||
-	menu.items.some((item) => isActive(item.href));
+	menu.id === currentMenuId;
 
 const compactLinks = [
 	{ label: "Courses", href: "/courses" },

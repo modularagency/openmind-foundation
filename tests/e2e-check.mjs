@@ -328,6 +328,22 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const educatorsPage = await get("/for-educators");
+educatorsPage.body.includes("Sessions that work for real groups") &&
+educatorsPage.body.includes("What a session covers") &&
+educatorsPage.body.includes("A format that fits the room") &&
+educatorsPage.body.includes("Bring your own questions") &&
+educatorsPage.body.includes("Formats and planning") &&
+educatorsPage.body.includes("AI learning should feel like a conversation") &&
+educatorsPage.body.includes("Bring a session to your group")
+	? pass("for educators: hero, pillars, splits, quote and close")
+	: fail("for educators: sections missing");
+
+educatorsPage.body.match(/class="fe-card"/g)?.length >= 9 &&
+educatorsPage.body.match(/fe-pillar__showcase/g)?.length >= 2
+	? pass("for educators: two showcases and nine cards")
+	: fail("for educators: showcases or cards missing");
+
 const impactPage = await get("/community-and-impact");
 impactPage.body.includes("Community &amp; Impact") &&
 impactPage.body.includes('href="#local-sessions"') &&

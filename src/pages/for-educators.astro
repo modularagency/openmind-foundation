@@ -1,97 +1,711 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+
+const covers = [
+	{
+		title: "What AI is, and is not",
+		body: "A short, honest explanation with no science fiction. People leave able to describe it in one sentence.",
+		href: "/courses/first-hour-ai",
+		label: "Read the lesson",
+		image: {
+			src: "/images/home/work-and-time.avif",
+			alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
+		},
+	},
+	{
+		title: "Spotting a scam",
+		body: "Live examples, including the new-number message and the parcel fee. We practise the three-question check together.",
+		href: "/scam-checker",
+		label: "Run the scam check",
+		image: {
+			src: "/images/home/scams-safety.avif",
+			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
+		},
+	},
+	{
+		title: "Deciding for yourself",
+		body: "What people are comfortable using, what to keep private, and where to get help afterwards.",
+		href: "/knowledge-base",
+		label: "Longer answers",
+		image: {
+			src: "/images/home/building-for-everyone.avif",
+			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
+		},
+	},
+];
+
+const formats = [
+	{
+		title: "One-hour introduction",
+		body: "A single session for a group of any size, in person or online.",
+		href: "/book",
+		label: "Ask about it",
+		image: {
+			src: "/images/about/slide-accessibility.jpg",
+			alt: "An abstract backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Three-session course",
+		body: "The full programme, with handouts you can photocopy and keep.",
+		href: "/courses/teaching-ai-safety",
+		label: "See the course",
+		image: {
+			src: "/images/about/slide-principles.jpg",
+			alt: "An abstract backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Teaching the team",
+		body: "For staff who will run sessions themselves, with the plan and slides.",
+		href: "/contact",
+		label: "Talk to us",
+		image: {
+			src: "/images/news/policy-plain-english.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+];
+
+const resources = [
+	{
+		title: "Scam checker",
+		body: "Paste a message and get a calm read of the warning signs.",
+		href: "/scam-checker",
+		label: "Open the checker",
+		image: {
+			src: "/images/news/why-ai-makes-things-up.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Knowledge base",
+		body: "The longer answers on privacy, work and what to do after a scam.",
+		href: "/knowledge-base",
+		label: "Read the guides",
+		image: {
+			src: "/images/news/what-ai-labels-mean.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Courses",
+		body: "Short lessons your group can take at their own pace afterwards.",
+		href: "/courses",
+		label: "Browse the courses",
+		image: {
+			src: "/images/news/phone-settings-worth-changing.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+];
 ---
 
 <Base
 	title="For Educators and Community Groups"
-	description="Ready-to-run AI safety sessions for libraries, community centres, unions, classrooms and workplaces."
+	description="Ready-to-run sessions for libraries, community centres, unions, classrooms and workplaces. Plain language, no acronyms, and room for questions."
 >
-	<section class="section">
-		<div class="container narrow">
-			<span class="eyebrow">For educators</span>
+	<section class="fe-hero">
+		<div class="container fe-hero__copy">
 			<h1>Sessions that work for real groups</h1>
-			<p class="lead">
-				If you run a library, a community centre, a union branch, a classroom or
-				a staff team, you already know the hardest part: people arrive
-				suspicious, and nobody wants to look foolish.
+			<p class="fe-hero__lead">
+				For libraries, community centres, unions, classrooms and staff teams.
+				People arrive suspicious, and nobody wants to look foolish. The material
+				is built for that room: plain language, no acronyms, and plenty of room
+				to ask the question everyone is thinking.
 			</p>
-			<p>
-				The material is built for that room. Plain language, no acronyms, and
-				plenty of room to ask the question everyone is thinking.
-			</p>
+		</div>
+
+		<div class="container">
+			<figure class="fe-hero__media">
+				<img
+					src="/images/home/community-workshops.avif"
+					alt="A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop."
+					width="1920"
+					height="1080"
+					loading="eager"
+					decoding="async"
+				/>
+			</figure>
 		</div>
 	</section>
 
-	<section class="section section--tint">
+	<section class="section fe-pillar" id="what" aria-labelledby="what-title">
 		<div class="container">
-			<h2 style="margin-bottom: var(--space-6)">What a session covers</h2>
-			<div class="grid-3">
-				<div class="card">
-					<h3>What AI is (and is not)</h3>
+			<header class="fe-pillar__head">
+				<h2 id="what-title">What a session covers</h2>
+				<p>
+					Three ideas, practised together: what AI actually is, how to spot a
+					scam, and how to decide what you are comfortable using.
+				</p>
+			</header>
+
+			<figure class="fe-pillar__showcase">
+				<img
+					src="/images/home/first-steps.avif"
+					alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways."
+					width="2688"
+					height="1512"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+
+			<div class="fe-caption">
+				<h3>One room, one hour, no assumptions</h3>
+				<p>
+					People arrive suspicious and leave able to explain the idea in a
+					sentence. The session is built for that room, not for a slide deck.
+				</p>
+				<a class="btn btn--tonal" href="/courses/teaching-ai-safety">
+					See the teaching course
+					<Icon name="arrow_forward" size={16} />
+				</a>
+			</div>
+
+			<ul class="fe-cards">
+				{
+					covers.map((item) => (
+						<li class="fe-card">
+							<figure class="fe-card__media">
+								<img
+									src={item.image.src}
+									alt={item.image.alt}
+									width="1200"
+									height="750"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="fe-card__body">
+								<h3>{item.title}</h3>
+								<p>{item.body}</p>
+							</div>
+							<a class="fe-card__link" href={item.href}>
+								{item.label}
+								<span aria-hidden="true">→</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<div class="fe-splits">
+		<section class="fe-split" aria-labelledby="format-fit-title">
+			<div class="container fe-split__grid">
+				<figure class="fe-split__media">
+					<img
+						src="/images/about/slide-community.jpg"
+						alt="An abstract backdrop with soft red and violet light."
+						width="1200"
+						height="800"
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
+				<div class="fe-split__copy">
+					<h2 id="format-fit-title">A format that fits the room</h2>
 					<p>
-						A short, honest explanation with no science fiction. People leave
-						able to describe it in one sentence.
+						One hour with a group of any size, three sessions across a term, or
+						a staff day. We adapt the pace and the examples to who is in front
+						of us.
 					</p>
-				</div>
-				<div class="card">
-					<h3>Spotting a scam</h3>
-					<p>
-						Live examples, including the "new number" message and the parcel
-						fee. We practise the three-question check together.
-					</p>
-				</div>
-				<div class="card">
-					<h3>Deciding for yourself</h3>
-					<p>
-						What people are comfortable using, what to keep private, and where
-						to get help afterwards.
-					</p>
+					<a class="btn btn--tonal" href="#formats">
+						See the formats
+						<Icon name="arrow_forward" size={16} />
+					</a>
 				</div>
 			</div>
+		</section>
+
+		<section class="fe-split fe-split--reverse" aria-labelledby="own-questions-title">
+			<div class="container fe-split__grid">
+				<figure class="fe-split__media">
+					<img
+						src="/images/about/testing.jpg"
+						alt="An abstract dark backdrop with soft violet and amber light."
+						width="1600"
+						height="1050"
+						loading="lazy"
+						decoding="async"
+					/>
+				</figure>
+				<div class="fe-split__copy">
+					<h2 id="own-questions-title">Bring your own questions</h2>
+					<p>
+						Every group has a question that is not on the plan. That is usually
+						where the useful part of the session starts, so we leave time for it.
+					</p>
+					<a class="btn btn--tonal" href="/contact">
+						Ask about a session
+						<Icon name="arrow_forward" size={16} />
+					</a>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<section class="section fe-pillar" id="formats" aria-labelledby="formats-title">
+		<div class="container">
+			<header class="fe-pillar__head">
+				<h2 id="formats-title">Formats and planning</h2>
+				<p>
+					Pick the shape that fits your group. All community sessions are free.
+					We ask for a room, a screen and roughly an hour.
+				</p>
+			</header>
+
+			<figure class="fe-pillar__showcase">
+				<img
+					src="/images/about/hero.jpg"
+					alt="An abstract dark backdrop with soft violet and amber light."
+					width="1600"
+					height="1200"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+
+			<div class="fe-caption">
+				<h3>A plan you can borrow</h3>
+				<p>
+					Handouts, slides and a session plan you can keep and adapt. Nothing is
+					locked behind an account, and the wording is tested with beginners
+					before it runs.
+				</p>
+				<a class="btn btn--tonal" href="/book">
+					Book a class
+					<Icon name="arrow_forward" size={16} />
+				</a>
+			</div>
+
+			<ul class="fe-cards">
+				{
+					formats.map((item) => (
+						<li class="fe-card">
+							<figure class="fe-card__media">
+								<img
+									src={item.image.src}
+									alt={item.image.alt}
+									width="1200"
+									height="750"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="fe-card__body">
+								<h3>{item.title}</h3>
+								<p>{item.body}</p>
+							</div>
+							<a class="fe-card__link" href={item.href}>
+								{item.label}
+								<span aria-hidden="true">→</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
 
-	<section class="section">
-		<div class="container narrow stack">
-			<h2>Formats</h2>
-			<ul class="stack">
-				<li>
-					<strong>One-hour introduction</strong> — a single session for a group
-					of any size, in person or online.
-				</li>
-				<li>
-					<strong>Three-session course</strong> — the full programme, with
-					handouts you can photocopy.
-				</li>
-				<li>
-					<strong>Teaching the team</strong> — for staff who will run sessions
-					themselves, with the plan and slides.
-				</li>
-			</ul>
-			<p class="muted">
-				All sessions are free for community groups. We ask for a room, a screen
-				and roughly an hour.
+	<section class="section fe-quote" aria-label="Teaching principle">
+		<div class="container fe-quote__inner">
+			<blockquote>
+				“AI learning should feel like a conversation, not a test.”
+			</blockquote>
+			<p class="fe-quote__attribution">
+				Open Mind Foundation, teaching principle
 			</p>
-			<a class="btn btn--filled" href="/book">Book a Class</a>
-			<a class="btn btn--text" href="/scam-checker">Try the scam check first</a>
+		</div>
+	</section>
+
+	<section class="section fe-close" aria-labelledby="close-title">
+		<div class="container">
+			<div class="fe-close__split">
+				<div class="fe-close__copy">
+					<h2 id="close-title">Bring a session to your group</h2>
+					<p>
+						Tell us who is in the room and what they are worried about. We will
+						suggest a format and a date, and send the plan before the day.
+					</p>
+				</div>
+				<div class="fe-close__action">
+					<p class="fe-close__note">
+						Community sessions are free. Workplace workshops are priced before
+						you book.
+					</p>
+					<a class="btn btn--filled" href="/book">
+						Book a Class
+						<Icon name="arrow_forward" size={20} />
+					</a>
+				</div>
+			</div>
+
+			<ul class="fe-cards">
+				{
+					resources.map((item) => (
+						<li class="fe-card">
+							<figure class="fe-card__media">
+								<img
+									src={item.image.src}
+									alt={item.image.alt}
+									width="1200"
+									height="750"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="fe-card__body">
+								<h3>{item.title}</h3>
+								<p>{item.body}</p>
+							</div>
+							<a class="fe-card__link" href={item.href}>
+								{item.label}
+								<span aria-hidden="true">→</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.narrow {
-		max-width: 760px;
+	.fe-hero {
+		padding-block: var(--space-24) var(--space-12);
 	}
 
-	.grid-3 {
+	.fe-hero__copy {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--grid-gap);
+		justify-items: center;
+		gap: var(--space-5);
+		max-width: 760px;
+		margin-inline: auto;
+		text-align: center;
 	}
 
-	@media (max-width: 860px) {
-		.grid-3 {
-			grid-template-columns: 1fr;
+	.fe-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.fe-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 62ch;
+	}
+
+	.fe-hero__media {
+		margin: var(--space-10) 0 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.fe-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 21 / 9;
+		object-fit: cover;
+	}
+
+	.fe-pillar__head {
+		display: grid;
+		gap: var(--space-4);
+		margin-bottom: var(--space-10);
+	}
+
+	.fe-pillar__head h2 {
+		font-size: clamp(34px, 3.4vw + 8px, 56px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+		max-width: 16ch;
+	}
+
+	.fe-pillar__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 54ch;
+	}
+
+	.fe-pillar__showcase {
+		margin: 0 0 var(--space-8);
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.fe-pillar__showcase img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+	}
+
+	.fe-caption {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 62ch;
+		margin-bottom: var(--space-10);
+	}
+
+	.fe-caption h3 {
+		font-size: clamp(28px, 2.4vw + 8px, 40px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 22ch;
+	}
+
+	.fe-caption p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.fe-cards {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.fe-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.fe-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.fe-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.fe-card__body {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.fe-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.fe-card__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.fe-card__link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		margin-top: auto;
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.fe-card__link:hover,
+	.fe-card__link:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.fe-splits {
+		display: grid;
+		gap: var(--space-16);
+		padding-block: 0;
+	}
+
+	.fe-split__grid {
+		display: grid;
+		gap: var(--space-6);
+		align-items: center;
+	}
+
+	.fe-split__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.fe-split__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.fe-split__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.fe-split__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.fe-split__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.fe-quote {
+		padding-block: var(--space-16);
+	}
+
+	.fe-quote__inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-4);
+		max-width: 900px;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.fe-quote blockquote {
+		font-size: clamp(28px, 2.8vw + 10px, 44px);
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.fe-quote__attribution {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.fe-close {
+		padding-bottom: var(--space-20);
+	}
+
+	.fe-close__split {
+		display: grid;
+		gap: var(--space-6);
+		padding-bottom: var(--space-10);
+	}
+
+	.fe-close__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 54ch;
+	}
+
+	.fe-close__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.fe-close__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.fe-close__action {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		gap: var(--space-4);
+	}
+
+	.fe-close__note {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+		max-width: 42ch;
+	}
+
+	@media (min-width: 768px) {
+		.fe-cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.fe-close__split {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+			align-items: start;
+			gap: var(--space-16);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.fe-hero {
+			padding-block: var(--space-30) var(--space-16);
+		}
+
+		.fe-hero__media {
+			margin-top: var(--space-12);
+		}
+
+		.fe-pillar__head {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+			align-items: start;
+			gap: var(--space-20);
+		}
+
+		.fe-pillar__showcase img {
+			aspect-ratio: 21 / 9;
+		}
+
+		.fe-cards {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.fe-split__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: var(--space-20);
+		}
+
+		.fe-split--reverse .fe-split__media {
+			order: 2;
+		}
+
+		.fe-splits {
+			gap: var(--space-24);
+		}
+
+		.fe-pillar {
+			padding-block: var(--space-24);
+		}
+
+		.fe-pillar + .fe-pillar {
+			padding-top: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.fe-card__link {
+			transition: none;
 		}
 	}
 </style>
