@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import { loadCourse, loadCourses } from "../../lib/content";
 import { courseImage } from "../../data/course-images";
+import { editorialVisuals } from "../../data/editorial-visuals";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
 import { COURSE_FORMAT_LABELS } from "../../lib/types";
 
@@ -64,26 +65,11 @@ const next =
 const heroImage = courseImage(course);
 
 const lessonVisuals = [
-	{
-		src: "/images/home/first-steps.avif",
-		alt: "A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways.",
-	},
-	{
-		src: "/images/home/work-and-time.avif",
-		alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
-	},
-	{
-		src: "/images/home/community-workshops.avif",
-		alt: "A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop.",
-	},
-	{
-		src: "/images/home/building-for-everyone.avif",
-		alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
-	},
-	{
-		src: "/images/home/scams-safety.avif",
-		alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
-	},
+	editorialVisuals.coursePrompt,
+	editorialVisuals.courseCheck,
+	editorialVisuals.knowledgeWords,
+	editorialVisuals.pathwaysSteps,
+	editorialVisuals.scamsSignals,
 ];
 
 const bundleCourseFor = (title: string) =>

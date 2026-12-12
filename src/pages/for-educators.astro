@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import { editorialVisuals } from "../data/editorial-visuals";
 
 const covers = [
 	{
@@ -8,30 +9,21 @@ const covers = [
 		body: "A short, honest explanation with no science fiction. People leave able to describe it in one sentence.",
 		href: "/courses/first-hour-ai",
 		label: "Read the lesson",
-		image: {
-			src: "/images/home/work-and-time.avif",
-			alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
-		},
+		image: editorialVisuals.courseHero,
 	},
 	{
 		title: "Spotting a scam",
 		body: "Live examples, including the new-number message and the parcel fee. We practise the three-question check together.",
 		href: "/scam-checker",
 		label: "Run the scam check",
-		image: {
-			src: "/images/home/scams-safety.avif",
-			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
-		},
+		image: editorialVisuals.courseCheck,
 	},
 	{
 		title: "Deciding for yourself",
 		body: "What people are comfortable using, what to keep private, and where to get help afterwards.",
 		href: "/knowledge-base",
 		label: "Longer answers",
-		image: {
-			src: "/images/home/building-for-everyone.avif",
-			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
-		},
+		image: editorialVisuals.knowledgeWords,
 	},
 ];
 
@@ -41,30 +33,21 @@ const formats = [
 		body: "A single session for a group of any size, in person or online.",
 		href: "/book",
 		label: "Ask about it",
-		image: {
-			src: "/images/about/slide-accessibility.jpg",
-			alt: "An abstract backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.coursePrompt,
 	},
 	{
 		title: "Three-session course",
 		body: "The full programme, with handouts you can photocopy and keep.",
 		href: "/courses/teaching-ai-safety",
 		label: "See the course",
-		image: {
-			src: "/images/about/slide-principles.jpg",
-			alt: "An abstract backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.pathwaysSteps,
 	},
 	{
 		title: "Teaching the team",
 		body: "For staff who will run sessions themselves, with the plan and slides.",
 		href: "/contact",
 		label: "Talk to us",
-		image: {
-			src: "/images/news/policy-plain-english.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.educatorsGroup,
 	},
 ];
 
@@ -74,30 +57,21 @@ const resources = [
 		body: "Paste a message and get a calm read of the warning signs.",
 		href: "/scam-checker",
 		label: "Open the checker",
-		image: {
-			src: "/images/news/why-ai-makes-things-up.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.scamsSignals,
 	},
 	{
 		title: "Knowledge base",
 		body: "The longer answers on privacy, work and what to do after a scam.",
 		href: "/knowledge-base",
 		label: "Read the guides",
-		image: {
-			src: "/images/news/what-ai-labels-mean.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.knowledgeBanner,
 	},
 	{
 		title: "Courses",
 		body: "Short lessons your group can take at their own pace afterwards.",
 		href: "/courses",
 		label: "Browse the courses",
-		image: {
-			src: "/images/news/phone-settings-worth-changing.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.courseCommunity,
 	},
 ];
 ---
@@ -120,10 +94,10 @@ const resources = [
 		<div class="container">
 			<figure class="fe-hero__media">
 				<img
-					src="/images/home/community-workshops.avif"
-					alt="A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop."
-					width="1920"
-					height="1080"
+					src={editorialVisuals.educatorsGroup.src}
+					alt={editorialVisuals.educatorsGroup.alt}
+					width={editorialVisuals.educatorsGroup.width}
+					height={editorialVisuals.educatorsGroup.height}
 					loading="eager"
 					decoding="async"
 				/>
@@ -143,10 +117,10 @@ const resources = [
 
 			<figure class="fe-pillar__showcase">
 				<img
-					src="/images/home/first-steps.avif"
-					alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways."
-					width="2688"
-					height="1512"
+					src={editorialVisuals.courseCommunity.src}
+					alt={editorialVisuals.courseCommunity.alt}
+					width={editorialVisuals.courseCommunity.width}
+					height={editorialVisuals.courseCommunity.height}
 					loading="lazy"
 					decoding="async"
 				/>
@@ -260,10 +234,10 @@ const resources = [
 
 			<figure class="fe-pillar__showcase">
 				<img
-					src="/images/about/hero.jpg"
-					alt="An abstract dark backdrop with soft violet and amber light."
-					width="1600"
-					height="1200"
+					src={editorialVisuals.knowledgeBanner.src}
+					alt={editorialVisuals.knowledgeBanner.alt}
+					width={editorialVisuals.knowledgeBanner.width}
+					height={editorialVisuals.knowledgeBanner.height}
 					loading="lazy"
 					decoding="async"
 				/>
@@ -411,7 +385,7 @@ const resources = [
 	.fe-hero__media img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 21 / 9;
+		aspect-ratio: 16 / 9;
 		object-fit: cover;
 	}
 
@@ -674,7 +648,7 @@ const resources = [
 		}
 
 		.fe-pillar__showcase img {
-			aspect-ratio: 21 / 9;
+			aspect-ratio: 16 / 9;
 		}
 
 		.fe-cards {

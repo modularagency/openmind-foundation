@@ -2,43 +2,32 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import ScamTextChecker from "../components/ScamTextChecker";
+import { editorialVisuals } from "../data/editorial-visuals";
 
 const areas = [
 	{
 		id: "payment",
 		title: "Urgent payment and bank requests",
 		body: "A message about a payment, a refund or a suspended account, with a deadline attached to stop you checking.",
-		image: {
-			src: "/images/news/phone-settings-worth-changing.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.courseCheck,
 	},
 	{
 		id: "impersonation",
 		title: "Impersonation and fake support",
 		body: "Someone claiming to be your bank, a courier, Microsoft or the tax office, often with a logo copied from the real thing.",
-		image: {
-			src: "/images/home/scams-safety.avif",
-			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
-		},
+		image: editorialVisuals.coursePrompt,
 	},
 	{
 		id: "phishing",
 		title: "Phishing links and lookalike sites",
 		body: "A link that looks almost right, a domain with an extra word, or a shortener hiding where it really goes.",
-		image: {
-			src: "/images/news/what-ai-labels-mean.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.scamsSignals,
 	},
 	{
 		id: "voice",
 		title: "Voice, deepfake and job scams",
 		body: "A cloned voice, a recorded message, or a job offer that asks for money or bank details before anything is signed.",
-		image: {
-			src: "/images/news/ai-at-work-boundaries.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.knowledgeWords,
 	},
 ];
 
@@ -78,16 +67,19 @@ const examples = [
 		quote:
 			"Your parcel is held. Pay the £1.45 redelivery fee within 12 hours or it will be returned.",
 		note: "A small fee, a deadline, and a link that is not the courier's address.",
+		image: editorialVisuals.knowledgeSafety,
 	},
 	{
 		quote:
 			"Hi Mum, I've dropped my phone. This is my new number. Can you send £900 today?",
 		note: "A new number, a family emergency, and a request not to call.",
+		image: editorialVisuals.coursePrompt,
 	},
 	{
 		quote:
 			"This is Microsoft Support. We have detected a virus. Please install this remote-access tool.",
 		note: "Support calls you first, then asks for control of your computer.",
+		image: editorialVisuals.scamsSignals,
 	},
 ];
 ---
@@ -238,6 +230,16 @@ const examples = [
 				{
 					examples.map((example) => (
 						<figure class="scam-example">
+							<figure class="scam-example__media">
+								<img
+									src={example.image.src}
+									alt={example.image.alt}
+									width="1024"
+									height="768"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
 							<blockquote>{example.quote}</blockquote>
 							<figcaption>{example.note}</figcaption>
 						</figure>
@@ -513,6 +515,19 @@ const examples = [
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container);
 		scroll-snap-align: start;
+	}
+
+	.scam-example__media {
+		margin: 0 0 var(--space-2);
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.scam-example__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
 	}
 
 	.scam-example blockquote {

@@ -280,8 +280,8 @@ courseIndex.body.match(/course-card__media/g)?.length >= 4
 	? pass("courses index: a picture on every course card")
 	: fail("courses index: course card pictures missing");
 
-courseIndex.body.includes('alt="A woman in a lime jumpsuit') &&
-	courseIndex.body.includes('alt="A man in red dungarees')
+courseIndex.body.includes('alt="A smiling woman in a pink shirt working at a laptop') &&
+	courseIndex.body.includes('alt="A facilitator speaking to a seated group')
 	? pass("courses index: descriptive picture alt text")
 	: fail("courses index: picture alt text missing");
 

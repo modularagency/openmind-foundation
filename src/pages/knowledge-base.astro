@@ -1,34 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import { editorialVisuals } from "../data/editorial-visuals";
 
 const features = [
 	{
 		title: "What happens to the words you type",
 		body: "Prompts can be stored, reviewed or used to improve a product, depending on the tool and its settings. Here is how to read the terms without a legal dictionary, and what to keep out of the box in the first place.",
 		action: { label: "Tool notes", href: "/tools" },
-		image: {
-			src: "/images/home/first-steps.avif",
-			alt: "A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways.",
-		},
+		image: editorialVisuals.knowledgeWords,
 	},
 	{
 		title: "AI at work, without giving anything away",
 		body: "Client names, unreleased figures and staff notes do not belong in a public chat. A short set of habits keeps the useful part of the tool and leaves the confidential part where it belongs.",
 		action: { label: "Take the work course", href: "/courses/ai-at-work" },
-		image: {
-			src: "/images/home/work-and-time.avif",
-			alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
-		},
+		image: editorialVisuals.coursePrompt,
 	},
 	{
 		title: "After a scam attempt",
 		body: "If you have already replied or paid, the first hour matters more than the first day. Change the password, call the bank on a number you already have, and keep the message as evidence.",
 		action: { label: "Try the scam check", href: "/scam-checker" },
-		image: {
-			src: "/images/home/scams-safety.avif",
-			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
-		},
+		image: editorialVisuals.knowledgeSafety,
 	},
 ];
 
@@ -39,10 +31,7 @@ const guides = [
 			"Fluency is a writing style, not evidence. Three checks worth doing before you trust a reply.",
 		href: "/news/why-ai-makes-things-up",
 		label: "Read the guide",
-		image: {
-			src: "/images/news/why-ai-makes-things-up.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.glossaryConcept,
 	},
 	{
 		title: "Privacy settings worth changing this week",
@@ -50,10 +39,7 @@ const guides = [
 			"The handful of switches that decide what a tool keeps, who can see it, and what leaves your phone.",
 		href: "/news/phone-settings-worth-changing",
 		label: "Read the guide",
-		image: {
-			src: "/images/news/phone-settings-worth-changing.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.courseCheck,
 	},
 	{
 		title: "What the labels on AI images actually mean",
@@ -61,10 +47,7 @@ const guides = [
 			"A short guide to disclosure labels, watermarks and the question to ask before sharing a picture.",
 		href: "/news/what-ai-labels-mean",
 		label: "Read the guide",
-		image: {
-			src: "/images/news/what-ai-labels-mean.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.knowledgeWords,
 	},
 	{
 		title: "Setting boundaries with AI at work",
@@ -72,10 +55,7 @@ const guides = [
 			"How to agree what goes into a chat, what stays out, and who checks the final answer.",
 		href: "/news/ai-at-work-boundaries",
 		label: "Read the guide",
-		image: {
-			src: "/images/news/ai-at-work-boundaries.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		image: editorialVisuals.courseCommunity,
 	},
 	{
 		title: "A teaching plan you can borrow",
@@ -83,10 +63,7 @@ const guides = [
 			"A ready-to-run session for libraries, community centres and classrooms, with the handouts included.",
 		href: "/courses/teaching-ai-safety",
 		label: "Open the course",
-		image: {
-			src: "/images/home/community-workshops.avif",
-			alt: "A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop.",
-		},
+		image: editorialVisuals.educatorsGroup,
 	},
 	{
 		title: "Where to ask a beginner question",
@@ -94,10 +71,7 @@ const guides = [
 			"The community forum is for the question you think is too simple. Someone else asked it last week.",
 		href: "/forum",
 		label: "Visit the forum",
-		image: {
-			src: "/images/home/building-for-everyone.avif",
-			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
-		},
+		image: editorialVisuals.knowledgePartners,
 	},
 ];
 ---
@@ -210,10 +184,10 @@ const guides = [
 
 			<figure class="kb-banner">
 				<img
-					src="/images/about/community-wide.jpg"
-					alt="An abstract wide backdrop with soft red, violet and gold light."
-					width="2000"
-					height="900"
+					src={editorialVisuals.knowledgeBanner.src}
+					alt={editorialVisuals.knowledgeBanner.alt}
+					width="1536"
+					height="640"
 					loading="lazy"
 					decoding="async"
 				/>

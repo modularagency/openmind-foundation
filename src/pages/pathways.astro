@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import { editorialVisuals } from "../data/editorial-visuals";
 import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
 
 const jumpLinks = [
@@ -16,10 +17,7 @@ const pathways = [
 		title: "Starting Out at Home",
 		overview:
 			"The basics in the order that makes sense at home: what AI is, a safe first prompt, and the scam signs worth knowing.",
-		showcase: {
-			src: "/images/home/building-for-everyone.avif",
-			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
-		},
+		showcase: editorialVisuals.courseHero,
 		caption: {
 			title: "For anyone starting from zero",
 			body: "No account, no jargon, no pressure. A handful of short lessons you can finish over a cup of tea, at your own pace.",
@@ -31,30 +29,21 @@ const pathways = [
 				body: "What AI actually is, what it is not, and three ways to try it safely.",
 				href: "/courses/first-hour-ai",
 				label: "Open the course",
-				image: {
-					src: "/images/home/work-and-time.avif",
-					alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
-				},
+				image: editorialVisuals.coursePrompt,
 			},
 			{
 				title: "Spotting a scam",
 				body: "Four realistic messages and the signs that give each one away.",
 				href: "/scam-checker",
 				label: "Run the check",
-				image: {
-					src: "/images/home/scams-safety.avif",
-					alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
-				},
+				image: editorialVisuals.scamsSignals,
 			},
 			{
 				title: "What not to paste in",
 				body: "The details that should never leave your device, and safer ways to ask.",
 				href: "/knowledge-base",
 				label: "Longer answer",
-				image: {
-					src: "/images/about/hero.jpg",
-					alt: "An abstract dark backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.knowledgeSafety,
 			},
 		],
 	},
@@ -63,10 +52,7 @@ const pathways = [
 		title: "Practical Work & Admin",
 		overview:
 			"Drafting, summarising and tidying dull admin, with a clear line between helpful and confidential.",
-		showcase: {
-			src: "/images/about/community-wide.jpg",
-			alt: "An abstract wide backdrop with soft red, violet and gold light.",
-		},
+		showcase: editorialVisuals.knowledgePartners,
 		caption: {
 			title: "For people whose work has started mentioning AI",
 			body: "Start with one task you repeat each week, and keep client names, figures and staff notes out of the chat.",
@@ -78,30 +64,21 @@ const pathways = [
 				body: "Drafting, summarising and admin, plus when to keep a human in the loop.",
 				href: "/courses/ai-at-work",
 				label: "Open the course",
-				image: {
-					src: "/images/news/ai-at-work-boundaries.jpg",
-					alt: "An abstract dark backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.courseCheck,
 			},
 			{
 				title: "Prompts for the dull parts",
 				body: "Copy-and-adapt prompts for letters, summaries and agendas.",
 				href: "/prompts",
 				label: "Browse prompts",
-				image: {
-					src: "/images/about/testing.jpg",
-					alt: "An abstract dark backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.knowledgeWords,
 			},
 			{
 				title: "Tools worth knowing",
 				body: "Plain-English notes on costs, privacy and what not to put in.",
 				href: "/tools",
 				label: "Tool directory",
-				image: {
-					src: "/images/news/what-ai-labels-mean.jpg",
-					alt: "An abstract dark backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.glossaryConcept,
 			},
 		],
 	},
@@ -110,10 +87,7 @@ const pathways = [
 		title: "Community & Group Hosts",
 		overview:
 			"Ready-to-run sessions for libraries, community centres, unions and classrooms, with the handouts included.",
-		showcase: {
-			src: "/images/home/community-workshops.avif",
-			alt: "A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop.",
-		},
+		showcase: editorialVisuals.workshopsSession,
 		caption: {
 			title: "For people who will explain this to a group",
 			body: "The plan, the slides and the pace are written for a room of beginners, and tested with beginners first.",
@@ -128,30 +102,21 @@ const pathways = [
 				body: "A ready-to-use session plan for libraries, community centres and classrooms.",
 				href: "/courses/teaching-ai-safety",
 				label: "Open the course",
-				image: {
-					src: "/images/about/slide-community.jpg",
-					alt: "An abstract backdrop with soft red and violet light.",
-				},
+				image: editorialVisuals.educatorsGroup,
 			},
 			{
 				title: "For educators and groups",
 				body: "Formats, handouts and what a session covers.",
 				href: "/for-educators",
 				label: "For educators",
-				image: {
-					src: "/images/about/slide-accessibility.jpg",
-					alt: "An abstract backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.courseCommunity,
 			},
 			{
 				title: "Book a local session",
 				body: "In-person workshops and meetups across the Highlands and beyond.",
 				href: "/workshops",
 				label: "Find a session",
-				image: {
-					src: "/images/about/slide-principles.jpg",
-					alt: "An abstract backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.knowledgePartners,
 			},
 		],
 	},
@@ -160,10 +125,7 @@ const pathways = [
 		title: "The Full Route",
 		overview:
 			"Every course in one programme, from the first hour to teaching others, with the whole foundation in one place.",
-		showcase: {
-			src: "/images/news/policy-plain-english.jpg",
-			alt: "An abstract dark backdrop with soft violet and amber light.",
-		},
+		showcase: editorialVisuals.knowledgeBanner,
 		caption: {
 			title: "For a workplace or group that wants the whole picture",
 			body: "Everyday confidence first, then work practice, then teaching others. One payment, lifetime access, and progress that follows you.",
@@ -178,30 +140,21 @@ const pathways = [
 				body: "All twelve lessons across everyday basics, work and teaching.",
 				href: "/courses/full-programme",
 				label: "See the bundle",
-				image: {
-					src: "/images/about/video-poster.jpg",
-					alt: "An abstract dark backdrop with a soft violet glow.",
-				},
+				image: editorialVisuals.pathwaysSteps,
 			},
 			{
 				title: "Community & Impact",
 				body: "The people, partners and practical checks behind the foundation.",
 				href: "/community-and-impact",
 				label: "Our community",
-				image: {
-					src: "/images/about/community-wide.jpg",
-					alt: "An abstract wide backdrop with soft red, violet and gold light.",
-				},
+				image: editorialVisuals.knowledgePartners,
 			},
 			{
 				title: "The knowledge base",
 				body: "The longer answers on privacy, work and what to do after a scam.",
 				href: "/knowledge-base",
 				label: "Read the guides",
-				image: {
-					src: "/images/news/phone-settings-worth-changing.jpg",
-					alt: "An abstract dark backdrop with soft violet and amber light.",
-				},
+				image: editorialVisuals.knowledgeWords,
 			},
 		],
 	},
@@ -224,10 +177,10 @@ const pathways = [
 			</div>
 			<figure class="pw-hero__media">
 				<img
-					src="/images/home/first-steps.avif"
-					alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways."
-					width="2688"
-					height="1512"
+					src={editorialVisuals.pathwaysSteps.src}
+					alt={editorialVisuals.pathwaysSteps.alt}
+					width={editorialVisuals.pathwaysSteps.width}
+					height={editorialVisuals.pathwaysSteps.height}
 					loading="eager"
 					decoding="async"
 				/>
@@ -552,7 +505,7 @@ const pathways = [
 		}
 
 		.pw-pillar__showcase img {
-			aspect-ratio: 21 / 9;
+			aspect-ratio: 16 / 9;
 		}
 
 		.pw-cards {

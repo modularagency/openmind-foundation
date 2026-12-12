@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { editorialVisuals } from "../../data/editorial-visuals";
 import { workshopDb } from "../../lib/workshops/schema";
 import {
 	getWorkshopBySlug,
@@ -82,10 +83,10 @@ const buttonLabel =
 		</div>
 		<figure class="session-hero__media">
 			<img
-				src="/images/home/first-steps.avif"
-				alt="A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways, standing in for a first hands-on session."
-				width="2688"
-				height="1512"
+				src={editorialVisuals.courseCommunity.src}
+				alt={editorialVisuals.courseCommunity.alt}
+				width="1344"
+				height="768"
 				loading="eager"
 				decoding="async"
 			/>

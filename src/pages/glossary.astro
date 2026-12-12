@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import { editorialVisuals } from "../data/editorial-visuals";
 
 const terms = [
 	{ term: "Artificial intelligence", letter: "A", category: "Basics", definition: "Software that finds patterns in large amounts of data and uses them to guess what comes next." },
@@ -69,11 +70,21 @@ const searchKey = (item: (typeof terms)[number]) =>
 			<div class="gl-featured__copy">
 				<h2>{featured.term}</h2>
 				<p>{featured.definition}</p>
+				<a class="btn btn--filled gl-featured__action" href="#entries">
+					Browse all {terms.length} terms
+					<Icon name="arrow_forward" size={20} />
+				</a>
 			</div>
-			<a class="btn btn--filled gl-featured__action" href="#entries">
-				Browse all {terms.length} terms
-				<Icon name="arrow_forward" size={20} />
-			</a>
+			<figure class="gl-featured__media">
+				<img
+					src={editorialVisuals.glossaryConcept.src}
+					alt={editorialVisuals.glossaryConcept.alt}
+					width="1024"
+					height="768"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
 		</div>
 	</section>
 
@@ -383,6 +394,20 @@ const searchKey = (item: (typeof terms)[number]) =>
 
 	.gl-featured__action {
 		justify-self: start;
+		margin-top: var(--space-1);
+	}
+
+	.gl-featured__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.gl-featured__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
 	}
 
 	.gl-track-section {
@@ -690,8 +715,8 @@ const searchKey = (item: (typeof terms)[number]) =>
 
 	@media (min-width: 768px) {
 		.gl-featured__card {
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: end;
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+			align-items: center;
 			gap: var(--space-10);
 			padding: var(--space-10);
 		}

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { editorialVisuals } from "../../data/editorial-visuals";
 import { workshopDb } from "../../lib/workshops/schema";
 import {
 	listPublishedWorkshops,
@@ -107,10 +108,10 @@ const dateParts = (value: string) => {
 						</div>
 						<figure class="workshop-feature__media">
 							<img
-								src="/images/home/community-workshops.avif"
-								alt="A man in red dungarees sitting on a stool and holding yellow translucent goggles against a teal backdrop, suggesting a hands-on workshop."
-								width="1920"
-								height="1080"
+								src={editorialVisuals.workshopsSession.src}
+								alt={editorialVisuals.workshopsSession.alt}
+								width="1344"
+								height="768"
 								loading="eager"
 								decoding="async"
 							/>
