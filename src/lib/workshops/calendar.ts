@@ -42,7 +42,7 @@ export function workshopCalendar({
 		.join(", ");
 
 	const description = [
-		`${workshop.title} with Open Mind Foundation.`,
+		`${workshop.title} with OpenMind™ Foundation.`,
 		`${booking.seats_booked} ${booking.seats_booked === 1 ? "seat" : "seats"} booked for ${booking.attendee_name}.`,
 		booking.accessibility_notes
 			? `Access notes: ${booking.accessibility_notes}`
@@ -55,7 +55,7 @@ export function workshopCalendar({
 	const lines = [
 		"BEGIN:VCALENDAR",
 		"VERSION:2.0",
-		"PRODID:-//Open Mind Foundation//Workshops//EN",
+		"PRODID:-//OpenMind™ Foundation//Workshops//EN",
 		"CALSCALE:GREGORIAN",
 		"METHOD:PUBLISH",
 		"BEGIN:VEVENT",

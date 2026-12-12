@@ -1,13 +1,11 @@
 ---
 interface Props {
-	eyebrow?: string;
 	title?: string;
 }
 ---
 
 <section class="section">
 	<div class="container not-found">
-		<span class="eyebrow">{Astro.props.eyebrow ?? "404"}</span>
 		<h1>{Astro.props.title ?? "We can't find that page"}</h1>
 		<p class="lead">
 			The address may have changed, or the link may have a typo. Nothing is

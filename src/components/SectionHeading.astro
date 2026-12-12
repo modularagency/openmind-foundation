@@ -1,18 +1,16 @@
 ---
 interface Props {
-	eyebrow?: string;
 	title: string;
 	intro?: string;
 	href?: string;
 	linkLabel?: string;
 }
 
-const { eyebrow, title, intro, href, linkLabel } = Astro.props;
+const { title, intro, href, linkLabel } = Astro.props;
 ---
 
 <div class="section-heading">
 	<div class="section-heading__text">
-		{eyebrow && <span class="eyebrow">{eyebrow}</span>}
 		<h2>{title}</h2>
 		{intro && <p class="muted">{intro}</p>}
 	</div>
@@ -31,8 +29,8 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 		flex-wrap: wrap;
 		align-items: flex-end;
 		justify-content: space-between;
-		gap: var(--space-4) var(--space-8);
-		margin-bottom: var(--space-10);
+		gap: var(--space-5) var(--space-10);
+		margin-bottom: var(--space-12);
 	}
 
 	.section-heading__text {
@@ -40,7 +38,7 @@ const { eyebrow, title, intro, href, linkLabel } = Astro.props;
 	}
 
 	.section-heading h2 {
-		margin-bottom: var(--space-3);
+		margin-bottom: var(--space-4);
 		font-size: var(--text-h2);
 	}
 

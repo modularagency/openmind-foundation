@@ -106,10 +106,6 @@ const { heading, intro, items } = Astro.props;
 			var(--md-sys-motion-easing-standard);
 	}
 
-	.feed__thumb:hover img {
-		transform: scale(1.03);
-	}
-
 	.feed__body {
 		display: grid;
 		gap: var(--space-2);
@@ -199,10 +195,6 @@ const { heading, intro, items } = Astro.props;
 	@media (prefers-reduced-motion: reduce) {
 		.feed__thumb img {
 			transition: none;
-		}
-
-		.feed__thumb:hover img {
-			transform: none;
 		}
 	}
 </style>

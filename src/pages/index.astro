@@ -130,7 +130,6 @@ const starter = starterCourse?.view ?? null;
 	<section class="section section--tint" id="tools">
 		<div class="container">
 			<SectionHeading
-				eyebrow="Tool directory"
 				title="Tools worth knowing, in plain English"
 				intro="What each one does, what it costs, and what not to put into it. Nobody pays to be listed."
 				href="/tools"
@@ -175,7 +174,6 @@ const starter = starterCourse?.view ?? null;
 	<section class="section section--tint" id="news">
 		<div class="container">
 			<SectionHeading
-				eyebrow="News"
 				title="What's happening, without the waffle"
 				intro="Plain-English explainers on the stories that affect ordinary life."
 				href="/news"
@@ -291,7 +289,7 @@ const starter = starterCourse?.view ?? null;
 	.hero__shell {
 		display: grid;
 		grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
-		gap: var(--space-12);
+		gap: var(--space-16);
 		align-items: center;
 		margin: 0;
 		padding: 0;
@@ -320,8 +318,8 @@ const starter = starterCourse?.view ?? null;
 		position: absolute;
 		inset: 0 0 0 48px;
 		border-radius: 24px 0 0 24px;
-		background: #e6407d;
-		box-shadow: 0 30px 90px -45px rgb(230 64 125 / 0.5);
+		background: var(--md-sys-color-surface-container-high);
+		box-shadow: 0 30px 90px -45px rgb(0 0 0 / 0.65);
 		transform: scale(0.92);
 		transform-origin: right center;
 	}
@@ -572,7 +570,7 @@ const starter = starterCourse?.view ?? null;
 	.building-band {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: var(--space-12);
+		gap: var(--space-16);
 		align-items: center;
 	}
 

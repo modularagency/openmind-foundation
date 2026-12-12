@@ -48,7 +48,7 @@ const columns = [
 		primary: { label: "About the foundation", href: "/about" },
 	},
 	{
-		heading: "Get involved",
+		heading: "Get Involved",
 		subtitle: "Workshops, sessions, and group visits",
 		links: [
 			{ label: "For educators", href: "/for-educators" },
@@ -96,7 +96,7 @@ const columns = [
 		</div>
 
 		<div class="footer-bottom">
-			<a class="footer-brand__mark" href="/" aria-label="OpenMind Foundation home">
+			<a class="footer-brand__mark" href="/" aria-label="OpenMind™ Foundation home">
 				<span class="footer-brand__wordmark">
 					<span class="footer-brand__openmind">
 						OpenMind<span class="footer-brand__tm" aria-hidden="true">™</span>
@@ -112,7 +112,7 @@ const columns = [
 					<a href="/contact">Contact</a>
 				</nav>
 				<p class="footer-disclosure">
-					John Douglas MacKay trading as Open Mind Foundation
+					John Douglas MacKay trading as OpenMind™ Foundation
 				</p>
 				<a
 					class="footer-credit"
@@ -130,7 +130,7 @@ const columns = [
 						decoding="async"
 					/>
 				</a>
-				<p class="footer-copy">© {year} Open Mind Foundation</p>
+				<p class="footer-copy">© {year} OpenMind™ Foundation</p>
 			</div>
 		</div>
 	</div>
@@ -291,7 +291,7 @@ const columns = [
 		display: inline-flex;
 		align-items: flex-start;
 		color: var(--md-sys-color-on-surface);
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.footer-brand__tm {
@@ -392,6 +392,15 @@ const columns = [
 		.footer-bottom__items {
 			margin-left: 0;
 			justify-content: flex-start;
+		}
+	}
+
+	/* Five columns in a two-column tablet grid left "Get Involved" alone on a
+	   third row, below the taller Foundation column. Three columns keep it
+	   beside Foundation and remove the orphaned row. */
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.footer-nav {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 

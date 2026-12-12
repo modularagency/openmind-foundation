@@ -171,15 +171,15 @@ const { variant } = Astro.props;
 
 <style>
 	.pd {
-		--pd-blue: #4b5dff;
-		--pd-navy: #2f3fca;
-		--pd-teal: #0b9daa;
-		--pd-teal-bright: #47f2ff;
-		--pd-ink: #1b1b1f;
-		--pd-muted: #5a5f78;
-		--pd-surface: #eef0ff;
-		--pd-card: #f9faff;
-		--pd-line: #d8dcff;
+		--pd-blue: var(--md-sys-color-on-surface);
+		--pd-navy: var(--md-sys-color-on-surface);
+		--pd-teal: var(--md-sys-color-surface-bright);
+		--pd-teal-bright: var(--md-sys-color-on-surface-variant);
+		--pd-ink: var(--md-sys-color-on-surface);
+		--pd-muted: var(--md-sys-color-on-surface-variant);
+		--pd-surface: var(--md-sys-color-surface-container-low);
+		--pd-card: var(--md-sys-color-surface-container);
+		--pd-line: var(--md-sys-color-outline-variant);
 		padding: var(--space-8);
 		overflow: hidden;
 		border: var(--hairline) solid var(--pd-line);
@@ -190,7 +190,7 @@ const { variant } = Astro.props;
 
 	.pd h4 {
 		font-size: 15px;
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.3;
 	}
 
@@ -208,10 +208,10 @@ const { variant } = Astro.props;
 		width: 26px;
 		height: 26px;
 		border-radius: 50%;
-		background: var(--pd-blue);
-		color: #ffffff;
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
 		font-size: 12px;
-		font-weight: 600;
+		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -248,8 +248,8 @@ const { variant } = Astro.props;
 		margin-top: var(--space-1);
 		padding: 2px 8px;
 		border-radius: 6px;
-		background: #ffffff;
-		color: var(--pd-navy);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 		font-size: 12px;
 		line-height: 1.4;
 	}
@@ -267,7 +267,7 @@ const { variant } = Astro.props;
 	.pd__example-label {
 		color: var(--pd-blue);
 		font-size: 12px;
-		font-weight: 600;
+		font-weight: 500;
 		letter-spacing: 0.02em;
 	}
 
@@ -285,15 +285,15 @@ const { variant } = Astro.props;
 	}
 
 	.pd__bar--blue {
-		background: var(--pd-blue);
+		background: var(--md-sys-color-surface-container-highest);
 	}
 
 	.pd__bar--teal {
-		background: var(--pd-teal);
+		background: var(--md-sys-color-surface-bright);
 	}
 
 	.pd__bar--ink {
-		background: var(--pd-ink);
+		background: var(--md-sys-color-surface-container-highest);
 	}
 
 	.pd__context {
@@ -342,8 +342,8 @@ const { variant } = Astro.props;
 	.pd__tags span {
 		padding: 3px 9px;
 		border-radius: 9999px;
-		background: rgb(75 93 255 / 0.1);
-		color: var(--pd-navy);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 		font-size: 11px;
 		font-weight: 500;
 	}
@@ -361,7 +361,7 @@ const { variant } = Astro.props;
 		gap: var(--space-3);
 		padding: var(--space-4);
 		border-radius: 14px;
-		background: #ffffff;
+		background: var(--md-sys-color-surface-container-high);
 		border: var(--hairline) solid var(--pd-line);
 	}
 
@@ -374,10 +374,10 @@ const { variant } = Astro.props;
 		flex: none;
 		padding: 4px 10px;
 		border-radius: 9999px;
-		background: var(--pd-teal);
-		color: #ffffff;
+		background: var(--md-sys-color-surface-container-highest);
+		color: var(--md-sys-color-on-surface);
 		font-size: 11px;
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.pd__base-result {
@@ -389,7 +389,7 @@ const { variant } = Astro.props;
 	}
 
 	.pd__base-result p {
-		color: #e8eaff;
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.pd__turns {
@@ -421,7 +421,7 @@ const { variant } = Astro.props;
 	}
 
 	.pd__turn--result p {
-		color: #e8eaff;
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.pd__arrow--down {

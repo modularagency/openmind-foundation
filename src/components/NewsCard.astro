@@ -65,10 +65,6 @@ const visual = newsVisual(post.slug, post.topic);
 			var(--md-sys-motion-easing-standard);
 	}
 
-	.news-card:hover .news-card__media img {
-		transform: scale(1.03);
-	}
-
 	.news-card__body {
 		display: flex;
 		flex: 1;
@@ -120,10 +116,6 @@ const visual = newsVisual(post.slug, post.topic);
 	@media (prefers-reduced-motion: reduce) {
 		.news-card__media img {
 			transition: none;
-		}
-
-		.news-card:hover .news-card__media img {
-			transform: none;
 		}
 	}
 </style>

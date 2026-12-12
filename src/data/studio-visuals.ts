@@ -1,7 +1,7 @@
 import type { EditorialVisual } from "./editorial-visuals";
 
 /**
- * Draw Things studio library, generated for Open Mind Foundation with Qwen
+ * Draw Things studio library, generated for OpenMind™ Foundation with Qwen
  * Image 2.1 Turbo at 8 steps and CFG 1. Portraits and sculptural abstracts
  * alternate cool and warm backdrops so adjacent cards stay varied.
  */

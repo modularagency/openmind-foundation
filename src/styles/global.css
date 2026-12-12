@@ -98,7 +98,7 @@ h1 {
 	font-size: var(--text-h1);
 	line-height: 1.1;
 	letter-spacing: var(--tracking-display);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 h2 {
@@ -120,6 +120,13 @@ p {
 	text-wrap: pretty;
 }
 
+/* Emphasis is carried by tone, never by a bolder cut. */
+strong,
+b {
+	font-weight: 500;
+	color: var(--md-sys-color-on-surface);
+}
+
 a {
 	color: var(--md-sys-color-primary);
 	text-decoration-thickness: 1px;
@@ -127,7 +134,7 @@ a {
 }
 
 a:hover {
-	text-decoration-thickness: 2px;
+	color: var(--md-sys-color-on-surface-variant);
 }
 
 ::selection {
@@ -195,18 +202,7 @@ section[id] {
 }
 
 .stack > * + * {
-	margin-top: var(--space-4);
-}
-
-.eyebrow {
-	display: inline-block;
-	font-size: var(--text-eyebrow);
-	font-weight: 600;
-	letter-spacing: 0.09em;
-	line-height: var(--leading-ui);
-	text-transform: uppercase;
-	color: var(--md-sys-color-primary);
-	margin-bottom: var(--space-3);
+	margin-top: var(--space-5);
 }
 
 .lead {
@@ -214,6 +210,13 @@ section[id] {
 	line-height: var(--leading-body);
 	color: var(--md-sys-color-on-surface-variant);
 	max-width: var(--measure);
+}
+
+/* A standfirst always clears the heading above it by a full step. */
+h1 + .lead,
+h2 + .lead,
+.section-heading h2 + .muted {
+	margin-top: var(--space-6);
 }
 
 .muted {
@@ -446,8 +449,10 @@ section[id] {
 	box-shadow: none;
 	color: inherit;
 	text-decoration: none;
-	transition: box-shadow var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard), transform var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard),
-		border-color var(--md-sys-motion-duration-200) var(--md-sys-motion-easing-standard);
+	transition: background-color var(--md-sys-motion-duration-200)
+			var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-200)
+			var(--md-sys-motion-easing-standard);
 }
 
 a.card:hover {
@@ -495,6 +500,33 @@ a.card:hover {
 }
 
 /* Tool directory */
+.directory__toolbar {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: var(--space-4);
+	margin-bottom: var(--space-6);
+}
+
+.directory__toolbar .directory__search {
+	flex: 1 1 260px;
+	min-width: 0;
+	max-width: 520px;
+	margin-bottom: 0;
+}
+
+/* The rail controls only appear in the tablet range, where the chips become
+   a horizontal scroller. Desktop wraps the chips; phones swipe. */
+.directory__toolbar .directory__rail {
+	display: none;
+}
+
+@media (min-width: 640px) and (max-width: 900px) {
+	.directory__toolbar .directory__rail {
+		display: flex;
+	}
+}
+
 .directory__search {
 	display: grid;
 	gap: var(--space-2);
@@ -504,7 +536,7 @@ a.card:hover {
 
 .directory__search label {
 	font-size: var(--text-label);
-	font-weight: 600;
+	font-weight: 500;
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -615,7 +647,7 @@ a.card:hover {
 	grid-area: 1 / 1;
 	color: #ffffff;
 	font-size: 14px;
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: 0.02em;
 	line-height: 1;
 	transition: opacity var(--md-sys-motion-duration-150)
@@ -762,7 +794,7 @@ a.card:hover {
 
 .scam__progress {
 	font-size: var(--text-label);
-	font-weight: 700;
+	font-weight: 500;
 	color: var(--md-sys-color-on-surface-variant);
 	letter-spacing: 0.03em;
 }
@@ -778,7 +810,7 @@ a.card:hover {
 
 .scam__from {
 	font-size: var(--text-label);
-	font-weight: 700;
+	font-weight: 500;
 	color: var(--md-sys-color-on-surface-variant);
 	margin-bottom: var(--space-2);
 	overflow-wrap: anywhere;
@@ -817,7 +849,7 @@ a.card:hover {
 }
 
 .scam__verdict {
-	font-weight: 700;
+	font-weight: 500;
 }
 
 .scam__signs {
@@ -852,7 +884,7 @@ a.card:hover {
 }
 
 .prose > * + * {
-	margin-top: 1.1em;
+	margin-top: 1.25em;
 }
 
 .prose h2,
@@ -881,7 +913,7 @@ a.card:hover {
 }
 
 .prose a {
-	font-weight: 600;
+	font-weight: 500;
 }
 
 /* Utilities */
@@ -894,7 +926,7 @@ a.card:hover {
 	background: var(--md-sys-color-primary);
 	color: var(--md-sys-color-on-primary);
 	border-radius: var(--md-sys-shape-corner-full);
-	font-weight: 600;
+	font-weight: 500;
 	text-decoration: none;
 	transition: top var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
@@ -928,9 +960,6 @@ a.card:hover {
 		transition-duration: 0.01ms !important;
 	}
 
-	a.card:hover {
-		transform: none;
-	}
 }
 
 
@@ -995,20 +1024,12 @@ a.card:hover {
 
 /* ------------------------------------------------------ Experimental cues */
 /* Labs-style discovery accents: one colour per experiment category. */
-.accent-violet {
-	color: var(--accent-violet);
-}
-
 .accent-amber {
 	color: var(--accent-amber);
 }
 
 .accent-coral {
 	color: var(--accent-coral);
-}
-
-.accent-teal {
-	color: var(--accent-teal);
 }
 
 .chip--discover {
@@ -1033,8 +1054,8 @@ a.card:hover {
 
 /* Category identity on tool cards, without outlines. */
 .tool-card[data-category="everyday-help"] {
-	--tool-accent: var(--accent-violet);
-	--tool-soft: var(--accent-violet-soft);
+	--tool-accent: var(--md-sys-color-on-surface);
+	--tool-soft: var(--md-sys-color-surface-container-highest);
 }
 
 .tool-card[data-category="writing"] {
@@ -1048,8 +1069,8 @@ a.card:hover {
 }
 
 .tool-card[data-category="research-study"] {
-	--tool-accent: var(--accent-teal);
-	--tool-soft: var(--accent-teal-soft);
+	--tool-accent: var(--md-sys-color-on-surface);
+	--tool-soft: var(--md-sys-color-surface-container-highest);
 }
 
 .tool-card[data-category="work-productivity"] {
@@ -1074,8 +1095,7 @@ a.card:hover {
 }
 
 .card:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.9);
+	background: var(--md-sys-color-surface-container-high);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1084,7 +1104,6 @@ a.card:hover {
 		transition: none;
 	}
 
-	.card:hover,
 	.chip--discover {
 		transform: none;
 	}

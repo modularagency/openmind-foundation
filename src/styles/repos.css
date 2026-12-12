@@ -22,7 +22,7 @@
 .repo-search label {
 	color: var(--md-sys-color-on-surface);
 	font-size: var(--text-label);
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .repo-search input {
@@ -88,16 +88,13 @@
 	border: var(--hairline) solid rgb(255 255 255 / 0.06);
 	border-radius: var(--radius-card);
 	background: var(--md-sys-color-surface-container-forum);
-	transition: transform var(--md-sys-motion-duration-200)
-			var(--md-sys-motion-easing-standard),
-		border-color var(--md-sys-motion-duration-200)
+	transition: border-color var(--md-sys-motion-duration-200)
 			var(--md-sys-motion-easing-standard),
 		background-color var(--md-sys-motion-duration-200)
 			var(--md-sys-motion-easing-standard);
 }
 
 .repo-card:hover {
-	transform: translate3d(0, -4px, 0);
 	border-color: rgb(255 255 255 / 0.14);
 	background: var(--md-sys-color-surface-container);
 }
@@ -181,7 +178,4 @@
 		transition: none;
 	}
 
-	.repo-card:hover {
-		transform: none;
-	}
 }

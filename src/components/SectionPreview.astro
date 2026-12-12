@@ -2,21 +2,19 @@
 import Base from "../layouts/Base.astro";
 
 interface Props {
-	eyebrow: string;
 	title: string;
 	intro: string;
 	items: string[];
 	mailSubject: string;
 }
 
-const { eyebrow, title, intro, items, mailSubject } = Astro.props;
+const { title, intro, items, mailSubject } = Astro.props;
 const mailto = `mailto:hello@openmind.foundation?subject=${encodeURIComponent(mailSubject)}`;
 ---
 
 <Base title={title} description={intro}>
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">{eyebrow}</span>
 			<h1>{title}</h1>
 			<p class="lead">{intro}</p>
 

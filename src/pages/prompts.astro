@@ -872,11 +872,11 @@ const safetyRules = [
 
 <style>
 	.pm-page {
-		--pm-indigo: #4b5dff;
-		--pm-indigo-deep: #4458ff;
-		--pm-indigo-shadow: #2f3fca;
-		--pm-cyan: #47f2ff;
-		--pm-cyan-bright: #3be8ff;
+		--pm-indigo: var(--md-sys-color-surface-container-high);
+		--pm-indigo-deep: var(--md-sys-color-surface-bright);
+		--pm-indigo-shadow: var(--md-sys-color-surface-dim);
+		--pm-cyan: var(--md-sys-color-outline);
+		--pm-cyan-bright: var(--md-sys-color-on-surface-variant);
 	}
 
 	.pm-page a {
@@ -1071,7 +1071,7 @@ const safetyRules = [
 
 	.pm-takeaways h3 {
 		font-size: var(--text-body);
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.4;
 	}
 
@@ -1166,7 +1166,7 @@ const safetyRules = [
 
 	.pm-row h4 {
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.4;
 	}
 
@@ -1182,10 +1182,10 @@ const safetyRules = [
 		justify-content: center;
 		min-height: 36px;
 		padding: 0 var(--space-4);
-		border: var(--hairline) solid rgb(71 242 255 / 0.34);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
 		border-radius: var(--radius-pill);
-		background: rgb(71 242 255 / 0.08);
-		color: #a9f7ff;
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 		font-family: var(--font-sans);
 		font-size: var(--text-caption);
 		font-weight: 500;
@@ -1195,7 +1195,7 @@ const safetyRules = [
 	}
 
 	.pm-copy:hover {
-		background: rgb(71 242 255 / 0.16);
+		background: var(--md-sys-color-surface-container-highest);
 	}
 
 	.pm-compare {
@@ -1236,7 +1236,7 @@ const safetyRules = [
 	.pm-deep {
 		display: grid;
 		grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-		gap: var(--space-12);
+		gap: var(--space-16);
 		align-items: start;
 		padding-top: var(--space-12);
 		border-top: var(--hairline) solid rgb(255 255 255 / 0.08);
@@ -1278,7 +1278,7 @@ const safetyRules = [
 
 	.pm-deep__list h4 {
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.pm-deep__list p {
@@ -1348,7 +1348,7 @@ const safetyRules = [
 
 	.pm-rule h4 {
 		font-size: var(--text-small);
-		font-weight: 600;
+		font-weight: 500;
 	}
 
 	.pm-rule p {
@@ -1472,7 +1472,7 @@ const safetyRules = [
 
 		.pm-doc {
 			grid-template-columns: minmax(0, 1fr) 190px;
-			gap: var(--space-12);
+			gap: var(--space-16);
 		}
 
 		.pm-explain-grid {
@@ -1565,7 +1565,7 @@ const safetyRules = [
 		}
 
 		.pm-doc__main {
-			gap: var(--space-12);
+			gap: var(--space-16);
 		}
 
 		.pm-pager {

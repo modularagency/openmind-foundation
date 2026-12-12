@@ -33,9 +33,10 @@ text inputs and keyboard focus rings.
 | --gutter-desktop | 80px |
 | --content-max | 1320px |
 | --rail-text-max | 62ch |
-| --section-gap-sm / md / lg | 64 / 96 / 128px |
-| --card-pad-md / lg | 28 / 40px |
-| --grid-gap | 28px |
+| --section-gap-sm / md / lg | 72 / 112 / 144px |
+| --card-pad-md / lg | 32 / 48px |
+| --grid-gap / --grid-gap-loose | 32 / 48px |
+| --rail-gap | 56px |
 | --radius-card / --radius-pill | 24px / 9999px |
 
 `.container` applies the gutters and content max. `.rail` limits headings and
@@ -60,15 +61,19 @@ body copy uses a 1.7 line-height and a 62–65ch measure.
 | Lead | --text-lead | 19px |
 | UI | --text-ui | 15px |
 
-Weights: 600 for display and H1, 500 for section titles, cards and controls,
-400 for body. Eyebrows stay uppercase at 13px with 0.09em tracking.
+Weights stop at 500: display, headings, cards, controls and emphasis all use
+the medium cut, and body copy stays at 400. There are no 600–900 weights and no
+bold formatting anywhere; `<strong>` keeps its semantics but renders at 500 in
+white. Eyebrow labels are not part of the system: a section opens with its
+heading, never a small uppercase label above it.
 
 ## Cards and actions
 
 Cards use `--card-pad-md` (or `--card-pad-lg` for lead and feature cards),
 `--radius-card` corners, no border and no shadow. They lift one surface tier on
-hover and one tier again inside tinted bands. Actions sit at the bottom of the
-card as borderless pills on `surface-container-highest`, with white labels.
+hover and one tier again inside tinted bands; the only hover change is colour.
+Actions sit at the bottom of the card as borderless pills on
+`surface-container-highest`, with white labels and nothing beneath them.
 
 Tool cards lead with a 48px icon badge at 14px radius and 8px inner padding on
 #222226. The favicon loads lazily from the tool's hostname at 128px; a monogram
@@ -115,18 +120,17 @@ behind it.
 
 ## Accents
 
-Vibrant accents are limited to small, meaningful moments on the dark canvas:
+The interface carries no green, blue or purple accents, tints or fallbacks.
+Two warm marks remain for small, meaningful moments:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| --accent-violet | #a78bfa | everyday course marks, everyday news topics |
 | --accent-amber | #f6c177 | work course marks, work news topics |
 | --accent-coral | #fb8a8a | safety marks and verdicts |
-| --accent-teal | #6ee7d7 | completion and policy highlights |
 
-Each has a `-soft` rgba variant for tinted fills. Contrast on `#1c1c1f`:
-violet 6.82, amber 11.33, coral 8.05, teal 12.45. Accents never carry the
-main body text, only labels, marks and small highlights.
+Each has a `-soft` rgba variant for tinted fills. Tool card categories that once
+carried a cool hue now use `surface-container-highest` with white ink. Accents
+never carry the main body text, only labels, marks and small highlights.
 
 ## Hero
 
@@ -136,10 +140,10 @@ bottom-right). The copy column is kicker, display headline, one summary and two
 actions; the preview card is the only other element.
 
 The cut-out figure sits at `top: calc(50% + 1.2%)` inside the purple frame, so
-his head clears the top edge a touch more without lifting the trainers out of
+the head clears the top edge a touch more without lifting the trainers out of
 the bottom. Focal position is documented as `center 42%`; the offset does the
-work while the image stays `object-fit: contain`, and the purple backdrop fills
-the frame edge to edge.
+work while the image stays `object-fit: contain`, and a neutral
+`surface-container-high` backdrop fills the frame edge to edge.
 
 ## Motion
 
@@ -158,15 +162,14 @@ content. Triggers are killed on `pagehide`.
 The tools and courses indexes borrow a light experimental-showcase rhythm from
 Google Labs without giving up the dark canvas:
 
-- Hero uses the accent glows over its tonal surface; there is no dot texture.
-- Filter chips on Tools carry a ±1.4° resting tilt that straightens on hover
-  and when selected; reduced motion removes the tilt entirely.
-- Tool cards expose a per-category accent through the glyph tint, using the
-  four accent tokens; no borders or status dots are added.
-- Cards lift 2px and cast a soft black shadow on hover, and the visit arrow
-  shifts 2px outwards.
-- Index headlines use one accented phrase (coral on Courses, violet on Tools)
-  inside the normal display scale, so the type scale and measure do not change.
+- Hero sits on its tonal surface with a neutral backdrop; there is no dot
+  texture.
+- Tool cards read through tone only: the glyph badge uses one surface tier,
+  with no borders, status dots or hue tints.
+- Hover is colour-only everywhere: surfaces lift one tonal step, labels change
+  ink, and nothing scales, skews, rotates, lifts or casts a new shadow.
+- Index headlines use the normal display scale and measure, with no accented
+  phrase and no colour fallback.
 
 All hover and reveal transitions are suppressed under
 `prefers-reduced-motion: reduce`.

@@ -1,4 +1,4 @@
-/* Open Mind Foundation — editorial dark design tokens
+/* OpenMind™ Foundation — editorial dark design tokens
    Strict 4px spatial grid, Plus Jakarta Sans typography */
 
 :root {
@@ -48,14 +48,10 @@
 	--pill-bar-hover: #2a2a2d;
 
 	/* Editorial accents, used sparingly on dark surfaces. */
-	--accent-violet: #a78bfa;
 	--accent-amber: #f6c177;
 	--accent-coral: #fb8a8a;
-	--accent-teal: #6ee7d7;
-	--accent-violet-soft: rgb(167 139 250 / 0.14);
 	--accent-amber-soft: rgb(246 193 119 / 0.14);
 	--accent-coral-soft: rgb(251 138 138 / 0.14);
-	--accent-teal-soft: rgb(110 231 215 / 0.14);
 
 	/* Primary is ink rather than a hue: white fills, black type. */
 	--md-sys-color-primary: #ffffff;
@@ -183,7 +179,7 @@
 	--container-reading: 760px;
 	--rail-offset: 0px;
 	--rail-text-max: 62ch;
-	--rail-gap: 48px;
+	--rail-gap: 56px;
 
 	/* Back-compat aliases used by the shared container */
 	--container-max: var(--content-max);
@@ -193,18 +189,18 @@
 	--container-padding-wide: var(--gutter-desktop);
 
 	/* Vertical rhythm between bands */
-	--section-gap-sm: 64px;
-	--section-gap-md: 96px;
-	--section-gap-lg: 128px;
+	--section-gap-sm: 72px;
+	--section-gap-md: 112px;
+	--section-gap-lg: 144px;
 	--section-space: var(--section-gap-lg);
 
 	/* Card and track geometry */
-	--card-pad-md: 28px;
-	--card-pad-lg: 40px;
+	--card-pad-md: 32px;
+	--card-pad-lg: 48px;
 	--card-padding: var(--card-pad-md);
 	--card-padding-featured: var(--card-pad-lg);
-	--grid-gap: 28px;
-	--grid-gap-loose: 40px;
+	--grid-gap: 32px;
+	--grid-gap-loose: 48px;
 
 	/* ------------------------------------------------------------- Type */
 	--font-sans: "Plus Jakarta Sans", system-ui, -apple-system,
@@ -240,7 +236,6 @@
 	--text-small: 14px;
 	--text-label: 14px;
 	--text-caption: 13px;
-	--text-eyebrow: 13px;
 	--leading-ui: 1.35;
 	/* Chat reads at conversation size, one step up from UI chrome. */
 	--text-chat: 16px;

@@ -59,7 +59,7 @@ export function buildKnowledge(courses: CourseView[]): string {
 		.join("\n");
 
 	return [
-		"Open Mind Foundation teaches practical AI skills and online safety in plain English.",
+		"OpenMind™ Foundation teaches practical AI skills and online safety in plain English.",
 		"Community group sessions are free. Workplace workshops can be paid online.",
 		"",
 		"Courses:",
