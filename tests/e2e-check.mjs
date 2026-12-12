@@ -123,7 +123,7 @@ const homeChecks = [
 	["hero cutout", "hero__cutout"],
 	["first steps image", "/images/studio/studio-31.avif"],
 	["work image", "/images/studio/studio-32.avif"],
-	["scam image", "/images/studio/studio-34.avif"],
+	["scam image", "/images/home/scams-safety.avif"],
 	["workshops image", "/images/studio/studio-33.avif"],
 	["spotlight safety", "Spot a scam in two minutes"],
 	["spotlight courses", "Start with one short course"],
@@ -228,9 +228,18 @@ home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
 	: pass("home: news cards have no topic eyebrows");
 
+home.body.includes('class="scam-section__media-wrap"') &&
+	home.body.includes("/images/home/scams-safety.avif") &&
+	home.body.includes("Take the two-minute check") &&
+	home.body.includes("AI has made scams cheaper to write") &&
+	!home.body.includes("Example message") &&
+	!home.body.includes('class="scam"')
+	? pass("home: scam section is image and copy only")
+	: fail("home: scam section still has the example message card");
+
 (() => {
 	const studio = [...home.body.matchAll(/\/images\/studio\/studio-\d+\.avif/g)].map((match) => match[0]);
-	return new Set(studio).size >= 22;
+	return new Set(studio).size >= 21;
 })()
 	? pass("home: distinct studio visuals across cards")
 	: fail("home: studio visual distribution missing");
