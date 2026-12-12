@@ -22,12 +22,14 @@
 	--md-sys-color-outline: #8e918f;
 	--md-sys-color-outline-variant: #38383d;
 
-	/* Dark glass for menus: nearly solid so text cannot ghost through. */
-	--glass-surface: rgb(31 31 34 / 0.995);
-	--glass-surface-mobile: rgb(31 31 34 / 0.995);
+	/* Frosted dark glass for menus: 88% fill over a heavy blur keeps white
+	   and grey type crisp while page content softens behind it. */
+	--glass-surface: rgb(24 24 27 / 0.9);
+	--glass-surface-mobile: rgb(24 24 27 / 0.9);
 	--glass-border: rgb(255 255 255 / 0.12);
 	--glass-highlight: rgb(255 255 255 / 0.04);
-	--glass-blur: 32px;
+	--glass-blur: 24px;
+	--glass-saturate: 140%;
 	--outline-pill: rgb(255 255 255 / 0.18);
 
 	/* Floating section bar: one step lighter than cards so it reads as a layer. */

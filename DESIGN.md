@@ -79,13 +79,18 @@ card as borderless pills on `surface-container-highest`, with white labels.
 
 ## Glass menus
 
-Dropdown glass is near-solid so underlying page text cannot ghost through:
-`--glass-surface` rgb(11 11 12 / 0.996) with `--glass-blur` 32px, a 1px
+Dropdown glass is a rich frosted dark surface: `--glass-surface`
+rgb(24 24 27 / 0.9) with `--glass-blur` 24px and `--glass-saturate` 140%, a 1px
 `--glass-border` hairline (rgb(255 255 255 / 0.12)) on all sides and an inset
 top highlight. The fill is painted on a pseudo-element above the blurred
 backdrop so Chromium cannot composite page text over the panel. The mobile drawer uses
-`--glass-surface-mobile` at the same opacity. White titles and #c4c7c5
+`--glass-surface-mobile` at the same opacity and blur. White titles and #c4c7c5
 descriptions stay above 12:1 on the panel, and hover uses #27272a.
+
+The header fill and its own blur sit on `.site-header::before`, never on the
+header element itself: an ancestor with `backdrop-filter` caps the backdrop
+root, which would stop the mega panel from sampling and blurring the page
+behind it.
 
 ## Accents
 
