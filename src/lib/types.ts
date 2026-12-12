@@ -53,6 +53,8 @@ export interface ToolView {
 	summary: string;
 	category: ToolCategory;
 	url: string;
+	/** Hostname derived from the URL, used for the tool icon. */
+	domain: string;
 	pricing: ToolPricing;
 	costNote?: string;
 	safetyNote?: string;

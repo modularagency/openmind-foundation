@@ -320,6 +320,25 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const toolsPage = await get("/tools");
+toolsPage.body.includes("tool-logo") &&
+toolsPage.body.includes("tool-logo__monogram") &&
+toolsPage.body.includes("tool-card__action") &&
+toolsPage.body.includes("tool-card__price") &&
+toolsPage.body.match(/tool-logo__image/g)?.length >= 8
+	? pass("tools: icon badges, pricing pill and action")
+	: fail("tools: icon badges or card actions missing");
+
+toolsPage.body.match(/tool-card"/g)?.length >= 8
+	? pass("tools: eight seeded tool cards")
+	: fail("tools: seeded tool cards missing");
+
+toolsPage.body.includes("google.com/s2/favicons") &&
+toolsPage.body.includes("loading=\"lazy\"") &&
+toolsPage.body.includes('decoding="async"')
+	? pass("tools: lazy favicons with domain lookup")
+	: fail("tools: favicon markup missing");
+
 const contactPage = await get("/contact");
 contactPage.body.includes("Get in touch across our teaching locations") &&
 contactPage.body.includes("data-directory") &&

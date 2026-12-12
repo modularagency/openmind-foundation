@@ -13,7 +13,6 @@ const tools = await loadTools();
 >
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Tool directory</span>
 			<h1>AI tools, explained <span class="accent-violet">like a person would</span></h1>
 			<p class="lead" style="margin-top: var(--space-4)">
 				Every tool here has been looked at by a human. We say what it does,
@@ -30,11 +29,9 @@ const tools = await loadTools();
 	</section>
 
 	<section class="section section--tint">
-		<div class="container">
-			<div class="card" style="max-width: 760px">
-				<h2 style="font-size: var(--text-h3)">
-					Before you sign up for anything
-				</h2>
+		<div class="container tools-advice">
+			<h2>Before you sign up for anything</h2>
+			<div class="tools-advice__body">
 				<p>
 					Read the terms, check what the free tier actually includes, and
 					remember that anything you paste into a chat leaves your device. If
@@ -42,7 +39,7 @@ const tools = await loadTools();
 				</p>
 				<p>
 					Spotted something out of date? Email{" "}
-					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
 					and we will check it.
 				</p>
 			</div>
@@ -59,3 +56,40 @@ const tools = await loadTools();
 		]}
 	/>
 </Base>
+
+<style>
+	.tools-advice {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.tools-advice h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.tools-advice__body {
+		display: grid;
+		gap: var(--space-4);
+		max-width: 62ch;
+	}
+
+	.tools-advice__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.tools-advice__body a {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	@media (min-width: 1024px) {
+		.tools-advice {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+	}
+</style>

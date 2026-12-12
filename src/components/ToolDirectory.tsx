@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { filterTools } from "../lib/filter-tools";
+import ToolLogo from "./ToolLogo";
 import {
 	PRICING_LABELS,
 	TOOL_CATEGORIES,
@@ -94,39 +95,35 @@ export default function ToolDirectory({ tools, searchable = true }: Props) {
 						<li key={tool.slug}>
 							<article className="card tool-card" data-category={tool.category}>
 								<div className="tool-card__top">
-									<span className="tool-card__glyph" aria-hidden="true">
-										{tool.name.charAt(0).toUpperCase()}
-									</span>
+									<ToolLogo name={tool.name} domain={tool.domain} />
 									<span className="tool-card__price">
 										{PRICING_LABELS[tool.pricing]}
 									</span>
 								</div>
-								<h3>{tool.name}</h3>
-								<p>{tool.summary}</p>
-								{tool.safetyNote && (
-									<p className="tool-card__safety">
-										<span>Worth knowing</span>
-										{tool.safetyNote}
-									</p>
-								)}
-								<div className="card__footer">
-									{tool.costNote && <span>{tool.costNote}</span>}
-									{tool.url && (
-										<a
-											className="btn btn--text tool-card__link"
-											href={tool.url}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											Visit site
-											<span className="visually-hidden">
-												{" "}
-												(opens in a new tab)
-											</span>
-											<span aria-hidden="true"> ↗</span>
-										</a>
+
+								<div className="tool-card__body">
+									<h3>{tool.name}</h3>
+									<p className="tool-card__summary">{tool.summary}</p>
+									{tool.safetyNote && (
+										<p className="tool-card__safety">{tool.safetyNote}</p>
 									)}
 								</div>
+
+								{tool.url && (
+									<a
+										className="btn btn--tonal tool-card__action"
+										href={tool.url}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Visit site
+										<span className="visually-hidden">
+											{" "}
+											(opens in a new tab)
+										</span>
+										<span aria-hidden="true">↗</span>
+									</a>
+								)}
 							</article>
 						</li>
 					))}

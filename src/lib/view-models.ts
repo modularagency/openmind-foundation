@@ -118,12 +118,21 @@ export function toCourseView(entry: EntryLike): CourseView {
 }
 
 export function toToolView(entry: EntryLike): ToolView {
+	const url = asString(entry.data.url);
+	let domain = "";
+	try {
+		domain = new URL(url).hostname.replace(/^www\./, "");
+	} catch {
+		domain = "";
+	}
+
 	return {
 		slug: entry.id,
 		name: asString(entry.data.name),
 		summary: asString(entry.data.summary),
 		category: oneOf(entry.data.category, TOOL_CATEGORIES, "everyday-help"),
-		url: asString(entry.data.url),
+		url,
+		domain,
 		pricing: oneOf(entry.data.pricing, PRICING, "free"),
 		costNote: asOptionalString(entry.data.cost_note),
 		safetyNote: asOptionalString(entry.data.safety_note),

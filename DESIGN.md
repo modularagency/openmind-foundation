@@ -70,6 +70,13 @@ Cards use `--card-pad-md` (or `--card-pad-lg` for lead and feature cards),
 hover and one tier again inside tinted bands. Actions sit at the bottom of the
 card as borderless pills on `surface-container-highest`, with white labels.
 
+Tool cards lead with a 48px icon badge at 14px radius and 8px inner padding on
+#222226. The favicon loads lazily from the tool's hostname at 128px; a monogram
+underneath shows while it loads and becomes the permanent fallback when the
+image errors or resolves smaller than 17px. Cards pad at 28px on desktop and
+24px on mobile, keep a pricing pill beside the badge, and end in one action
+pill with nothing beneath it.
+
 Course cards carry a picture above the title: a 4:3 frame at `--radius-card`,
 `object-fit: cover`, descriptive alt text, inside the card's own padding. The
 card then holds only title, summary and one pill. No meta rows, links or text

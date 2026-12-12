@@ -567,8 +567,12 @@ a.card:hover {
 	.directory__chips {
 		flex-wrap: nowrap;
 		overflow-x: auto;
-		scrollbar-width: thin;
-		scrollbar-color: var(--md-sys-color-outline) transparent;
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	.directory__chips::-webkit-scrollbar {
+		display: none;
 	}
 }
 
@@ -590,7 +594,9 @@ a.card:hover {
 }
 
 .tool-card {
-	gap: var(--space-2);
+	gap: var(--space-5);
+	padding: var(--card-padding);
+	border-radius: var(--radius-card);
 }
 
 .tool-card__top {
@@ -600,58 +606,93 @@ a.card:hover {
 	gap: var(--space-3);
 }
 
-.tool-card__glyph {
+/* 48px badge, 14px corners, 8px inner padding. The monogram sits under the
+   favicon, so a missing icon still leaves a deliberate badge, never a gap. */
+.tool-logo {
 	display: grid;
 	place-items: center;
+	flex: none;
 	width: 48px;
 	height: 48px;
-	border-radius: var(--md-sys-shape-corner-md);
-	background: var(--md-sys-color-surface-container-high);
-	font-size: var(--text-body-lg);
-	font-weight: 600;
+	padding: 8px;
+	border-radius: 14px;
+	background: #222226;
+	overflow: hidden;
 }
 
-.tool-card h3 {
-	margin-top: var(--space-1);
+.tool-logo__monogram {
+	grid-area: 1 / 1;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	transition: opacity var(--md-sys-motion-duration-150)
+		var(--md-sys-motion-easing-standard);
+}
+
+.tool-logo__image {
+	grid-area: 1 / 1;
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+	opacity: 0;
+	transition: opacity var(--md-sys-motion-duration-150)
+		var(--md-sys-motion-easing-standard);
+}
+
+.tool-logo--icon .tool-logo__monogram {
+	opacity: 0;
+}
+
+.tool-logo--icon .tool-logo__image {
+	opacity: 1;
 }
 
 .tool-card__price {
+	padding: 4px 12px;
+	border-radius: var(--radius-pill);
+	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: var(--text-small);
-}
-
-.tool-card__safety {
-	display: grid;
-	gap: var(--space-1);
-	font-size: var(--text-small) !important;
-	line-height: 1.6;
-	color: var(--md-sys-color-on-surface-variant);
-}
-
-.tool-card__safety span {
-	color: var(--md-sys-color-on-surface);
-	font-size: var(--text-caption);
-	font-weight: 500;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-
-.tool-card__link {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-1);
-	margin-left: auto;
-	color: var(--md-sys-color-on-surface);
-	font-weight: 500;
-	text-decoration: none;
+	font-size: 12px;
+	line-height: 1.5;
 	white-space: nowrap;
 }
 
-.tool-card__link:hover {
-	text-decoration: underline;
-	text-underline-offset: 4px;
-	text-decoration-thickness: 1px;
-	text-decoration-color: var(--md-sys-color-outline);
+.tool-card__body {
+	display: grid;
+	gap: var(--space-2);
+}
+
+.tool-card h3 {
+	margin-top: 0;
+	font-size: var(--text-h3);
+	line-height: 1.25;
+}
+
+.tool-card .tool-card__summary {
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: var(--text-ui);
+	line-height: 1.6;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.tool-card .tool-card__safety {
+	color: var(--md-sys-color-outline);
+	font-size: var(--text-small);
+	line-height: 1.6;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.tool-card__action {
+	align-self: flex-start;
+	margin-top: auto;
 }
 
 .directory__empty {
@@ -672,6 +713,17 @@ a.card:hover {
 @media (max-width: 720px) {
 	.directory__grid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.tool-card {
+		padding: var(--space-6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tool-logo__monogram,
+	.tool-logo__image {
+		transition: none;
 	}
 }
 
@@ -965,6 +1017,15 @@ a.card:hover {
 .chip--discover:hover,
 .chip--discover[aria-pressed="true"] {
 	transform: none;
+}
+
+.directory__chips {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.directory__chips::-webkit-scrollbar {
+	display: none;
 }
 
 .directory__chips {
