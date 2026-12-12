@@ -87,13 +87,12 @@ const starter = starterCourse?.view ?? null;
 	<section class="section" id="courses">
 		<div class="container">
 			<SectionHeading
-				eyebrow="Courses"
 				title="Start with something small"
 				intro="Each course is a handful of short lessons you can finish over a cup of tea."
 				href="/courses"
 				linkLabel="All courses →"
 			/>
-			<EditorialTrack label="Courses">
+			<EditorialTrack label="Courses" bleed>
 				{courses.map((course) => <CourseCard course={course} />)}
 			</EditorialTrack>
 		</div>
@@ -196,6 +195,10 @@ const starter = starterCourse?.view ?? null;
 </Base>
 
 <style>
+	#courses {
+		overflow-x: clip;
+	}
+
 	.hero {
 		padding-block: var(--space-16) var(--space-20);
 	}

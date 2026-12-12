@@ -454,6 +454,11 @@ for (const id of ["pathways", "courses", "tools", "scam-checker", "news"]) {
 		: fail(`home section #${id} missing`);
 }
 
+home.body.includes("editorial-track--bleed") &&
+home.body.includes("Start with something small")
+	? pass("home: course rail bleeds to the right edge")
+	: fail("home: course rail bleed missing");
+
 home.body.includes('mega__note') &&
 home.body.includes("New to the words?")
 	? pass("mega menu: balanced odd-cell note")

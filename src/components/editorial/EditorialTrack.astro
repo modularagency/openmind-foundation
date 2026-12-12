@@ -2,11 +2,18 @@
 interface Props {
 	label: string;
 	title?: string;
+	/** Let the rail run to the right viewport edge, keeping the left gutter. */
+	bleed?: boolean;
 }
-const { label, title } = Astro.props;
+const { label, title, bleed = false } = Astro.props;
 ---
 
-<section class="editorial-track" data-editorial-track data-rail-group aria-label={title ?? label}>
+<section
+	class:list={["editorial-track", bleed && "editorial-track--bleed"]}
+	data-editorial-track
+	data-rail-group
+	aria-label={title ?? label}
+>
 	{
 		title && (
 			<header class="editorial-track__head">
@@ -64,13 +71,19 @@ const { label, title } = Astro.props;
 	.editorial-track__rail {
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: minmax(300px, 340px);
+		grid-auto-columns: clamp(344px, 27vw, 380px);
 		gap: var(--grid-gap);
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: 0;
 		scrollbar-width: none;
+	}
+
+	/* Flush to the right edge while the first card keeps the container gutter. */
+	.editorial-track--bleed .editorial-track__rail {
+		margin-right: calc(-1 * var(--container-padding-mobile));
+		padding-right: var(--container-padding-mobile);
 	}
 
 	.editorial-track__rail::-webkit-scrollbar {
@@ -89,9 +102,31 @@ const { label, title } = Astro.props;
 	}
 
 
+	@media (min-width: 768px) {
+		.editorial-track--bleed .editorial-track__rail {
+			margin-right: calc(-1 * var(--container-padding-tablet));
+			padding-right: var(--container-padding-tablet);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.editorial-track--bleed .editorial-track__rail {
+			margin-right: calc(-1 * var(--container-padding-desktop));
+			padding-right: var(--container-padding-desktop);
+		}
+	}
+
+	@media (min-width: 1320px) {
+		.editorial-track--bleed .editorial-track__rail {
+			margin-right: calc(
+				-1 * (var(--container-padding-desktop) + (100vw - var(--content-max)) / 2)
+			);
+		}
+	}
+
 	@media (max-width: 640px) {
 		.editorial-track__rail {
-			grid-auto-columns: minmax(260px, 86vw);
+			grid-auto-columns: clamp(288px, 88vw, 344px);
 		}
 	}
 </style>

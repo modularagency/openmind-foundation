@@ -178,7 +178,7 @@ No page places the same archetype or density back to back.
 | --- | --- | --- |
 | A, asymmetric split | `EditorialSplit` | copy on one side, a full-bleed media frame on the other |
 | B, statement band | `StatementBand` | oversized statement with an offset supporting paragraph |
-| C, editorial track | `EditorialTrack` | horizontal scroll rail with circular chevron controls |
+| C, editorial track | `EditorialTrack` | horizontal scroll rail with circular chevron controls; the `bleed` variant runs to the right viewport edge while the first card keeps the gutter |
 | D, staggered showcase | `StaggeredShowcase` | offset copy and an interactive panel |
 | E, index feed | `IndexFeed` | unboxed rows with date, topic, title, summary and arrow |
 | F, scrub story | `ScrubStory` | media and copy with a slow scroll-linked image drift |
