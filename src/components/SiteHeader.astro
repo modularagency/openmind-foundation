@@ -319,8 +319,27 @@ const compactLinks = [
 	}
 
 	@media (min-width: 1024px) {
+		/* Three equal columns: the nav centreline is the viewport centreline,
+		   regardless of how wide the brand or the actions are. */
 		.site-header__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			align-items: center;
+			gap: var(--space-4);
 			padding-inline: var(--gutter-desktop);
+		}
+
+		.brand {
+			justify-self: start;
+		}
+
+		.nav {
+			justify-self: center;
+			margin-inline: 0;
+		}
+
+		.actions {
+			justify-self: end;
 		}
 	}
 
@@ -580,6 +599,12 @@ const compactLinks = [
 	}
 
 	.menu summary::-webkit-details-marker {
+		display: none;
+	}
+
+	/* A closed drawer should not lay out its panels: keeps mobile pages free
+	   of phantom horizontal overflow from the off-canvas content. */
+	.menu:not([open]) > .menu__panel {
 		display: none;
 	}
 
