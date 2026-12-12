@@ -52,15 +52,13 @@ const columns = [
 	<div class="container">
 		<div class="footer-top">
 			<div class="footer-brand">
-				<a class="footer-brand__mark" href="/" aria-label="Open Mind Foundation home">
-					<img
-						src="/images/openmind-foundation-logo.png"
-						alt="Open Mind Foundation"
-						width="1878"
-						height="389"
-						loading="lazy"
-						decoding="async"
-					/>
+				<a class="footer-brand__mark" href="/" aria-label="OpenMind Foundation home">
+					<span class="footer-brand__wordmark">
+						<span class="footer-brand__openmind">
+							OpenMind<span class="footer-brand__tm" aria-hidden="true">™</span>
+						</span>
+						<span class="footer-brand__foundation">Foundation</span>
+					</span>
 				</a>
 
 				<p class="footer-brand__mission">
@@ -139,10 +137,41 @@ const columns = [
 		text-decoration: none;
 	}
 
-	.footer-brand__mark img {
-		display: block;
-		width: auto;
-		height: 40px;
+	.footer-brand__mark:hover,
+	.footer-brand__mark:focus-visible {
+		text-decoration: none;
+	}
+
+	/* The header wordmark at 80%: 20px type becomes 16px, and the trademark,
+	   gap and baseline nudge scale by the same factor. */
+	.footer-brand__wordmark {
+		display: inline-flex;
+		align-items: baseline;
+		gap: calc(var(--space-2) * 0.8);
+		font-size: 16px;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+	}
+
+	.footer-brand__openmind {
+		display: inline-flex;
+		align-items: flex-start;
+		color: var(--md-sys-color-on-surface);
+		font-weight: 600;
+	}
+
+	.footer-brand__tm {
+		margin-left: 1.6px;
+		font-size: 8px;
+		font-weight: 400;
+		line-height: 1;
+		transform: translateY(0.8px);
+	}
+
+	.footer-brand__foundation {
+		color: var(--md-sys-color-on-surface-variant);
+		font-weight: 400;
 	}
 
 	.footer-brand__mission {
