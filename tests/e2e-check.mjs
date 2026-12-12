@@ -327,6 +327,19 @@ reportsApi.status === 401 || reportsApi.status === 503
 	? pass("reporting: API requires a token")
 	: fail(`reporting API: expected 401 or 503, got ${reportsApi.status}`);
 
+const knowledgePage = await get("/knowledge-base");
+knowledgePage.body.includes("The longer answers") &&
+knowledgePage.body.includes("kb-split") &&
+knowledgePage.body.includes("More answers, in plain English") &&
+knowledgePage.body.includes("kb-banner")
+	? pass("knowledge base: hero, alternating splits, grid and banner")
+	: fail("knowledge base: sections missing");
+
+knowledgePage.body.match(/kb-card"/g)?.length >= 6 &&
+knowledgePage.body.includes("Still stuck on something?")
+	? pass("knowledge base: six guide cards and closing split")
+	: fail("knowledge base: guide cards or closing split missing");
+
 const toolsPage = await get("/tools");
 toolsPage.body.includes("tool-logo") &&
 toolsPage.body.includes("tool-logo__monogram") &&

@@ -214,6 +214,9 @@ Page sequences:
   lesson text.
 - Checkout and workshop confirmations use a reversed split: editorial copy on
   the left, receipt, price or booking status panel on the right.
+- Knowledge base: centered hero with one pill, three alternating media splits,
+  a three-column guide grid, a closing split with a note and pill, and a wide
+  rounded banner.
 - Course detail: split hero header (title left, summary right), a right-bleed
   visual showcase track with a start block beneath the primary frame, then a
   full-bleed lesson card track and an editorial stream with a sticky

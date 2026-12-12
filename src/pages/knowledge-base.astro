@@ -1,16 +1,453 @@
 ---
-import SectionPreview from "../components/SectionPreview.astro";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+
+const features = [
+	{
+		title: "What happens to the words you type",
+		body: "Prompts can be stored, reviewed or used to improve a product, depending on the tool and its settings. Here is how to read the terms without a legal dictionary, and what to keep out of the box in the first place.",
+		action: { label: "Tool notes", href: "/tools" },
+		image: {
+			src: "/images/home/first-steps.avif",
+			alt: "A woman in a lime jumpsuit climbing pale blue stairs through bright orange, lime and purple archways.",
+		},
+	},
+	{
+		title: "AI at work, without giving anything away",
+		body: "Client names, unreleased figures and staff notes do not belong in a public chat. A short set of habits keeps the useful part of the tool and leaves the confidential part where it belongs.",
+		action: { label: "Take the work course", href: "/courses/ai-at-work" },
+		image: {
+			src: "/images/home/work-and-time.avif",
+			alt: "A woman in a blue and magenta tracksuit holding a blue instant camera against a bright yellow backdrop.",
+		},
+	},
+	{
+		title: "After a scam attempt",
+		body: "If you have already replied or paid, the first hour matters more than the first day. Change the password, call the bank on a number you already have, and keep the message as evidence.",
+		action: { label: "Try the scam check", href: "/scam-checker" },
+		image: {
+			src: "/images/home/scams-safety.avif",
+			alt: "A glossy orange robot bird with a chrome beak and yellow feet against a deep blue background.",
+		},
+	},
+];
+
+const guides = [
+	{
+		title: "Why an answer can sound certain and still be wrong",
+		summary:
+			"Fluency is a writing style, not evidence. Three checks worth doing before you trust a reply.",
+		href: "/news/why-ai-makes-things-up",
+		label: "Read the guide",
+		image: {
+			src: "/images/news/why-ai-makes-things-up.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Privacy settings worth changing this week",
+		summary:
+			"The handful of switches that decide what a tool keeps, who can see it, and what leaves your phone.",
+		href: "/news/phone-settings-worth-changing",
+		label: "Read the guide",
+		image: {
+			src: "/images/news/phone-settings-worth-changing.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "What the labels on AI images actually mean",
+		summary:
+			"A short guide to disclosure labels, watermarks and the question to ask before sharing a picture.",
+		href: "/news/what-ai-labels-mean",
+		label: "Read the guide",
+		image: {
+			src: "/images/news/what-ai-labels-mean.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "Setting boundaries with AI at work",
+		summary:
+			"How to agree what goes into a chat, what stays out, and who checks the final answer.",
+		href: "/news/ai-at-work-boundaries",
+		label: "Read the guide",
+		image: {
+			src: "/images/news/ai-at-work-boundaries.jpg",
+			alt: "An abstract dark backdrop with soft violet and amber light.",
+		},
+	},
+	{
+		title: "A teaching plan you can borrow",
+		summary:
+			"A ready-to-run session for libraries, community centres and classrooms, with the handouts included.",
+		href: "/courses/teaching-ai-safety",
+		label: "Open the course",
+		image: {
+			src: "/images/home/community-workshops.avif",
+			alt: "A man in red dungarees sitting on a red stool and holding yellow translucent goggles against a teal backdrop.",
+		},
+	},
+	{
+		title: "Where to ask a beginner question",
+		summary:
+			"The community forum is for the question you think is too simple. Someone else asked it last week.",
+		href: "/forum",
+		label: "Visit the forum",
+		image: {
+			src: "/images/home/building-for-everyone.avif",
+			alt: "Glossy multicoloured spheres and clear bubbles on a hot pink background.",
+		},
+	},
+];
 ---
 
-<SectionPreview
-	eyebrow="Knowledge base"
-	title="The longer answers"
-	intro="Where the short course lessons get expanded: privacy settings, workplace policies, accessibility, and the questions people ask after a class has finished."
-	items={[
-		"How AI tools handle what you type",
-		"Using AI at work without breaking confidentiality",
-		"Choosing accessible tools for a group",
-		"What to do after a scam attempt",
-	]}
-	mailSubject="Tell me when the knowledge base opens"
-/>
+<Base
+	title="Knowledge base"
+	description="Plain-English guides to what AI tools keep, how to use them at work without giving anything away, and what to do after a scam attempt."
+>
+	<section class="kb-hero">
+		<div class="container kb-hero__inner">
+			<h1>The longer answers</h1>
+			<p class="kb-hero__lead">
+				Some questions need more than a lesson: what happens to what you type,
+				how to keep work confidential, and what to do after a scam attempt.
+				These are the answers worth keeping.
+			</p>
+			<a class="btn btn--filled" href="/forum">
+				Ask a question
+				<Icon name="arrow_forward" size={20} />
+			</a>
+		</div>
+	</section>
+
+	<section class="kb-splits" aria-label="Featured answers">
+		{
+			features.map((feature, index) => (
+				<div class:list={["container", "kb-split", index % 2 === 1 && "kb-split--reverse"]}>
+					<figure class="kb-split__media">
+						<img
+							src={feature.image.src}
+							alt={feature.image.alt}
+							width="1200"
+							height="900"
+							loading="lazy"
+							decoding="async"
+						/>
+					</figure>
+					<div class="kb-split__copy">
+						<h2>{feature.title}</h2>
+						<p>{feature.body}</p>
+						<a class="btn btn--tonal" href={feature.action.href}>
+							{feature.action.label}
+							<Icon name="arrow_forward" size={16} />
+						</a>
+					</div>
+				</div>
+			))
+		}
+	</section>
+
+	<section class="section kb-grid-section" aria-labelledby="guides-title">
+		<div class="container">
+			<header class="kb-grid__head">
+				<h2 id="guides-title">More answers, in plain English</h2>
+				<p>
+					Six guides that go a little deeper than a single lesson, written to
+					be read in one sitting.
+				</p>
+			</header>
+
+			<ul class="kb-grid">
+				{
+					guides.map((guide) => (
+						<li class="kb-card">
+							<figure class="kb-card__media">
+								<img
+									src={guide.image.src}
+									alt={guide.image.alt}
+									width="1200"
+									height="750"
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="kb-card__body">
+								<h3>{guide.title}</h3>
+								<p>{guide.summary}</p>
+							</div>
+							<a class="btn btn--tonal kb-card__action" href={guide.href}>
+								{guide.label}
+								<Icon name="arrow_forward" size={16} />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section kb-close">
+		<div class="container">
+			<div class="kb-close__split">
+				<div class="kb-close__copy">
+					<h2>Still stuck on something?</h2>
+					<p>
+						If the answer is not here, ask. A person reads every question, and
+						the reply usually lands within two working days.
+					</p>
+				</div>
+				<div class="kb-close__action">
+					<p class="kb-close__note">
+						Prefer email? Write to hello@openmind.foundation.
+					</p>
+					<a class="btn btn--filled" href="/contact">
+						Send a question
+						<Icon name="arrow_forward" size={20} />
+					</a>
+				</div>
+			</div>
+
+			<figure class="kb-banner">
+				<img
+					src="/images/about/community-wide.jpg"
+					alt="An abstract wide backdrop with soft red, violet and gold light."
+					width="2000"
+					height="900"
+					loading="lazy"
+					decoding="async"
+				/>
+			</figure>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.kb-hero {
+		padding-block: var(--space-24) var(--space-16);
+	}
+
+	.kb-hero__inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-5);
+		text-align: center;
+		max-width: 780px;
+	}
+
+	.kb-hero h1 {
+		font-size: clamp(44px, 5vw + 10px, 76px);
+		line-height: 1.02;
+		letter-spacing: var(--tracking-display);
+		max-width: 18ch;
+	}
+
+	.kb-hero__lead {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: 1.7;
+		max-width: 60ch;
+	}
+
+	.kb-splits {
+		display: grid;
+		gap: var(--space-16);
+		padding-block: var(--space-8) var(--space-16);
+	}
+
+	.kb-split {
+		display: grid;
+		gap: var(--space-6);
+		align-items: center;
+	}
+
+	.kb-split__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.kb-split__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.kb-split__copy {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 52ch;
+	}
+
+	.kb-split__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+		max-width: 20ch;
+	}
+
+	.kb-split__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.75;
+	}
+
+	.kb-grid__head {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 56ch;
+		margin-bottom: var(--space-8);
+	}
+
+	.kb-grid__head h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.kb-grid__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.kb-grid {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.kb-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-4);
+		padding: var(--space-5);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.kb-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.kb-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.kb-card__body {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.kb-card h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.kb-card__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.kb-card__action {
+		align-self: flex-start;
+		margin-top: auto;
+	}
+
+	.kb-close__split {
+		display: grid;
+		gap: var(--space-6);
+		padding-bottom: var(--space-10);
+	}
+
+	.kb-close__copy {
+		display: grid;
+		gap: var(--space-3);
+		max-width: 52ch;
+	}
+
+	.kb-close__copy h2 {
+		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.kb-close__copy p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.kb-close__action {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		gap: var(--space-4);
+	}
+
+	.kb-close__note {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.6;
+		max-width: 42ch;
+	}
+
+	.kb-banner {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--radius-card);
+	}
+
+	.kb-banner img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 21 / 9;
+		object-fit: cover;
+	}
+
+	@media (min-width: 768px) {
+		.kb-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.kb-close__split {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+			align-items: start;
+			gap: var(--space-16);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.kb-hero {
+			padding-block: var(--space-30) var(--space-20);
+		}
+
+		.kb-split {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: var(--space-20);
+		}
+
+		.kb-split--reverse .kb-split__media {
+			order: 2;
+		}
+
+		.kb-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.kb-splits {
+			gap: var(--space-24);
+		}
+	}
+</style>
