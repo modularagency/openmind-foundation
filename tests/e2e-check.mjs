@@ -241,13 +241,13 @@ const course = await get("/courses/first-hour-ai");
 course.body.includes("Start Course") && course.body.includes("Your lessons")
 	? pass("course detail: start CTA and lessons")
 	: fail("course detail: start CTA or lessons missing");
-course.body.includes("You will be able to") &&
-course.body.includes("Try it safely") &&
-course.body.includes("Quick tip") &&
-course.body.includes("data-course-checklist") &&
-course.body.includes('type="checkbox"')
-	? pass("course detail: lesson checklist and lesson fields")
-	: fail("course detail: lesson checklist or fields missing");
+course.body.includes("data-course-track") &&
+course.body.includes("lesson-card") &&
+course.body.includes("Mark done") &&
+course.body.includes("On this page") &&
+course.body.includes("data-course-rail")
+	? pass("course detail: lesson cards and on-this-page rail")
+	: fail("course detail: lesson cards or rail missing");
 course.body.includes("Free") && course.body.includes("For anyone who has heard about AI")
 	? pass("course detail: pricing and reassurance note")
 	: fail("course detail: pricing or reassurance note missing");
