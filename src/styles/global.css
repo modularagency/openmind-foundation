@@ -1050,21 +1050,23 @@ a.card:hover {
 }
 
 /* Break a row out of the centred container to the viewport gutters. */
+/* Start flush with the page container's left edge, then bleed to the right
+   viewport edge with the trailing gutter kept for the last card. */
 .edge-bleed {
-	width: 100vw;
-	margin-inline: calc(50% - 50vw);
-	padding-inline: var(--container-padding-mobile);
+	margin-right: calc(50% - 50vw);
+	padding-right: var(--container-padding-mobile);
+	scroll-padding-inline: 0;
 }
 
 @media (min-width: 768px) {
 	.edge-bleed {
-		padding-inline: var(--container-padding-tablet);
+		padding-right: var(--container-padding-tablet);
 	}
 }
 
 @media (min-width: 1024px) {
 	.edge-bleed {
-		padding-inline: var(--container-padding-desktop);
+		padding-right: var(--container-padding-desktop);
 	}
 }
 
@@ -1098,6 +1100,12 @@ a.card:hover {
 
 .card-rail > * {
 	scroll-snap-align: start;
+}
+
+/* The bleeding rail starts on the container edge, so its snaps have no
+   extra scroll padding to clear. */
+.card-rail.edge-bleed {
+	scroll-padding-inline: 0;
 }
 
 /* ------------------------------------------------------ Experimental cues */
