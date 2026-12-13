@@ -14,6 +14,7 @@
 import fs from "node:fs";
 
 const base = (process.argv[2] ?? "http://localhost:8787").replace(/\/$/, "");
+const officialOrigin = "https://openmind.foundation";
 
 const seed = JSON.parse(fs.readFileSync("seed/seed.json", "utf8"));
 const forumSource = fs.readFileSync("src/data/forum.ts", "utf8");
@@ -65,6 +66,14 @@ const publicRoutes = [
 	...forumThreadSlugs.map((slug) => `/forum/thread/${slug}`),
 ];
 
+/* Anything the sitemap lists is public, so audit it too. */
+const sitemapSource = await (await fetch(`${base}/sitemap.xml`)).text();
+for (const match of sitemapSource.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+	const loc = match[1].replace(officialOrigin, "").replace(base, "");
+	const path = loc === "" ? "/" : loc;
+	if (!publicRoutes.includes(path)) publicRoutes.push(path);
+}
+
 const privateRoutes = [
 	"/learn",
 	"/courses/foundation-artificial-intelligence/learn",
@@ -107,7 +116,6 @@ const fetchPage = async (route) => {
 	};
 };
 
-const officialOrigin = "https://openmind.foundation";
 const failures = [];
 const note = (message) => failures.push(message);
 
