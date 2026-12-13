@@ -1,7 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
-import { studioVisuals } from "../../data/studio-visuals";
+import SectionHeading from "../../components/SectionHeading.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { courseImage } from "../../data/course-images";
+import { editorialVisuals } from "../../data/editorial-visuals";
+import { loadCourses, loadNews } from "../../lib/content";
 import { getCourseOutline } from "../../lib/learning/catalog";
 import { listEnrolledCourses } from "../../lib/learning/enrollment";
 import { learningDb } from "../../lib/learning/schema";
@@ -24,558 +28,1118 @@ if (db && email) {
 
 const activeRows = rows.filter((row) => row.enrollment.status === "active");
 
-const dashboardRow = activeRows[0] ?? null;
-const dashboardOutline = dashboardRow?.outline ?? null;
-const dashboardLessons =
-	dashboardOutline?.modules.flatMap((module) => module.lessons) ?? [];
-const dashboardResume =
-	dashboardLessons.find(
-		(lesson) => lesson.id === dashboardOutline?.resumeLessonId,
-	) ??
-	dashboardLessons[0] ??
-	null;
-const dashboardPercent = dashboardOutline?.percent ?? 38;
-const dashboardCompleted = dashboardOutline?.completedCount ?? 3;
-const dashboardLessonCount = dashboardOutline?.lessonCount ?? 8;
-const dashboardRemainingMinutes = dashboardOutline
-	? Math.max(
-			0,
-			Math.round(
-				dashboardOutline.totalMinutes * (1 - dashboardPercent / 100),
-			),
-		)
-	: 25;
-const dashboardTitle = dashboardRow?.course.title ?? "Your First Hour with AI";
-const dashboardResumeTitle =
-	dashboardResume?.title ??
-	(dashboardRow ? "Start the course" : "Spotting a fake message");
-const dashboardResumeMinutes = dashboardResume?.minutes ?? 8;
-const dashboardResumeHref = dashboardRow
-	? `/courses/${dashboardRow.course.slug}/learn${
-			dashboardResume ? `?lesson=${dashboardResume.id}` : ""
-		}`
-	: "/courses/first-hour-ai";
-const dashboardCta = dashboardRow
-	? { label: "Continue learning", href: dashboardResumeHref }
-	: { label: "Find a session", href: "/workshops" };
+const [all, news] = await Promise.all([loadCourses(9), loadNews(9)]);
+
+const bySlug = new Map(all.map((course) => [course.slug, course]));
+const newsBySlug = new Map(news.map((post) => [post.slug, post]));
+
+const firstHour = bySlug.get("first-hour-ai");
+const heroImage = editorialVisuals.courseHero;
+const spotlightImage = editorialVisuals.pathwaysSteps;
+
+const imageFor = (slug: string) => {
+	const course = bySlug.get(slug);
+	return course ? courseImage(course) : editorialVisuals.courseCheck;
+};
+
+const courseMeta = (slug: string, fallback: string) => {
+	const course = bySlug.get(slug);
+	if (!course) return fallback;
+	const parts = [course.duration, course.lessonCount ? `${course.lessonCount} lessons` : ""];
+	return parts.filter(Boolean).join(" · ") || fallback;
+};
+
+const guideMeta = (slug: string, fallback: string) => {
+	const readTime = newsBySlug.get(slug)?.readTime;
+	return readTime ? `Guide · ${readTime}` : fallback;
+};
+
+const concepts = [
+	{
+		title: "How chatbots actually work",
+		summary:
+			"What a model is, what it is not, and what happens to the words you type.",
+		meta: courseMeta("first-hour-ai", "Course · about 50 minutes"),
+		href: "/courses/first-hour-ai",
+		image: imageFor("first-hour-ai"),
+	},
+	{
+		title: "Writing a clear prompt",
+		summary:
+			"Say the task, the context and the limits in ordinary words. No tricks needed.",
+		meta: courseMeta("writing-better-prompts", "Course · about 45 minutes"),
+		href: "/courses/writing-better-prompts",
+		image: imageFor("writing-better-prompts"),
+	},
+	{
+		title: "Spotting a made-up answer",
+		summary:
+			"Fluency is a writing style, not evidence. Three checks before you trust a reply.",
+		meta: guideMeta("why-ai-makes-things-up", "Guide · three checks"),
+		href: "/news/why-ai-makes-things-up",
+		image: editorialVisuals.glossaryConcept,
+	},
+	{
+		title: "What never to paste into a chat",
+		summary:
+			"Bank details, medical notes and other people's names stay out of the box.",
+		meta: courseMeta("privacy-never-paste", "Course · about 30 minutes"),
+		href: "/courses/privacy-never-paste",
+		image: imageFor("privacy-never-paste"),
+	},
+];
+
+const modules = [
+	{
+		title: "Drafting an email that sounds like you",
+		summary:
+			"Give the tool the facts, the tone and the length, then check every name and date before sending.",
+		meta: courseMeta("ai-at-work", "Course · about 50 minutes"),
+		href: "/courses/ai-at-work",
+		image: imageFor("ai-at-work"),
+	},
+	{
+		title: "Summarising notes into a short brief",
+		summary:
+			"Turn a messy page of notes into something you can read in a minute, without pasting anything private.",
+		meta: "Prompt library · copy and adapt",
+		href: "/prompts#library",
+		image: editorialVisuals.coursePrompt,
+	},
+	{
+		title: "Checking a source before you share it",
+		summary:
+			"Three questions that separate a real article from a confident-sounding mistake.",
+		meta: "Checklist · three checks",
+		href: "/cheat-sheets#source-check",
+		image: editorialVisuals.knowledgeWords,
+	},
+	{
+		title: "Household plans and weekly lists",
+		summary:
+			"Turn scattered errands, meal ideas and appointments into one calm, readable plan.",
+		meta: courseMeta("ai-everyday-planning-lists", "Course · about 30 minutes"),
+		href: "/courses/ai-everyday-planning-lists",
+		image: imageFor("ai-everyday-planning-lists"),
+	},
+	{
+		title: "Avoiding the common AI traps",
+		summary:
+			"Suspicious texts, cloned voices and fake messages: what to check before you reply or pay.",
+		meta: courseMeta("spotting-ai-scams-deepfakes", "Course · about 35 minutes"),
+		href: "/courses/spotting-ai-scams-deepfakes",
+		image: imageFor("spotting-ai-scams-deepfakes"),
+	},
+	{
+		title: "Helping family get set up",
+		summary:
+			"Patient, jargon-free ways to introduce the useful parts and switch on the safer settings.",
+		meta: courseMeta("helping-parents-older-relatives", "Course · about 40 minutes"),
+		href: "/courses/helping-parents-older-relatives",
+		image: imageFor("helping-parents-older-relatives"),
+	},
+];
+
+const guides = [
+	{
+		kind: "Guide",
+		title: "Two-step security, set up once",
+		summary:
+			"The handful of switches that protect an account long after the code has arrived.",
+		href: "/news/phone-settings-worth-changing",
+	},
+	{
+		kind: "Walkthrough",
+		title: "Scams and deepfakes, in one sitting",
+		summary:
+			"Read four realistic messages, then see the signs that give each one away.",
+		href: "/scam-checker",
+	},
+	{
+		kind: "Checklist",
+		title: "What never to type into AI tools",
+		summary:
+			"Passwords, card numbers, medical notes and other people's details: the short list to keep out.",
+		href: "/cheat-sheets#never-type",
+	},
+	{
+		kind: "Checklist",
+		title: "A simple personal workflow",
+		summary:
+			"One clear task, a little context, then a follow-up. A repeatable way to get a usable answer.",
+		href: "/prompts#safer-habits",
+	},
+	{
+		kind: "Checklist",
+		title: "Checking a source in three questions",
+		summary:
+			"Who published it, when, and can you find the same fact somewhere independent?",
+		href: "/cheat-sheets#source-check",
+	},
+	{
+		kind: "Checklist",
+		title: "A note you can leave for someone else",
+		summary:
+			"Write down the account, the recovery route and who to call, so help is not a guessing game.",
+		href: "/cheat-sheets#leave-a-note",
+	},
+];
+
+const fallbackSteps = [
+	{
+		title: "What AI actually is",
+		body: "A plain-English explanation, with no science fiction.",
+	},
+	{
+		title: "Trying it safely",
+		body: "A harmless first prompt, and what happens to the words you type.",
+	},
+	{
+		title: "Spotting a fake",
+		body: "Three checks before you trust a message or an answer.",
+	},
+];
+
+const spotlightSteps = (firstHour?.modules ?? [])
+	.slice(0, 3)
+	.map((lesson) => ({
+		title: lesson.title,
+		body: lesson.summary ?? lesson.outcome ?? "",
+	}));
+
+const steps = spotlightSteps.length > 0 ? spotlightSteps : fallbackSteps;
+
+const courseHref = (slug: string) => `/courses/${slug}`;
 ---
 
 <Base
-	title="Your learning"
-	description="Your courses, progress and next lesson on OpenMind™ Foundation."
+	title="Learn AI, one calm step at a time"
+	description="Plain-English AI lessons, guides and checklists for everyday life and work. Start anywhere, at your own pace, with nothing sold to you."
 >
-	<section class="section library">
-		<div class="container">
-			<header class="library__hero">
-				<div class="library__intro">
-					<h1>Your learning</h1>
-					<p>
-						Every course you own, with the next lesson ready to pick up. Progress
-						is saved as you go.
-					</p>
+	<section class="learn-hero">
+		<div class="container learn-hero__grid">
+			<div class="learn-hero__copy">
+				<p class="learn-hero__eyebrow">Learning hub</p>
+				<h1>Learn AI, one calm step at a time.</h1>
+				<p class="learn-hero__lead">
+					Plain-English lessons, guides and step-by-step modules for everyday
+					life and work. Start anywhere, keep your own pace, and nothing assumes
+					you already know the words.
+				</p>
+				<div class="learn-hero__actions">
+					<a class="btn btn--filled" href="/courses/first-hour-ai">
+						Start the free first hour
+						<Icon name="arrow_forward" size={20} />
+					</a>
+					<a class="btn btn--outlined" href="/courses">
+						Browse every course
+					</a>
 				</div>
+				<p class="learn-hero__note">
+					{all.length} courses · lessons take 30 to 50 minutes · no account needed
+					to read
+				</p>
+			</div>
 
-				<div class="library__rail">
-					<figure class="library__media">
-						<img
-							src={studioVisuals.studio27.src}
-							alt={studioVisuals.studio27.alt}
-							width={studioVisuals.studio27.width}
-							height={studioVisuals.studio27.height}
-							loading="eager"
-							decoding="async"
-						/>
-					</figure>
+			<figure class="learn-hero__media">
+				<img
+					src={heroImage.src}
+					alt={heroImage.alt}
+					width={heroImage.width}
+					height={heroImage.height}
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+				<figcaption class="learn-hero__caption">
+					<span class="learn-hero__caption-label">Start here</span>
+					<a class="learn-hero__caption-link" href="/courses/first-hour-ai">
+						Your First Hour with AI
+					</a>
+					<span class="learn-hero__caption-meta">
+						Free · {firstHour?.duration ?? "About 50 minutes"} · {
+							firstHour?.lessonCount ?? 5
+						} short lessons
+					</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
 
-					<aside class="library__dashboard" aria-label="Student dashboard">
-						<div class="library__dashboard-course-row">
-							<p class="library__dashboard-course">{dashboardTitle}</p>
-							<span class="library__dashboard-percent">{dashboardPercent}%</span>
-						</div>
-
-						<div
-							class="library__dashboard-track"
-							role="progressbar"
-							aria-label={`${dashboardTitle} progress`}
-							aria-valuenow={dashboardPercent}
-							aria-valuemin="0"
-							aria-valuemax="100"
-						>
-							<span style={`width:${dashboardPercent}%`}></span>
-						</div>
-						<p class="library__dashboard-meta">
-							{dashboardCompleted} of {dashboardLessonCount} lessons completed · ~{
-								dashboardRemainingMinutes
-							} mins left
-						</p>
-
-						<dl class="library__dashboard-stats">
-							<div>
-								<dt>Lessons completed</dt>
-								<dd>{dashboardCompleted}</dd>
-							</div>
-							<div>
-								<dt>Saved prompts &amp; sheets</dt>
-								<dd>4</dd>
-							</div>
-							<div>
-								<dt>Scam checks tried</dt>
-								<dd>2</dd>
-							</div>
-						</dl>
-
-						<div class="library__dashboard-resume">
-							<p class="library__dashboard-label">Pick up where you left off</p>
-							<a class="library__dashboard-resume-link" href={dashboardResumeHref}>
-								<span class="library__dashboard-resume-title">
-									{dashboardResumeTitle}
-								</span>
-								<span class="library__dashboard-resume-meta">
-									{dashboardResumeMinutes} min
-								</span>
-								<Icon name="arrow_forward" size={16} />
-							</a>
-						</div>
-
-						<div class="library__dashboard-saved">
-							<p class="library__dashboard-label">Saved for later</p>
-							<p class="library__dashboard-saved-title">
-								The three-question scam check
-							</p>
-							<p class="library__dashboard-saved-meta">
-								Cheat sheet · 4 min read
-							</p>
-						</div>
-
-						<div class="library__dashboard-foot">
-							<p class="library__dashboard-session">
-								Next session · none booked
-							</p>
-							<a class="btn btn--tonal" href={dashboardCta.href}>
-								{dashboardCta.label}
-								<Icon name="arrow_forward" size={16} />
-							</a>
-						</div>
-					</aside>
-				</div>
-			</header>
-
-			{
-				!email && (
-					<div class="library__empty">
-						<h2>Open your course link</h2>
-						<p>
-							Learner sessions live in a private cookie set after checkout. If
-							you are on a new device, open the course link from your Stripe
-							receipt to sign back in.
-						</p>
-						<a class="btn btn--filled" href="/courses">
-							Browse the courses
-							<Icon name="arrow_forward" size={20} />
-						</a>
+	{
+		activeRows.length > 0 && (
+			<section class="learn-progress section--tint" aria-labelledby="your-learning-title">
+				<div class="container">
+					<div class="learn-progress__head">
+						<h2 id="your-learning-title">Pick up where you left off</h2>
+						<p>Progress is saved as you go, on this device.</p>
 					</div>
-				)
-			}
 
-			{
-				email && activeRows.length === 0 && (
-					<div class="library__empty">
-						<h2>No paid courses yet</h2>
-						<p>
-							The library is free to read. Foundation Artificial Intelligence is
-							the first paid course, and it appears here as soon as you enrol.
-						</p>
-						<a class="btn btn--filled" href="/courses/foundation-artificial-intelligence">
-							See the flagship course
-							<Icon name="arrow_forward" size={20} />
-						</a>
-					</div>
-				)
-			}
-
-			{
-				activeRows.length > 0 && (
-					<ul class="library__list">
+					<ul class="learn-progress__list">
 						{activeRows.map((row) => (
-							<li class="library__row">
-								<div class="library__copy">
-									<h2>
-										<a href={`/courses/${row.course.slug}`}>{row.course.title}</a>
-									</h2>
-									{row.course.subtitle && <p>{row.course.subtitle}</p>}
+							<li class="learn-progress__row">
+								<div class="learn-progress__copy">
+									<h3>
+										<a href={courseHref(row.course.slug)}>{row.course.title}</a>
+									</h3>
+									<p>{row.course.subtitle}</p>
 								</div>
 
-								<div class="library__progress">
-									<span class="library__count">
+								<div class="learn-progress__meter">
+									<span class="learn-progress__count">
 										{row.outline.completedCount} of {row.outline.lessonCount}{" "}
 										lessons
 									</span>
-									<span class="library__track" aria-hidden="true">
+									<span class="learn-progress__track" aria-hidden="true">
 										<span
-											class="library__fill"
+											class="learn-progress__fill"
 											style={`width:${row.outline.percent}%`}
 										/>
 									</span>
-									<span class="library__percent">{row.outline.percent}%</span>
+									<span class="learn-progress__percent">{row.outline.percent}%</span>
 								</div>
 
 								<a
-									class="btn btn--tonal library__action"
-									href={`/courses/${row.course.slug}/learn${
+									class="btn btn--tonal learn-progress__action"
+									href={`${courseHref(row.course.slug)}/learn${
 										row.outline.resumeLessonId
 											? `?lesson=${row.outline.resumeLessonId}`
 											: ""
 									}`}
 								>
-									{row.outline.completedCount > 0
-										? "Continue"
-										: "Start learning"}
+									{row.outline.completedCount > 0 ? "Continue" : "Start learning"}
 									<Icon name="arrow_forward" size={16} />
 								</a>
 							</li>
 						))}
 					</ul>
-				)
-			}
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section" id="concepts">
+		<div class="container">
+			<SectionHeading
+				title="The ideas worth starting with"
+				intro="Four plain-English starting points. Each one takes less than an hour and assumes nothing."
+				href="/courses"
+				linkLabel="All courses →"
+				tight
+			/>
+
+			<ul class="concept-grid">
+				{
+					concepts.map((concept) => (
+						<li class="concept-card">
+							<figure class="concept-card__media">
+								<img
+									src={concept.image.src}
+									alt={concept.image.alt}
+									width={concept.image.width}
+									height={concept.image.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<p class="concept-card__meta">{concept.meta}</p>
+							<h3>
+								<a href={concept.href}>{concept.title}</a>
+							</h3>
+							<p class="concept-card__summary">{concept.summary}</p>
+						</li>
+					))
+				}
+			</ul>
 		</div>
 	</section>
+
+	<section class="section section--tint" id="modules">
+		<div class="container">
+			<SectionHeading
+				title="Everyday things you can learn to do"
+				intro="Short modules for the tasks that actually come up in a week, from email to household admin."
+				href="/courses"
+				linkLabel="Browse the courses →"
+				tight
+			/>
+
+			<ul class="module-list">
+				{
+					modules.map((module) => (
+						<li class="module-row">
+							<figure class="module-row__thumb">
+								<img
+									src={module.image.src}
+									alt={module.image.alt}
+									width={module.image.width}
+									height={module.image.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</figure>
+							<div class="module-row__body">
+								<p class="module-row__meta">{module.meta}</p>
+								<h3>
+									<a href={module.href}>{module.title}</a>
+								</h3>
+								<p class="module-row__summary">{module.summary}</p>
+							</div>
+							<Icon name="arrow_forward" size={20} />
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section" id="guides">
+		<div class="container">
+			<SectionHeading
+				title="Guides, checklists and walkthroughs"
+				intro="Longer answers, one-page checks and the safety basics, kept where you can find them again."
+				tight
+			/>
+
+			<ul class="guide-grid">
+				{
+					guides.map((guide) => (
+						<li class="guide-card">
+							<p class="guide-card__kind">{guide.kind}</p>
+							<h3>
+								<a href={guide.href}>{guide.title}</a>
+							</h3>
+							<p class="guide-card__summary">{guide.summary}</p>
+							<span class="guide-card__more" aria-hidden="true">
+								Open
+								<Icon name="arrow_forward" size={16} />
+							</span>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section section--tint" id="start">
+		<div class="container spotlight">
+			<div class="spotlight__copy">
+				<p class="spotlight__eyebrow">Featured course</p>
+				<h2>Your first hour, step by step</h2>
+				<p class="spotlight__lead">
+					A short, friendly course for anyone who has ever felt this was not meant
+					for them. One lesson at a time, with no jargon and nothing sold to you.
+				</p>
+
+				<ol class="spotlight__steps">
+					{
+						steps.map((step, index) => (
+							<li class="spotlight__step">
+								<span class="spotlight__num" aria-hidden="true">
+									{index + 1}
+								</span>
+								<div>
+									<h3>{step.title}</h3>
+									{step.body && <p>{step.body}</p>}
+								</div>
+							</li>
+						))
+					}
+				</ol>
+
+				<a class="btn btn--filled spotlight__action" href="/courses/first-hour-ai">
+					Start the free course
+					<Icon name="arrow_forward" size={20} />
+				</a>
+			</div>
+
+			<figure class="spotlight__media">
+				<img
+					src={spotlightImage.src}
+					alt={spotlightImage.alt}
+					width={spotlightImage.width}
+					height={spotlightImage.height}
+					loading="lazy"
+					decoding="async"
+				/>
+				<figcaption class="spotlight__facts">
+					<span class="spotlight__fact">Free to read</span>
+					<span class="spotlight__fact">
+						{firstHour?.lessonCount ?? 5} short lessons
+					</span>
+					<span class="spotlight__fact">
+						{firstHour?.duration ?? "About 50 minutes"}
+					</span>
+				</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<DiscoveryBand
+		title="Not sure where to begin?"
+		body="Start with the free first hour, or ask a question and we will point you at the right lesson."
+		links={[
+			{ label: "Start the free course", href: "/courses/first-hour-ai" },
+			{ label: "Browse all courses", href: "/courses" },
+			{ label: "Ask a question", href: "/forum" },
+		]}
+	/>
 </Base>
 
 <style>
-	.library {
-		padding-block: var(--space-24) var(--space-20);
+	/* ---------------------------------------------------------------- Header */
+	.learn-hero {
+		padding-block: var(--space-12) var(--space-8);
 	}
 
-	.library__hero {
+	.learn-hero__grid {
 		display: grid;
-		gap: var(--space-8);
-		margin-bottom: var(--space-12);
+		gap: var(--space-10);
 	}
 
-	.library__intro {
+	.learn-hero__copy {
 		display: grid;
 		align-content: center;
-		gap: var(--space-4);
-		max-width: 48ch;
+		justify-items: start;
 	}
 
-	.library__hero h1 {
-		max-width: 18ch;
-		font-size: clamp(32px, 2.6vw + 10px, 44px);
+	.learn-hero__eyebrow,
+	.spotlight__eyebrow {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.learn-hero h1 {
+		margin-top: var(--space-4);
+		max-width: 20ch;
+		font-size: clamp(34px, 3.2vw + 10px, 52px);
 		font-weight: 500;
-		line-height: 1.12;
+		line-height: 1.06;
 		letter-spacing: var(--tracking-display);
 	}
 
-	.library__hero p {
-		max-width: 46ch;
+	.learn-hero__lead {
+		margin-top: var(--space-6);
+		max-width: 54ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.6;
+		line-height: 1.65;
 	}
 
-	.library__media {
-		margin: 0;
-		overflow: hidden;
-		aspect-ratio: 16 / 10;
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.library__media img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		object-position: center;
-	}
-
-	.library__rail {
-		display: grid;
-		gap: var(--space-8);
-		align-content: start;
-	}
-
-	.library__dashboard {
-		display: grid;
-		gap: var(--space-4);
-		padding: var(--space-6);
-		border: var(--hairline) solid rgb(255 255 255 / 0.06);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.library__dashboard-course-row {
+	.learn-hero__actions {
 		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--space-4);
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-8);
 	}
 
-	.library__dashboard-course {
-		min-width: 0;
-		color: var(--md-sys-color-on-surface);
-		font-size: 18px;
-		font-weight: 500;
-		line-height: 1.25;
-		letter-spacing: -0.01em;
-		text-wrap: balance;
-	}
-
-	.library__dashboard-percent {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
-		font-variant-numeric: tabular-nums;
-		white-space: nowrap;
-	}
-
-	.library__dashboard-track {
-		height: 4px;
-		border-radius: var(--radius-pill);
-		background: var(--md-sys-color-surface-container-high);
-		overflow: hidden;
-	}
-
-	.library__dashboard-track span {
-		display: block;
-		height: 100%;
-		border-radius: inherit;
-		background: var(--md-sys-color-on-surface);
-	}
-
-	.library__dashboard-meta {
-		color: var(--md-sys-color-on-surface-variant);
+	.learn-hero__note {
+		margin-top: var(--space-6);
+		color: var(--md-sys-color-outline);
 		font-size: var(--text-small);
 		line-height: 1.5;
 	}
 
-	.library__dashboard-stats {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-2);
+	.learn-hero__media {
+		position: relative;
 		margin: 0;
 	}
 
-	.library__dashboard-stats div {
-		display: grid;
-		grid-template-rows: 1fr auto;
-		gap: var(--space-1);
-		padding: var(--space-3);
-		border-radius: 12px;
-		background: var(--md-sys-color-surface-container-high);
-	}
-
-	.library__dashboard-stats dt {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: 12px;
-		line-height: 1.35;
-	}
-
-	.library__dashboard-stats dd {
-		margin: 0;
-		color: var(--md-sys-color-on-surface);
-		font-size: 20px;
-		line-height: 1.1;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.library__dashboard-resume,
-	.library__dashboard-saved {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.library__dashboard-label {
-		color: var(--md-sys-color-outline);
-		font-size: 12px;
-		line-height: 1.4;
-	}
-
-	.library__dashboard-resume-link {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
-		padding: var(--space-3);
-		border-radius: 12px;
-		background: var(--md-sys-color-surface-container);
-		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
-		transition: background-color var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard);
-	}
-
-	.library__dashboard-resume-link:hover {
-		background: var(--md-sys-color-surface-container-high);
-		text-decoration: none;
-	}
-
-	.library__dashboard-resume-title {
-		flex: 1;
-		min-width: 0;
-		font-size: var(--text-ui);
-		line-height: 1.4;
-	}
-
-	.library__dashboard-resume-meta {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
-		white-space: nowrap;
-	}
-
-	.library__dashboard-resume-link .icon {
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.library__dashboard-saved-title {
-		color: var(--md-sys-color-on-surface);
-		font-size: var(--text-ui);
-		line-height: 1.4;
-	}
-
-	.library__dashboard-saved-meta {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: 12px;
-		line-height: 1.4;
-	}
-
-	.library__dashboard-foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-3);
-		padding-top: var(--space-4);
-		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
-	}
-
-	.library__dashboard-session {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: 12px;
-		line-height: 1.4;
-	}
-
-	.library__dashboard-foot .btn {
-		flex: none;
-	}
-
-	.library__empty {
-		display: grid;
-		justify-items: start;
-		gap: var(--space-4);
-		max-width: 56ch;
-		padding: var(--space-8);
+	.learn-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 11;
+		object-fit: cover;
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container-low);
 	}
 
-	.library__empty h2 {
-		font-size: var(--text-h3);
-		line-height: 1.2;
-	}
-
-	.library__empty p {
-		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
-	}
-
-	.library__list {
+	.learn-hero__caption {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-1);
+		margin-top: var(--space-3);
+		padding: var(--space-4) var(--space-5);
+		border: var(--hairline) solid rgb(255 255 255 / 0.08);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	/* From tablet up the card sits over the picture, like a caption tag. */
+	@media (min-width: 768px) {
+		.learn-hero__caption {
+			position: absolute;
+			left: var(--space-4);
+			right: auto;
+			bottom: var(--space-4);
+			max-width: min(360px, calc(100% - 2 * var(--space-4)));
+			margin-top: 0;
+			border-color: rgb(255 255 255 / 0.12);
+			background: rgb(19 19 20 / 0.82);
+			-webkit-backdrop-filter: blur(10px) saturate(var(--glass-saturate));
+			backdrop-filter: blur(10px) saturate(var(--glass-saturate));
+		}
+	}
+
+	.learn-hero__caption-label {
+		color: var(--md-sys-color-outline);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.learn-hero__caption-link {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.learn-hero__caption-link:hover {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.learn-hero__caption-meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.45;
+	}
+
+	/* ------------------------------------------------------- Learner progress */
+	.learn-progress {
+		padding-block: var(--space-10);
+	}
+
+	.learn-progress__head {
+		display: grid;
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
+	}
+
+	.learn-progress__head h2 {
+		font-size: var(--text-h2);
+	}
+
+	.learn-progress__head p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: 1.6;
+	}
+
+	.learn-progress__list {
+		display: grid;
+		gap: var(--space-3);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.library__row {
+	.learn-progress__row {
 		display: grid;
-		gap: var(--space-4);
+		gap: var(--space-3);
 		padding: var(--space-6);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-high);
 	}
 
-	.library__copy {
+	.learn-progress__copy {
 		display: grid;
 		gap: var(--space-2);
 	}
 
-	.library__copy h2 {
+	.learn-progress__copy h3 {
 		font-size: var(--text-h3);
 		line-height: 1.25;
 	}
 
-	.library__copy a {
+	.learn-progress__copy a {
 		color: inherit;
 		text-decoration: none;
 	}
 
-	.library__copy a:hover {
-		text-decoration: underline;
-		text-underline-offset: 4px;
+	.learn-progress__copy a:hover {
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
-	.library__copy p {
+	.learn-progress__copy p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
-		max-width: 52ch;
+		line-height: 1.55;
 	}
 
-	.library__progress {
+	.learn-progress__meter {
 		display: flex;
 		align-items: center;
 		gap: var(--space-3);
 	}
 
-	.library__count,
-	.library__percent {
+	.learn-progress__count,
+	.learn-progress__percent {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
 		white-space: nowrap;
 	}
 
-	.library__track {
+	.learn-progress__track {
 		position: relative;
 		flex: 1;
-		min-width: 80px;
-		max-width: 320px;
+		min-width: 72px;
 		height: 4px;
 		border-radius: var(--radius-pill);
-		background: var(--md-sys-color-surface-container-high);
+		background: var(--md-sys-color-surface-container-highest);
 		overflow: hidden;
 	}
 
-	.library__fill {
+	.learn-progress__fill {
 		position: absolute;
 		inset-block: 0;
 		left: 0;
 		background: var(--md-sys-color-on-surface);
 	}
 
-	.library__action {
+	.learn-progress__action {
 		justify-self: start;
 	}
 
-	@media (min-width: 1024px) {
-		.library__hero {
-			grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-			gap: var(--space-16);
-			align-items: start;
+	/* ----------------------------------------------------------- Concept cards */
+	.concept-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.concept-card {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		padding: var(--space-4) var(--space-4) var(--space-6);
+		border: var(--hairline) solid transparent;
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-low);
+		transition:
+			background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.concept-card:hover,
+	.concept-card:focus-within {
+		border-color: rgb(255 255 255 / 0.08);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.concept-card:focus-within {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 3px;
+	}
+
+	.concept-card__media {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-md);
+	}
+
+	.concept-card__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.concept-card__meta {
+		padding-inline: var(--space-2);
+		color: var(--md-sys-color-outline);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.concept-card h3 {
+		padding-inline: var(--space-2);
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.concept-card h3 a {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.concept-card h3 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	.concept-card__summary {
+		padding-inline: var(--space-2);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.55;
+	}
+
+	/* --------------------------------------------------------- Everyday modules */
+	.module-list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.module-row {
+		position: relative;
+		display: grid;
+		grid-template-columns: 92px minmax(0, 1fr) auto;
+		align-items: center;
+		gap: var(--space-4);
+		padding: var(--space-3);
+		border: var(--hairline) solid transparent;
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-high);
+		transition:
+			background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.module-row:hover,
+	.module-row:focus-within {
+		border-color: rgb(255 255 255 / 0.08);
+		background: var(--md-sys-color-surface-container-highest);
+	}
+
+	.module-row:focus-within {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 3px;
+	}
+
+	.module-row__thumb {
+		margin: 0;
+		overflow: hidden;
+		border-radius: var(--md-sys-shape-corner-sm);
+	}
+
+	.module-row__thumb img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.module-row__body {
+		display: grid;
+		gap: var(--space-1);
+		min-width: 0;
+	}
+
+	.module-row__meta {
+		color: var(--md-sys-color-outline);
+		font-size: 12px;
+		line-height: 1.4;
+	}
+
+	.module-row h3 {
+		font-size: 17px;
+		font-weight: 500;
+		line-height: 1.3;
+		text-wrap: pretty;
+	}
+
+	.module-row h3 a {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.module-row h3 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	.module-row__summary {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.5;
+	}
+
+	.module-row > :global(.icon) {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	/* ------------------------------------------------------- Guides and checks */
+	.guide-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.guide-card {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border: var(--hairline) solid transparent;
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container);
+		transition:
+			background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.guide-card:hover,
+	.guide-card:focus-within {
+		border-color: rgb(255 255 255 / 0.08);
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.guide-card:focus-within {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 3px;
+	}
+
+	.guide-card__kind {
+		color: var(--md-sys-color-outline);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.guide-card h3 {
+		font-size: 18px;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+	}
+
+	.guide-card h3 a {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+	}
+
+	.guide-card h3 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+	}
+
+	.guide-card__summary {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.55;
+	}
+
+	.guide-card__more {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.guide-card__more :global(.icon) {
+		transition: transform var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard);
+	}
+
+	.guide-card:hover .guide-card__more :global(.icon) {
+		transform: translateX(3px);
+	}
+
+	/* ------------------------------------------------------------- Spotlight */
+	.spotlight {
+		display: grid;
+		gap: var(--space-10);
+	}
+
+	.spotlight h2 {
+		margin-top: var(--space-4);
+		max-width: 20ch;
+		font-size: clamp(28px, 2vw + 12px, 40px);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.spotlight__lead {
+		margin-top: var(--space-5);
+		max-width: 52ch;
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.65;
+	}
+
+	.spotlight__steps {
+		display: grid;
+		gap: 0;
+		margin: var(--space-8) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.spotlight__step {
+		display: grid;
+		grid-template-columns: 36px minmax(0, 1fr);
+		gap: var(--space-4);
+		padding-block: var(--space-4);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.spotlight__step:last-child {
+		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+
+	.spotlight__num {
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-surface-container-highest);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.spotlight__step h3 {
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: 1.4;
+	}
+
+	.spotlight__step p {
+		margin-top: var(--space-1);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.55;
+	}
+
+	.spotlight__action {
+		margin-top: var(--space-8);
+	}
+
+	.spotlight__media {
+		margin: 0;
+		display: grid;
+		gap: var(--space-4);
+		align-content: start;
+	}
+
+	.spotlight__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.spotlight__facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.spotlight__fact {
+		padding: var(--space-2) var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	/* ------------------------------------------------------------ Breakpoints */
+	@media (min-width: 640px) {
+		.concept-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.library__intro {
-			padding-top: var(--space-10);
+		.guide-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
-		.library__row {
-			grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) auto;
+		.module-row {
+			grid-template-columns: 116px minmax(0, 1fr) auto;
+			padding: var(--space-4);
+		}
+	}
+
+	@media (min-width: 900px) {
+		.module-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+
+		.learn-progress__row {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
 			align-items: center;
 			gap: var(--space-8);
-			padding: var(--space-8);
 		}
 
-		.library__action {
+		.learn-progress__action {
 			justify-self: end;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.learn-hero {
+			padding-block: var(--space-20) var(--space-10);
+		}
+
+		.learn-hero__grid {
+			grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+			align-items: center;
+			gap: var(--space-16);
+		}
+
+		.concept-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+
+		.guide-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.spotlight {
+			grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+			align-items: center;
+			gap: var(--space-16);
+		}
+
+		.spotlight__media {
+			align-content: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.concept-card,
+		.module-row,
+		.guide-card,
+		.guide-card__more :global(.icon) {
+			transition: none;
+		}
+
+		.guide-card:hover .guide-card__more :global(.icon) {
+			transform: none;
 		}
 	}
 </style>

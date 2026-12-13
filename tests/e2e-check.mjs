@@ -86,26 +86,34 @@ edsLogoResponse.ok &&
 	: fail("footer: Edinburgh Design Studio mark missing");
 
 const learnPage = await get("/learn");
-(learnPage.body.match(/class="library__hero"/g)?.length ?? 0) === 1 &&
-	learnPage.body.includes('class="library__media"') &&
-	learnPage.body.includes("/images/studio/studio-27.avif") &&
-	(learnPage.body.match(/studio-27\.avif/g)?.length ?? 0) === 1 &&
+learnPage.body.includes('class="learn-hero"') &&
+	learnPage.body.includes("Learn AI, one calm step at a time") &&
+	learnPage.body.includes('class="learn-hero__media"') &&
+	learnPage.body.includes("/images/editorial/course-hero.avif") &&
+	(learnPage.body.match(/course-hero\.avif/g)?.length ?? 0) === 1 &&
 	!learnPage.body.includes("training")
-	? pass("learn: split hero with a single studio image")
-	: fail("learn: split hero or hero image missing");
+	? pass("learn: grounded hub header with a single hero image")
+	: fail("learn: hub header or hero image missing");
 
-learnPage.body.includes('class="library__rail"') &&
-	learnPage.body.includes('class="library__dashboard"') &&
-	learnPage.body.includes('role="progressbar"') &&
-	learnPage.body.includes("Lessons completed") &&
-	learnPage.body.includes("Saved prompts") &&
-	learnPage.body.includes("Scam checks tried") &&
-	learnPage.body.includes("Pick up where you left off") &&
-	learnPage.body.includes("Saved for later") &&
-	learnPage.body.includes("The three-question scam check") &&
-	learnPage.body.includes("Next session")
-	? pass("learn: dashboard preview with progress, stats and resume")
-	: fail("learn: dashboard preview missing");
+const learnNeedles = [
+	"The ideas worth starting with",
+	"Everyday things you can learn to do",
+	"Guides, checklists and walkthroughs",
+	"Your first hour, step by step",
+	'href="/courses/first-hour-ai"',
+	'href="/courses/writing-better-prompts"',
+	'href="/courses/privacy-never-paste"',
+	'href="/courses/ai-at-work"',
+	'href="/scam-checker"',
+	'href="/cheat-sheets#never-type"',
+	'href="/prompts#library"',
+];
+(learnPage.body.match(/class="concept-card"/g)?.length ?? 0) === 4 &&
+	(learnPage.body.match(/class="module-row"/g)?.length ?? 0) === 6 &&
+	(learnPage.body.match(/class="guide-card"/g)?.length ?? 0) === 6 &&
+	learnNeedles.every((needle) => learnPage.body.includes(needle))
+	? pass("learn: four learning bands wired to real lessons and guides")
+	: fail("learn: bands, counts or lesson links missing");
 
 const promptsPage = await get("/prompts");
 promptsPage.body.includes("data-prompt-tabbar") &&
