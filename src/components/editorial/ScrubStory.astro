@@ -132,8 +132,22 @@ const {
 </script>
 
 <style>
+	/* Extra top air so the cut-out figure clears the colour change above it. */
 	.scrub {
 		overflow-x: clip;
+		padding-top: calc(var(--section-gap-sm) + var(--space-6));
+	}
+
+	@media (min-width: 768px) {
+		.scrub {
+			padding-top: calc(var(--section-gap-md) + var(--space-8));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.scrub {
+			padding-top: calc(var(--section-gap-lg) + var(--space-12));
+		}
 	}
 
 	.scrub__grid {
