@@ -50,6 +50,7 @@ const compactLinks = [
 		</nav>
 
 		<nav class="nav" aria-label="Primary">
+			<span class="nav__indicator" data-nav-indicator aria-hidden="true"></span>
 			{
 				megaMenus.map((menu) => (
 					<div class="mega-group" data-mega-group>
@@ -157,6 +158,30 @@ const compactLinks = [
 		const panelOf = (group: HTMLElement) =>
 			group.querySelector<HTMLElement>("[data-mega-panel]");
 
+		const nav = document.querySelector<HTMLElement>(".nav");
+		const indicator = nav?.querySelector<HTMLElement>(
+			"[data-nav-indicator]",
+		);
+		const navTriggers = Array.from(
+			document.querySelectorAll<HTMLElement>(".nav .nav__trigger"),
+		);
+		let indicatorTarget: HTMLElement | null = null;
+
+		const moveIndicator = (trigger: HTMLElement | null) => {
+			if (!nav || !indicator || !trigger) return;
+			const navRect = nav.getBoundingClientRect();
+			const rect = trigger.getBoundingClientRect();
+			indicatorTarget = trigger;
+			indicator.style.width = `${rect.width}px`;
+			indicator.style.transform = `translate3d(${rect.left - navRect.left}px, -50%, 0)`;
+			indicator.classList.add("is-visible");
+		};
+
+		const hideIndicator = () => {
+			indicator?.classList.remove("is-visible");
+			indicatorTarget = null;
+		};
+
 		const openMenu = (group: HTMLElement) => {
 			if (openGroup === group) return;
 			if (openGroup) closeMenu(openGroup);
@@ -165,19 +190,25 @@ const compactLinks = [
 			group.classList.add("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "true");
 			panelOf(group)?.setAttribute("aria-hidden", "false");
+			moveIndicator(triggerOf(group));
 		};
 
 		const closeMenu = (group: HTMLElement) => {
+			const wasOpen = openGroup === group;
 			group.classList.remove("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "false");
 			panelOf(group)?.setAttribute("aria-hidden", "true");
-			if (openGroup === group) openGroup = null;
+			if (wasOpen) {
+				openGroup = null;
+				hideIndicator();
+			}
 		};
 
 		const closeAll = (except?: HTMLElement) => {
 			for (const group of groups) {
 				if (group !== except) closeMenu(group);
 			}
+			if (!except) hideIndicator();
 		};
 
 		const scheduleOpen = (group: HTMLElement) => {
@@ -238,6 +269,28 @@ const compactLinks = [
 				if ((event.target as HTMLElement).closest("a")) closeMenu(group);
 			});
 		}
+
+		for (const trigger of navTriggers) {
+			trigger.addEventListener("pointerenter", () => moveIndicator(trigger));
+			trigger.addEventListener("focus", () => moveIndicator(trigger));
+		}
+
+		nav?.addEventListener("pointerleave", () => {
+			if (!openGroup) hideIndicator();
+		});
+
+		nav?.addEventListener("focusout", (event) => {
+			const next = event.relatedTarget as Node | null;
+			if (!openGroup && (!next || !nav.contains(next))) hideIndicator();
+		});
+
+		window.addEventListener("resize", () => {
+			if (indicatorTarget) moveIndicator(indicatorTarget);
+		});
+
+		document.fonts?.ready.then(() => {
+			if (indicatorTarget) moveIndicator(indicatorTarget);
+		});
 
 		document.addEventListener("pointerdown", (event) => {
 			const target = event.target;
@@ -427,10 +480,40 @@ const compactLinks = [
 	}
 
 	.nav {
+		position: relative;
 		display: flex;
 		align-items: center;
 		gap: var(--space-1);
 		margin-inline: auto;
+	}
+
+	/* A single outline that glides between triggers. It stays on the open
+	   trigger while the pointer is inside the dropdown. */
+	.nav__indicator {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		z-index: 0;
+		width: 0;
+		height: var(--control-height-compact);
+		border-radius: var(--radius-pill);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, -50%, 0);
+		transition:
+			transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+			width 240ms cubic-bezier(0.16, 1, 0.3, 1),
+			opacity 140ms linear;
+	}
+
+	.nav__indicator.is-visible {
+		opacity: 1;
+	}
+
+	.nav__trigger {
+		position: relative;
+		z-index: 1;
 	}
 
 	.mega-group {
@@ -970,6 +1053,7 @@ const compactLinks = [
 		}
 
 		.nav__trigger,
+		.nav__indicator,
 		.mega__cta,
 		.mega__link,
 		.menu__panel nav a {
