@@ -136,17 +136,25 @@ const items = [
 			pickActive();
 		};
 
-		const hasIntersectionObserver =
-			typeof IntersectionObserver !== "undefined";
+		/* Threshold callbacks alone are too sparse: a section can cross the
+		   reading line between two intersection steps and be skipped. Reading
+		   the live rects on every scroll keeps the pill in step, and the
+		   observer stays as a nudge for layout changes. */
+		const queuePick = () => pickActive();
 
-		if (hasIntersectionObserver) {
-			const observer = new IntersectionObserver(
-				() => pickActive(),
-				{ rootMargin: "-160px 0px -55% 0px", threshold: [0, 0.1, 0.5] },
-			);
+		if (typeof IntersectionObserver !== "undefined") {
+			const observer = new IntersectionObserver(() => pickActive(), {
+				rootMargin: "-160px 0px -55% 0px",
+				threshold: [0, 0.1, 0.5],
+			});
 			for (const section of sections) observer.observe(section);
-		} else {
-			window.addEventListener("scroll", pickActive, { passive: true });
+		}
+
+		// Expanding the tool directory, loading media or resizing all move the
+		// section edges without a scroll event.
+		if (typeof ResizeObserver !== "undefined") {
+			const resize = new ResizeObserver(() => queuePick());
+			resize.observe(document.body);
 		}
 
 		for (const link of links) {
@@ -157,6 +165,7 @@ const items = [
 			"scroll",
 			() => {
 				settleLock();
+				queuePick();
 			},
 			{ passive: true },
 		);
