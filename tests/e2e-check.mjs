@@ -708,13 +708,23 @@ forumThread.body.includes("Post a reply") &&
 const newsPage = await get("/news");
 newsPage.body.includes("Our latest guides and updates") &&
 newsPage.body.includes("Learn more") &&
-newsPage.body.includes("See more from Open Mind Foundation") &&
+newsPage.body.includes("See more from OpenMind™ Foundation") &&
 newsPage.body.includes("feed__row")
 	? pass("news: editorial feed and discovery band")
 	: fail("news: editorial feed missing");
 newsPage.body.match(/feed__row/g)?.length >= 5
 	? pass("news: five feed entries")
 	: fail("news: feed entries missing");
+
+const guidePage = await get("/news/make-a-game-with-ai");
+newsPage.body.includes("Make a Game with AI") &&
+	guidePage.status === 200 &&
+	guidePage.body.includes("Make a Game with AI") &&
+	guidePage.body.includes("youtube.com/embed/QkckeI0tITg") &&
+	guidePage.body.includes("/images/guides/make-a-game-with-ai/featured.webp") &&
+	guidePage.body.includes("BlenderMCP")
+	? pass("news: the game-building guide is in the feed and renders in full")
+	: fail("news: the game-building guide is missing");
 
 const newsArticle = await get("/news/why-ai-makes-things-up");
 newsArticle.body.includes("What happened") &&

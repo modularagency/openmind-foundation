@@ -27,6 +27,7 @@ const STATIC_PATHS = [
 	"/inspiration",
 	"/knowledge-base",
 	"/news",
+	"/news/make-a-game-with-ai",
 	"/pathways",
 	"/privacy",
 	"/prompts",

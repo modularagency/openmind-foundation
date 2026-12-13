@@ -11,19 +11,33 @@ const posts = (await loadNews()).slice().sort((a, b) =>
 	(b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""),
 );
 
-const items = posts.map((post) => {
-	const visual = newsVisual(post.slug, post.topic);
-	return {
-		date: formatMonthYear(post.publishedAt),
-		topic: NEWS_TOPIC_LABELS[post.topic],
-		topicClass: `feed__topic--${post.topic}`,
-		title: post.title,
-		summary: post.standfirst,
-		href: `/news/${post.slug}`,
-		image: visual.src,
-		imageAlt: visual.alt,
-	};
-});
+const items = [
+	{
+		date: "December 2026",
+		topic: "Guide",
+		topicClass: "feed__topic--guide",
+		title: "Make a Game with AI",
+		summary:
+			"A practical loop for turning a written brief into a playable build, with checkpoints, screenshots and physics that feel right.",
+		href: "/news/make-a-game-with-ai",
+		image: "/images/guides/make-a-game-with-ai/featured.webp",
+		imageAlt:
+			"A photo-realistic studio desk with a game engine viewport on a monitor and a code editor on a laptop.",
+	},
+	...posts.map((post) => {
+		const visual = newsVisual(post.slug, post.topic);
+		return {
+			date: formatMonthYear(post.publishedAt),
+			topic: NEWS_TOPIC_LABELS[post.topic],
+			topicClass: `feed__topic--${post.topic}`,
+			title: post.title,
+			summary: post.standfirst,
+			href: `/news/${post.slug}`,
+			image: visual.src,
+			imageAlt: visual.alt,
+		};
+	}),
+];
 ---
 
 <Base

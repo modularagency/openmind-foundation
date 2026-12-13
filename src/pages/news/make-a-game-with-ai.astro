@@ -1,0 +1,232 @@
+---
+import { marked } from "marked";
+import Base from "../../layouts/Base.astro";
+import guideRaw from "../../../docs/guides/make-a-game-with-ai.md?raw";
+
+const frontmatter =
+	guideRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? "";
+const meta = (key: string) =>
+	frontmatter.match(new RegExp(`^${key}:\\s*"(.*)"\\s*$`, "m"))?.[1] ?? "";
+
+const title = meta("title") || "Make a Game with AI";
+const description = meta("description");
+const date =
+	frontmatter.match(/^date:\s*"?([0-9-]+)"?\s*$/m)?.[1] ?? meta("date");
+const body = guideRaw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+const parsed = await marked.parse(body, { gfm: true });
+const html = parsed
+	.replace(/<table>/g, '<div class="guide__table"><table>')
+	.replace(/<\/table>/g, "</table></div>");
+
+const readableDate = date
+	? new Intl.DateTimeFormat("en-GB", {
+			day: "numeric",
+			month: "long",
+			year: "numeric",
+		}).format(new Date(`${date}T12:00:00`))
+	: "";
+---
+
+<Base title={title} description={description}>
+	<article class="section guide">
+		<div class="container guide__inner">
+			<nav class="guide__nav" aria-label="Guide navigation">
+				<a class="guide__back" href="/news">← All news</a>
+				<span class="guide__kind">
+					How-to guide{readableDate && ` · ${readableDate}`}
+				</span>
+			</nav>
+
+			<div class="prose guide__body" set:html={html} />
+
+			<footer class="guide__foot">
+				<a class="btn btn--tonal" href="/news">More news and guides</a>
+			</footer>
+		</div>
+	</article>
+</Base>
+
+<style is:global>
+	.guide {
+		padding-block: var(--space-16) var(--space-24);
+	}
+
+	.container.guide__inner {
+		max-width: 880px;
+	}
+
+	.guide__nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-3);
+		margin-bottom: var(--space-8);
+		font-size: var(--text-small);
+	}
+
+	.guide__back {
+		color: var(--md-sys-color-on-surface-variant);
+		text-decoration: none;
+	}
+
+	.guide__back:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.guide__kind {
+		color: var(--md-sys-color-outline);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		font-size: 11px;
+	}
+
+	.guide__body.prose {
+		max-width: none;
+		font-size: var(--text-body);
+		line-height: 1.7;
+	}
+
+	.guide__body h1 {
+		max-width: 20ch;
+		font-size: clamp(36px, 3.2vw + 12px, 52px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+		margin-bottom: var(--space-6);
+	}
+
+	.guide__body h2 {
+		margin-top: 2.2em;
+		font-size: clamp(26px, 1.6vw + 14px, 34px);
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+	}
+
+	.guide__body h3 {
+		margin-top: 1.8em;
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.guide__body p,
+	.guide__body li {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.guide__body strong {
+		color: var(--md-sys-color-on-surface);
+		font-weight: 500;
+	}
+
+	.guide__body a {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--md-sys-color-outline);
+	}
+
+	.guide__body a:hover {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.guide__body ul {
+		display: block;
+		padding-left: 1.4em;
+		list-style: disc;
+	}
+
+	.guide__body ol {
+		padding-left: 1.6em;
+	}
+
+	.guide__body li + li {
+		margin-top: 0.45em;
+	}
+
+	.guide__body img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-block: var(--space-6);
+		border-radius: var(--radius-card);
+	}
+
+	.guide__body pre {
+		margin-block: 1.5em;
+		padding: var(--space-4) var(--space-5);
+		overflow-x: auto;
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+	.guide__body pre code {
+		padding: 0;
+		background: none;
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-mono);
+		font-size: inherit;
+	}
+
+	.guide__body :not(pre) > code {
+		padding: 2px 6px;
+		overflow-wrap: anywhere;
+		border-radius: 6px;
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+	}
+
+	.guide__table {
+		width: 100%;
+		margin-block: 1.5em;
+		overflow-x: auto;
+	}
+
+	.guide__table table {
+		display: table;
+		width: 100%;
+		min-width: 520px;
+		margin: 0;
+		border-collapse: collapse;
+		font-size: var(--text-small);
+	}
+
+	.guide__body th,
+	.guide__body td {
+		padding: 10px 12px;
+		border-bottom: var(--hairline) solid var(--md-sys-color-outline-variant);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.guide__body th {
+		color: var(--md-sys-color-on-surface);
+		font-weight: 500;
+	}
+
+	.guide__body blockquote {
+		margin-block: 1.5em;
+		padding-left: var(--space-4);
+		border-left: 2px solid var(--md-sys-color-outline);
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.guide__body iframe {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		height: auto;
+		border: 0;
+		border-radius: var(--md-sys-shape-corner-md);
+	}
+
+	.guide__foot {
+		margin-top: var(--space-12);
+		padding-top: var(--space-8);
+		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
+	}
+</style>
