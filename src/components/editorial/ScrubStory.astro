@@ -1,7 +1,7 @@
 ---
 interface Props {
-	image: string;
-	alt: string;
+	image?: string;
+	alt?: string;
 	title: string;
 	body: string;
 	href?: string;
@@ -14,7 +14,7 @@ interface Props {
 }
 const {
 	image,
-	alt,
+	alt = "",
 	title,
 	body,
 	href,
@@ -33,13 +33,14 @@ const {
 		"scrub",
 		side === "right" && "scrub--reverse",
 		cutout && "scrub--cutout",
+		!image && "scrub--text",
 	]}
 	data-scrub-story
 	data-cutout-story={cutout ? "" : undefined}
 >
 	<div class="container scrub__grid">
 		{
-			cutout ? (
+			!image ? null : cutout ? (
 				<figure
 					class:list={[
 						"scrub__media",
@@ -148,6 +149,14 @@ const {
 		.scrub {
 			padding-top: calc(var(--section-gap-lg) + var(--space-12));
 		}
+	}
+
+	.scrub--text .scrub__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.scrub--text .scrub__copy {
+		max-width: 62ch;
 	}
 
 	.scrub__grid {

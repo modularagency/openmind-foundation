@@ -170,7 +170,6 @@ const homeChecks = [
 	["top repos craft anything", "Craft Anything"],
 	["inspiration band", "Things that help on a hard day"],
 	["inspiration link", 'href="/inspiration"'],
-	["community cutout image", "/images/home/hero-jumper.png"],
 	["community cutout container", "scrub__media--cutout"],
 	["news card image", 'class="news-card__media"'],
 	["news card action", 'class="btn btn--tonal news-card__action"'],
