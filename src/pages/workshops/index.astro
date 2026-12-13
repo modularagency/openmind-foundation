@@ -322,6 +322,7 @@ const dateParts = (value: string) => {
 	.session__copy {
 		display: grid;
 		gap: var(--space-1);
+		min-width: 0;
 	}
 
 	.session__copy h3 {
@@ -335,8 +336,7 @@ const dateParts = (value: string) => {
 	}
 
 	.session__copy a:hover {
-		text-decoration: underline;
-		text-underline-offset: 4px;
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.session__copy p {
@@ -353,7 +353,8 @@ const dateParts = (value: string) => {
 	.session__meta {
 		display: grid;
 		gap: var(--space-1);
-		align-content: start;
+		min-width: 0;
+		align-content: center;
 	}
 
 	.session__price {
@@ -389,16 +390,6 @@ const dateParts = (value: string) => {
 			padding-inline: 0;
 			padding-left: var(--gutter-tablet);
 		}
-
-		.session {
-			grid-template-columns: 80px minmax(0, 1fr) auto auto;
-			align-items: center;
-			gap: var(--space-5) var(--space-6);
-		}
-
-		.session__action {
-			justify-self: end;
-		}
 	}
 
 	@media (min-width: 1024px) {
@@ -418,8 +409,25 @@ const dateParts = (value: string) => {
 		}
 
 		.workshop-feature__media {
-			margin-right: calc(50% - 50vw);
+			min-width: 0;
 			padding-left: 0;
+		}
+
+		/* One row: date, details, price and seats, then the action. Fixed
+		   middle and end columns keep every row on the same vertical lines. */
+		.session {
+			grid-template-columns: 80px minmax(0, 1fr) 190px 170px;
+			align-items: center;
+			gap: var(--space-5) var(--space-6);
+		}
+
+		.session__meta {
+			justify-items: end;
+			text-align: right;
+		}
+
+		.session__action {
+			justify-self: end;
 		}
 
 		.workshop-feature__media img {
