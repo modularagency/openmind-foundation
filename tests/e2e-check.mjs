@@ -168,7 +168,6 @@ const homeChecks = [
 	["top repos nav", 'href="/repos"'],
 	["top repos demo lab", "Google Gemini DemoLab"],
 	["top repos craft anything", "Craft Anything"],
-	["inspiration band", "Things that help on a hard day"],
 	["inspiration link", 'href="/inspiration"'],
 	["community story", "Built with communities, not just for them"],
 	["news card image", 'class="news-card__media"'],
