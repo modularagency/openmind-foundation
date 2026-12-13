@@ -314,38 +314,39 @@ const pathways = [
 		padding-block: 0 var(--space-12);
 	}
 
+	/* Four equal pills share the full page measure, so the row reads as one
+	   broad control bar rather than a small centred cluster. */
 	.pw-jumps__inner {
-		display: flex;
-		justify-content: center;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
-		overflow-x: auto;
-		scrollbar-width: none;
-	}
-
-	.pw-jumps__inner::-webkit-scrollbar {
-		display: none;
 	}
 
 	.pw-jump {
-		flex: none;
-		display: inline-flex;
+		display: flex;
 		align-items: center;
-		min-height: var(--control-height-compact);
-		padding-inline: var(--space-5);
+		justify-content: center;
+		min-height: 56px;
+		padding: var(--space-3) var(--space-6);
 		border: 1px solid var(--outline-pill);
 		border-radius: var(--radius-pill);
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-label);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
 		font-weight: 500;
+		line-height: 1.3;
+		text-align: center;
 		text-decoration: none;
-		white-space: nowrap;
+		white-space: normal;
 		transition: background-color 150ms var(--md-sys-motion-easing-standard),
+			border-color 150ms var(--md-sys-motion-easing-standard),
 			color 150ms var(--md-sys-motion-easing-standard);
 	}
 
 	.pw-jump:hover,
 	.pw-jump:focus-visible {
 		background: var(--md-sys-color-surface-container-high);
+		border-color: rgb(255 255 255 / 0.24);
 		color: var(--md-sys-color-on-surface);
 		text-decoration: none;
 	}
@@ -471,9 +472,27 @@ const pathways = [
 		text-decoration: none;
 	}
 
-	@media (max-width: 767px) {
+	@media (min-width: 560px) {
 		.pw-jumps__inner {
-			justify-content: flex-start;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--space-3);
+		}
+
+		.pw-jump {
+			min-height: 60px;
+			font-size: var(--text-body);
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.pw-jumps__inner {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--space-4);
+		}
+
+		.pw-jump {
+			min-height: 64px;
+			padding-inline: var(--space-6);
 		}
 	}
 
