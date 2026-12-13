@@ -306,6 +306,7 @@ h2 + .lead,
 .btn--secondary:hover {
 	background: var(--md-sys-color-surface-container-highest);
 	border-color: rgb(255 255 255 / 0.22);
+	color: var(--md-sys-color-on-surface);
 	text-decoration: none;
 }
 

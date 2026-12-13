@@ -6,9 +6,18 @@ interface Props {
 	linkLabel?: string;
 	/** Pull the header closer to the content below it. */
 	tight?: boolean;
+	/** Present the header link as a plain text link or an outline pill. */
+	linkVariant?: "text" | "outlined";
 }
 
-const { title, intro, href, linkLabel, tight = false } = Astro.props;
+const {
+	title,
+	intro,
+	href,
+	linkLabel,
+	tight = false,
+	linkVariant = "text",
+} = Astro.props;
 ---
 
 <div class:list={["section-heading", tight && "section-heading--tight"]}>
@@ -19,7 +28,14 @@ const { title, intro, href, linkLabel, tight = false } = Astro.props;
 	<div class="section-heading__actions">
 		{
 			href && linkLabel && (
-				<a class="btn btn--text section-heading__link" href={href}>
+				<a
+					class:list={[
+						"btn",
+						linkVariant === "outlined" ? "btn--outlined" : "btn--text",
+						"section-heading__link",
+					]}
+					href={href}
+				>
 					{linkLabel}
 				</a>
 			)

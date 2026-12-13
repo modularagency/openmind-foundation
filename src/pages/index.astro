@@ -200,16 +200,16 @@ const starter = starterCourse?.view ?? null;
 		</div>
 	</section>
 
-	<section class="section section--tint" id="news">
+	<section class="section section--tint" id="news" data-rail-group>
 		<div class="container">
 			<SectionHeading
 				title="What's happening, without the waffle"
 				intro="Plain-English explainers on the stories that affect ordinary life."
 				href="/news"
 				linkLabel="All news →"
-			/>
-			<div class="news-rail" data-rail-group>
-				<div class="rail-controls">
+				linkVariant="outlined"
+			>
+				<div class="rail-controls" slot="actions">
 					<button class="rail-button" type="button" data-rail-prev aria-label="Scroll news left">
 						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M15 18l-6-6 6-6"></path>
@@ -221,6 +221,8 @@ const starter = starterCourse?.view ?? null;
 						</svg>
 					</button>
 				</div>
+			</SectionHeading>
+			<div class="news-rail">
 				<div class="card-rail edge-bleed" data-rail aria-label="Latest news">
 					{news.map((post) => <NewsCard post={post} />)}
 				</div>
