@@ -527,6 +527,16 @@ const starter = starterCourse?.view ?? null;
 		}
 	}
 
+	/* Landscape tablets still use two columns, so centre the sphere field
+	   there too instead of letting it settle below the plate. */
+	@media (min-width: 960px) and (max-width: 1279px) {
+		.hero__spheres {
+			top: 50%;
+			bottom: auto;
+			transform: translateY(-48%);
+		}
+	}
+
 	.news-rail {
 		display: grid;
 		gap: var(--space-3);
