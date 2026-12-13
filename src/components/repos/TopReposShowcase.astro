@@ -103,6 +103,23 @@ const previews = previewSlugs
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll);
 		update();
+
+		/* A position check backs up the observer so the shelf can never be
+		   left waiting at zero opacity. */
+		const revealNow = () => {
+			const rect = showcase.getBoundingClientRect();
+			const viewport = window.innerHeight || document.documentElement.clientHeight;
+			if (rect.top < viewport + 160 && rect.bottom > -160) {
+				showcase.classList.add("is-visible");
+				active = true;
+				update();
+			}
+		};
+
+		revealNow();
+		window.addEventListener("scroll", revealNow, { passive: true });
+		window.addEventListener("load", revealNow);
+		window.setTimeout(revealNow, 1200);
 	}
 </script>
 
@@ -129,7 +146,7 @@ const previews = previewSlugs
 
 	.repos-showcase h2 {
 		max-width: 18ch;
-		font-size: clamp(34px, 3vw + 10px, 54px);
+		font-size: clamp(30px, 2vw + 12px, 42px);
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 		text-wrap: pretty;

@@ -32,6 +32,10 @@ const starter = starterCourse?.view ?? null;
 	title="OpenMind™ Foundation"
 	description="Free, friendly AI and digital safety lessons for everyday life and work. No jargon, no pressure, nothing sold to you."
 >
+	<script is:inline>
+		document.documentElement.classList.add("page-home");
+	</script>
+
 	<section class="hero">
 		<div class="hero__shell">
 				<div class="hero__copy">
@@ -420,7 +424,7 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	.hero h1 {
-		font-size: clamp(36px, 3vw, 44px);
+		font-size: clamp(34px, 2.6vw, 40px);
 		font-weight: 500;
 		line-height: 1.1;
 		letter-spacing: -0.03em;
@@ -591,7 +595,7 @@ const starter = starterCourse?.view ?? null;
 
 	.door__copy h2 {
 		max-width: 16ch;
-		font-size: clamp(36px, 3vw + 10px, 54px);
+		font-size: clamp(30px, 2vw + 12px, 42px);
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 		text-wrap: pretty;

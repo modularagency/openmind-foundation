@@ -1358,3 +1358,27 @@ a.card:hover {
 		gap: var(--space-8);
 	}
 }
+
+/* Homepage pacing: each section settles in as it approaches the fold. The
+   reveal is tied to scroll progress, so a missed observer cannot leave a
+   block hidden, and browsers without view timelines simply show it. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.page-home .section:not(.repos-showcase) {
+			animation: home-section-in linear both;
+			animation-timeline: view();
+			animation-range: entry 4% entry 52%;
+		}
+	}
+}
+
+@keyframes home-section-in {
+	from {
+		opacity: 0.001;
+		transform: translate3d(0, 18px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
