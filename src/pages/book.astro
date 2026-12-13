@@ -1,32 +1,27 @@
 ---
 import Base from "../layouts/Base.astro";
-import { loadCourses } from "../lib/content";
-import { listPaidTiers, mergeEnv } from "../lib/payments";
-import { workerBindings } from "../lib/worker-env";
+import BookingWorkshop from "../components/BookingWorkshop";
+import {
+	WORKSHOP_LOCATIONS,
+	allWorkshopSessions,
+	formatWorkshopPrice,
+	locationById,
+} from "../data/workshop-locations";
 
-const tiers = listPaidTiers(mergeEnv(workerBindings));
-const courses = await loadCourses();
-const params = Astro.url.searchParams;
-const selectedCourse = params.get("course") ?? "";
-const selectedSession = params.get("session") ?? "";
-const cancelled = params.has("cancelled");
-const errored = params.get("error") === "1";
-const unavailable = params.get("unavailable") === "1";
+const sessions = allWorkshopSessions();
+const requestedLocation = Astro.url.searchParams.get("location");
+const initialLocation = locationById(requestedLocation)?.id ?? "inverness";
+const requestedDate = Astro.url.searchParams.get("date") ?? undefined;
 
 const mailto =
-	"mailto:hello@openmind.foundation?subject=Class%20booking%20enquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20book%20a%20class.%0A%0AGroup%20or%20organisation%3A%0AApproximate%20number%20of%20people%3A%0APreferred%20dates%3A%0AIn%20person%20or%20online%3A%0AAnything%20we%20should%20know%3A%0A";
+	"mailto:hello@openmind.foundation?subject=Free%20community%20session%20enquiry&body=Hello%2C%0A%0AI%20would%20like%20to%20book%20a%20free%20community%20session.%0A%0AGroup%20or%20organisation%3A%0AApproximate%20number%20of%20people%3A%0APreferred%20dates%3A%0AIn%20person%20or%20online%3A%0AAnything%20we%20should%20know%3A%0A";
 
-const formatPrice = (pence: number) =>
-	new Intl.NumberFormat("en-GB", {
-		style: "currency",
-		currency: "GBP",
-		maximumFractionDigits: pence % 100 === 0 ? 0 : 2,
-	}).format(pence / 100);
+const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 ---
 
 <Base
 	title="Book a class for your group"
-	description="Book an AI and digital safety class for your community group or workplace. Community sessions are free; workplace workshops are paid by card."
+	description="Book a paid in-person AI workshop in Inverness, Edinburgh, Manchester or London, or ask about a free community session. Clear prices and small groups."
 >
 	<section class="section book-page">
 		<div class="container book-layout">
@@ -34,132 +29,45 @@ const formatPrice = (pence: number) =>
 				<p class="book-eyebrow">Book a class</p>
 				<h1>Bring a class to your group</h1>
 				<p class="lead">
-					Community sessions are free.{" "}
-					{tiers.length > 0
-						? "Workplace workshops can be booked and paid online, and the fee funds the free sessions."
-						: "Workplace workshop payment is being switched on; email us and we will invoice you."}{" "}
-					Either way, we start from where your group is.
+					Paid in-person workshops now run in Inverness, Edinburgh, Manchester
+					and London, from {formatWorkshopPrice(lowestPrice)} per place. The fee
+					funds free community sessions, which stay free for libraries,
+					community centres, charities and classrooms.
 				</p>
-
-				{
-					cancelled && (
-						<p class="notice">
-							Payment cancelled — nothing has been charged. You can try again,
-							or email us and we will sort it out.
-						</p>
-					)
-				}
-				{
-					errored && (
-						<p class="notice">
-							We could not open the payment page. Nothing has been charged.
-							Please try again, or email{" "}
-							<a href="mailto:hello@openmind.foundation">
-								hello@openmind.foundation
-							</a>.
-						</p>
-					)
-				}
-				{
-					unavailable && (
-						<p class="notice">
-							Online payment is not switched on yet. Email us and we will book
-							you in the old-fashioned way.
-						</p>
-					)
-				}
 			</header>
 
-			<section class="request" aria-labelledby="request-title">
-				<header class="request__head">
-					<h2 id="request-title">Request a place</h2>
-					<p class="muted">
-						Tell us which course or workshop you are interested in and roughly
-						when. We will confirm a date by email.
-					</p>
-				</header>
-
-				<form method="POST" action="/api/booking" class="booking-form" data-booking-form>
-					<div class="field">
-						<label for="booking-course">Course or workshop</label>
-						<select id="booking-course" name="course" required>
-							<option value="">Choose one</option>
-							{
-								courses.map((course) => (
-									<option
-										value={course.slug}
-										selected={course.slug === selectedCourse}
-										data-price={course.priceLabel ?? ""}
-									>
-										{course.title}
-									</option>
-								))
-							}
-						</select>
-					</div>
-
-					<div class="field-grid field-grid--dates">
-						<div class="field">
-							<label for="booking-session">Session type</label>
-							<select id="booking-session" name="session_type" required>
-								<option value="in-person" selected={selectedSession !== "online"}>
-									In person
-								</option>
-								<option value="online" selected={selectedSession === "online"}>
-									Online
-								</option>
-								<option value="self-paced">Self-paced</option>
-							</select>
-						</div>
-						<div class="field">
-							<label for="booking-date">Preferred date</label>
-							<input id="booking-date" name="preferred_date" type="date" />
-						</div>
-						<div class="field">
-							<label for="booking-time">Preferred time</label>
-							<select id="booking-time" name="preferred_time">
-								<option value="Flexible">Flexible</option>
-								<option value="Morning">Morning</option>
-								<option value="Afternoon">Afternoon</option>
-								<option value="Evening">Evening</option>
-							</select>
-						</div>
-					</div>
-
-					<div class="field-grid">
-						<div class="field">
-							<label for="booking-name">Your name</label>
-							<input id="booking-name" name="name" type="text" autocomplete="name" required maxlength="120" />
-						</div>
-						<div class="field">
-							<label for="booking-email">Email</label>
-							<input id="booking-email" name="email" type="email" autocomplete="email" required maxlength="200" />
-						</div>
-					</div>
-
-					<div class="field">
-						<label for="booking-notes">Anything we should know? (optional)</label>
-						<textarea id="booking-notes" name="notes" rows="3" maxlength="1000"></textarea>
-					</div>
-
-					<aside class="booking-summary" aria-live="polite" data-booking-summary>
-						Choose a course to see a summary here.
-					</aside>
-
-					<div class="booking-actions">
-						<button class="btn btn--filled" type="submit">Request this place</button>
-						<span class="muted small">
-							Free for community groups. No payment is taken now.
-						</span>
-					</div>
-				</form>
-			</section>
+			<div class="book-form-column">
+				<BookingWorkshop
+					client:load
+					locations={WORKSHOP_LOCATIONS}
+					sessions={sessions}
+					initialLocation={initialLocation}
+					initialDate={requestedDate}
+				/>
+			</div>
 
 			<div class="book-context">
 				<section class="book-section" aria-labelledby="ways-title">
 					<h2 id="ways-title">Ways to book</h2>
 
 					<div class="options">
+						<article class="option">
+							<span class="badge badge--secondary">Paid workshop</span>
+							<h3>Hands-on AI workshop</h3>
+							<p class="muted">
+								A small-group, plain-English session in four cities. Three
+								hours, guided practice, handouts and time for your questions.
+							</p>
+							<p class="option__price">
+								{formatWorkshopPrice(lowestPrice)}–{formatWorkshopPrice(
+									Math.max(...WORKSHOP_LOCATIONS.map((item) => item.price)),
+								)}
+							</p>
+							<a class="btn btn--filled" href="#booking">
+								Choose a city and date
+							</a>
+						</article>
+
 						<article class="option">
 							<span class="badge">Free</span>
 							<h3>Community group session</h3>
@@ -170,34 +78,17 @@ const formatPrice = (pence: number) =>
 							</p>
 							<a class="btn btn--tonal" href={mailto}>Email to book</a>
 						</article>
-
-						{tiers.map((tier) => (
-							<article class="option">
-								<span class="badge badge--secondary">Paid workshop</span>
-								<h3>{tier.name}</h3>
-								<p class="muted">{tier.description}</p>
-								<p class="option__price">
-									{tier.amount ? formatPrice(tier.amount) : "Secure payment"}
-								</p>
-								<form method="POST" action="/api/checkout">
-									<input type="hidden" name="tier" value={tier.id} />
-									<button class="btn btn--filled" type="submit">
-										Continue to payment
-									</button>
-								</form>
-							</article>
-						))}
 					</div>
 
-					{
-						tiers.length > 0 && (
-							<p class="payment-note">
-								Card and wallet payments are handled by Stripe on their secure
-								checkout page. We never see or store your card details. Stripe
-								emails your receipt.
-							</p>
-						)
-					}
+					<nav class="city-links" aria-label="Workshop city guides">
+						{
+							WORKSHOP_LOCATIONS.map((item) => (
+								<a class="city-link" href={`/workshops/${item.id}`}>
+									{item.city}
+								</a>
+							))
+						}
+					</nav>
 				</section>
 
 				<section class="book-section" aria-labelledby="how-title">
@@ -206,30 +97,30 @@ const formatPrice = (pence: number) =>
 						<li>
 							<span class="steps__num">1</span>
 							<div>
-								<h3>Tell us who is coming</h3>
+								<h3>Choose a city and date</h3>
 								<p class="muted">
-									Group, approximate numbers, preferred dates, and whether you
-									would like it in person or online. A sentence is enough.
+									Pick the workshop that fits your week, then add one or more
+									places.
 								</p>
 							</div>
 						</li>
 						<li>
 							<span class="steps__num">2</span>
 							<div>
-								<h3>We suggest a format</h3>
+								<h3>Hold your place</h3>
 								<p class="muted">
-									Usually within two working days. If a single hour will not
-									cover what you need, we will say so.
+									Add your details and confirm. Card payment is being connected;
+									until then we hold the place and email a payment link.
 								</p>
 							</div>
 						</li>
 						<li>
 							<span class="steps__num">3</span>
 							<div>
-								<h3>We run the session</h3>
+								<h3>Turn up and learn</h3>
 								<p class="muted">
-									You provide a room or a video link and a screen. We bring
-									everything else, including handouts.
+									We confirm the room by email. Bring a laptop if you have one;
+									we bring spares, handouts and tea.
 								</p>
 							</div>
 						</li>
@@ -242,22 +133,23 @@ const formatPrice = (pence: number) =>
 						<li>
 							<h3>Cost</h3>
 							<p>
-								Community sessions are free. Paid workplace workshops are quoted
-								before booking and fund the free sessions.
+								Paid workshops run from {formatWorkshopPrice(lowestPrice)} per
+								place and include the full session. Free community sessions are
+								still free.
 							</p>
 						</li>
 						<li>
 							<h3>Room and screen</h3>
 							<p>
-								In person, you provide the room; online, a video link and a
-								screen. We bring the handouts and the session plan.
+								Sample venues are listed for each city. The final room is
+								confirmed by email, with travel and access details.
 							</p>
 						</li>
 						<li>
 							<h3>Access and questions</h3>
 							<p>
-								Use the notes field for access needs, group size or room
-								details. You can also email us before booking.
+								Use the booking notes for access needs, dietary requirements or
+								anything that would help you settle in. You can also email us.
 							</p>
 						</li>
 					</ul>
@@ -266,7 +158,8 @@ const formatPrice = (pence: number) =>
 				<p class="book-contact muted">
 					Questions first? Email{" "}
 					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
-					or read more <a href="/for-educators">for educators</a>.
+					or see the full{" "}
+					<a href="/workshops">workshop programme</a>.
 				</p>
 			</div>
 		</div>
@@ -308,107 +201,10 @@ const formatPrice = (pence: number) =>
 		max-width: 58ch;
 	}
 
-	.notice {
-		padding: var(--space-4);
-		border-radius: var(--md-sys-shape-corner-md);
-		background: var(--md-sys-color-secondary-container);
-		color: var(--md-sys-color-on-secondary-container);
-	}
-
-	/* --------------------------------------------------------------- The form */
-	.request {
-		display: grid;
-		gap: var(--space-6);
-		align-self: start;
-		padding: var(--space-6);
-		border: var(--hairline) solid rgb(255 255 255 / 0.06);
-		border-radius: var(--md-sys-shape-corner-lg);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.request__head {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.request h2 {
-		font-size: clamp(26px, 1.4vw + 16px, 32px);
-		line-height: 1.15;
-	}
-
-	.request__head p {
-		line-height: 1.6;
-	}
-
-	.booking-form {
-		display: grid;
-		gap: var(--space-4);
-	}
-
-	.field,
-	.field-grid {
-		display: grid;
-		gap: var(--space-2);
+	.book-form-column {
 		min-width: 0;
 	}
 
-	.field-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--space-3);
-	}
-
-	/* Session type keeps the full width; date and time sit together. */
-	.field-grid--dates .field:first-child {
-		grid-column: 1 / -1;
-	}
-
-	.field label {
-		font-size: var(--text-label);
-		font-weight: 500;
-		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.field input,
-	.field select,
-	.field textarea {
-		width: 100%;
-		min-width: 0;
-		min-height: var(--control-height);
-		padding: var(--space-2) var(--space-4);
-		border: var(--hairline) solid var(--md-sys-color-outline);
-		border-radius: var(--md-sys-shape-corner-md);
-		background: var(--md-sys-color-surface-container);
-		color: var(--md-sys-color-on-surface);
-		font-family: var(--font-sans);
-		font-size: var(--text-small);
-	}
-
-	.field textarea {
-		padding-block: var(--space-3);
-		resize: vertical;
-	}
-
-	.booking-summary {
-		padding: var(--space-4);
-		border-radius: var(--md-sys-shape-corner-md);
-		background: var(--md-sys-color-secondary-container);
-		color: var(--md-sys-color-on-secondary-container);
-		font-size: var(--text-small);
-		line-height: 1.55;
-	}
-
-	.booking-actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-3);
-	}
-
-	.small {
-		font-size: var(--text-caption);
-	}
-
-	/* ------------------------------------------------------------ Context side */
 	.book-context {
 		display: grid;
 		gap: var(--space-12);
@@ -458,17 +254,32 @@ const formatPrice = (pence: number) =>
 		margin-top: auto;
 	}
 
-	.option form {
-		margin-top: var(--space-2);
+	.city-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 
-	.payment-note {
-		padding: var(--space-4);
-		border-radius: var(--md-sys-shape-corner-md);
-		background: var(--md-sys-color-surface-container-low);
+	.city-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding: 0 var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--radius-pill);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		text-decoration: none;
+		transition:
+			background-color 140ms var(--md-sys-motion-easing-standard),
+			border-color 140ms var(--md-sys-motion-easing-standard),
+			color 140ms var(--md-sys-motion-easing-standard);
+	}
+
+	.city-link:hover {
+		border-color: rgb(255 255 255 / 0.28);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.steps {
@@ -538,17 +349,6 @@ const formatPrice = (pence: number) =>
 		line-height: 1.7;
 	}
 
-	/* ------------------------------------------------------------- Breakpoints */
-	@media (max-width: 639px) {
-		.field-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.field-grid--dates .field:first-child {
-			grid-column: auto;
-		}
-	}
-
 	@media (min-width: 1024px) {
 		.book-page {
 			padding-block: var(--space-20) var(--space-24);
@@ -566,9 +366,8 @@ const formatPrice = (pence: number) =>
 			grid-area: intro;
 		}
 
-		.request {
+		.book-form-column {
 			grid-area: form;
-			padding: var(--space-8);
 		}
 
 		.book-context {
@@ -580,41 +379,5 @@ const formatPrice = (pence: number) =>
 		.book-layout {
 			gap: var(--space-12) var(--space-16);
 		}
-
-		.request {
-			padding: var(--space-10);
-		}
 	}
 </style>
-
-<script>
-	const bookingForm = document.querySelector<HTMLFormElement>("[data-booking-form]");
-	const summary = document.querySelector<HTMLElement>("[data-booking-summary]");
-
-	if (bookingForm && summary) {
-		const update = () => {
-			const course = bookingForm.querySelector("#booking-course") as HTMLSelectElement | null;
-			const session = bookingForm.querySelector("#booking-session") as HTMLSelectElement | null;
-			const date = bookingForm.querySelector("#booking-date") as HTMLInputElement | null;
-			const time = bookingForm.querySelector("#booking-time") as HTMLSelectElement | null;
-
-			const courseLabel = course?.selectedOptions[0]?.textContent?.trim();
-			if (!courseLabel || course?.value === "") {
-				summary.textContent = "Choose a course to see a summary here.";
-				return;
-			}
-
-			const price = course?.selectedOptions[0]?.dataset.price;
-			const parts = [`You are requesting a place on ${courseLabel}`];
-			if (session?.value === "online") parts.push("online");
-			if (session?.value === "in-person") parts.push("in person");
-			if (date?.value) parts.push(`on ${date.value}`);
-			if (time?.value && time.value !== "Flexible") parts.push(`in the ${time.value.toLowerCase()}`);
-			summary.textContent = `${parts.join(" ")}. ${price ? `${price}. ` : ""}We will confirm by email.`;
-		};
-
-		bookingForm.addEventListener("change", update);
-		bookingForm.addEventListener("input", update);
-		update();
-	}
-</script>

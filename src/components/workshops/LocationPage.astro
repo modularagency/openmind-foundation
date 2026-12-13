@@ -1,0 +1,533 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../Icon.astro";
+import DiscoveryBand from "../editorial/DiscoveryBand.astro";
+import {
+	WORKSHOP_LOCATIONS,
+	formatSessionDate,
+	formatWorkshopPrice,
+	sessionsForLocation,
+	type WorkshopLocation,
+} from "../../data/workshop-locations";
+
+interface Props {
+	location: WorkshopLocation;
+}
+
+const { location } = Astro.props;
+const sessions = sessionsForLocation(location).slice(0, 4);
+const otherLocations = WORKSHOP_LOCATIONS.filter(
+	(item) => item.id !== location.id,
+);
+const bookingHref = `/book?location=${location.id}`;
+---
+
+<Base title={location.seoTitle} description={location.seoDescription}>
+	<section class="city-hero">
+		<div class="container city-hero__grid">
+			<div class="city-hero__copy">
+				<p class="city-eyebrow">Paid workshop · {location.region}</p>
+				<h1>AI workshops in {location.city}</h1>
+				<p class="lead">{location.blurb}</p>
+				<div class="city-actions">
+					<a class="btn btn--filled" href={bookingHref}>
+						Book {location.city}
+						<Icon name="arrow_forward" size={20} />
+					</a>
+					<a class="btn btn--outlined" href="/workshops">See all sessions</a>
+				</div>
+				<ul class="city-facts">
+					<li>{location.weekdayLabel}</li>
+					<li>Three hours</li>
+					<li>{formatWorkshopPrice(location.price)} per place</li>
+					<li>Small group</li>
+				</ul>
+			</div>
+
+			<aside class="city-book" aria-labelledby="next-sessions-title">
+				<p class="city-book__label">Next sessions</p>
+				<h2 id="next-sessions-title">Choose a date</h2>
+				<ul class="city-book__list">
+					{
+						sessions.slice(0, 3).map((session) => (
+							<li>
+								<a href={`${bookingHref}&date=${session.date}`}>
+									<span class="city-book__date">{formatSessionDate(session.date)}</span>
+									<span class="city-book__meta">
+										{session.start}–{session.end} · {session.spots} places left
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+				<a class="btn btn--filled city-book__cta" href={bookingHref}>
+					Book {location.city}
+					<Icon name="arrow_forward" size={16} />
+				</a>
+				<p class="city-preview">
+					Sample schedule. Dates, venues and prices are being confirmed for the
+					2027 programme.
+				</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="section city-body">
+		<div class="container city-grid">
+			<div class="city-main">
+				<section class="city-section" aria-labelledby="day-title">
+					<h2 id="day-title">The day</h2>
+					<p class="city-overview">{location.overview}</p>
+					<ul class="city-highlights">
+						{location.highlights.map((highlight) => <li>{highlight}</li>)}
+					</ul>
+				</section>
+
+				<section class="city-section" aria-labelledby="dates-title">
+					<h2 id="dates-title">Upcoming dates</h2>
+					<ul class="city-dates">
+						{
+							sessions.map((session) => (
+								<li>
+									<div>
+										<p class="city-dates__day">{formatSessionDate(session.date)}</p>
+										<p class="city-dates__meta">
+											{session.start}–{session.end} · {session.spots} places left
+										</p>
+									</div>
+									<a
+										class="btn btn--tonal city-dates__action"
+										href={`${bookingHref}&date=${session.date}`}
+									>
+										Book this date
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+
+				<section class="city-section" aria-labelledby="access-title">
+					<h2 id="access-title">Access and questions</h2>
+					<ul class="city-access">
+						{location.accessibility.map((item) => <li>{item}</li>)}
+					</ul>
+					<div class="city-faqs">
+						{
+							location.faqs.map((faq) => (
+								<details class="city-faq">
+									<summary>{faq.question}</summary>
+									<p>{faq.answer}</p>
+								</details>
+							))
+						}
+					</div>
+				</section>
+			</div>
+
+			<aside class="city-side">
+				<section class="city-card" aria-labelledby="where-title">
+					<h2 id="where-title">Where</h2>
+					<p class="city-card__strong">{location.venue}</p>
+					<p class="city-card__muted">{location.venueArea}</p>
+					<p class="city-card__note">{location.venueNote}</p>
+				</section>
+
+				<section class="city-card" aria-labelledby="price-title">
+					<h2 id="price-title">Price</h2>
+					<p class="city-card__price">
+						{formatWorkshopPrice(location.price)}
+						<span>per place</span>
+					</p>
+					<p class="city-card__muted">
+						Includes the full three-hour session, handouts and tea. The fee
+						funds free community sessions.
+					</p>
+					<a class="btn btn--filled city-card__cta" href={bookingHref}>
+						Book {location.city}
+					</a>
+				</section>
+
+				<section class="city-card" aria-labelledby="other-cities-title">
+					<h2 id="other-cities-title">Other cities</h2>
+					<ul class="city-others">
+						{
+							otherLocations.map((item) => (
+								<li>
+									<a href={`/workshops/${item.id}`}>{item.city}</a>
+								</li>
+							))
+						}
+					</ul>
+					<a class="city-card__link" href="/book">
+						Compare all locations
+					</a>
+				</section>
+			</aside>
+		</div>
+	</section>
+
+	<DiscoveryBand
+		title="Not sure which city?"
+		body="Tell us where you are and how many people you have. We will point you at the nearest workshop or a free community session."
+		links={[
+			{ label: "Compare locations", href: "/book" },
+			{ label: "See all sessions", href: "/workshops" },
+			{ label: "Email the team", href: "mailto:hello@openmind.foundation" },
+		]}
+	/>
+</Base>
+
+<style>
+	.city-hero {
+		padding-block: var(--space-20) var(--space-12);
+	}
+
+	.city-hero__grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: start;
+	}
+
+	.city-eyebrow {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.city-hero h1 {
+		margin-top: var(--space-4);
+		max-width: 18ch;
+		font-size: clamp(38px, 3.6vw + 12px, 60px);
+		line-height: 1.04;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.city-hero .lead {
+		margin-top: var(--space-5);
+		max-width: 54ch;
+	}
+
+	.city-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin-top: var(--space-8);
+	}
+
+	.city-facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin: var(--space-8) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.city-facts li {
+		padding: var(--space-2) var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.city-book {
+		display: grid;
+		gap: var(--space-4);
+		padding: var(--space-6);
+		border: var(--hairline) solid rgb(255 255 255 / 0.06);
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.city-book__label {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.city-book h2 {
+		font-size: var(--text-h4);
+		line-height: 1.25;
+	}
+
+	.city-book__list {
+		display: grid;
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.city-book__list a {
+		display: grid;
+		gap: 2px;
+		padding: var(--space-3) var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		color: inherit;
+		text-decoration: none;
+		transition:
+			background-color 140ms var(--md-sys-motion-easing-standard),
+			border-color 140ms var(--md-sys-motion-easing-standard);
+	}
+
+	.city-book__list a:hover {
+		border-color: rgb(255 255 255 / 0.28);
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.city-book__date {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.city-book__meta {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.city-book__cta {
+		width: 100%;
+	}
+
+	.city-preview {
+		color: var(--md-sys-color-outline);
+		font-size: 11px;
+		line-height: 1.5;
+	}
+
+	.city-body {
+		padding-top: 0;
+	}
+
+	.city-grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: start;
+	}
+
+	.city-main {
+		display: grid;
+		gap: var(--space-12);
+	}
+
+	.city-section {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.city-section h2 {
+		font-size: clamp(26px, 1.6vw + 14px, 34px);
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+	}
+
+	.city-overview {
+		max-width: 62ch;
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.7;
+	}
+
+	.city-highlights,
+	.city-access {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.city-highlights li,
+	.city-access li {
+		padding-left: var(--space-4);
+		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: 1.65;
+	}
+
+	.city-dates {
+		display: grid;
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.city-dates li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding: var(--space-4) var(--space-5);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.city-dates__day {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.city-dates__meta {
+		margin-top: 2px;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+	}
+
+	.city-dates__action {
+		min-height: var(--control-height-compact);
+		padding-inline: var(--space-5);
+	}
+
+	.city-faqs {
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+
+	.city-faq {
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.city-faq summary {
+		padding: var(--space-4) var(--space-5);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.city-faq summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.city-faq summary::after {
+		content: "+";
+		float: right;
+		color: var(--md-sys-color-outline);
+		font-weight: 400;
+	}
+
+	.city-faq[open] summary::after {
+		content: "−";
+	}
+
+	.city-faq p {
+		padding: 0 var(--space-5) var(--space-4);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.65;
+	}
+
+	.city-side {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.city-card {
+		display: grid;
+		gap: var(--space-2);
+		padding: var(--space-6);
+		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.city-card h2 {
+		font-size: var(--text-label);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--md-sys-color-outline);
+	}
+
+	.city-card__strong {
+		font-size: var(--text-ui);
+		font-weight: 500;
+	}
+
+	.city-card__muted,
+	.city-card__note {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.city-card__note {
+		color: var(--md-sys-color-outline);
+	}
+
+	.city-card__price {
+		font-size: 28px;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+	}
+
+	.city-card__price span {
+		margin-left: var(--space-2);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.city-card__cta {
+		width: 100%;
+		margin-top: var(--space-2);
+	}
+
+	.city-others {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.city-others a,
+	.city-card__link {
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		text-decoration: none;
+	}
+
+	.city-others a:hover,
+	.city-card__link:hover {
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.city-card__link {
+		color: var(--md-sys-color-on-surface-variant);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (min-width: 1024px) {
+		.city-hero {
+			padding-block: var(--space-24) var(--space-16);
+		}
+
+		.city-hero__grid {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+			gap: var(--space-16);
+		}
+
+		.city-grid {
+			grid-template-columns: minmax(0, 1fr) minmax(300px, 0.42fr);
+			gap: var(--space-16);
+		}
+
+		.city-side {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-6));
+		}
+	}
+</style>

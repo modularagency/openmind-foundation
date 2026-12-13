@@ -34,6 +34,10 @@ const STATIC_PATHS = [
 	"/scam-checker",
 	"/tools",
 	"/workshops",
+	"/workshops/inverness",
+	"/workshops/edinburgh",
+	"/workshops/manchester",
+	"/workshops/london",
 ];
 
 const escapeXml = (value: string) =>

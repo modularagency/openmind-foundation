@@ -1,0 +1,13 @@
+---
+import LocationPage from "../../components/workshops/LocationPage.astro";
+import { locationById } from "../../data/workshop-locations";
+
+const location = locationById("edinburgh");
+
+if (!location) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+---
+
+<LocationPage location={location} />

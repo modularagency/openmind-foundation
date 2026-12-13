@@ -61,6 +61,14 @@ const dateParts = (value: string) => {
 				silly. Some sessions are fixed-price tickets, some are pay what you can,
 				and community sessions are free.
 			</p>
+
+			<nav class="workshops-cities" aria-label="Paid workshop city guides">
+				<span class="workshops-cities__label">Paid workshops</span>
+				<a href="/workshops/inverness">Inverness</a>
+				<a href="/workshops/edinburgh">Edinburgh</a>
+				<a href="/workshops/manchester">Manchester</a>
+				<a href="/workshops/london">London</a>
+			</nav>
 		</div>
 	</section>
 
@@ -211,6 +219,43 @@ const dateParts = (value: string) => {
 		line-height: 1.65;
 		max-width: 56ch;
 		margin-inline: auto;
+	}
+
+	.workshops-cities {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+	}
+
+	.workshops-cities__label {
+		margin-right: var(--space-1);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+	}
+
+	.workshops-cities a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--control-height-compact);
+		padding: 0 var(--space-4);
+		border: var(--hairline) solid var(--md-sys-color-outline-variant);
+		border-radius: var(--radius-pill);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		text-decoration: none;
+		transition:
+			background-color 140ms var(--md-sys-motion-easing-standard),
+			border-color 140ms var(--md-sys-motion-easing-standard),
+			color 140ms var(--md-sys-motion-easing-standard);
+	}
+
+	.workshops-cities a:hover {
+		border-color: rgb(255 255 255 / 0.28);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.workshops-flow {

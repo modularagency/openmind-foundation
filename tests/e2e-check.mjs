@@ -504,6 +504,39 @@ bookPaid
 	? pass("book page: paid tier enabled by environment")
 	: pass("book page: paid tier hidden until configured");
 
+const londonBook = await get("/book?location=london");
+book.body.includes("data-booking-widget") &&
+	["Inverness", "Edinburgh", "Manchester", "London"].every((city) =>
+		book.body.includes(city),
+	) &&
+	book.body.includes("Pay &amp; book with Stripe") &&
+	book.body.includes("bw-calendar") &&
+	londonBook.body.includes("Canada Water Library") &&
+	londonBook.body.includes('aria-pressed="true"')
+	? pass("book page: four-city paid workshop widget with Stripe checkout")
+	: fail("book page: location selector, calendar or checkout missing");
+
+const cityPages = [
+	["inverness", "Inverness"],
+	["edinburgh", "Edinburgh"],
+	["manchester", "Manchester"],
+	["london", "London"],
+];
+let cityPagesOk = true;
+for (const [slug, city] of cityPages) {
+	const page = await get(`/workshops/${slug}`);
+	if (
+		page.status !== 200 ||
+		!page.body.includes(`AI workshops in ${city}`) ||
+		!page.body.includes(`/book?location=${slug}`)
+	) {
+		cityPagesOk = false;
+	}
+}
+cityPagesOk
+	? pass("workshops: four city pages link to their own booking")
+	: fail("workshops: a city page or booking link is missing");
+
 const webhook = await fetch(`${BASE}/api/stripe-webhook`, {
 	method: "POST",
 	headers: { "Content-Type": "application/json" },
