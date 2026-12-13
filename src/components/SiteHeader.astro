@@ -50,7 +50,6 @@ const compactLinks = [
 		</nav>
 
 		<nav class="nav" aria-label="Primary">
-			<span class="nav__indicator" data-nav-indicator aria-hidden="true"></span>
 			{
 				megaMenus.map((menu) => (
 					<div class="mega-group" data-mega-group>
@@ -58,6 +57,7 @@ const compactLinks = [
 							type="button"
 							class="nav__trigger"
 							aria-expanded="false"
+							aria-haspopup="true"
 							aria-controls={`mega-${menu.id}`}
 							aria-current={isMenuCurrent(menu) ? "page" : undefined}
 							data-mega-trigger
@@ -146,9 +146,15 @@ const compactLinks = [
 	const groups = Array.from(
 		document.querySelectorAll<HTMLElement>("[data-mega-group]"),
 	);
+	const nav = document.querySelector<HTMLElement>(".nav");
 
-	if (groups.length > 0) {
+	if (groups.length > 0 && nav) {
 		const hoverable = window.matchMedia("(hover: hover) and (pointer: fine)");
+		/* One shared close timer keeps the current menu alive while the pointer
+		   crosses the gaps between pills, and a short open delay stops a sweep
+		   across the bar from flashing every panel on the way past. */
+		const OPEN_DELAY = 70;
+		const CLOSE_DELAY = 140;
 		let openGroup: HTMLElement | null = null;
 		let openTimer = 0;
 		let closeTimer = 0;
@@ -158,82 +164,68 @@ const compactLinks = [
 		const panelOf = (group: HTMLElement) =>
 			group.querySelector<HTMLElement>("[data-mega-panel]");
 
-		const nav = document.querySelector<HTMLElement>(".nav");
-		const indicator = nav?.querySelector<HTMLElement>(
-			"[data-nav-indicator]",
-		);
-		const navTriggers = Array.from(
-			document.querySelectorAll<HTMLElement>(".nav .nav__trigger"),
-		);
-		let indicatorTarget: HTMLElement | null = null;
-
-		const moveIndicator = (trigger: HTMLElement | null) => {
-			if (!nav || !indicator || !trigger) return;
-			const navRect = nav.getBoundingClientRect();
-			const rect = trigger.getBoundingClientRect();
-			indicatorTarget = trigger;
-			indicator.style.width = `${rect.width}px`;
-			indicator.style.transform = `translate3d(${rect.left - navRect.left}px, -50%, 0)`;
-			indicator.classList.add("is-visible");
+		const cancelOpen = () => {
+			window.clearTimeout(openTimer);
+			openTimer = 0;
 		};
 
-		const hideIndicator = () => {
-			indicator?.classList.remove("is-visible");
-			indicatorTarget = null;
+		const cancelClose = () => {
+			window.clearTimeout(closeTimer);
+			closeTimer = 0;
 		};
 
 		const openMenu = (group: HTMLElement) => {
+			cancelOpen();
+			cancelClose();
 			if (openGroup === group) return;
-			if (openGroup) closeMenu(openGroup);
+			if (openGroup) closeMenu(openGroup, true);
 
 			openGroup = group;
 			group.classList.add("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "true");
 			panelOf(group)?.setAttribute("aria-hidden", "false");
-			moveIndicator(triggerOf(group));
 		};
 
-		const closeMenu = (group: HTMLElement) => {
-			const wasOpen = openGroup === group;
+		const closeMenu = (group: HTMLElement, force = false) => {
+			/* A menu holding keyboard focus stays put; Escape or a click closes it. */
+			if (!force && group.contains(document.activeElement)) return;
+
 			group.classList.remove("is-open");
 			triggerOf(group)?.setAttribute("aria-expanded", "false");
 			panelOf(group)?.setAttribute("aria-hidden", "true");
-			if (wasOpen) {
-				openGroup = null;
-				hideIndicator();
-			}
+			if (openGroup === group) openGroup = null;
 		};
 
-		const closeAll = (except?: HTMLElement) => {
-			for (const group of groups) {
-				if (group !== except) closeMenu(group);
-			}
-			if (!except) hideIndicator();
+		const closeAll = () => {
+			cancelOpen();
+			cancelClose();
+			for (const group of groups) closeMenu(group, true);
 		};
 
 		const scheduleOpen = (group: HTMLElement) => {
-			window.clearTimeout(closeTimer);
-			window.clearTimeout(openTimer);
-			openTimer = window.setTimeout(() => openMenu(group), 120);
+			cancelClose();
+			cancelOpen();
+			if (openGroup === group) return;
+			openTimer = window.setTimeout(() => openMenu(group), OPEN_DELAY);
 		};
 
-		const scheduleClose = (group: HTMLElement) => {
-			window.clearTimeout(openTimer);
-			closeTimer = window.setTimeout(() => {
-				if (group.contains(document.activeElement)) return;
-				closeMenu(group);
-			}, 140);
+		const scheduleClose = () => {
+			cancelOpen();
+			cancelClose();
+			if (!openGroup) return;
+			const group = openGroup;
+			closeTimer = window.setTimeout(() => closeMenu(group), CLOSE_DELAY);
 		};
 
 		for (const group of groups) {
 			const trigger = triggerOf(group);
+			const panel = panelOf(group);
 
 			trigger?.addEventListener("click", (event) => {
 				event.stopPropagation();
 				if (openGroup === group) {
-					closeMenu(group);
+					closeMenu(group, true);
 				} else {
-					closeAll(group);
 					openMenu(group);
 				}
 			});
@@ -241,9 +233,8 @@ const compactLinks = [
 			trigger?.addEventListener("keydown", (event) => {
 				if (event.key !== "ArrowDown") return;
 				event.preventDefault();
-				closeAll(group);
 				openMenu(group);
-				panelOf(group)?.querySelector<HTMLElement>("a")?.focus();
+				panel?.querySelector<HTMLElement>("a")?.focus();
 			});
 
 			group.addEventListener("pointerenter", () => {
@@ -251,45 +242,37 @@ const compactLinks = [
 			});
 
 			group.addEventListener("pointerleave", () => {
-				if (hoverable.matches) scheduleClose(group);
+				if (hoverable.matches) scheduleClose();
 			});
 
 			group.addEventListener("focusout", (event) => {
 				const next = event.relatedTarget as Node | null;
 				if (openGroup === group && (!next || !group.contains(next))) {
-					closeMenu(group);
+					closeMenu(group, true);
 				}
 			});
 
-			panelOf(group)?.addEventListener("pointerenter", () => {
-				if (hoverable.matches) window.clearTimeout(closeTimer);
+			panel?.addEventListener("pointerenter", () => {
+				if (hoverable.matches) cancelClose();
 			});
 
-			panelOf(group)?.addEventListener("click", (event) => {
-				if ((event.target as HTMLElement).closest("a")) closeMenu(group);
+			panel?.addEventListener("pointerleave", () => {
+				if (hoverable.matches) scheduleClose();
+			});
+
+			panel?.addEventListener("click", (event) => {
+				if ((event.target as HTMLElement).closest("a")) closeMenu(group, true);
 			});
 		}
 
-		for (const trigger of navTriggers) {
-			trigger.addEventListener("pointerenter", () => moveIndicator(trigger));
-			trigger.addEventListener("focus", () => moveIndicator(trigger));
-		}
-
-		nav?.addEventListener("pointerleave", () => {
-			if (!openGroup) hideIndicator();
+		/* Entering the nav from anywhere cancels a pending close, so crossing
+		   the 4px gaps between pills never drops the open state. */
+		nav.addEventListener("pointerenter", () => {
+			if (hoverable.matches) cancelClose();
 		});
 
-		nav?.addEventListener("focusout", (event) => {
-			const next = event.relatedTarget as Node | null;
-			if (!openGroup && (!next || !nav.contains(next))) hideIndicator();
-		});
-
-		window.addEventListener("resize", () => {
-			if (indicatorTarget) moveIndicator(indicatorTarget);
-		});
-
-		document.fonts?.ready.then(() => {
-			if (indicatorTarget) moveIndicator(indicatorTarget);
+		nav.addEventListener("pointerleave", () => {
+			if (hoverable.matches) scheduleClose();
 		});
 
 		document.addEventListener("pointerdown", (event) => {
@@ -303,7 +286,7 @@ const compactLinks = [
 			if (event.key !== "Escape" || !openGroup) return;
 			event.preventDefault();
 			const group = openGroup;
-			closeMenu(group);
+			closeMenu(group, true);
 			triggerOf(group)?.focus();
 		});
 
@@ -487,30 +470,6 @@ const compactLinks = [
 		margin-inline: auto;
 	}
 
-	/* A single outline that glides between triggers. It stays on the open
-	   trigger while the pointer is inside the dropdown. */
-	.nav__indicator {
-		position: absolute;
-		top: 50%;
-		left: 0;
-		z-index: 0;
-		width: 0;
-		height: var(--control-height-compact);
-		border-radius: var(--radius-pill);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.24);
-		opacity: 0;
-		pointer-events: none;
-		transform: translate3d(0, -50%, 0);
-		transition:
-			transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-			width 240ms cubic-bezier(0.16, 1, 0.3, 1),
-			opacity 140ms linear;
-	}
-
-	.nav__indicator.is-visible {
-		opacity: 1;
-	}
-
 	.nav__trigger {
 		position: relative;
 		z-index: 1;
@@ -538,19 +497,22 @@ const compactLinks = [
 		white-space: nowrap;
 		text-decoration: none;
 		cursor: pointer;
-		transition: box-shadow var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
+		transition:
+			color 140ms var(--md-sys-motion-easing-standard),
+			background-color 140ms var(--md-sys-motion-easing-standard),
+			box-shadow 140ms var(--md-sys-motion-easing-standard);
 	}
 
 	.nav__trigger:hover {
 		color: var(--md-sys-color-on-surface);
+		background: rgb(255 255 255 / 0.055);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 	}
 
 	.nav__trigger[aria-current="page"],
 	.nav__trigger[aria-expanded="true"] {
 		color: var(--md-sys-color-on-surface);
+		background: rgb(255 255 255 / 0.04);
 		box-shadow: inset 0 0 0 1px var(--outline-pill);
 	}
 
@@ -587,10 +549,9 @@ const compactLinks = [
 		content: "";
 		position: absolute;
 		top: calc(-1 * var(--space-3));
-		left: 50%;
-		width: min(620px, calc(100vw - 2 * var(--gutter-desktop)));
+		left: 0;
+		right: 0;
 		height: var(--space-5);
-		transform: translateX(-50%);
 		pointer-events: auto;
 	}
 
@@ -598,7 +559,7 @@ const compactLinks = [
 		opacity: 1;
 		visibility: visible;
 		transform: translate3d(0, 0, 0);
-		animation: mega-open 220ms cubic-bezier(0.2, 0, 0, 1) both;
+		animation: mega-open 170ms cubic-bezier(0.2, 0, 0, 1) both;
 		transition: none;
 	}
 
@@ -782,6 +743,8 @@ const compactLinks = [
 
 	.header-login:hover {
 		color: var(--md-sys-color-on-surface);
+		background: rgb(255 255 255 / 0.055);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 		text-decoration: none;
 	}
 
@@ -1053,7 +1016,6 @@ const compactLinks = [
 		}
 
 		.nav__trigger,
-		.nav__indicator,
 		.mega__cta,
 		.mega__link,
 		.menu__panel nav a {

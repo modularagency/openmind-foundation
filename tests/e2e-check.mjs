@@ -247,14 +247,20 @@ for (const href of hoverStylesheets) {
 }
 const movingButtonHover = [
 	...hoverCss.matchAll(/([^{}]*:hover[^{}]*)\{([^}]*)\}/g),
-].filter(
-	(match) =>
+].filter((match) => {
+	const target =
 		/\.btn(?:--|\b)|\.chip\b|\.rail-button\b|\.section-bar__pill\b|\.chat-trigger\b|\.header-login\b|\.nav__trigger\b|\.feed__link\b|\.forum-thread__open\b/.test(
 			match[1],
-		) && /transform:\s*(?!none\b)|box-shadow|animation/.test(match[2]),
-);
+		);
+	if (!target) return false;
+	const rule = match[2];
+	const moves = /transform:\s*(?!none\b)|animation/.test(rule);
+	/* An inset ring is the pill outline the design asks for; an outer glow is not. */
+	const glows = /box-shadow/.test(rule) && !/inset/.test(rule);
+	return moves || glows;
+});
 movingButtonHover.length === 0
-	? pass("buttons: hover states are colour-only")
+	? pass("buttons: hover states are colour and inset outline only")
 	: fail(`buttons: ${movingButtonHover.length} hover rules still move or glow`);
 
 const fadeRule =
@@ -409,10 +415,21 @@ const megaBridgeRule =
 	!home.body.includes("data-mega-panel hidden") &&
 	megaClosedRule.includes(".17s") &&
 	megaClosedRule.includes("visibility 0s linear .17s") &&
-	megaOpenRule.includes(".22s") &&
+	megaOpenRule.includes(".17s") &&
 	megaBridgeRule.length > 0
 	? pass("header: mega panels animate in place with a hover bridge")
 	: fail("header: mega panel transition or hover bridge missing");
+
+const navTriggerRule =
+	hoverCss.match(/\.nav__trigger\[[^\]]*\]\{[^}]*transition[^}]*\}/)?.[0] ?? "";
+!hoverCss.includes(".nav__indicator") &&
+	navTriggerRule.includes(".14s") &&
+	navTriggerRule.includes("background-color") &&
+	navTriggerRule.includes("box-shadow") &&
+	!navTriggerRule.includes("transform") &&
+	!navTriggerRule.includes("width")
+	? pass("header: nav pills use short colour transitions, never layout")
+	: fail("header: nav pill still animates layout or is missing");
 
 const heroShellRule =
 	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
