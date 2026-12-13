@@ -170,7 +170,7 @@ const homeChecks = [
 	["top repos craft anything", "Craft Anything"],
 	["inspiration band", "Things that help on a hard day"],
 	["inspiration link", 'href="/inspiration"'],
-	["community cutout container", "scrub__media--cutout"],
+	["community story", "Built with communities, not just for them"],
 	["news card image", 'class="news-card__media"'],
 	["news card action", 'class="btn btn--tonal news-card__action"'],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
