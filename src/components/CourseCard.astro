@@ -5,9 +5,11 @@ import type { CourseView } from "../lib/types";
 
 interface Props {
 	course: CourseView;
+	/** Larger editorial treatment for the course-page rails. */
+	size?: "default" | "large";
 }
 
-const { course } = Astro.props;
+const { course, size = "default" } = Astro.props;
 const bookHref = course.stripeLink ?? `/book?course=${course.slug}`;
 const cta = course.bundle
 	? { label: "See the bundle", href: `/courses/${course.slug}` }
@@ -18,7 +20,9 @@ const cta = course.bundle
 const image = courseImage(course);
 ---
 
-<article class="card course-card">
+<article
+	class:list={["card", "course-card", size === "large" && "course-card--large"]}
+>
 	<figure class="course-card__media">
 		<img
 			src={image.src}
@@ -82,5 +86,35 @@ const image = courseImage(course);
 	.course-card__action {
 		align-self: flex-start;
 		margin-top: auto;
+	}
+
+	/* Large editor rail: bigger frame, roomier padding and a louder heading
+	   so two and a half cards read as the page's main event. */
+	.course-card--large {
+		gap: var(--space-6);
+		padding: var(--space-8);
+	}
+
+	.course-card--large .course-card__title {
+		font-size: clamp(24px, 0.6vw + 20px, 30px);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.course-card--large p {
+		font-size: var(--text-body);
+		line-height: 1.65;
+	}
+
+	.course-card--large .course-card__action {
+		min-height: 48px;
+		padding-inline: var(--space-6);
+		font-size: var(--text-ui);
+	}
+
+	@media (min-width: 1024px) {
+		.course-card--large {
+			padding: var(--space-10);
+		}
 	}
 </style>

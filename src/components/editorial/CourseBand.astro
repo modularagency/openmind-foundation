@@ -34,7 +34,7 @@ const { id, title, description, courses } = Astro.props;
 	</header>
 
 	<div class="course-band__rail card-rail" data-rail>
-		{courses.map((course) => <CourseCard course={course} />)}
+		{courses.map((course) => <CourseCard course={course} size="large" />)}
 	</div>
 </section>
 
@@ -72,8 +72,18 @@ const { id, title, description, courses } = Astro.props;
 		justify-content: flex-start;
 	}
 
+	/* Left edge stays on the page gutter, the track runs to the viewport edge,
+	   and the trailing padding lets the last card settle on the right gutter. */
 	.course-band__rail {
-		grid-auto-columns: minmax(280px, 360px);
+		grid-auto-columns: clamp(320px, 36vw, 470px);
+		gap: var(--space-10);
+		margin-right: calc(50% - 50vw);
+		padding-right: var(--container-padding-mobile);
+		scroll-padding-inline: 0;
+	}
+
+	.course-band__rail > :global(*) {
+		scroll-snap-align: start;
 	}
 
 	@media (min-width: 768px) {
@@ -84,11 +94,22 @@ const { id, title, description, courses } = Astro.props;
 		.course-band__controls {
 			justify-content: flex-end;
 		}
+
+		.course-band__rail {
+			padding-right: var(--container-padding-tablet);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.course-band__rail {
+			padding-right: var(--container-padding-desktop);
+		}
 	}
 
 	@media (max-width: 640px) {
 		.course-band__rail {
-			grid-auto-columns: minmax(260px, 86vw);
+			grid-auto-columns: clamp(260px, 86vw, 420px);
+			gap: var(--space-8);
 		}
 	}
 </style>
