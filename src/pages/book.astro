@@ -28,80 +28,57 @@ const formatPrice = (pence: number) =>
 	title="Book a class for your group"
 	description="Book an AI and digital safety class for your community group or workplace. Community sessions are free; workplace workshops are paid by card."
 >
-	<section class="section">
-		<div class="container narrow">
-			<h1>Bring a class to your group</h1>
-			<p class="lead">
-				Community sessions are free.{" "}
-				{tiers.length > 0
-					? "Workplace workshops can be booked and paid online, and the fee funds the free sessions."
-					: "Workplace workshop payment is being switched on; email us and we will invoice you."}{" "}
-				Either way, we start from where your group is.
-			</p>
-
-			{
-				cancelled && (
-					<p class="notice">
-						Payment cancelled — nothing has been charged. You can try again
-						below, or email us and we will sort it out.
-					</p>
-				)
-			}
-			{
-				errored && (
-					<p class="notice">
-						We could not open the payment page. Nothing has been charged.
-						Please try again, or email{" "}
-						<a href="mailto:hello@openmind.foundation">
-							hello@openmind.foundation
-						</a>.
-					</p>
-				)
-			}
-			{
-				unavailable && (
-					<p class="notice">
-						Online payment is not switched on yet. Email us and we will book
-						you in the old-fashioned way.
-					</p>
-				)
-			}
-
-			<div class="options">
-				<article class="option">
-					<span class="badge">Free</span>
-					<h2>Community group session</h2>
-					<p class="muted">
-						For libraries, community centres, unions, charities and classrooms.
-						An hour, or three sessions if you want the full programme.
-					</p>
-					<a class="btn btn--tonal" href={mailto}>Email to book</a>
-				</article>
-
-				{tiers.map((tier) => (
-					<article class="option">
-						<span class="badge badge--secondary">Paid workshop</span>
-						<h2>{tier.name}</h2>
-						<p class="muted">{tier.description}</p>
-						<p class="option__price">
-							{tier.amount ? formatPrice(tier.amount) : "Secure payment"}
-						</p>
-						<form method="POST" action="/api/checkout">
-							<input type="hidden" name="tier" value={tier.id} />
-							<button class="btn btn--filled" type="submit">
-								Continue to payment
-							</button>
-						</form>
-					</article>
-				))}
-			</div>
-
-			<section class="request">
-				<h2>Request a place</h2>
-				<p class="muted">
-					Tell us which course or workshop you are interested in and roughly
-					when. We will confirm a date by email.
+	<section class="section book-page">
+		<div class="container book-layout">
+			<header class="book-intro">
+				<p class="book-eyebrow">Book a class</p>
+				<h1>Bring a class to your group</h1>
+				<p class="lead">
+					Community sessions are free.{" "}
+					{tiers.length > 0
+						? "Workplace workshops can be booked and paid online, and the fee funds the free sessions."
+						: "Workplace workshop payment is being switched on; email us and we will invoice you."}{" "}
+					Either way, we start from where your group is.
 				</p>
+
+				{
+					cancelled && (
+						<p class="notice">
+							Payment cancelled — nothing has been charged. You can try again,
+							or email us and we will sort it out.
+						</p>
+					)
+				}
+				{
+					errored && (
+						<p class="notice">
+							We could not open the payment page. Nothing has been charged.
+							Please try again, or email{" "}
+							<a href="mailto:hello@openmind.foundation">
+								hello@openmind.foundation
+							</a>.
+						</p>
+					)
+				}
+				{
+					unavailable && (
+						<p class="notice">
+							Online payment is not switched on yet. Email us and we will book
+							you in the old-fashioned way.
+						</p>
+					)
+				}
+			</header>
+
+			<section class="request" aria-labelledby="request-title">
+				<header class="request__head">
+					<h2 id="request-title">Request a place</h2>
+					<p class="muted">
+						Tell us which course or workshop you are interested in and roughly
+						when. We will confirm a date by email.
+					</p>
+				</header>
+
 				<form method="POST" action="/api/booking" class="booking-form" data-booking-form>
 					<div class="field">
 						<label for="booking-course">Course or workshop</label>
@@ -121,7 +98,7 @@ const formatPrice = (pence: number) =>
 						</select>
 					</div>
 
-					<div class="field-grid">
+					<div class="field-grid field-grid--dates">
 						<div class="field">
 							<label for="booking-session">Session type</label>
 							<select id="booking-session" name="session_type" required>
@@ -178,134 +155,211 @@ const formatPrice = (pence: number) =>
 				</form>
 			</section>
 
-			{
-				tiers.length > 0 && (
-					<p class="payment-note">
-						Card and wallet payments are handled by Stripe on their secure
-						checkout page. We never see or store your card details. Stripe
-						emails your receipt.
-					</p>
-				)
-			}
+			<div class="book-context">
+				<section class="book-section" aria-labelledby="ways-title">
+					<h2 id="ways-title">Ways to book</h2>
 
-			<ol class="steps">
-				<li>
-					<span class="steps__num">1</span>
-					<div>
-						<h2>Tell us who is coming</h2>
-						<p class="muted">
-							Group, approximate numbers, preferred dates, and whether you
-							would like it in person or online. A sentence is enough.
-						</p>
-					</div>
-				</li>
-				<li>
-					<span class="steps__num">2</span>
-					<div>
-						<h2>We suggest a format</h2>
-						<p class="muted">
-							Usually within two working days. If a single hour will not cover
-							what you need, we will say so.
-						</p>
-					</div>
-				</li>
-				<li>
-					<span class="steps__num">3</span>
-					<div>
-						<h2>We run the session</h2>
-						<p class="muted">
-							You provide a room or a video link and a screen. We bring
-							everything else, including handouts.
-						</p>
-					</div>
-				</li>
-			</ol>
+					<div class="options">
+						<article class="option">
+							<span class="badge">Free</span>
+							<h3>Community group session</h3>
+							<p class="muted">
+								For libraries, community centres, unions, charities and
+								classrooms. An hour, or three sessions if you want the full
+								programme.
+							</p>
+							<a class="btn btn--tonal" href={mailto}>Email to book</a>
+						</article>
 
-			<p class="muted">
-				Questions first? Email{" "}
-				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
-				or read more <a href="/for-educators">for educators</a>.
-			</p>
+						{tiers.map((tier) => (
+							<article class="option">
+								<span class="badge badge--secondary">Paid workshop</span>
+								<h3>{tier.name}</h3>
+								<p class="muted">{tier.description}</p>
+								<p class="option__price">
+									{tier.amount ? formatPrice(tier.amount) : "Secure payment"}
+								</p>
+								<form method="POST" action="/api/checkout">
+									<input type="hidden" name="tier" value={tier.id} />
+									<button class="btn btn--filled" type="submit">
+										Continue to payment
+									</button>
+								</form>
+							</article>
+						))}
+					</div>
+
+					{
+						tiers.length > 0 && (
+							<p class="payment-note">
+								Card and wallet payments are handled by Stripe on their secure
+								checkout page. We never see or store your card details. Stripe
+								emails your receipt.
+							</p>
+						)
+					}
+				</section>
+
+				<section class="book-section" aria-labelledby="how-title">
+					<h2 id="how-title">How it works</h2>
+					<ol class="steps">
+						<li>
+							<span class="steps__num">1</span>
+							<div>
+								<h3>Tell us who is coming</h3>
+								<p class="muted">
+									Group, approximate numbers, preferred dates, and whether you
+									would like it in person or online. A sentence is enough.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="steps__num">2</span>
+							<div>
+								<h3>We suggest a format</h3>
+								<p class="muted">
+									Usually within two working days. If a single hour will not
+									cover what you need, we will say so.
+								</p>
+							</div>
+						</li>
+						<li>
+							<span class="steps__num">3</span>
+							<div>
+								<h3>We run the session</h3>
+								<p class="muted">
+									You provide a room or a video link and a screen. We bring
+									everything else, including handouts.
+								</p>
+							</div>
+						</li>
+					</ol>
+				</section>
+
+				<section class="book-section" aria-labelledby="expect-title">
+					<h2 id="expect-title">What to expect</h2>
+					<ul class="book-notes">
+						<li>
+							<h3>Cost</h3>
+							<p>
+								Community sessions are free. Paid workplace workshops are quoted
+								before booking and fund the free sessions.
+							</p>
+						</li>
+						<li>
+							<h3>Room and screen</h3>
+							<p>
+								In person, you provide the room; online, a video link and a
+								screen. We bring the handouts and the session plan.
+							</p>
+						</li>
+						<li>
+							<h3>Access and questions</h3>
+							<p>
+								Use the notes field for access needs, group size or room
+								details. You can also email us before booking.
+							</p>
+						</li>
+					</ul>
+				</section>
+
+				<p class="book-contact muted">
+					Questions first? Email{" "}
+					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>{" "}
+					or read more <a href="/for-educators">for educators</a>.
+				</p>
+			</div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.narrow {
-		max-width: 860px;
+	.book-page {
+		padding-block: var(--space-16) var(--space-20);
+	}
+
+	.book-layout {
+		display: grid;
+		gap: var(--space-10);
+		align-items: start;
+	}
+
+	.book-intro {
+		display: grid;
+		gap: var(--space-5);
+		align-content: start;
+	}
+
+	.book-eyebrow {
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.book-intro h1 {
+		max-width: 18ch;
+		font-size: clamp(36px, 3.6vw + 10px, 56px);
+		line-height: 1.05;
+		letter-spacing: var(--tracking-display);
+	}
+
+	.book-intro .lead {
+		max-width: 58ch;
 	}
 
 	.notice {
-		margin-top: var(--space-6);
 		padding: var(--space-4);
 		border-radius: var(--md-sys-shape-corner-md);
 		background: var(--md-sys-color-secondary-container);
 		color: var(--md-sys-color-on-secondary-container);
 	}
 
-	.options {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: var(--grid-gap);
-		margin-block: var(--space-8);
-	}
-
-	.option {
-		display: grid;
-		align-content: start;
-		justify-items: start;
-		gap: var(--space-3);
-		padding: var(--card-padding-featured);
-		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-lg);
-	}
-
-	.option h2 {
-		font-size: var(--text-h3);
-	}
-
-	.option p {
-		max-width: 42ch;
-	}
-
-	.option__price {
-		font-size: var(--text-h3);
-		font-weight: 500;
-		color: var(--md-sys-color-on-surface);
-		margin-top: auto;
-	}
-
-	.option form {
-		margin-top: var(--space-2);
-	}
-
+	/* --------------------------------------------------------------- The form */
 	.request {
-		margin-block: var(--space-8);
-		padding: var(--card-padding-featured);
-		background: var(--md-sys-color-surface-container-low);
+		display: grid;
+		gap: var(--space-6);
+		align-self: start;
+		padding: var(--space-6);
+		border: var(--hairline) solid rgb(255 255 255 / 0.06);
 		border-radius: var(--md-sys-shape-corner-lg);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.request__head {
+		display: grid;
+		gap: var(--space-2);
 	}
 
 	.request h2 {
-		font-size: var(--text-h3);
-		margin-bottom: var(--space-2);
+		font-size: clamp(26px, 1.4vw + 16px, 32px);
+		line-height: 1.15;
+	}
+
+	.request__head p {
+		line-height: 1.6;
 	}
 
 	.booking-form {
 		display: grid;
 		gap: var(--space-4);
-		margin-top: var(--space-6);
 	}
 
 	.field,
 	.field-grid {
 		display: grid;
 		gap: var(--space-2);
+		min-width: 0;
 	}
 
 	.field-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-3);
+	}
+
+	/* Session type keeps the full width; date and time sit together. */
+	.field-grid--dates .field:first-child {
+		grid-column: 1 / -1;
 	}
 
 	.field label {
@@ -318,6 +372,7 @@ const formatPrice = (pence: number) =>
 	.field select,
 	.field textarea {
 		width: 100%;
+		min-width: 0;
 		min-height: var(--control-height);
 		padding: var(--space-2) var(--space-4);
 		border: var(--hairline) solid var(--md-sys-color-outline);
@@ -353,12 +408,67 @@ const formatPrice = (pence: number) =>
 		font-size: var(--text-caption);
 	}
 
+	/* ------------------------------------------------------------ Context side */
+	.book-context {
+		display: grid;
+		gap: var(--space-12);
+		align-content: start;
+	}
+
+	.book-section {
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.book-section > h2 {
+		font-size: clamp(24px, 1.2vw + 16px, 30px);
+		line-height: 1.15;
+		letter-spacing: -0.01em;
+	}
+
+	.options {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: var(--grid-gap);
+	}
+
+	.option {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		background: var(--md-sys-color-surface-container-low);
+		border-radius: var(--md-sys-shape-corner-lg);
+	}
+
+	.option h3 {
+		font-size: var(--text-h3);
+		line-height: 1.25;
+	}
+
+	.option p {
+		max-width: 42ch;
+	}
+
+	.option__price {
+		font-size: var(--text-h3);
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface);
+		margin-top: auto;
+	}
+
+	.option form {
+		margin-top: var(--space-2);
+	}
+
 	.payment-note {
-		font-size: var(--text-small);
-		color: var(--md-sys-color-on-surface-variant);
 		padding: var(--space-4);
 		border-radius: var(--md-sys-shape-corner-md);
 		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
 	}
 
 	.steps {
@@ -366,12 +476,12 @@ const formatPrice = (pence: number) =>
 		padding: 0;
 		display: grid;
 		gap: var(--space-6);
-		margin-block: var(--space-8);
+		margin: 0;
 	}
 
 	.steps li {
 		display: grid;
-		grid-template-columns: 40px 1fr;
+		grid-template-columns: 40px minmax(0, 1fr);
 		gap: var(--space-4);
 	}
 
@@ -386,12 +496,95 @@ const formatPrice = (pence: number) =>
 		font-weight: 500;
 	}
 
-	.steps h2 {
-		font-size: var(--text-h3);
+	.steps h3 {
+		font-size: var(--text-ui);
+		font-weight: 500;
 		margin-bottom: var(--space-1);
 	}
 
+	.steps p {
+		line-height: 1.6;
+	}
 
+	.book-notes {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: var(--space-3);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.book-notes li {
+		padding: var(--space-5);
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.book-notes h3 {
+		font-size: var(--text-small);
+		font-weight: 500;
+		margin-bottom: var(--space-1);
+	}
+
+	.book-notes p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: 1.6;
+	}
+
+	.book-contact {
+		max-width: 58ch;
+		line-height: 1.7;
+	}
+
+	/* ------------------------------------------------------------- Breakpoints */
+	@media (max-width: 639px) {
+		.field-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.field-grid--dates .field:first-child {
+			grid-column: auto;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.book-page {
+			padding-block: var(--space-20) var(--space-24);
+		}
+
+		.book-layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-areas:
+				"intro form"
+				"context form";
+			gap: var(--space-10) var(--space-12);
+		}
+
+		.book-intro {
+			grid-area: intro;
+		}
+
+		.request {
+			grid-area: form;
+			padding: var(--space-8);
+		}
+
+		.book-context {
+			grid-area: context;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.book-layout {
+			gap: var(--space-12) var(--space-16);
+		}
+
+		.request {
+			padding: var(--space-10);
+		}
+	}
 </style>
 
 <script>
