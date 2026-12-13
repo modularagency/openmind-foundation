@@ -310,7 +310,7 @@ const starter = starterCourse?.view ?? null;
 
 	.hero {
 		overflow-x: clip;
-		padding-block: var(--space-16) var(--space-20);
+		padding-block: var(--space-20) var(--space-24);
 	}
 
 	.hero__shell {
@@ -424,12 +424,12 @@ const starter = starterCourse?.view ?? null;
 		font-weight: 500;
 		line-height: 1.1;
 		letter-spacing: -0.03em;
-		margin-bottom: var(--space-4);
+		margin-bottom: var(--space-5);
 	}
 
 	.hero__lead {
-		max-width: 46ch;
-		margin-bottom: var(--space-6);
+		max-width: 48ch;
+		margin-bottom: var(--space-8);
 		color: var(--text-excerpt);
 		font-size: var(--text-body);
 		line-height: 1.65;
@@ -440,7 +440,7 @@ const starter = starterCourse?.view ?? null;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-3);
-		margin-top: var(--space-2);
+		margin-top: 0;
 	}
 
 	.hero__actions .btn {
@@ -448,13 +448,22 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	@media (min-width: 768px) {
+		.hero {
+			padding-block: var(--space-24) var(--space-28);
+		}
+
 		.hero__copy {
 			padding: var(--space-10) var(--gutter-tablet);
 		}
 	}
 
 	@media (min-width: 1024px) {
+		.hero {
+			padding-block: var(--space-28) var(--space-30);
+		}
+
 		.hero__shell {
+			gap: var(--space-20);
 			padding-left: calc(
 				var(--gutter-desktop) + max(0px, (100% - var(--content-max)) / 2)
 			);
@@ -466,6 +475,14 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	@media (min-width: 1280px) {
+		.hero {
+			padding-block: var(--space-30);
+		}
+
+		.hero__shell {
+			gap: var(--space-24);
+		}
+
 		.hero__copy {
 			padding: var(--space-20) var(--space-16) var(--space-20) 0;
 		}
