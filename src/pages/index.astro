@@ -55,11 +55,11 @@ const starter = starterCourse?.view ?? null;
 					<div class="hero__visual-inner" data-hero-parallax>
 						<div class="hero__backdrop" aria-hidden="true"></div>
 						<img
-							class="hero__cutout"
-							src="/images/home/ai-built-with-communities-v2.png"
-							alt="A sweeping wave of glossy, colourful spheres in orange, pink, purple and cream, flowing from the middle left to the bottom right."
+							class="hero__spheres"
+							src="/images/home/hero-spheres-blender.png"
+							alt="A sweeping wave of glossy and translucent spheres in coral, magenta, orange, yellow, turquoise, green and cream."
 							width="1400"
-							height="1027"
+							height="1400"
 							loading="eager"
 							decoding="async"
 							fetchpriority="high"
@@ -345,20 +345,23 @@ const starter = starterCourse?.view ?? null;
 		position: absolute;
 		inset: 0 0 0 48px;
 		border-radius: 24px 0 0 24px;
-		background: var(--md-sys-color-surface-container-high);
+		background: #f2a7b6;
 		box-shadow: 0 30px 90px -45px rgb(0 0 0 / 0.65);
 		transform: scale(0.92);
 		transform-origin: right center;
 	}
 
-	.hero__cutout {
+	.hero__spheres {
 		position: absolute;
-		left: -8%;
-		bottom: -10%;
-		width: 120%;
+		left: -16%;
+		bottom: -16%;
+		width: 132%;
 		max-width: none;
 		height: auto;
 		filter: drop-shadow(0 30px 42px rgb(0 0 0 / 0.45));
+		/* Let the left edge of the sphere field dissolve into the canvas. */
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%);
+		mask-image: linear-gradient(to right, transparent 0%, #000 16%);
 	}
 
 	/* Rack focus: the lens settles from a soft defocus with no slide. The copy
@@ -485,10 +488,10 @@ const starter = starterCourse?.view ?? null;
 			transform-origin: center;
 		}
 
-		.hero__cutout {
+		.hero__spheres {
 			left: -10%;
-			bottom: -6%;
-			width: 128%;
+			bottom: -8%;
+			width: 122%;
 		}
 	}
 
