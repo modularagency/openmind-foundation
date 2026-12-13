@@ -141,7 +141,7 @@ export const TOOL_CATEGORY_LABELS: Record<ToolCategory, string> = {
 	"meetings-notes": "Meetings & notes",
 	"coding-web": "Coding & automation",
 	"learning-accessibility": "Learning & accessibility",
-	"privacy-local": "Privacy & local",
+	"privacy-local": "Privacy & open source",
 	"safety-scams": "Scams & safety",
 };
 

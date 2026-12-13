@@ -191,7 +191,7 @@ export default function ToolDirectory({
 		},
 		{
 			key: "local",
-			label: "Privacy & local",
+			label: "Runs locally",
 			active: localOnly,
 			toggle: () => setLocalOnly((value) => !value),
 		},

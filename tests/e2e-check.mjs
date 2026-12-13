@@ -531,7 +531,7 @@ const toolsExpandedPage = await get("/tools");
 toolsExpandedPage.body.includes("Showing 24 of 237 tools") &&
 toolsExpandedPage.body.includes("Free or free tier") &&
 toolsExpandedPage.body.includes("No account needed") &&
-toolsExpandedPage.body.includes("Privacy &amp; local") &&
+toolsExpandedPage.body.includes("Runs locally") &&
 toolsExpandedPage.body.includes("Show 24 more") &&
 toolsExpandedPage.body.includes("QuillBot") &&
 toolsExpandedPage.body.includes("Google Flow") &&
