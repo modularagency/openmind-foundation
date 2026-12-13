@@ -115,6 +115,30 @@ const columns = [
 				<p class="footer-disclosure">
 					John Douglas MacKay trading as OpenMind™ Foundation
 				</p>
+				<p class="footer-ai">
+					<svg
+						class="footer-ai__mark"
+						width="14"
+						height="14"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						aria-hidden="true"
+						focusable="false"
+					>
+						<path d="M12 2c.4 4.5 3.5 7.6 8 8-4.5.4-7.6 3.5-8 8-.4-4.5-3.5-7.6-8-8 4.5-.4 7.6-3.5 8-8Z" />
+					</svg>
+					<span>
+						Built with assistance from{" "}
+						<a
+							href="https://ai.google.dev"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Google AI
+							<span class="visually-hidden"> (opens in a new tab)</span>
+						</a>
+					</span>
+				</p>
 				<a
 					class="footer-credit"
 					href="https://edinburghdesignstudio.com"
@@ -345,6 +369,33 @@ const columns = [
 	.footer-copy {
 		color: var(--footer-muted);
 		white-space: nowrap;
+	}
+
+	.footer-ai {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--footer-muted);
+		white-space: nowrap;
+	}
+
+	.footer-ai__mark {
+		flex: none;
+		width: 14px;
+		height: 14px;
+		color: var(--footer-link);
+		opacity: 0.9;
+	}
+
+	.footer-ai a {
+		color: var(--footer-link);
+		text-decoration: none;
+	}
+
+	.footer-ai a:hover,
+	.footer-ai a:focus-visible {
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
 	}
 
 	.footer-credit {
