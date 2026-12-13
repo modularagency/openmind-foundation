@@ -179,6 +179,11 @@ export const megaMenus: MegaMenu[] = [
 				href: "/forum",
 			},
 			{
+				title: "Inspiration",
+				description: "A calm shelf of music, images and words for harder days.",
+				href: "/inspiration",
+			},
+			{
 				title: "Book a class",
 				description: "Free sessions for your group or workplace.",
 				href: "/book",
@@ -189,5 +194,6 @@ export const megaMenus: MegaMenu[] = [
 				href: "/contact",
 			},
 		],
+		note: "A personal shelf, kept small on purpose.",
 	},
 ];

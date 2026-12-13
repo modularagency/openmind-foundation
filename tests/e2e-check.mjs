@@ -45,6 +45,7 @@ const routes = [
 	"/examples",
 	"/prompts",
 	"/repos",
+	"/inspiration",
 	"/glossary",
 	"/cheat-sheets",
 	"/knowledge-base",
@@ -167,6 +168,8 @@ const homeChecks = [
 	["top repos nav", 'href="/repos"'],
 	["top repos demo lab", "Google Gemini DemoLab"],
 	["top repos craft anything", "Craft Anything"],
+	["inspiration band", "Things that help on a hard day"],
+	["inspiration link", 'href="/inspiration"'],
 	["community cutout image", "/images/home/hero-jumper.png"],
 	["community cutout container", "scrub__media--cutout"],
 	["news card image", 'class="news-card__media"'],
@@ -558,6 +561,19 @@ cheatSheetsPage.body.includes("Print all sheets") &&
 (cheatSheetsPage.body.match(/data-print/g)?.length ?? 0) >= 8
 	? pass("cheat sheets: alternating bands and print actions")
 	: fail("cheat sheets: editorial bands missing");
+
+const inspirationPage = await get("/inspiration");
+inspirationPage.body.includes("We Are All Astronauts") &&
+inspirationPage.body.includes(
+	"http://www.youtube.com/watch?v=-fFbeSykaJk",
+) &&
+inspirationPage.body.includes("Sound and atmosphere") &&
+inspirationPage.body.includes("Visual and spatial sparks") &&
+inspirationPage.body.includes("Words and perspectives") &&
+inspirationPage.body.includes("Calm reset notes") &&
+inspirationPage.body.includes("Listen on YouTube")
+	? pass("inspiration: shelf with the Ether feature")
+	: fail("inspiration: shelf or featured entry missing");
 
 const reposPage = await get("/repos");
 (reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 21 &&
