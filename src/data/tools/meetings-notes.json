@@ -1,0 +1,363 @@
+[
+	{
+		"slug": "otter-ai",
+		"name": "Otter.ai",
+		"url": "https://otter.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"transcription",
+			"meetings",
+			"notes"
+		],
+		"summary": "Joins a meeting, transcribes it and produces a summary with action points.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping an accurate record of a community meeting you are running.",
+		"featured": true
+	},
+	{
+		"slug": "fireflies-ai",
+		"name": "Fireflies.ai",
+		"url": "https://fireflies.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"transcription",
+			"meetings",
+			"crm"
+		],
+		"summary": "Records calls, writes notes and can push the summary into other work tools.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning a client call into notes that land in the right project."
+	},
+	{
+		"slug": "fathom",
+		"name": "Fathom",
+		"url": "https://fathom.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"meetings",
+			"notes",
+			"free-tier"
+		],
+		"summary": "A free meeting recorder that writes a summary and highlights the next steps.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting the decisions out of a one-to-one without writing during it."
+	},
+	{
+		"slug": "tldv",
+		"name": "tl;dv",
+		"url": "https://tldv.io/",
+		"category": "meetings-notes",
+		"tags": [
+			"meetings",
+			"timestamps",
+			"recording"
+		],
+		"summary": "Records calls and timestamps the moments worth returning to.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Sending someone a link to the two minutes of a call that concern them."
+	},
+	{
+		"slug": "read-ai",
+		"name": "Read AI",
+		"url": "https://www.read.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"meetings",
+			"summaries",
+			"email"
+		],
+		"summary": "Summarises meetings, email threads and messages into a short brief.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Catching up on a week of meetings in one summary."
+	},
+	{
+		"slug": "granola",
+		"name": "Granola",
+		"url": "https://www.granola.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"meetings",
+			"notes",
+			"mac"
+		],
+		"summary": "Combines your typed notes with the meeting audio to produce a fuller record.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping your own short notes while the tool fills in the detail."
+	},
+	{
+		"slug": "notion",
+		"name": "Notion",
+		"url": "https://www.notion.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"projects",
+			"workspace"
+		],
+		"summary": "A flexible workspace for notes, lists, projects and shared pages.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping a project, its notes and its links in one place."
+	},
+	{
+		"slug": "obsidian",
+		"name": "Obsidian",
+		"url": "https://obsidian.md/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"local",
+			"markdown"
+		],
+		"summary": "A note-taking app that stores plain files on your own computer.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "A private notebook that will still open in ten years."
+	},
+	{
+		"slug": "evernote",
+		"name": "Evernote",
+		"url": "https://evernote.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"scanning",
+			"archive"
+		],
+		"summary": "Long-running note app with document scanning and search inside images.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Scanning receipts and letters into a searchable archive."
+	},
+	{
+		"slug": "onenote",
+		"name": "Microsoft OneNote",
+		"url": "https://www.onenote.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"microsoft",
+			"notebooks"
+		],
+		"summary": "A free digital notebook that works across a phone, laptop and tablet.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Keeping separate notebooks for work, home and a volunteering role."
+	},
+	{
+		"slug": "mem",
+		"name": "Mem",
+		"url": "https://mem.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"search",
+			"assistant"
+		],
+		"summary": "A notes app that surfaces related ideas and writes first drafts from your own material.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Finding the note you half remember from months ago."
+	},
+	{
+		"slug": "reflect",
+		"name": "Reflect",
+		"url": "https://reflect.app/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"journal",
+			"linked"
+		],
+		"summary": "A networked notes app with daily pages and AI prompts.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Keeping a work journal where each day links back to earlier notes."
+	},
+	{
+		"slug": "craft",
+		"name": "Craft",
+		"url": "https://www.craft.do/",
+		"category": "meetings-notes",
+		"tags": [
+			"documents",
+			"notes",
+			"design"
+		],
+		"summary": "A polished document and notes app for Mac, iPad and web.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Writing a clean one-page plan that looks good when shared."
+	},
+	{
+		"slug": "capacities",
+		"name": "Capacities",
+		"url": "https://capacities.io/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"knowledge",
+			"organise"
+		],
+		"summary": "A notes app built around people, books and other things rather than folders.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping track of people, meetings and reading in one linked space."
+	},
+	{
+		"slug": "tana",
+		"name": "Tana",
+		"url": "https://tana.inc/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"structure",
+			"workflow"
+		],
+		"summary": "A structured notes tool for turning meetings and ideas into reusable systems.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Building a repeatable template for meeting follow-ups."
+	},
+	{
+		"slug": "logseq",
+		"name": "Logseq",
+		"url": "https://logseq.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"open-source",
+			"local"
+		],
+		"summary": "An open-source, local-first outliner for notes and tasks.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Daily notes that stay on your machine and link to each other."
+	},
+	{
+		"slug": "todoist",
+		"name": "Todoist",
+		"url": "https://www.todoist.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"tasks",
+			"planning",
+			"everyday"
+		],
+		"summary": "A straightforward task list for home and work, with natural-language dates.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping the household jobs and work tasks in one list that syncs."
+	},
+	{
+		"slug": "things",
+		"name": "Things",
+		"url": "https://culturedcode.com/things/",
+		"category": "meetings-notes",
+		"tags": [
+			"tasks",
+			"apple",
+			"planning"
+		],
+		"summary": "A calm, well-designed task manager for Apple devices.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Planning a week without the clutter of a bigger project tool."
+	},
+	{
+		"slug": "motion",
+		"name": "Motion",
+		"url": "https://www.usemotion.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"calendar",
+			"tasks",
+			"planning"
+		],
+		"summary": "Builds a daily plan around your tasks, deadlines and calendar.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Seeing whether the work you have agreed to actually fits in the week."
+	},
+	{
+		"slug": "reclaim",
+		"name": "Reclaim",
+		"url": "https://reclaim.ai/",
+		"category": "meetings-notes",
+		"tags": [
+			"calendar",
+			"focus",
+			"meetings"
+		],
+		"summary": "Protects blocks of focus time in your calendar and defends them from meetings.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Stopping a week of back-to-back meetings from swallowing all your thinking time."
+	},
+	{
+		"slug": "clockwise",
+		"name": "Clockwise",
+		"url": "https://www.getclockwise.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"calendar",
+			"scheduling",
+			"teams"
+		],
+		"summary": "Rearranges flexible meetings to create longer stretches of focus time.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Winning back a two-hour block on a busy shared calendar."
+	},
+	{
+		"slug": "sunsama",
+		"name": "Sunsama",
+		"url": "https://www.sunsama.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"planning",
+			"daily",
+			"focus"
+		],
+		"summary": "A daily planning app that pulls tasks and meetings into a realistic day.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Ending the day knowing what actually moved and what carries over."
+	},
+	{
+		"slug": "akiflow",
+		"name": "Akiflow",
+		"url": "https://akiflow.com/",
+		"category": "meetings-notes",
+		"tags": [
+			"tasks",
+			"calendar",
+			"unified"
+		],
+		"summary": "Pulls tasks and events from several apps into one daily timeline.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Seeing every task and meeting in one place instead of five apps."
+	},
+	{
+		"slug": "anytype",
+		"name": "Anytype",
+		"url": "https://anytype.io/",
+		"category": "meetings-notes",
+		"tags": [
+			"notes",
+			"local",
+			"encrypted"
+		],
+		"summary": "A local-first, encrypted workspace for notes, tasks and files.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Private notes that sync between your own devices without a central account."
+	}
+]

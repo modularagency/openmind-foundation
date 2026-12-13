@@ -67,23 +67,29 @@ The course appears at `/courses/<the-slug>` straight away.
 
 ## Add a tool to the directory
 
-1. Go to **AI Tools → New AI Tool**.
-2. **Name** and **What it does** are the card. Write the second one as if you
-   were explaining it to a friend.
-3. Choose a **Category**. It must be one of the six in the dropdown; that is
-   what the filter buttons use.
-4. Add the **Website** address (include `https://`).
-5. Set **Pricing** and, if useful, a **Cost note** ("Free tier; paid plans add
-   more use").
-6. Add a **Safety note** — one sentence on what not to put into it. This is the
-   most valuable field on the page.
-7. Tick **Feature on homepage** only if it is one of the few tools you would
-   recommend to a nervous beginner.
-8. **Publish**.
+The directory is a curated catalogue of around 240 tools. The source of truth
+is `src/data/tools/`, one file per category. Edit the catalogue, then run
+`npm run sync:tools` to rebuild the CMS seed from it. Keeping the seed
+generated means the starter fallback and the admin list cannot drift apart.
 
-Tools do not have their own page; they link out from the directory. That is
-deliberate: we are not asking anyone to trust our copy of someone else's
-product.
+1. Add the entry to the right file in `src/data/tools/` with every field: slug,
+   name, official website, category, two or more tags, a one-sentence summary,
+   pricing, privacy, best-for example, and an optional safety note.
+2. Run `npm run sync:tools`, then `npm run seed:validate`.
+3. The nine categories are Writing & everyday admin, Research & fact-checking,
+   Images & design, Video, audio & voice, Meetings & notes, Coding &
+   automation, Learning & accessibility, Privacy & local, and Scams & safety.
+4. **Pricing** is Free, Free tier, Paid or Open source. **Privacy** is no
+   sign-up needed, account required, or runs locally. Both power the chips and
+   the quick filters, so keep them honest.
+5. **Tags** drive the live search along with the name, summary and best-for
+   example. Use the words an ordinary person would type.
+6. Tick **Feature on homepage** only for the few tools you would recommend to a
+   nervous beginner.
+
+To change one entry in the admin panel after seeding, edit the published tool
+there; the catalogue remains the baseline for fresh installs. Tools do not have
+their own page; they link out from the directory.
 
 ---
 

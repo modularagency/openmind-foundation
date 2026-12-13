@@ -1,0 +1,367 @@
+[
+	{
+		"slug": "chatgpt",
+		"name": "ChatGPT",
+		"url": "https://chatgpt.com/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"chat",
+			"everyday"
+		],
+		"summary": "A general assistant for drafting, explaining and thinking out loud.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Rewriting a letter, planning a trip, or getting a plain-English explanation.",
+		"featured": true
+	},
+	{
+		"slug": "claude",
+		"name": "Claude",
+		"url": "https://claude.ai/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"documents",
+			"analysis"
+		],
+		"summary": "A patient writing and reading assistant that handles long documents well.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Summarising a long report or tidying a piece of writing you already trust.",
+		"featured": true
+	},
+	{
+		"slug": "google-gemini",
+		"name": "Google Gemini",
+		"url": "https://gemini.google.com/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"google",
+			"everyday"
+		],
+		"summary": "Google's assistant for writing, planning and asking questions about what is on screen.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Drafting a message or making sense of a long email thread.",
+		"featured": true
+	},
+	{
+		"slug": "microsoft-copilot",
+		"name": "Microsoft Copilot",
+		"url": "https://copilot.com/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"microsoft",
+			"work"
+		],
+		"summary": "Microsoft's assistant for drafting, searching and working inside Office documents.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning rough notes into a tidy Word document or slide outline."
+	},
+	{
+		"slug": "grammarly",
+		"name": "Grammarly",
+		"url": "https://www.grammarly.com/",
+		"category": "writing-admin",
+		"tags": [
+			"grammar",
+			"editing",
+			"email"
+		],
+		"summary": "Checks spelling, grammar and tone as you write, in the browser or in email.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Catching a clumsy sentence before you send an important email.",
+		"featured": true
+	},
+	{
+		"slug": "quillbot",
+		"name": "QuillBot",
+		"url": "https://quillbot.com/",
+		"category": "writing-admin",
+		"tags": [
+			"paraphrase",
+			"editing",
+			"study"
+		],
+		"summary": "Rewrites a sentence or paragraph in a different tone or length.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a dense paragraph easier to read without changing its meaning."
+	},
+	{
+		"slug": "wordtune",
+		"name": "Wordtune",
+		"url": "https://www.wordtune.com/",
+		"category": "writing-admin",
+		"tags": [
+			"rewrite",
+			"editing",
+			"tone"
+		],
+		"summary": "Offers alternative ways to phrase a sentence you have already written.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Finding a warmer or shorter way to say the same thing."
+	},
+	{
+		"slug": "prowritingaid",
+		"name": "ProWritingAid",
+		"url": "https://prowritingaid.com/",
+		"category": "writing-admin",
+		"tags": [
+			"editing",
+			"style",
+			"reports"
+		],
+		"summary": "A detailed style and clarity checker for longer pieces of writing.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Editing a report or newsletter for repeated words and tangled sentences."
+	},
+	{
+		"slug": "jasper",
+		"name": "Jasper",
+		"url": "https://www.jasper.ai/",
+		"category": "writing-admin",
+		"tags": [
+			"marketing",
+			"copywriting",
+			"brand"
+		],
+		"summary": "A writing tool aimed at marketing copy, with templates for campaigns and adverts.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Drafting several versions of a product description in one sitting."
+	},
+	{
+		"slug": "copy-ai",
+		"name": "Copy.ai",
+		"url": "https://www.copy.ai/",
+		"category": "writing-admin",
+		"tags": [
+			"marketing",
+			"copywriting",
+			"workflow"
+		],
+		"summary": "Generates marketing and sales copy, with workflows for repeated writing tasks.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Writing a first draft of a landing page or a batch of social posts."
+	},
+	{
+		"slug": "writesonic",
+		"name": "Writesonic",
+		"url": "https://writesonic.com/",
+		"category": "writing-admin",
+		"tags": [
+			"marketing",
+			"blog",
+			"seo"
+		],
+		"summary": "Blog and marketing writing help with search-friendly outlines and drafts.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning a rough outline into a readable first draft of an article."
+	},
+	{
+		"slug": "rytr",
+		"name": "Rytr",
+		"url": "https://rytr.me/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"short-form",
+			"budget"
+		],
+		"summary": "A small, inexpensive writing assistant for short pieces and everyday messages.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Writing a short bio, caption or thank-you note quickly."
+	},
+	{
+		"slug": "notion-ai",
+		"name": "Notion AI",
+		"url": "https://www.notion.com/product/ai",
+		"category": "writing-admin",
+		"tags": [
+			"notes",
+			"documents",
+			"workspace"
+		],
+		"summary": "Writing and summarising help inside Notion pages and databases.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Summarising meeting notes or drafting a project brief in the page you already use."
+	},
+	{
+		"slug": "shortwave",
+		"name": "Shortwave",
+		"url": "https://www.shortwave.com/",
+		"category": "writing-admin",
+		"tags": [
+			"email",
+			"inbox",
+			"search"
+		],
+		"summary": "An email client that can summarise threads and draft replies for you.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting the gist of a forty-message thread before replying."
+	},
+	{
+		"slug": "superhuman",
+		"name": "Superhuman",
+		"url": "https://superhuman.com/",
+		"category": "writing-admin",
+		"tags": [
+			"email",
+			"speed",
+			"inbox"
+		],
+		"summary": "A fast email client with AI writing and scheduling helpers.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Working through a busy inbox without losing track of what matters."
+	},
+	{
+		"slug": "sanebox",
+		"name": "SaneBox",
+		"url": "https://www.sanebox.com/",
+		"category": "writing-admin",
+		"tags": [
+			"email",
+			"filters",
+			"focus"
+		],
+		"summary": "Sorts less important email out of your inbox so the useful messages stand out.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Stopping newsletters and receipts from burying a message from a real person."
+	},
+	{
+		"slug": "spark-mail",
+		"name": "Spark Mail",
+		"url": "https://sparkmailapp.com/",
+		"category": "writing-admin",
+		"tags": [
+			"email",
+			"inbox",
+			"mobile"
+		],
+		"summary": "An email app with smart sorting and AI-assisted replies on phone and desktop.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Clearing a crowded inbox on your phone in a few minutes."
+	},
+	{
+		"slug": "text-blaze",
+		"name": "Text Blaze",
+		"url": "https://blaze.today/",
+		"category": "writing-admin",
+		"tags": [
+			"snippets",
+			"email",
+			"admin"
+		],
+		"summary": "Saves reusable snippets so you can type a whole reply with a short shortcut.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Answering the same five support questions without retyping them."
+	},
+	{
+		"slug": "lavender",
+		"name": "Lavender",
+		"url": "https://www.lavender.ai/",
+		"category": "writing-admin",
+		"tags": [
+			"email",
+			"sales",
+			"coaching"
+		],
+		"summary": "Coaches you towards shorter, clearer sales emails and scores a draft.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Cutting a long outreach email down to the part someone will actually read."
+	},
+	{
+		"slug": "lex",
+		"name": "Lex",
+		"url": "https://lex.page/",
+		"category": "writing-admin",
+		"tags": [
+			"writing",
+			"editor",
+			"drafting"
+		],
+		"summary": "A clean writing editor with an assistant for unblocking a stuck paragraph.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting past a blank page without leaving your draft."
+	},
+	{
+		"slug": "sudowrite",
+		"name": "Sudowrite",
+		"url": "https://www.sudowrite.com/",
+		"category": "writing-admin",
+		"tags": [
+			"fiction",
+			"story",
+			"creative"
+		],
+		"summary": "A writing partner built for fiction, with help for scenes, characters and description.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Finding a different way to describe a scene in a short story."
+	},
+	{
+		"slug": "gamma",
+		"name": "Gamma",
+		"url": "https://gamma.app/",
+		"category": "writing-admin",
+		"tags": [
+			"presentations",
+			"documents",
+			"slides"
+		],
+		"summary": "Turns an outline into a tidy presentation or one-page document.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a simple slide deck for a community talk in half an hour."
+	},
+	{
+		"slug": "deepl-write",
+		"name": "DeepL Write",
+		"url": "https://www.deepl.com/write",
+		"category": "writing-admin",
+		"tags": [
+			"editing",
+			"translation",
+			"clarity"
+		],
+		"summary": "Improves the wording and clarity of a sentence, with a strong ear for tone.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a formal paragraph sound natural without losing its meaning."
+	},
+	{
+		"slug": "andromeda",
+		"name": "Andromeda",
+		"url": "https://openmind.foundation/ask-andromeda",
+		"category": "writing-admin",
+		"tags": [
+			"questions",
+			"help",
+			"openmind"
+		],
+		"summary": "The OpenMind Foundation helper, built to answer beginner questions in plain English.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Asking the question you think is too basic before you try a bigger tool.",
+		"featured": true
+	}
+]

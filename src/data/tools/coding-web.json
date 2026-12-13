@@ -1,0 +1,498 @@
+[
+	{
+		"slug": "github-copilot",
+		"name": "GitHub Copilot",
+		"url": "https://github.com/features/copilot",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"autocomplete",
+			"github"
+		],
+		"summary": "Suggests code and explains it inside common editors, with a free tier for occasional use.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a small script started when you know what it should do but not the syntax.",
+		"featured": true
+	},
+	{
+		"slug": "cursor",
+		"name": "Cursor",
+		"url": "https://cursor.com/",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"editor",
+			"assistant"
+		],
+		"summary": "A code editor built around an AI assistant that can read and change a project.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a careful change across several files in a small project."
+	},
+	{
+		"slug": "devin",
+		"name": "Devin",
+		"url": "https://devin.ai/",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"agents",
+			"review"
+		],
+		"summary": "An AI coding agent that plans changes and opens pull requests for review.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Delegating a well-described task and reviewing the result as a pull request."
+	},
+	{
+		"slug": "replit",
+		"name": "Replit",
+		"url": "https://replit.com/",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"hosting",
+			"learning"
+		],
+		"summary": "A browser coding environment that can build, run and host a small app.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a simple web app without setting up anything on your computer."
+	},
+	{
+		"slug": "lovable",
+		"name": "Lovable",
+		"url": "https://lovable.dev/",
+		"category": "coding-web",
+		"tags": [
+			"websites",
+			"apps",
+			"no-code"
+		],
+		"summary": "Builds a working web app from a plain-English description, then lets you refine it.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning an idea for a small tool into something you can click through."
+	},
+	{
+		"slug": "bolt",
+		"name": "Bolt",
+		"url": "https://bolt.new/",
+		"category": "coding-web",
+		"tags": [
+			"websites",
+			"apps",
+			"browser"
+		],
+		"summary": "Generates and runs a web project in the browser from a written brief.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Prototyping a simple site before speaking to a developer."
+	},
+	{
+		"slug": "v0",
+		"name": "v0",
+		"url": "https://v0.app/",
+		"category": "coding-web",
+		"tags": [
+			"design",
+			"frontend",
+			"components"
+		],
+		"summary": "Generates interface components and page layouts you can copy into a project.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a clean starting layout for a form or landing page."
+	},
+	{
+		"slug": "framer",
+		"name": "Framer",
+		"url": "https://www.framer.com/",
+		"category": "coding-web",
+		"tags": [
+			"websites",
+			"design",
+			"no-code"
+		],
+		"summary": "A visual website builder with AI help for layout and copy.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Publishing a small, polished site without writing code."
+	},
+	{
+		"slug": "webflow",
+		"name": "Webflow",
+		"url": "https://webflow.com/",
+		"category": "coding-web",
+		"tags": [
+			"websites",
+			"design",
+			"cms"
+		],
+		"summary": "A professional visual website builder with an optional AI assistant.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Building a site where you need precise control over layout and content."
+	},
+	{
+		"slug": "wix",
+		"name": "Wix",
+		"url": "https://www.wix.com/",
+		"category": "coding-web",
+		"tags": [
+			"websites",
+			"no-code",
+			"small-business"
+		],
+		"summary": "A website builder with an AI setup that drafts a site from a few answers.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a simple club or business site online in an afternoon."
+	},
+	{
+		"slug": "softr",
+		"name": "Softr",
+		"url": "https://www.softr.io/",
+		"category": "coding-web",
+		"tags": [
+			"apps",
+			"portals",
+			"no-code"
+		],
+		"summary": "Builds client portals and internal tools on top of spreadsheets and databases.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Giving a small team a tidy login page for shared records."
+	},
+	{
+		"slug": "bubble",
+		"name": "Bubble",
+		"url": "https://bubble.io/",
+		"category": "coding-web",
+		"tags": [
+			"apps",
+			"no-code",
+			"database"
+		],
+		"summary": "A no-code platform for building database-driven web apps.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Building a booking or directory app without a developer."
+	},
+	{
+		"slug": "glide",
+		"name": "Glide",
+		"url": "https://www.glideapps.com/",
+		"category": "coding-web",
+		"tags": [
+			"apps",
+			"spreadsheets",
+			"no-code"
+		],
+		"summary": "Turns a spreadsheet into a simple phone app for a team or event.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a volunteer rota available on everyone's phone."
+	},
+	{
+		"slug": "airtable",
+		"name": "Airtable",
+		"url": "https://www.airtable.com/",
+		"category": "coding-web",
+		"tags": [
+			"database",
+			"planning",
+			"teams"
+		],
+		"summary": "A friendly database for projects and lists, with AI fields and summaries.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Tracking a community project across a dozen volunteers."
+	},
+	{
+		"slug": "zapier-ai",
+		"name": "Zapier AI",
+		"url": "https://zapier.com/ai",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"workflow",
+			"apps"
+		],
+		"summary": "Connects apps together and can build an automation from a plain description.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Saving a form response into a spreadsheet and sending yourself a note."
+	},
+	{
+		"slug": "make",
+		"name": "Make",
+		"url": "https://www.make.com/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"workflow",
+			"visual"
+		],
+		"summary": "A visual automation builder for connecting apps and moving data between them.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Watching a folder and filing new documents automatically."
+	},
+	{
+		"slug": "n8n",
+		"name": "n8n",
+		"url": "https://n8n.io/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"open-source",
+			"self-hosted"
+		],
+		"summary": "An automation tool you can run yourself, with AI steps built in.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Automating a workflow without sending the data through another company."
+	},
+	{
+		"slug": "pipedream",
+		"name": "Pipedream",
+		"url": "https://pipedream.com/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"developers",
+			"apis"
+		],
+		"summary": "A developer-friendly platform for connecting APIs and running small workflows.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Wiring two services together when neither has a ready-made integration."
+	},
+	{
+		"slug": "gumloop",
+		"name": "Gumloop",
+		"url": "https://www.gumloop.com/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"ai-steps",
+			"workflow"
+		],
+		"summary": "Builds AI-powered workflows on a visual canvas without code.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Summarising incoming emails and routing them into the right list."
+	},
+	{
+		"slug": "relay",
+		"name": "Relay",
+		"url": "https://www.relay.app/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"approvals",
+			"workflow"
+		],
+		"summary": "Automations that pause for a human approval before taking the next step.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Letting a person check an answer before it is sent to a customer."
+	},
+	{
+		"slug": "bardeen",
+		"name": "Bardeen",
+		"url": "https://www.bardeen.ai/",
+		"category": "coding-web",
+		"tags": [
+			"automation",
+			"browser",
+			"research"
+		],
+		"summary": "Automates repetitive browsing and data collection tasks from a browser.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Collecting details from a list of pages into a spreadsheet."
+	},
+	{
+		"slug": "lindy",
+		"name": "Lindy",
+		"url": "https://www.lindy.ai/",
+		"category": "coding-web",
+		"tags": [
+			"agents",
+			"email",
+			"workflow"
+		],
+		"summary": "Builds small assistants that handle email triage and scheduling tasks.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Drafting replies to routine enquiries for you to approve."
+	},
+	{
+		"slug": "opal",
+		"name": "Opal",
+		"url": "https://opal.withgoogle.com/",
+		"category": "coding-web",
+		"tags": [
+			"google",
+			"workflow",
+			"apps"
+		],
+		"summary": "A Google Labs tool for assembling small AI-powered apps from blocks.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Making a simple internal tool without code."
+	},
+	{
+		"slug": "google-ai-studio",
+		"name": "Google AI Studio",
+		"url": "https://aistudio.google.com/",
+		"category": "coding-web",
+		"tags": [
+			"google",
+			"api",
+			"experiments"
+		],
+		"summary": "A free place to try Google's models and get an API key for small experiments.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Testing whether a model can handle a task before building around it."
+	},
+	{
+		"slug": "claude-code",
+		"name": "Claude Code",
+		"url": "https://claude.com/product/claude-code",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"agents",
+			"terminal"
+		],
+		"summary": "Anthropic's coding agent that works in the terminal and makes changes to a project.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Handling a multi-file change while you review the diff."
+	},
+	{
+		"slug": "opencode",
+		"name": "OpenCode",
+		"url": "https://opencode.ai/",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"open-source",
+			"terminal"
+		],
+		"summary": "An open-source coding agent you run from the terminal or desktop.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Working with an agent while keeping the project on your own machine."
+	},
+	{
+		"slug": "codex",
+		"name": "Codex",
+		"url": "https://openai.com/codex/",
+		"category": "coding-web",
+		"tags": [
+			"coding",
+			"agents",
+			"openai"
+		],
+		"summary": "OpenAI's coding agent for writing, reviewing and fixing code from a task description.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a failing test investigated without reading the whole codebase yourself."
+	},
+	{
+		"slug": "orca-browser",
+		"name": "Orca Browser",
+		"url": "https://orca.so/",
+		"category": "coding-web",
+		"tags": [
+			"browser",
+			"research",
+			"tabs"
+		],
+		"summary": "A browser that groups tabs into workspaces and offers AI help with pages.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Keeping a research project and its tabs together."
+	},
+	{
+		"slug": "t3-code",
+		"name": "T3 Code",
+		"url": "https://t3.chat/",
+		"category": "coding-web",
+		"tags": [
+			"chat",
+			"coding",
+			"models"
+		],
+		"summary": "A chat interface for several AI models, aimed at coding and technical questions.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Comparing how two models answer the same technical question."
+	},
+	{
+		"slug": "hermes",
+		"name": "Hermes",
+		"url": "https://hermesagent.com/",
+		"category": "coding-web",
+		"tags": [
+			"assistant",
+			"open",
+			"chat"
+		],
+		"summary": "A free web chat from Nous Research with a focus on open models.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Trying an open-model assistant without an account."
+	},
+	{
+		"slug": "openclaw",
+		"name": "OpenClaw",
+		"url": "https://openclaw.ai/",
+		"category": "coding-web",
+		"tags": [
+			"agents",
+			"open-source",
+			"local"
+		],
+		"summary": "An open-source personal agent you can run on your own computer.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Automating tasks on your own machine without a cloud account."
+	},
+	{
+		"slug": "pi-agent",
+		"name": "Pi Agent",
+		"url": "https://pi.dev/",
+		"category": "coding-web",
+		"tags": [
+			"agents",
+			"coding",
+			"assistant"
+		],
+		"summary": "A small agent for coding and everyday computer tasks, run from the terminal.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Asking an agent to inspect a folder and explain what is in it."
+	},
+	{
+		"slug": "agentmail",
+		"name": "AgentMail",
+		"url": "https://agentmail.to/",
+		"category": "coding-web",
+		"tags": [
+			"agents",
+			"email",
+			"api"
+		],
+		"summary": "Gives an AI agent its own email inbox so it can send and receive messages.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Testing an assistant that needs to handle email without using your address."
+	}
+]

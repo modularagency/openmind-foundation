@@ -1,0 +1,379 @@
+[
+	{
+		"slug": "scamadviser",
+		"name": "ScamAdviser",
+		"url": "https://www.scamadviser.com/",
+		"category": "safety-scams",
+		"tags": [
+			"websites",
+			"scams",
+			"checking"
+		],
+		"summary": "Gives a trust score for a shopping site and explains the signals behind it.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking an unfamiliar shop before entering card details.",
+		"featured": true
+	},
+	{
+		"slug": "virustotal",
+		"name": "VirusTotal",
+		"url": "https://www.virustotal.com/",
+		"category": "safety-scams",
+		"tags": [
+			"files",
+			"links",
+			"malware"
+		],
+		"summary": "Checks a file or link against dozens of security scanners at once.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking an unexpected attachment before opening it."
+	},
+	{
+		"slug": "urlvoid",
+		"name": "URLVoid",
+		"url": "https://www.urlvoid.com/",
+		"category": "safety-scams",
+		"tags": [
+			"links",
+			"reputation",
+			"websites"
+		],
+		"summary": "Shows where a website is registered and whether it has a poor reputation.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a link from a text message before tapping it."
+	},
+	{
+		"slug": "google-safe-browsing",
+		"name": "Google Safe Browsing",
+		"url": "https://transparencyreport.google.com/safe-browsing/search",
+		"category": "safety-scams",
+		"tags": [
+			"links",
+			"google",
+			"safety"
+		],
+		"summary": "Checks whether a site is currently listed as unsafe by Google.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "A second opinion on a suspicious web address."
+	},
+	{
+		"slug": "have-i-been-pwned",
+		"name": "Have I Been Pwned",
+		"url": "https://haveibeenpwned.com/",
+		"category": "safety-scams",
+		"tags": [
+			"breaches",
+			"email",
+			"passwords"
+		],
+		"summary": "Tells you whether your email address appeared in a known data breach.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Deciding whether a password needs changing after a breach in the news.",
+		"featured": true
+	},
+	{
+		"slug": "hive-moderation",
+		"name": "Hive Moderation",
+		"url": "https://hivemoderation.com/",
+		"category": "safety-scams",
+		"tags": [
+			"images",
+			"deepfakes",
+			"moderation"
+		],
+		"summary": "Detects AI-generated images, video and text, with a demo you can try.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Testing whether a picture is likely to have been generated."
+	},
+	{
+		"slug": "ai-or-not",
+		"name": "AI or Not",
+		"url": "https://www.aiornot.com/",
+		"category": "safety-scams",
+		"tags": [
+			"images",
+			"deepfakes",
+			"detection"
+		],
+		"summary": "Uploads an image or audio clip and estimates whether it was AI-generated.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "A quick check on a portrait that looks slightly too polished."
+	},
+	{
+		"slug": "deepware",
+		"name": "Deepware Scanner",
+		"url": "https://deepware.ai/",
+		"category": "safety-scams",
+		"tags": [
+			"video",
+			"deepfakes",
+			"detection"
+		],
+		"summary": "Scans a video for signs that a face has been swapped or manipulated.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a short clip before sharing it onwards."
+	},
+	{
+		"slug": "reality-defender",
+		"name": "Reality Defender",
+		"url": "https://www.realitydefender.com/",
+		"category": "safety-scams",
+		"tags": [
+			"deepfakes",
+			"enterprise",
+			"verification"
+		],
+		"summary": "Detects manipulated audio, video and images for businesses and public bodies.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Verifying a video before it is used in a public statement."
+	},
+	{
+		"slug": "truepic",
+		"name": "Truepic",
+		"url": "https://truepic.com/",
+		"category": "safety-scams",
+		"tags": [
+			"verification",
+			"photos",
+			"provenance"
+		],
+		"summary": "Captures photos and videos with information that can prove where they came from.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Recording evidence that needs a trustworthy time and place attached."
+	},
+	{
+		"slug": "invid",
+		"name": "InVID",
+		"url": "https://www.invid-project.eu/",
+		"category": "safety-scams",
+		"tags": [
+			"video",
+			"verification",
+			"browser"
+		],
+		"summary": "A free browser extension for checking the source and history of a video.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Finding the original upload of a clip that is being shared out of context."
+	},
+	{
+		"slug": "fotoforensics",
+		"name": "FotoForensics",
+		"url": "https://fotoforensics.com/",
+		"category": "safety-scams",
+		"tags": [
+			"images",
+			"forensics",
+			"editing"
+		],
+		"summary": "Analyses an image for signs of editing and shows the hidden metadata.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Seeing whether a photo has been altered before you trust it."
+	},
+	{
+		"slug": "forensically",
+		"name": "Forensically",
+		"url": "https://29a.ch/photo-forensics/",
+		"category": "safety-scams",
+		"tags": [
+			"images",
+			"forensics",
+			"browser"
+		],
+		"summary": "Browser tools for zooming into an image and looking for edited regions.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Looking closer at a picture without installing software."
+	},
+	{
+		"slug": "tineye",
+		"name": "TinEye",
+		"url": "https://tineye.com/",
+		"category": "safety-scams",
+		"tags": [
+			"reverse-search",
+			"images",
+			"origin"
+		],
+		"summary": "Reverse image search that finds where else a picture has appeared.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Tracking down the original of a photo used in a scam advert."
+	},
+	{
+		"slug": "google-lens",
+		"name": "Google Lens",
+		"url": "https://lens.google/",
+		"category": "safety-scams",
+		"tags": [
+			"images",
+			"search",
+			"google"
+		],
+		"summary": "Searches with a photo to identify objects, places and matching images.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking whether a profile picture has been used elsewhere online."
+	},
+	{
+		"slug": "snopes",
+		"name": "Snopes",
+		"url": "https://www.snopes.com/",
+		"category": "safety-scams",
+		"tags": [
+			"fact-check",
+			"rumours",
+			"news"
+		],
+		"summary": "A long-running fact-checking site covering viral claims and hoaxes.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a story that is spreading quickly in a family group chat."
+	},
+	{
+		"slug": "full-fact",
+		"name": "Full Fact",
+		"url": "https://fullfact.org/",
+		"category": "safety-scams",
+		"tags": [
+			"fact-check",
+			"uk",
+			"politics"
+		],
+		"summary": "An independent UK fact-checking charity covering public claims and news.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a claim about UK services or politics."
+	},
+	{
+		"slug": "politifact",
+		"name": "PolitiFact",
+		"url": "https://www.politifact.com/",
+		"category": "safety-scams",
+		"tags": [
+			"fact-check",
+			"us",
+			"politics"
+		],
+		"summary": "Rates the accuracy of claims made by public figures in the United States.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a quote attributed to a politician."
+	},
+	{
+		"slug": "afp-fact-check",
+		"name": "AFP Fact Check",
+		"url": "https://factcheck.afp.com/",
+		"category": "safety-scams",
+		"tags": [
+			"fact-check",
+			"international",
+			"news"
+		],
+		"summary": "International fact-checking from AFP, with a searchable archive.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Finding out whether a viral video has already been debunked."
+	},
+	{
+		"slug": "bbc-verify",
+		"name": "BBC Verify",
+		"url": "https://www.bbc.com/news/bbcverify",
+		"category": "safety-scams",
+		"tags": [
+			"fact-check",
+			"verification",
+			"news"
+		],
+		"summary": "The BBC's visual verification and fact-checking team, with explainers on what to check.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Learning how journalists confirm a photo or video is genuine."
+	},
+	{
+		"slug": "get-safe-online",
+		"name": "Get Safe Online",
+		"url": "https://www.getsafeonline.org/",
+		"category": "safety-scams",
+		"tags": [
+			"advice",
+			"uk",
+			"safety"
+		],
+		"summary": "Plain-English UK advice on scams, passwords and safer devices.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking the right steps after a suspicious phone call."
+	},
+	{
+		"slug": "action-fraud",
+		"name": "Action Fraud",
+		"url": "https://www.actionfraud.police.uk/",
+		"category": "safety-scams",
+		"tags": [
+			"reporting",
+			"uk",
+			"police"
+		],
+		"summary": "The UK's national reporting service for fraud and cybercrime.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Reporting a scam that has already cost money."
+	},
+	{
+		"slug": "take-five",
+		"name": "Take Five",
+		"url": "https://takefive-stopfraud.org.uk/",
+		"category": "safety-scams",
+		"tags": [
+			"fraud",
+			"advice",
+			"uk"
+		],
+		"summary": "A UK campaign with simple pause-and-check advice for financial scams.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Remembering what to do when a message pressures you to pay quickly."
+	},
+	{
+		"slug": "bitdefender-scamio",
+		"name": "Bitdefender Scamio",
+		"url": "https://scamio.bitdefender.com/",
+		"category": "safety-scams",
+		"tags": [
+			"scams",
+			"messages",
+			"checking"
+		],
+		"summary": "Paste a message or screenshot and it explains whether it looks like a scam.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Getting a second opinion on a strange text before replying."
+	},
+	{
+		"slug": "norton-genie",
+		"name": "Norton Genie",
+		"url": "https://genie.norton.com/",
+		"category": "safety-scams",
+		"tags": [
+			"scams",
+			"messages",
+			"checking"
+		],
+		"summary": "A free assistant that reviews a suspicious message or link and explains the risk.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking an email that claims to be from your bank."
+	}
+]

@@ -8,6 +8,7 @@ import type {
 	Pathway,
 	ToolCategory,
 	ToolPricing,
+	ToolPrivacy,
 	ToolView,
 } from "./types";
 
@@ -71,14 +72,54 @@ const COURSE_FORMATS: readonly CourseFormat[] = [
 	"in-person",
 ];
 const TOOL_CATEGORIES: readonly ToolCategory[] = [
-	"everyday-help",
-	"writing",
+	"writing-admin",
+	"research-factcheck",
 	"images-design",
-	"research-study",
-	"work-productivity",
-	"safety-privacy",
+	"video-audio",
+	"meetings-notes",
+	"coding-web",
+	"learning-accessibility",
+	"privacy-local",
+	"safety-scams",
 ];
-const PRICING: readonly ToolPricing[] = ["free", "freemium", "paid"];
+
+/** Categories used by older CMS entries, folded into the current nine. */
+const LEGACY_TOOL_CATEGORIES: Record<string, ToolCategory> = {
+	"everyday-help": "writing-admin",
+	writing: "writing-admin",
+	"research-study": "research-factcheck",
+	"work-productivity": "meetings-notes",
+	"safety-privacy": "safety-scams",
+};
+
+const TOOL_PRIVACY: readonly ToolPrivacy[] = [
+	"no-account",
+	"account-required",
+	"local",
+];
+
+const asTags = (value: unknown): string[] => {
+	if (Array.isArray(value)) {
+		return value
+			.filter((item): item is string => typeof item === "string")
+			.map((item) => item.trim().toLowerCase())
+			.filter(Boolean);
+	}
+	if (typeof value === "string") {
+		return value
+			.split(",")
+			.map((item) => item.trim().toLowerCase())
+			.filter(Boolean);
+	}
+	return [];
+};
+
+const PRICING: readonly ToolPricing[] = [
+	"free",
+	"freemium",
+	"paid",
+	"open-source",
+];
 const NEWS_TOPICS: readonly NewsTopic[] = [
 	"safety-scams",
 	"everyday-tools",
@@ -126,16 +167,29 @@ export function toToolView(entry: EntryLike): ToolView {
 		domain = "";
 	}
 
+	const rawCategory =
+		typeof entry.data.category === "string" ? entry.data.category : "";
+
 	return {
 		slug: entry.id,
 		name: asString(entry.data.name),
 		summary: asString(entry.data.summary),
-		category: oneOf(entry.data.category, TOOL_CATEGORIES, "everyday-help"),
+		category:
+			LEGACY_TOOL_CATEGORIES[rawCategory] ??
+			oneOf(rawCategory, TOOL_CATEGORIES, "writing-admin"),
 		url,
 		domain,
 		pricing: oneOf(entry.data.pricing, PRICING, "free"),
 		costNote: asOptionalString(entry.data.cost_note),
 		safetyNote: asOptionalString(entry.data.safety_note),
+		tags: asTags(entry.data.tags),
+		...(TOOL_PRIVACY.includes(entry.data.privacy as ToolPrivacy)
+			? { privacy: entry.data.privacy as ToolPrivacy }
+			: {}),
+		...(asOptionalString(entry.data.best_for)
+			? { bestFor: asOptionalString(entry.data.best_for) }
+			: {}),
+		featured: entry.data.featured === true,
 	};
 }
 

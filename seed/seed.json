@@ -242,20 +242,24 @@
 					"type": "select",
 					"validation": {
 						"options": [
-							"everyday-help",
-							"writing",
+							"writing-admin",
+							"research-factcheck",
 							"images-design",
-							"research-study",
-							"work-productivity",
-							"safety-privacy"
+							"video-audio",
+							"meetings-notes",
+							"coding-web",
+							"learning-accessibility",
+							"privacy-local",
+							"safety-scams"
 						]
 					}
 				},
 				{
-					"slug": "url",
-					"label": "Website",
-					"type": "url",
-					"required": true
+					"slug": "tags",
+					"label": "Tags",
+					"type": "string",
+					"searchable": true,
+					"description": "Comma-separated keywords used by the directory search."
 				},
 				{
 					"slug": "pricing",
@@ -265,9 +269,34 @@
 						"options": [
 							"free",
 							"freemium",
-							"paid"
+							"paid",
+							"open-source"
 						]
 					}
+				},
+				{
+					"slug": "privacy",
+					"label": "Privacy and account",
+					"type": "select",
+					"validation": {
+						"options": [
+							"no-account",
+							"account-required",
+							"local"
+						]
+					}
+				},
+				{
+					"slug": "best_for",
+					"label": "Best for",
+					"type": "text",
+					"description": "One practical example, in a sentence."
+				},
+				{
+					"slug": "url",
+					"label": "Website",
+					"type": "url",
+					"required": true
 				},
 				{
 					"slug": "cost_note",
@@ -1695,600 +1724,212 @@
 		],
 		"ai_tools": [
 			{
-				"id": "chatgpt",
+				"id": "github-copilot",
 				"status": "published",
 				"data": {
-					"name": "ChatGPT",
-					"summary": "A general assistant for drafting, explaining and thinking out loud. Good for a first taste, if you keep personal details out of it.",
-					"category": "work-productivity",
-					"url": "https://chatgpt.com/",
+					"name": "GitHub Copilot",
+					"summary": "Suggests code and explains it inside common editors, with a free tier for occasional use.",
+					"category": "coding-web",
+					"tags": "coding, autocomplete, github",
 					"pricing": "freemium",
-					"cost_note": "Free tier; paid plans add newer models and more use.",
-					"safety_note": "Never paste passwords, addresses, medical details or confidential work documents into a chat.",
+					"privacy": "account-required",
+					"best_for": "Getting a small script started when you know what it should do but not the syntax.",
+					"url": "https://github.com/features/copilot",
 					"featured": true
 				}
 			},
 			{
-				"id": "google-gemini",
+				"id": "cursor",
 				"status": "published",
 				"data": {
-					"name": "Google Gemini",
-					"summary": "Google's assistant, built into Search and Workspace. Handy for everyday questions and summarising long emails.",
-					"category": "everyday-help",
-					"url": "https://gemini.google.com/",
+					"name": "Cursor",
+					"summary": "A code editor built around an AI assistant that can read and change a project.",
+					"category": "coding-web",
+					"tags": "coding, editor, assistant",
 					"pricing": "freemium",
-					"cost_note": "A free tier is available; extra features come with a Google plan.",
-					"safety_note": "Check the settings for activity history before you use it for anything personal."
+					"privacy": "account-required",
+					"best_for": "Making a careful change across several files in a small project.",
+					"url": "https://cursor.com/",
+					"featured": false
 				}
 			},
 			{
-				"id": "microsoft-copilot",
+				"id": "devin",
 				"status": "published",
 				"data": {
-					"name": "Microsoft Copilot",
-					"summary": "Microsoft's assistant, available in Windows, Edge and Office. Most useful for meeting notes and long documents.",
-					"category": "work-productivity",
-					"url": "https://copilot.microsoft.com/",
+					"name": "Devin",
+					"summary": "An AI coding agent that plans changes and opens pull requests for review.",
+					"category": "coding-web",
+					"tags": "coding, agents, review",
 					"pricing": "freemium",
-					"cost_note": "Free for basic use; the work features need a Microsoft 365 plan.",
-					"safety_note": "Work documents can contain other people's data. Ask before you summarise them."
+					"privacy": "account-required",
+					"best_for": "Delegating a well-described task and reviewing the result as a pull request.",
+					"url": "https://devin.ai/",
+					"featured": false
 				}
 			},
 			{
-				"id": "canva-magic-studio",
+				"id": "replit",
 				"status": "published",
 				"data": {
-					"name": "Canva Magic Studio",
-					"summary": "Design tools with AI helpers for posters, slides and social posts. The templates do most of the work.",
-					"category": "images-design",
-					"url": "https://www.canva.com/magic-studio/",
+					"name": "Replit",
+					"summary": "A browser coding environment that can build, run and host a small app.",
+					"category": "coding-web",
+					"tags": "coding, hosting, learning",
 					"pricing": "freemium",
-					"cost_note": "Free tier; some AI tools need Canva Pro.",
-					"safety_note": "Do not upload photos of other people, especially children, without permission.",
-					"featured": true
+					"privacy": "account-required",
+					"best_for": "Making a simple web app without setting up anything on your computer.",
+					"url": "https://replit.com/",
+					"featured": false
 				}
 			},
 			{
-				"id": "grammarly",
+				"id": "lovable",
 				"status": "published",
 				"data": {
-					"name": "Grammarly",
-					"summary": "Checks spelling, grammar and tone as you type. A gentle way to get comfortable with AI in the browser.",
-					"category": "writing",
-					"url": "https://www.grammarly.com/",
+					"name": "Lovable",
+					"summary": "Builds a working web app from a plain-English description, then lets you refine it.",
+					"category": "coding-web",
+					"tags": "websites, apps, no-code",
 					"pricing": "freemium",
-					"cost_note": "Free checks; full suggestions need a paid plan.",
-					"safety_note": "The free browser extension reads what you type. Turn it off on banking and health sites."
+					"privacy": "account-required",
+					"best_for": "Turning an idea for a small tool into something you can click through.",
+					"url": "https://lovable.dev/",
+					"featured": false
 				}
 			},
 			{
-				"id": "perplexity",
+				"id": "bolt",
 				"status": "published",
 				"data": {
-					"name": "Perplexity",
-					"summary": "A search assistant that answers in sentences and links to where the answer came from. Better than a plain chatbot for facts.",
-					"category": "research-study",
-					"url": "https://www.perplexity.ai/",
+					"name": "Bolt",
+					"summary": "Generates and runs a web project in the browser from a written brief.",
+					"category": "coding-web",
+					"tags": "websites, apps, browser",
 					"pricing": "freemium",
-					"cost_note": "Free searches; more Pro searches with a subscription.",
-					"safety_note": "Sources are listed for a reason. Open at least one before you trust the summary.",
-					"featured": true
+					"privacy": "account-required",
+					"best_for": "Prototyping a simple site before speaking to a developer.",
+					"url": "https://bolt.new/",
+					"featured": false
 				}
 			},
 			{
-				"id": "notebooklm",
+				"id": "v0",
 				"status": "published",
 				"data": {
-					"name": "Google Notebook",
-					"summary": "Upload your own notes or documents and ask questions about them. Answers stay grounded in what you gave it.",
-					"category": "research-study",
-					"url": "https://notebook.google.com",
-					"pricing": "free",
-					"cost_note": "Free with a Google account at the time of writing.",
-					"safety_note": "Uploads are stored in your Google account. Keep confidential documents out."
-				}
-			},
-			{
-				"id": "duckduckgo-ai-chat",
-				"status": "published",
-				"data": {
-					"name": "DuckDuckGo AI Chat",
-					"summary": "Chat with several well-known models without making an account. A low-commitment way to see what the fuss is about.",
-					"category": "safety-privacy",
-					"url": "https://duckduckgo.com/aichat",
-					"pricing": "free",
-					"cost_note": "Free with daily limits.",
-					"safety_note": "Chats are anonymised, but anything you type still leaves your device. Treat it as public.",
-					"featured": true
-				}
-			},
-			{
-				"id": "quillbot",
-				"status": "published",
-				"data": {
-					"name": "QuillBot",
-					"summary": "Rewrites, shortens and grammar-checks a draft so it reads more clearly.",
-					"category": "writing",
-					"url": "https://quillbot.com/",
+					"name": "v0",
+					"summary": "Generates interface components and page layouts you can copy into a project.",
+					"category": "coding-web",
+					"tags": "design, frontend, components",
 					"pricing": "freemium",
-					"cost_note": "Free tier with a word limit; paid plans remove it.",
-					"safety_note": "Do not paste unpublished client work or personal records.",
+					"privacy": "account-required",
+					"best_for": "Getting a clean starting layout for a form or landing page.",
+					"url": "https://v0.app/",
 					"featured": false
 				}
 			},
 			{
-				"id": "google-flow",
+				"id": "framer",
 				"status": "published",
 				"data": {
-					"name": "Google Flow",
-					"summary": "Google Labs tool for turning prompts and reference images into short video scenes.",
-					"category": "images-design",
-					"url": "https://labs.google/flow",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Labs experiments can change or close. Check availability before you rely on one.",
-					"featured": false
-				}
-			},
-			{
-				"id": "pomelli",
-				"status": "published",
-				"data": {
-					"name": "Pomelli",
-					"summary": "Google Labs tool for turning a brand's look into campaign images and copy.",
-					"category": "images-design",
-					"url": "https://labs.google/pomelli",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Only upload brand material you have permission to use.",
-					"featured": false
-				}
-			},
-			{
-				"id": "stitch",
-				"status": "published",
-				"data": {
-					"name": "Stitch",
-					"summary": "Google Labs tool for turning a plain-English idea into a screen design.",
-					"category": "images-design",
-					"url": "https://stitch.withgoogle.com/",
-					"pricing": "free",
-					"cost_note": "Free with a Google account; limits may apply.",
-					"safety_note": "Do not paste private user data into a design prompt.",
-					"featured": false
-				}
-			},
-			{
-				"id": "opal",
-				"status": "published",
-				"data": {
-					"name": "Opal",
-					"summary": "Google Labs tool for building small AI-powered apps from simple steps.",
-					"category": "work-productivity",
-					"url": "https://opal.withgoogle.com/",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Test anything you build before sharing it with other people.",
-					"featured": false
-				}
-			},
-			{
-				"id": "mixboard",
-				"status": "published",
-				"data": {
-					"name": "Mixboard",
-					"summary": "Google Labs board for collecting images, notes and visual ideas in one place.",
-					"category": "images-design",
-					"url": "https://labs.google/mixboard",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Keep client material and unreleased work out of shared boards.",
-					"featured": false
-				}
-			},
-			{
-				"id": "disco",
-				"status": "published",
-				"data": {
-					"name": "Disco",
-					"summary": "Google Labs experiment that turns open tabs into a focused, guided reading view.",
-					"category": "research-study",
-					"url": "https://labs.google/disco",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Check the original page before repeating a summary.",
-					"featured": false
-				}
-			},
-			{
-				"id": "learn-your-way",
-				"status": "published",
-				"data": {
-					"name": "Learn Your Way",
-					"summary": "Google Labs experiment that turns study notes into interactive lessons.",
-					"category": "research-study",
-					"url": "https://labs.google/learnyourway",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Use it to practise, then check the facts against your own material.",
-					"featured": false
-				}
-			},
-			{
-				"id": "pillowfort",
-				"status": "published",
-				"data": {
-					"name": "Pillowfort",
-					"summary": "Google Labs experiment for shared visual boards and collaborative idea work.",
-					"category": "images-design",
-					"url": "https://labs.google/pillowfort",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Do not put personal details on a shared board.",
-					"featured": false
-				}
-			},
-			{
-				"id": "playground",
-				"status": "published",
-				"data": {
-					"name": "Playground",
-					"summary": "Google Labs collection of small experiments for images, words and quick creative tests.",
-					"category": "images-design",
-					"url": "https://labs.google/playground",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Labs tools are experiments; export anything you want to keep.",
-					"featured": false
-				}
-			},
-			{
-				"id": "stax",
-				"status": "published",
-				"data": {
-					"name": "Stax",
-					"summary": "Google Labs experiment for turning notes into structured study cards.",
-					"category": "research-study",
-					"url": "https://labs.google/stax",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "Check each card against the original notes before revising from it.",
-					"featured": false
-				}
-			},
-			{
-				"id": "vantage",
-				"status": "published",
-				"data": {
-					"name": "Vantage",
-					"summary": "Google Labs experiment for comparing viewpoints on a question or decision.",
-					"category": "research-study",
-					"url": "https://labs.google/vantage",
-					"pricing": "free",
-					"cost_note": "Free while in Google Labs; access varies by country.",
-					"safety_note": "A comparison is a starting point, not a balanced verdict.",
-					"featured": false
-				}
-			},
-			{
-				"id": "google-ai-edge-eloquent",
-				"status": "published",
-				"data": {
-					"name": "Google AI Edge Eloquent",
-					"summary": "Google AI Edge app for tidying spoken notes and transcripts on your device.",
-					"category": "writing",
-					"url": "https://ai.google.dev/edge",
-					"pricing": "free",
-					"cost_note": "Free from Google AI Edge; features vary by device.",
-					"safety_note": "Check the transcript before you rely on it, especially names and numbers.",
-					"featured": false
-				}
-			},
-			{
-				"id": "google-ai-edge-foresight",
-				"status": "published",
-				"data": {
-					"name": "Google AI Edge Foresight",
-					"summary": "Google AI Edge experiment for exploring signals and likely outcomes on a device.",
-					"category": "work-productivity",
-					"url": "https://ai.google.dev/edge",
-					"pricing": "free",
-					"cost_note": "Free from Google AI Edge; features vary by device.",
-					"safety_note": "A forecast is not a fact; keep a human check in the loop.",
-					"featured": false
-				}
-			},
-			{
-				"id": "gemini-science-literature",
-				"status": "published",
-				"data": {
-					"name": "Gemini for Science and Literature",
-					"summary": "Gemini tools for exploring scientific literature and surfacing relevant papers.",
-					"category": "research-study",
-					"url": "https://gemini.google.com/",
+					"name": "Framer",
+					"summary": "A visual website builder with AI help for layout and copy.",
+					"category": "coding-web",
+					"tags": "websites, design, no-code",
 					"pricing": "freemium",
-					"cost_note": "Free tier; paid plans add newer models and more use.",
-					"safety_note": "Open the cited papers yourself. Do not treat a summary as a literature review.",
+					"privacy": "account-required",
+					"best_for": "Publishing a small, polished site without writing code.",
+					"url": "https://www.framer.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "claude",
+				"id": "webflow",
 				"status": "published",
 				"data": {
-					"name": "Claude",
-					"summary": "A calm conversational assistant for drafting, explaining and thinking through a problem.",
-					"category": "writing",
-					"url": "https://claude.ai/",
+					"name": "Webflow",
+					"summary": "A professional visual website builder with an optional AI assistant.",
+					"category": "coding-web",
+					"tags": "websites, design, cms",
 					"pricing": "freemium",
-					"cost_note": "Free tier with limits; paid plans add more use.",
-					"safety_note": "Keep names, addresses and confidential documents out of the chat.",
+					"privacy": "account-required",
+					"best_for": "Building a site where you need precise control over layout and content.",
+					"url": "https://webflow.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "deepl",
+				"id": "wix",
 				"status": "published",
 				"data": {
-					"name": "DeepL",
-					"summary": "Translation and writing help that keeps sentences natural in the target language.",
-					"category": "writing",
-					"url": "https://www.deepl.com/",
+					"name": "Wix",
+					"summary": "A website builder with an AI setup that drafts a site from a few answers.",
+					"category": "coding-web",
+					"tags": "websites, no-code, small-business",
 					"pricing": "freemium",
-					"cost_note": "Free tier with a text limit; paid plans add more.",
-					"safety_note": "Do not paste confidential documents unless your plan allows it.",
+					"privacy": "account-required",
+					"best_for": "Getting a simple club or business site online in an afternoon.",
+					"url": "https://www.wix.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "adobe-firefly",
+				"id": "softr",
 				"status": "published",
 				"data": {
-					"name": "Adobe Firefly",
-					"summary": "Image generation and editing inside Adobe's creative tools.",
-					"category": "images-design",
-					"url": "https://firefly.adobe.com/",
+					"name": "Softr",
+					"summary": "Builds client portals and internal tools on top of spreadsheets and databases.",
+					"category": "coding-web",
+					"tags": "apps, portals, no-code",
 					"pricing": "freemium",
-					"cost_note": "Free credits; paid plans add more generations.",
-					"safety_note": "Check the licence before using an image commercially.",
+					"privacy": "account-required",
+					"best_for": "Giving a small team a tidy login page for shared records.",
+					"url": "https://www.softr.io/",
 					"featured": false
 				}
 			},
 			{
-				"id": "midjourney",
+				"id": "bubble",
 				"status": "published",
 				"data": {
-					"name": "Midjourney",
-					"summary": "Image generation with a strong visual style, run through Discord or the web.",
-					"category": "images-design",
-					"url": "https://www.midjourney.com/",
-					"pricing": "paid",
-					"cost_note": "Paid subscription; no free tier for regular use.",
-					"safety_note": "Check the licence and avoid copying a living artist's style.",
-					"featured": false
-				}
-			},
-			{
-				"id": "figma-ai",
-				"status": "published",
-				"data": {
-					"name": "Figma AI",
-					"summary": "Design help inside Figma for layouts, copy and quick mockups.",
-					"category": "images-design",
-					"url": "https://www.figma.com/",
+					"name": "Bubble",
+					"summary": "A no-code platform for building database-driven web apps.",
+					"category": "coding-web",
+					"tags": "apps, no-code, database",
 					"pricing": "freemium",
-					"cost_note": "Free tier; paid plans add team features.",
-					"safety_note": "Do not upload client files you are not allowed to share.",
+					"privacy": "account-required",
+					"best_for": "Building a booking or directory app without a developer.",
+					"url": "https://bubble.io/",
 					"featured": false
 				}
 			},
 			{
-				"id": "notion-ai",
+				"id": "glide",
 				"status": "published",
 				"data": {
-					"name": "Notion AI",
-					"summary": "Writing, summarising and search help inside a Notion workspace.",
-					"category": "work-productivity",
-					"url": "https://www.notion.com/product/ai",
+					"name": "Glide",
+					"summary": "Turns a spreadsheet into a simple phone app for a team or event.",
+					"category": "coding-web",
+					"tags": "apps, spreadsheets, no-code",
 					"pricing": "freemium",
-					"cost_note": "Free trial; paid plans add ongoing use.",
-					"safety_note": "Check workspace permissions before asking it to search private pages.",
+					"privacy": "account-required",
+					"best_for": "Making a volunteer rota available on everyone's phone.",
+					"url": "https://www.glideapps.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "otter-ai",
+				"id": "airtable",
 				"status": "published",
 				"data": {
-					"name": "Otter.ai",
-					"summary": "Records meetings and turns them into notes and action points.",
-					"category": "work-productivity",
-					"url": "https://otter.ai/",
+					"name": "Airtable",
+					"summary": "A friendly database for projects and lists, with AI fields and summaries.",
+					"category": "coding-web",
+					"tags": "database, planning, teams",
 					"pricing": "freemium",
-					"cost_note": "Free tier with minutes; paid plans add more recording time.",
-					"safety_note": "Ask everyone in the meeting before you record.",
-					"featured": false
-				}
-			},
-			{
-				"id": "descript",
-				"status": "published",
-				"data": {
-					"name": "Descript",
-					"summary": "Edits audio and video by editing the transcript.",
-					"category": "images-design",
-					"url": "https://www.descript.com/",
-					"pricing": "freemium",
-					"cost_note": "Free tier with limits; paid plans add exports and hours.",
-					"safety_note": "Get consent before publishing someone's recorded voice.",
-					"featured": false
-				}
-			},
-			{
-				"id": "elevenlabs",
-				"status": "published",
-				"data": {
-					"name": "ElevenLabs",
-					"summary": "Text-to-speech and voice tools for narration and audio drafts.",
-					"category": "images-design",
-					"url": "https://elevenlabs.io/",
-					"pricing": "freemium",
-					"cost_note": "Free tier with a character limit; paid plans add voices and use.",
-					"safety_note": "Do not clone a voice without clear permission from that person.",
-					"featured": false
-				}
-			},
-			{
-				"id": "runway",
-				"status": "published",
-				"data": {
-					"name": "Runway",
-					"summary": "Video generation and editing tools for short scenes and effects.",
-					"category": "images-design",
-					"url": "https://runwayml.com/",
-					"pricing": "freemium",
-					"cost_note": "Free credits; paid plans add more generations.",
-					"safety_note": "Check the licence before using a clip commercially.",
-					"featured": false
-				}
-			},
-			{
-				"id": "suno",
-				"status": "published",
-				"data": {
-					"name": "Suno",
-					"summary": "Turns a text description into a short song or music draft.",
-					"category": "images-design",
-					"url": "https://suno.com/",
-					"pricing": "freemium",
-					"cost_note": "Free credits; paid plans add more songs and rights.",
-					"safety_note": "Check the terms before releasing a track publicly.",
-					"featured": false
-				}
-			},
-			{
-				"id": "khanmigo",
-				"status": "published",
-				"data": {
-					"name": "Khanmigo",
-					"summary": "A learning assistant from Khan Academy that asks questions instead of giving answers.",
-					"category": "research-study",
-					"url": "https://www.khanmigo.ai/",
-					"pricing": "freemium",
-					"cost_note": "Free for some learners; paid plans for families and teachers.",
-					"safety_note": "Use it to practise, not to hand in an answer you did not check.",
-					"featured": false
-				}
-			},
-			{
-				"id": "elicit",
-				"status": "published",
-				"data": {
-					"name": "Elicit",
-					"summary": "Searches research papers and pulls out findings into a table.",
-					"category": "research-study",
-					"url": "https://elicit.com/",
-					"pricing": "freemium",
-					"cost_note": "Free tier with limits; paid plans add more searches.",
-					"safety_note": "Read the papers before quoting a table row.",
-					"featured": false
-				}
-			},
-			{
-				"id": "consensus",
-				"status": "published",
-				"data": {
-					"name": "Consensus",
-					"summary": "Answers questions with summaries of published research.",
-					"category": "research-study",
-					"url": "https://consensus.app/",
-					"pricing": "freemium",
-					"cost_note": "Free searches; paid plans add more use.",
-					"safety_note": "Check the studies and sample sizes, not just the summary.",
-					"featured": false
-				}
-			},
-			{
-				"id": "bitwarden",
-				"status": "published",
-				"data": {
-					"name": "Bitwarden",
-					"summary": "Open-source password manager with a free tier and sharing options.",
-					"category": "safety-privacy",
-					"url": "https://bitwarden.com/",
-					"pricing": "freemium",
-					"cost_note": "Free tier; paid plans add sharing and advanced login options.",
-					"safety_note": "Keep your recovery kit offline and never send it in a message.",
-					"featured": false
-				}
-			},
-			{
-				"id": "1password",
-				"status": "published",
-				"data": {
-					"name": "1Password",
-					"summary": "Password manager for families and teams with passkeys and breach alerts.",
-					"category": "safety-privacy",
-					"url": "https://1password.com/",
-					"pricing": "paid",
-					"cost_note": "Paid subscription; family and team plans available.",
-					"safety_note": "Keep the emergency kit somewhere safe and offline.",
-					"featured": false
-				}
-			},
-			{
-				"id": "have-i-been-pwned",
-				"status": "published",
-				"data": {
-					"name": "Have I Been Pwned",
-					"summary": "Checks whether an email address appears in a known data breach.",
-					"category": "safety-privacy",
-					"url": "https://haveibeenpwned.com/",
-					"pricing": "free",
-					"cost_note": "Free to check an address.",
-					"safety_note": "Use it to check, not to share your password with anyone.",
-					"featured": false
-				}
-			},
-			{
-				"id": "pi",
-				"status": "published",
-				"data": {
-					"name": "Pi",
-					"summary": "A conversational assistant built for calm, everyday back-and-forth.",
-					"category": "everyday-help",
-					"url": "https://pi.ai/",
-					"pricing": "free",
-					"cost_note": "Free to use.",
-					"safety_note": "Do not share personal details with any chatbot.",
-					"featured": false
-				}
-			},
-			{
-				"id": "goblin-tools",
-				"status": "published",
-				"data": {
-					"name": "Goblin Tools",
-					"summary": "Breaks a task into small steps and estimates how long each one takes.",
-					"category": "everyday-help",
-					"url": "https://goblin.tools/",
-					"pricing": "free",
-					"cost_note": "Free to use; optional tip jar.",
-					"safety_note": "Use it as a planning aid, not a guarantee that the day will go to plan.",
-					"featured": false
-				}
-			},
-			{
-				"id": "speechify",
-				"status": "published",
-				"data": {
-					"name": "Speechify",
-					"summary": "Reads documents and web pages aloud in a range of voices.",
-					"category": "everyday-help",
-					"url": "https://speechify.com/",
-					"pricing": "freemium",
-					"cost_note": "Free tier with a listening limit; paid plans add voices and hours.",
-					"safety_note": "Check what is uploaded on the free tier before using a private document.",
+					"privacy": "account-required",
+					"best_for": "Tracking a community project across a dozen volunteers.",
+					"url": "https://www.airtable.com/",
 					"featured": false
 				}
 			},
@@ -2297,138 +1938,148 @@
 				"status": "published",
 				"data": {
 					"name": "Zapier AI",
-					"summary": "Connects apps and builds simple automations from a plain-English request.",
-					"category": "work-productivity",
+					"summary": "Connects apps together and can build an automation from a plain description.",
+					"category": "coding-web",
+					"tags": "automation, workflow, apps",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Saving a form response into a spreadsheet and sending yourself a note.",
 					"url": "https://zapier.com/ai",
+					"featured": false
+				}
+			},
+			{
+				"id": "make",
+				"status": "published",
+				"data": {
+					"name": "Make",
+					"summary": "A visual automation builder for connecting apps and moving data between them.",
+					"category": "coding-web",
+					"tags": "automation, workflow, visual",
 					"pricing": "freemium",
-					"cost_note": "Free tier with limited tasks; paid plans add more automations.",
-					"safety_note": "Only connect accounts you are happy to automate.",
+					"privacy": "account-required",
+					"best_for": "Watching a folder and filing new documents automatically.",
+					"url": "https://www.make.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "gamma",
+				"id": "n8n",
 				"status": "published",
 				"data": {
-					"name": "Gamma",
-					"summary": "Turns notes or an outline into a presentation or document.",
-					"category": "work-productivity",
-					"url": "https://gamma.app/",
+					"name": "n8n",
+					"summary": "An automation tool you can run yourself, with AI steps built in.",
+					"category": "coding-web",
+					"tags": "automation, open-source, self-hosted",
 					"pricing": "freemium",
-					"cost_note": "Free credits; paid plans add exports and more use.",
-					"safety_note": "Check every fact and figure before you present it.",
+					"privacy": "account-required",
+					"best_for": "Automating a workflow without sending the data through another company.",
+					"url": "https://n8n.io/",
 					"featured": false
 				}
 			},
 			{
-				"id": "fireflies-ai",
+				"id": "pipedream",
 				"status": "published",
 				"data": {
-					"name": "Fireflies.ai",
-					"summary": "Joins meetings, records them and produces notes and action items.",
-					"category": "work-productivity",
-					"url": "https://fireflies.ai/",
+					"name": "Pipedream",
+					"summary": "A developer-friendly platform for connecting APIs and running small workflows.",
+					"category": "coding-web",
+					"tags": "automation, developers, apis",
 					"pricing": "freemium",
-					"cost_note": "Free tier with limited minutes; paid plans add more.",
-					"safety_note": "Tell everyone the meeting is being recorded and where the notes go.",
+					"privacy": "account-required",
+					"best_for": "Wiring two services together when neither has a ready-made integration.",
+					"url": "https://pipedream.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "readwise-reader",
+				"id": "gumloop",
 				"status": "published",
 				"data": {
-					"name": "Readwise Reader",
-					"summary": "A reading app that saves articles and highlights and resurfaces them later.",
-					"category": "research-study",
-					"url": "https://readwise.io/read",
-					"pricing": "paid",
-					"cost_note": "Paid subscription; discounts for students.",
-					"safety_note": "Keep paywalled files private and check sharing settings.",
-					"featured": false
-				}
-			},
-			{
-				"id": "scite",
-				"status": "published",
-				"data": {
-					"name": "Scite",
-					"summary": "Shows how a research paper has been cited and whether later work supports it.",
-					"category": "research-study",
-					"url": "https://scite.ai/",
+					"name": "Gumloop",
+					"summary": "Builds AI-powered workflows on a visual canvas without code.",
+					"category": "coding-web",
+					"tags": "automation, ai-steps, workflow",
 					"pricing": "freemium",
-					"cost_note": "Free searches; paid plans add alerts and full reports.",
-					"safety_note": "Read the citing paper before relying on a support or dispute label.",
+					"privacy": "account-required",
+					"best_for": "Summarising incoming emails and routing them into the right list.",
+					"url": "https://www.gumloop.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "hermes",
+				"id": "relay",
 				"status": "published",
 				"data": {
-					"name": "Hermes",
-					"summary": "An AI assistant and workflow tool for automating tasks, organising work and handling everyday requests.",
-					"category": "work-productivity",
-					"url": "https://hermes.nousresearch.com/",
+					"name": "Relay",
+					"summary": "Automations that pause for a human approval before taking the next step.",
+					"category": "coding-web",
+					"tags": "automation, approvals, workflow",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Letting a person check an answer before it is sent to a customer.",
+					"url": "https://www.relay.app/",
+					"featured": false
+				}
+			},
+			{
+				"id": "bardeen",
+				"status": "published",
+				"data": {
+					"name": "Bardeen",
+					"summary": "Automates repetitive browsing and data collection tasks from a browser.",
+					"category": "coding-web",
+					"tags": "automation, browser, research",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Collecting details from a list of pages into a spreadsheet.",
+					"url": "https://www.bardeen.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "lindy",
+				"status": "published",
+				"data": {
+					"name": "Lindy",
+					"summary": "Builds small assistants that handle email triage and scheduling tasks.",
+					"category": "coding-web",
+					"tags": "agents, email, workflow",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Drafting replies to routine enquiries for you to approve.",
+					"url": "https://www.lindy.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "opal",
+				"status": "published",
+				"data": {
+					"name": "Opal",
+					"summary": "A Google Labs tool for assembling small AI-powered apps from blocks.",
+					"category": "coding-web",
+					"tags": "google, workflow, apps",
 					"pricing": "free",
-					"cost_note": "Free and open-source agent project; hosted options may vary.",
-					"safety_note": "Check what a workflow can access before you let it run unattended.",
+					"privacy": "account-required",
+					"best_for": "Making a simple internal tool without code.",
+					"url": "https://opal.withgoogle.com/",
 					"featured": false
 				}
 			},
 			{
-				"id": "openclaw",
+				"id": "google-ai-studio",
 				"status": "published",
 				"data": {
-					"name": "OpenClaw",
-					"summary": "An open-source agent framework for automating workflows, messaging and connected tasks.",
-					"category": "work-productivity",
-					"url": "https://openclaw.ai/",
-					"pricing": "free",
-					"cost_note": "Open-source; you host and run it yourself.",
-					"safety_note": "Self-hosted agents need careful permissions and secret management.",
-					"featured": false
-				}
-			},
-			{
-				"id": "pi-agent",
-				"status": "published",
-				"data": {
-					"name": "Pi Agent",
-					"summary": "A lightweight, programmable coding and workflow agent for fast terminal and automation tasks.",
-					"category": "work-productivity",
-					"url": "https://pi.dev/",
-					"pricing": "free",
-					"cost_note": "Free to try; usage terms depend on the model you connect.",
-					"safety_note": "Review commands before running them in a real project.",
-					"featured": false
-				}
-			},
-			{
-				"id": "agentmail",
-				"status": "published",
-				"data": {
-					"name": "AgentMail",
-					"summary": "An email inbox and messaging service built for AI agents and automated workflows to send, receive and manage mail.",
-					"category": "work-productivity",
-					"url": "https://agentmail.to/",
+					"name": "Google AI Studio",
+					"summary": "A free place to try Google's models and get an API key for small experiments.",
+					"category": "coding-web",
+					"tags": "google, api, experiments",
 					"pricing": "freemium",
-					"cost_note": "Free tier; paid plans add inboxes and sending limits.",
-					"safety_note": "Agents can send mail in your name; keep a human check on outbound messages.",
-					"featured": false
-				}
-			},
-			{
-				"id": "andromeda",
-				"status": "published",
-				"data": {
-					"name": "Andromeda",
-					"summary": "The friendly helper in the corner of every Open Mind page, answering plain-English questions about courses, sessions and scams.",
-					"category": "everyday-help",
-					"url": "https://openmind.foundation/ask-andromeda",
-					"pricing": "free",
-					"cost_note": "Free to use on this site.",
-					"safety_note": "Do not share passwords or personal details in the chat.",
+					"privacy": "account-required",
+					"best_for": "Testing whether a model can handle a task before building around it.",
+					"url": "https://aistudio.google.com/",
 					"featured": false
 				}
 			},
@@ -2437,12 +2088,13 @@
 				"status": "published",
 				"data": {
 					"name": "Claude Code",
-					"summary": "Anthropic's coding agent for reading a project, editing files and running commands from the terminal.",
-					"category": "work-productivity",
+					"summary": "Anthropic's coding agent that works in the terminal and makes changes to a project.",
+					"category": "coding-web",
+					"tags": "coding, agents, terminal",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Handling a multi-file change while you review the diff.",
 					"url": "https://claude.com/product/claude-code",
-					"pricing": "freemium",
-					"cost_note": "Included with some Claude plans; API use is paid.",
-					"safety_note": "Review diffs and commands before accepting them.",
 					"featured": false
 				}
 			},
@@ -2451,12 +2103,13 @@
 				"status": "published",
 				"data": {
 					"name": "OpenCode",
-					"summary": "An open-source coding agent for the terminal and editor, with support for different models.",
-					"category": "work-productivity",
+					"summary": "An open-source coding agent you run from the terminal or desktop.",
+					"category": "coding-web",
+					"tags": "coding, open-source, terminal",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Working with an agent while keeping the project on your own machine.",
 					"url": "https://opencode.ai/",
-					"pricing": "free",
-					"cost_note": "Open-source; you pay only for the model you connect.",
-					"safety_note": "Check what files and credentials the agent can reach.",
 					"featured": false
 				}
 			},
@@ -2465,12 +2118,13 @@
 				"status": "published",
 				"data": {
 					"name": "Codex",
-					"summary": "OpenAI's coding agent for writing, reviewing and running code in a project.",
-					"category": "work-productivity",
-					"url": "https://openai.com/codex/",
+					"summary": "OpenAI's coding agent for writing, reviewing and fixing code from a task description.",
+					"category": "coding-web",
+					"tags": "coding, agents, openai",
 					"pricing": "freemium",
-					"cost_note": "Included in some ChatGPT plans; API use is paid.",
-					"safety_note": "Review generated code and commands before merging.",
+					"privacy": "account-required",
+					"best_for": "Getting a failing test investigated without reading the whole codebase yourself.",
+					"url": "https://openai.com/codex/",
 					"featured": false
 				}
 			},
@@ -2479,12 +2133,13 @@
 				"status": "published",
 				"data": {
 					"name": "Orca Browser",
-					"summary": "A browser workspace that lets an AI agent open pages, inspect them and help with web tasks.",
-					"category": "work-productivity",
-					"url": "https://orca.so/",
+					"summary": "A browser that groups tabs into workspaces and offers AI help with pages.",
+					"category": "coding-web",
+					"tags": "browser, research, tabs",
 					"pricing": "free",
-					"cost_note": "Free to use; connected models may have their own costs.",
-					"safety_note": "Agents can act in web apps; use a separate profile where possible.",
+					"privacy": "no-account",
+					"best_for": "Keeping a research project and its tabs together.",
+					"url": "https://orca.so/",
 					"featured": false
 				}
 			},
@@ -2493,12 +2148,388 @@
 				"status": "published",
 				"data": {
 					"name": "T3 Code",
-					"summary": "A coding-focused AI workspace for starting projects, editing files and asking about code.",
-					"category": "work-productivity",
+					"summary": "A chat interface for several AI models, aimed at coding and technical questions.",
+					"category": "coding-web",
+					"tags": "chat, coding, models",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Comparing how two models answer the same technical question.",
 					"url": "https://t3.chat/",
+					"featured": false
+				}
+			},
+			{
+				"id": "hermes",
+				"status": "published",
+				"data": {
+					"name": "Hermes",
+					"summary": "A free web chat from Nous Research with a focus on open models.",
+					"category": "coding-web",
+					"tags": "assistant, open, chat",
 					"pricing": "free",
-					"cost_note": "Free to try; model usage may have its own limits.",
-					"safety_note": "Review changes and environment variables before running.",
+					"privacy": "no-account",
+					"best_for": "Trying an open-model assistant without an account.",
+					"url": "https://hermesagent.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "openclaw",
+				"status": "published",
+				"data": {
+					"name": "OpenClaw",
+					"summary": "An open-source personal agent you can run on your own computer.",
+					"category": "coding-web",
+					"tags": "agents, open-source, local",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Automating tasks on your own machine without a cloud account.",
+					"url": "https://openclaw.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pi-agent",
+				"status": "published",
+				"data": {
+					"name": "Pi Agent",
+					"summary": "A small agent for coding and everyday computer tasks, run from the terminal.",
+					"category": "coding-web",
+					"tags": "agents, coding, assistant",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Asking an agent to inspect a folder and explain what is in it.",
+					"url": "https://pi.dev/",
+					"featured": false
+				}
+			},
+			{
+				"id": "agentmail",
+				"status": "published",
+				"data": {
+					"name": "AgentMail",
+					"summary": "Gives an AI agent its own email inbox so it can send and receive messages.",
+					"category": "coding-web",
+					"tags": "agents, email, api",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Testing an assistant that needs to handle email without using your address.",
+					"url": "https://agentmail.to/",
+					"featured": false
+				}
+			},
+			{
+				"id": "canva-magic-studio",
+				"status": "published",
+				"data": {
+					"name": "Canva Magic Studio",
+					"summary": "Canva's AI tools for making posters, social posts and simple designs from templates.",
+					"category": "images-design",
+					"tags": "design, social, templates",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a clean poster for a community event without a designer.",
+					"url": "https://www.canva.com/magic-studio/",
+					"featured": true
+				}
+			},
+			{
+				"id": "adobe-firefly",
+				"status": "published",
+				"data": {
+					"name": "Adobe Firefly",
+					"summary": "Adobe's image generator, designed to work with its stock library and editing apps.",
+					"category": "images-design",
+					"tags": "images, generation, adobe",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a background image that matches a document or slide deck.",
+					"url": "https://firefly.adobe.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "photoshop",
+				"status": "published",
+				"data": {
+					"name": "Adobe Photoshop",
+					"summary": "The long-standing photo editor, now with AI fill, remove and expand tools.",
+					"category": "images-design",
+					"tags": "photo-editing, retouching, adobe",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Removing an object from a photograph without leaving an obvious patch.",
+					"url": "https://www.adobe.com/products/photoshop.html",
+					"featured": false
+				}
+			},
+			{
+				"id": "adobe-express",
+				"status": "published",
+				"data": {
+					"name": "Adobe Express",
+					"summary": "A simpler Adobe editor for quick social posts, flyers and short videos.",
+					"category": "images-design",
+					"tags": "design, social, templates",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a tidy flyer in ten minutes on a laptop.",
+					"url": "https://www.adobe.com/express/",
+					"featured": false
+				}
+			},
+			{
+				"id": "midjourney",
+				"status": "published",
+				"data": {
+					"name": "Midjourney",
+					"summary": "An image generator known for artistic, atmospheric results from short descriptions.",
+					"category": "images-design",
+					"tags": "images, art, generation",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Exploring a visual idea when you do not need a realistic photograph.",
+					"url": "https://www.midjourney.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "dall-e",
+				"status": "published",
+				"data": {
+					"name": "DALL·E",
+					"summary": "OpenAI's image generator, available inside ChatGPT for making and editing pictures.",
+					"category": "images-design",
+					"tags": "images, generation, openai",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a simple illustration to explain a concept.",
+					"url": "https://openai.com/index/dall-e-3/",
+					"featured": false
+				}
+			},
+			{
+				"id": "stable-diffusion",
+				"status": "published",
+				"data": {
+					"name": "Stable Diffusion",
+					"summary": "An open image model you can run on your own computer with the right software.",
+					"category": "images-design",
+					"tags": "images, open-source, local",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Generating images without sending anything to a company server.",
+					"url": "https://stability.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "ideogram",
+				"status": "published",
+				"data": {
+					"name": "Ideogram",
+					"summary": "An image generator that handles legible text inside pictures better than most.",
+					"category": "images-design",
+					"tags": "images, text-in-image, posters",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a poster or sign where the words need to be readable.",
+					"url": "https://ideogram.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "leonardo-ai",
+				"status": "published",
+				"data": {
+					"name": "Leonardo AI",
+					"summary": "An image generator with presets for game art, product shots and concept work.",
+					"category": "images-design",
+					"tags": "images, game-art, generation",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Creating a set of consistent images for a small project.",
+					"url": "https://leonardo.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "playground-ai",
+				"status": "published",
+				"data": {
+					"name": "Playground AI",
+					"summary": "A browser canvas for generating and editing images side by side.",
+					"category": "images-design",
+					"tags": "images, editing, canvas",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making and adjusting a picture without installing anything.",
+					"url": "https://playgroundai.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "freepik-ai",
+				"status": "published",
+				"data": {
+					"name": "Freepik AI",
+					"summary": "Image generation built into a large stock library and design tool.",
+					"category": "images-design",
+					"tags": "images, stock, templates",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a supporting image in the same style as the rest of a page.",
+					"url": "https://www.freepik.com/ai/image-generator",
+					"featured": false
+				}
+			},
+			{
+				"id": "recraft",
+				"status": "published",
+				"data": {
+					"name": "Recraft",
+					"summary": "Generates and edits vector illustrations, icons and brand assets.",
+					"category": "images-design",
+					"tags": "images, vectors, brand",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a simple icon set that stays consistent.",
+					"url": "https://www.recraft.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "krea",
+				"status": "published",
+				"data": {
+					"name": "Krea",
+					"summary": "A fast image playground with real-time generation and upscaling.",
+					"category": "images-design",
+					"tags": "images, real-time, upscaling",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Sketching a visual idea and watching it change as you adjust the prompt.",
+					"url": "https://www.krea.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "clipdrop",
+				"status": "published",
+				"data": {
+					"name": "Clipdrop",
+					"summary": "A set of one-job image tools: remove a background, clean up a photo, upscale it.",
+					"category": "images-design",
+					"tags": "photo-editing, remove, upscale",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Removing a distracting object from a photo in one step.",
+					"url": "https://clipdrop.co/",
+					"featured": false
+				}
+			},
+			{
+				"id": "cleanup-pictures",
+				"status": "published",
+				"data": {
+					"name": "Cleanup.pictures",
+					"summary": "Brush over an unwanted object and it fills the space behind it.",
+					"category": "images-design",
+					"tags": "photo-editing, remove, quick",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "Taking a stranger out of the background of a holiday photo.",
+					"url": "https://cleanup.pictures/",
+					"featured": false
+				}
+			},
+			{
+				"id": "photoroom",
+				"status": "published",
+				"data": {
+					"name": "Photoroom",
+					"summary": "Product photo editor for clean backgrounds, shadows and marketplace-ready images.",
+					"category": "images-design",
+					"tags": "product, background, marketplace",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting a second-hand item photographed neatly for selling online.",
+					"url": "https://www.photoroom.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "fotor",
+				"status": "published",
+				"data": {
+					"name": "Fotor",
+					"summary": "An all-in-one photo editor with AI retouching, background removal and design templates.",
+					"category": "images-design",
+					"tags": "photo-editing, retouch, design",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Tidying a portrait and turning it into a simple profile picture.",
+					"url": "https://www.fotor.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pixlr",
+				"status": "published",
+				"data": {
+					"name": "Pixlr",
+					"summary": "A capable photo editor that runs in the browser, with AI fill and cut-out tools.",
+					"category": "images-design",
+					"tags": "photo-editing, browser, quick",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "A quick crop, resize or clean-up without installing software.",
+					"url": "https://pixlr.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "looka",
+				"status": "published",
+				"data": {
+					"name": "Looka",
+					"summary": "Generates logo options and brand kits for a small business or club.",
+					"category": "images-design",
+					"tags": "logo, brand, small-business",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Seeing a few logo directions before paying a designer for the final version.",
+					"url": "https://looka.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "uizard",
+				"status": "published",
+				"data": {
+					"name": "Uizard",
+					"summary": "Turns a sketch or description into a clickable app or website mock-up.",
+					"category": "images-design",
+					"tags": "design, prototype, apps",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Showing someone a rough screen layout before building it.",
+					"url": "https://uizard.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "figma-ai",
+				"status": "published",
+				"data": {
+					"name": "Figma AI",
+					"summary": "Design and prototyping tools with AI help for first drafts and repetitive edits.",
+					"category": "images-design",
+					"tags": "design, prototype, teams",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a quick prototype of a page layout with a team.",
+					"url": "https://www.figma.com/",
 					"featured": false
 				}
 			},
@@ -2507,13 +2538,2748 @@
 				"status": "published",
 				"data": {
 					"name": "Draw Things",
-					"summary": "A local image-generation app for Mac and iPhone, with models you run on your own device.",
+					"summary": "An image generator that runs entirely on your own Mac, iPhone or iPad.",
 					"category": "images-design",
-					"url": "https://drawthings.ai/",
+					"tags": "images, local, mac",
 					"pricing": "free",
-					"cost_note": "Free app; models and optional cloud features vary.",
-					"safety_note": "Generated images can copy a style; check before publishing.",
+					"privacy": "local",
+					"best_for": "Generating pictures privately, without an account or a cloud service.",
+					"url": "https://drawthings.ai/",
 					"featured": false
+				}
+			},
+			{
+				"id": "google-flow",
+				"status": "published",
+				"data": {
+					"name": "Google Flow",
+					"summary": "A Google Labs tool for generating and editing short video clips from a prompt.",
+					"category": "images-design",
+					"tags": "video, google, generation",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Trying a quick moving visual for a talk or social post.",
+					"url": "https://flow.google.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pomelli",
+				"status": "published",
+				"data": {
+					"name": "Pomelli",
+					"summary": "A Google Labs experiment that helps shape a brand's visual and written style.",
+					"category": "images-design",
+					"tags": "brand, google, content",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Giving a small project a consistent look and voice.",
+					"url": "https://labs.google/pomelli",
+					"featured": false
+				}
+			},
+			{
+				"id": "stitch",
+				"status": "published",
+				"data": {
+					"name": "Stitch",
+					"summary": "Turns a description into an app screen design you can refine.",
+					"category": "images-design",
+					"tags": "design, apps, google",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Sketching a phone screen for a community app idea.",
+					"url": "https://stitch.google.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "playground",
+				"status": "published",
+				"data": {
+					"name": "Google Playground",
+					"summary": "A Google Labs space for trying image generation and editing experiments.",
+					"category": "images-design",
+					"tags": "images, experiments, google",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Experimenting with a picture idea without committing to a paid tool.",
+					"url": "https://labs.google/playground",
+					"featured": false
+				}
+			},
+			{
+				"id": "duolingo",
+				"status": "published",
+				"data": {
+					"name": "Duolingo",
+					"summary": "Short daily language lessons with speaking, listening and reading practice.",
+					"category": "learning-accessibility",
+					"tags": "languages, practice, daily",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Building a ten-minute language habit that survives a busy week.",
+					"url": "https://www.duolingo.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "khanmigo",
+				"status": "published",
+				"data": {
+					"name": "Khanmigo",
+					"summary": "Khan Academy's AI tutor, built to ask questions rather than hand over answers.",
+					"category": "learning-accessibility",
+					"tags": "tutoring, school, maths",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Working through a maths problem with a patient prompt at each step.",
+					"url": "https://www.khanmigo.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "quizlet",
+				"status": "published",
+				"data": {
+					"name": "Quizlet",
+					"summary": "Flashcards and practice tests, with AI help turning notes into cards.",
+					"category": "learning-accessibility",
+					"tags": "flashcards, revision, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Turning a page of notes into cards for a test next week.",
+					"url": "https://quizlet.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "brainscape",
+				"status": "published",
+				"data": {
+					"name": "Brainscape",
+					"summary": "Flashcards that schedule each card by how well you know it.",
+					"category": "learning-accessibility",
+					"tags": "flashcards, spaced-repetition, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Remembering vocabulary or facts over months rather than one evening.",
+					"url": "https://www.brainscape.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "anki",
+				"status": "published",
+				"data": {
+					"name": "Anki",
+					"summary": "A free, open-source flashcard app built around spaced repetition.",
+					"category": "learning-accessibility",
+					"tags": "flashcards, open-source, memory",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Serious long-term memorisation with your own card decks.",
+					"url": "https://apps.ankiweb.net/",
+					"featured": false
+				}
+			},
+			{
+				"id": "remnote",
+				"status": "published",
+				"data": {
+					"name": "RemNote",
+					"summary": "Notes that turn into flashcards as you write them.",
+					"category": "learning-accessibility",
+					"tags": "notes, flashcards, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Taking lecture notes that become revision cards automatically.",
+					"url": "https://www.remnote.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "memrise",
+				"status": "published",
+				"data": {
+					"name": "Memrise",
+					"summary": "Language practice built around short clips of native speakers.",
+					"category": "learning-accessibility",
+					"tags": "languages, video, practice",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting used to how a language actually sounds in conversation.",
+					"url": "https://www.memrise.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "speak",
+				"status": "published",
+				"data": {
+					"name": "Speak",
+					"summary": "Speaking practice with feedback on pronunciation and phrasing.",
+					"category": "learning-accessibility",
+					"tags": "languages, speaking, pronunciation",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Rehearsing a few phrases before a trip or a call.",
+					"url": "https://www.speak.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "elsa-speak",
+				"status": "published",
+				"data": {
+					"name": "ELSA Speak",
+					"summary": "Listens to your English and points out the specific sounds to work on.",
+					"category": "learning-accessibility",
+					"tags": "pronunciation, english, speaking",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Being understood more easily on work calls.",
+					"url": "https://elsaspeak.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "deepl",
+				"status": "published",
+				"data": {
+					"name": "DeepL",
+					"summary": "Translation that keeps the tone of the original, with a free basic tier.",
+					"category": "learning-accessibility",
+					"tags": "translation, languages, writing",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "Reading a letter or web page in another language.",
+					"url": "https://www.deepl.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-translate",
+				"status": "published",
+				"data": {
+					"name": "Google Translate",
+					"summary": "Translates text, speech and photos, including signs through the camera.",
+					"category": "learning-accessibility",
+					"tags": "translation, camera, travel",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Understanding a menu or road sign while travelling.",
+					"url": "https://translate.google.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "microsoft-translator",
+				"status": "published",
+				"data": {
+					"name": "Microsoft Translator",
+					"summary": "Text and conversation translation across phone, browser and Microsoft apps.",
+					"category": "learning-accessibility",
+					"tags": "translation, conversation, microsoft",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Two people having a slow face-to-face conversation in different languages.",
+					"url": "https://translator.microsoft.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "papago",
+				"status": "published",
+				"data": {
+					"name": "Papago",
+					"summary": "A translation app with strong coverage of Korean, Japanese and Chinese.",
+					"category": "learning-accessibility",
+					"tags": "translation, asian-languages, travel",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a Korean or Japanese phrase the main translators handle awkwardly.",
+					"url": "https://papago.naver.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "naturalreaders",
+				"status": "published",
+				"data": {
+					"name": "NaturalReader",
+					"summary": "Reads documents, PDFs and web pages aloud in a choice of voices.",
+					"category": "learning-accessibility",
+					"tags": "read-aloud, accessibility, pdf",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "Listening to a long document when reading on screen is tiring.",
+					"url": "https://www.naturalreaders.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "voice-dream-reader",
+				"status": "published",
+				"data": {
+					"name": "Voice Dream Reader",
+					"summary": "A paid reading app with strong text-to-speech controls and dyslexia-friendly options.",
+					"category": "learning-accessibility",
+					"tags": "read-aloud, dyslexia, app",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Following long texts with adjustable speed, highlighting and fonts.",
+					"url": "https://www.voicedream.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "glean",
+				"status": "published",
+				"data": {
+					"name": "Glean",
+					"summary": "Records a lecture and turns it into structured notes and a transcript.",
+					"category": "learning-accessibility",
+					"tags": "note-taking, lectures, accessibility",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Keeping up with a fast lecture when writing everything down is impossible.",
+					"url": "https://glean.co/",
+					"featured": false
+				}
+			},
+			{
+				"id": "seeing-ai",
+				"status": "published",
+				"data": {
+					"name": "Seeing AI",
+					"summary": "A free phone app that describes scenes, reads text and recognises products aloud.",
+					"category": "learning-accessibility",
+					"tags": "blind, vision, phone",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Reading a label or hearing what is in front of you.",
+					"url": "https://www.seeingai.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "be-my-eyes",
+				"status": "published",
+				"data": {
+					"name": "Be My Eyes",
+					"summary": "Connects a blind or low-vision person to a sighted volunteer or an AI description.",
+					"category": "learning-accessibility",
+					"tags": "blind, volunteers, video",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Getting help reading a form or checking a screen.",
+					"url": "https://www.bemyeyes.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "envision",
+				"status": "published",
+				"data": {
+					"name": "Envision",
+					"summary": "An app that reads documents, scans barcodes and describes images aloud.",
+					"category": "learning-accessibility",
+					"tags": "blind, documents, phone",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Getting through printed paperwork without sighted help.",
+					"url": "https://www.letsenvision.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "nvda",
+				"status": "published",
+				"data": {
+					"name": "NVDA",
+					"summary": "A free, open-source screen reader for Windows.",
+					"category": "learning-accessibility",
+					"tags": "screen-reader, blind, open-source",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Using a Windows computer with speech output at no cost.",
+					"url": "https://www.nvaccess.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "goblin-tools",
+				"status": "published",
+				"data": {
+					"name": "Goblin Tools",
+					"summary": "Small tools that break a task into steps, estimate effort and rewrite tone.",
+					"category": "learning-accessibility",
+					"tags": "neurodivergent, tasks, planning",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Turning a vague, overwhelming job into a short list of next actions.",
+					"url": "https://goblin.tools/",
+					"featured": true
+				}
+			},
+			{
+				"id": "tiimo",
+				"status": "published",
+				"data": {
+					"name": "Tiimo",
+					"summary": "A visual day planner with timers and routines for people who find time abstract.",
+					"category": "learning-accessibility",
+					"tags": "neurodivergent, visual, routine",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Seeing the shape of a day and moving between tasks without losing track.",
+					"url": "https://www.tiimoapp.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "structured",
+				"status": "published",
+				"data": {
+					"name": "Structured",
+					"summary": "A visual daily planner that places tasks on a timeline.",
+					"category": "learning-accessibility",
+					"tags": "adhd, planner, visual",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Planning a morning when several small tasks keep getting missed.",
+					"url": "https://structured.app/",
+					"featured": false
+				}
+			},
+			{
+				"id": "learn-your-way",
+				"status": "published",
+				"data": {
+					"name": "Learn Your Way",
+					"summary": "A Google Labs experiment that reshapes study material into different formats.",
+					"category": "learning-accessibility",
+					"tags": "google, study, explanations",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Coming at the same topic again in a different format when notes are not sticking.",
+					"url": "https://learnyourway.withgoogle.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pi",
+				"status": "published",
+				"data": {
+					"name": "Pi",
+					"summary": "A conversational assistant designed for patient, reflective back-and-forth.",
+					"category": "learning-accessibility",
+					"tags": "conversation, companion, questions",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Talking an idea through without needing a perfect prompt.",
+					"url": "https://pi.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "knowt",
+				"status": "published",
+				"data": {
+					"name": "Knowt",
+					"summary": "Free revision tools that turn notes into flashcards and practice tests.",
+					"category": "learning-accessibility",
+					"tags": "study, flashcards, notes",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a practice quiz from a chapter of notes.",
+					"url": "https://knowt.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "studyfetch",
+				"status": "published",
+				"data": {
+					"name": "StudyFetch",
+					"summary": "Turns course material into explanations, flashcards and practice questions.",
+					"category": "learning-accessibility",
+					"tags": "study, tutor, documents",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting a second explanation of a topic you did not follow in class.",
+					"url": "https://www.studyfetch.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "otter-ai",
+				"status": "published",
+				"data": {
+					"name": "Otter.ai",
+					"summary": "Joins a meeting, transcribes it and produces a summary with action points.",
+					"category": "meetings-notes",
+					"tags": "transcription, meetings, notes",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping an accurate record of a community meeting you are running.",
+					"url": "https://otter.ai/",
+					"featured": true
+				}
+			},
+			{
+				"id": "fireflies-ai",
+				"status": "published",
+				"data": {
+					"name": "Fireflies.ai",
+					"summary": "Records calls, writes notes and can push the summary into other work tools.",
+					"category": "meetings-notes",
+					"tags": "transcription, meetings, crm",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Turning a client call into notes that land in the right project.",
+					"url": "https://fireflies.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "fathom",
+				"status": "published",
+				"data": {
+					"name": "Fathom",
+					"summary": "A free meeting recorder that writes a summary and highlights the next steps.",
+					"category": "meetings-notes",
+					"tags": "meetings, notes, free-tier",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting the decisions out of a one-to-one without writing during it.",
+					"url": "https://fathom.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "tldv",
+				"status": "published",
+				"data": {
+					"name": "tl;dv",
+					"summary": "Records calls and timestamps the moments worth returning to.",
+					"category": "meetings-notes",
+					"tags": "meetings, timestamps, recording",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Sending someone a link to the two minutes of a call that concern them.",
+					"url": "https://tldv.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "read-ai",
+				"status": "published",
+				"data": {
+					"name": "Read AI",
+					"summary": "Summarises meetings, email threads and messages into a short brief.",
+					"category": "meetings-notes",
+					"tags": "meetings, summaries, email",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Catching up on a week of meetings in one summary.",
+					"url": "https://www.read.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "granola",
+				"status": "published",
+				"data": {
+					"name": "Granola",
+					"summary": "Combines your typed notes with the meeting audio to produce a fuller record.",
+					"category": "meetings-notes",
+					"tags": "meetings, notes, mac",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping your own short notes while the tool fills in the detail.",
+					"url": "https://www.granola.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "notion",
+				"status": "published",
+				"data": {
+					"name": "Notion",
+					"summary": "A flexible workspace for notes, lists, projects and shared pages.",
+					"category": "meetings-notes",
+					"tags": "notes, projects, workspace",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping a project, its notes and its links in one place.",
+					"url": "https://www.notion.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "obsidian",
+				"status": "published",
+				"data": {
+					"name": "Obsidian",
+					"summary": "A note-taking app that stores plain files on your own computer.",
+					"category": "meetings-notes",
+					"tags": "notes, local, markdown",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "A private notebook that will still open in ten years.",
+					"url": "https://obsidian.md/",
+					"featured": false
+				}
+			},
+			{
+				"id": "evernote",
+				"status": "published",
+				"data": {
+					"name": "Evernote",
+					"summary": "Long-running note app with document scanning and search inside images.",
+					"category": "meetings-notes",
+					"tags": "notes, scanning, archive",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Scanning receipts and letters into a searchable archive.",
+					"url": "https://evernote.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "onenote",
+				"status": "published",
+				"data": {
+					"name": "Microsoft OneNote",
+					"summary": "A free digital notebook that works across a phone, laptop and tablet.",
+					"category": "meetings-notes",
+					"tags": "notes, microsoft, notebooks",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Keeping separate notebooks for work, home and a volunteering role.",
+					"url": "https://www.onenote.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "mem",
+				"status": "published",
+				"data": {
+					"name": "Mem",
+					"summary": "A notes app that surfaces related ideas and writes first drafts from your own material.",
+					"category": "meetings-notes",
+					"tags": "notes, search, assistant",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Finding the note you half remember from months ago.",
+					"url": "https://mem.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "reflect",
+				"status": "published",
+				"data": {
+					"name": "Reflect",
+					"summary": "A networked notes app with daily pages and AI prompts.",
+					"category": "meetings-notes",
+					"tags": "notes, journal, linked",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Keeping a work journal where each day links back to earlier notes.",
+					"url": "https://reflect.app/",
+					"featured": false
+				}
+			},
+			{
+				"id": "craft",
+				"status": "published",
+				"data": {
+					"name": "Craft",
+					"summary": "A polished document and notes app for Mac, iPad and web.",
+					"category": "meetings-notes",
+					"tags": "documents, notes, design",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Writing a clean one-page plan that looks good when shared.",
+					"url": "https://www.craft.do/",
+					"featured": false
+				}
+			},
+			{
+				"id": "capacities",
+				"status": "published",
+				"data": {
+					"name": "Capacities",
+					"summary": "A notes app built around people, books and other things rather than folders.",
+					"category": "meetings-notes",
+					"tags": "notes, knowledge, organise",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping track of people, meetings and reading in one linked space.",
+					"url": "https://capacities.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "tana",
+				"status": "published",
+				"data": {
+					"name": "Tana",
+					"summary": "A structured notes tool for turning meetings and ideas into reusable systems.",
+					"category": "meetings-notes",
+					"tags": "notes, structure, workflow",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Building a repeatable template for meeting follow-ups.",
+					"url": "https://tana.inc/",
+					"featured": false
+				}
+			},
+			{
+				"id": "logseq",
+				"status": "published",
+				"data": {
+					"name": "Logseq",
+					"summary": "An open-source, local-first outliner for notes and tasks.",
+					"category": "meetings-notes",
+					"tags": "notes, open-source, local",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Daily notes that stay on your machine and link to each other.",
+					"url": "https://logseq.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "todoist",
+				"status": "published",
+				"data": {
+					"name": "Todoist",
+					"summary": "A straightforward task list for home and work, with natural-language dates.",
+					"category": "meetings-notes",
+					"tags": "tasks, planning, everyday",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping the household jobs and work tasks in one list that syncs.",
+					"url": "https://www.todoist.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "things",
+				"status": "published",
+				"data": {
+					"name": "Things",
+					"summary": "A calm, well-designed task manager for Apple devices.",
+					"category": "meetings-notes",
+					"tags": "tasks, apple, planning",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Planning a week without the clutter of a bigger project tool.",
+					"url": "https://culturedcode.com/things/",
+					"featured": false
+				}
+			},
+			{
+				"id": "motion",
+				"status": "published",
+				"data": {
+					"name": "Motion",
+					"summary": "Builds a daily plan around your tasks, deadlines and calendar.",
+					"category": "meetings-notes",
+					"tags": "calendar, tasks, planning",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Seeing whether the work you have agreed to actually fits in the week.",
+					"url": "https://www.usemotion.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "reclaim",
+				"status": "published",
+				"data": {
+					"name": "Reclaim",
+					"summary": "Protects blocks of focus time in your calendar and defends them from meetings.",
+					"category": "meetings-notes",
+					"tags": "calendar, focus, meetings",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Stopping a week of back-to-back meetings from swallowing all your thinking time.",
+					"url": "https://reclaim.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "clockwise",
+				"status": "published",
+				"data": {
+					"name": "Clockwise",
+					"summary": "Rearranges flexible meetings to create longer stretches of focus time.",
+					"category": "meetings-notes",
+					"tags": "calendar, scheduling, teams",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Winning back a two-hour block on a busy shared calendar.",
+					"url": "https://www.getclockwise.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "sunsama",
+				"status": "published",
+				"data": {
+					"name": "Sunsama",
+					"summary": "A daily planning app that pulls tasks and meetings into a realistic day.",
+					"category": "meetings-notes",
+					"tags": "planning, daily, focus",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Ending the day knowing what actually moved and what carries over.",
+					"url": "https://www.sunsama.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "akiflow",
+				"status": "published",
+				"data": {
+					"name": "Akiflow",
+					"summary": "Pulls tasks and events from several apps into one daily timeline.",
+					"category": "meetings-notes",
+					"tags": "tasks, calendar, unified",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Seeing every task and meeting in one place instead of five apps.",
+					"url": "https://akiflow.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "anytype",
+				"status": "published",
+				"data": {
+					"name": "Anytype",
+					"summary": "A local-first, encrypted workspace for notes, tasks and files.",
+					"category": "meetings-notes",
+					"tags": "notes, local, encrypted",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Private notes that sync between your own devices without a central account.",
+					"url": "https://anytype.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "ollama",
+				"status": "published",
+				"data": {
+					"name": "Ollama",
+					"summary": "Runs open language models on your own computer with a single command.",
+					"category": "privacy-local",
+					"tags": "local, models, open-source",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Trying a chatbot that never sends your typing anywhere.",
+					"url": "https://ollama.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "lm-studio",
+				"status": "published",
+				"data": {
+					"name": "LM Studio",
+					"summary": "A desktop app for downloading and chatting with models on your own machine.",
+					"category": "privacy-local",
+					"tags": "local, models, desktop",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Using a local model with a normal chat window rather than a terminal.",
+					"url": "https://lmstudio.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "jan",
+				"status": "published",
+				"data": {
+					"name": "Jan",
+					"summary": "An open-source desktop chat app that runs models offline.",
+					"category": "privacy-local",
+					"tags": "local, chat, open-source",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Working on a laptop with no internet connection.",
+					"url": "https://jan.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "gpt4all",
+				"status": "published",
+				"data": {
+					"name": "GPT4All",
+					"summary": "A free desktop app for local models that can answer questions about your own files.",
+					"category": "privacy-local",
+					"tags": "local, desktop, documents",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Asking questions of private notes without uploading them.",
+					"url": "https://www.nomic.ai/gpt4all",
+					"featured": false
+				}
+			},
+			{
+				"id": "localai",
+				"status": "published",
+				"data": {
+					"name": "LocalAI",
+					"summary": "A self-hosted service that provides an OpenAI-style API for local models.",
+					"category": "privacy-local",
+					"tags": "local, api, self-hosted",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Running a private model for a small internal tool.",
+					"url": "https://localai.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "llama-cpp",
+				"status": "published",
+				"data": {
+					"name": "llama.cpp",
+					"summary": "An efficient engine for running language models on ordinary hardware.",
+					"category": "privacy-local",
+					"tags": "local, open-source, efficient",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Running a model on a modest laptop or a small server.",
+					"url": "https://github.com/ggml-org/llama.cpp",
+					"featured": false
+				}
+			},
+			{
+				"id": "open-webui",
+				"status": "published",
+				"data": {
+					"name": "Open WebUI",
+					"summary": "A friendly chat interface you can run in front of local or hosted models.",
+					"category": "privacy-local",
+					"tags": "local, interface, self-hosted",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Giving a small team one private interface to several models.",
+					"url": "https://openwebui.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "anythingllm",
+				"status": "published",
+				"data": {
+					"name": "AnythingLLM",
+					"summary": "A private workspace that lets you chat with your own documents.",
+					"category": "privacy-local",
+					"tags": "local, documents, workspace",
+					"pricing": "freemium",
+					"privacy": "local",
+					"best_for": "Searching a folder of policy documents privately.",
+					"url": "https://anythingllm.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "librechat",
+				"status": "published",
+				"data": {
+					"name": "LibreChat",
+					"summary": "A self-hosted chat interface that can connect to several model providers.",
+					"category": "privacy-local",
+					"tags": "local, chat, self-hosted",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Trying different models in one private interface.",
+					"url": "https://www.librechat.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "privategpt",
+				"status": "published",
+				"data": {
+					"name": "PrivateGPT",
+					"summary": "Asks questions of your documents entirely on your own machine.",
+					"category": "privacy-local",
+					"tags": "local, documents, open-source",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Working with confidential files that cannot leave the building.",
+					"url": "https://privategpt.dev/",
+					"featured": false
+				}
+			},
+			{
+				"id": "whisper",
+				"status": "published",
+				"data": {
+					"name": "Whisper",
+					"summary": "OpenAI's speech-to-text model, runnable on your own computer.",
+					"category": "privacy-local",
+					"tags": "transcription, local, open-source",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Transcribing a private recording without uploading it.",
+					"url": "https://github.com/openai/whisper",
+					"featured": false
+				}
+			},
+			{
+				"id": "faster-whisper",
+				"status": "published",
+				"data": {
+					"name": "faster-whisper",
+					"summary": "A quicker implementation of Whisper for local transcription.",
+					"category": "privacy-local",
+					"tags": "transcription, local, fast",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Getting through a long recording on an ordinary computer.",
+					"url": "https://github.com/SYSTRAN/faster-whisper",
+					"featured": false
+				}
+			},
+			{
+				"id": "whisper-cpp",
+				"status": "published",
+				"data": {
+					"name": "whisper.cpp",
+					"summary": "A compact version of Whisper that runs on laptops and small devices.",
+					"category": "privacy-local",
+					"tags": "transcription, local, small",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Transcribing voice notes on a machine without a powerful graphics card.",
+					"url": "https://github.com/ggml-org/whisper.cpp",
+					"featured": false
+				}
+			},
+			{
+				"id": "brave-leo",
+				"status": "published",
+				"data": {
+					"name": "Brave Leo",
+					"summary": "An AI assistant built into the Brave browser that can answer about the page you are on.",
+					"category": "privacy-local",
+					"tags": "browser, assistant, privacy",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "Summarising a long article without copying it into another tool.",
+					"url": "https://brave.com/leo/",
+					"featured": false
+				}
+			},
+			{
+				"id": "duckduckgo-ai-chat",
+				"status": "published",
+				"data": {
+					"name": "DuckDuckGo AI Chat",
+					"summary": "A free chat window that talks to several models without an account.",
+					"category": "privacy-local",
+					"tags": "chat, privacy, no-account",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Asking a quick question without signing up to anything.",
+					"url": "https://duck.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "hugging-face",
+				"status": "published",
+				"data": {
+					"name": "Hugging Face",
+					"summary": "A large library of open models and demos you can run or download.",
+					"category": "privacy-local",
+					"tags": "models, open-source, community",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Finding an open model for a specific task.",
+					"url": "https://huggingface.co/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pinokio",
+				"status": "published",
+				"data": {
+					"name": "Pinokio",
+					"summary": "A launcher that installs and runs local AI apps without command-line fuss.",
+					"category": "privacy-local",
+					"tags": "installer, local, apps",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Trying local image or chat tools when setup instructions are intimidating.",
+					"url": "https://pinokio.co/",
+					"featured": false
+				}
+			},
+			{
+				"id": "text-generation-webui",
+				"status": "published",
+				"data": {
+					"name": "Text Generation WebUI",
+					"summary": "A flexible web interface for running local language models.",
+					"category": "privacy-local",
+					"tags": "local, models, web-ui",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Experimenting with different model files on your own machine.",
+					"url": "https://github.com/oobabooga/text-generation-webui",
+					"featured": false
+				}
+			},
+			{
+				"id": "comfyui",
+				"status": "published",
+				"data": {
+					"name": "ComfyUI",
+					"summary": "A node-based interface for building image-generation workflows on your own computer.",
+					"category": "privacy-local",
+					"tags": "images, local, workflow",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Repeating a careful image process with the same settings.",
+					"url": "https://www.comfy.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "invokeai",
+				"status": "published",
+				"data": {
+					"name": "InvokeAI",
+					"summary": "A local image studio with a canvas for editing and generating pictures.",
+					"category": "privacy-local",
+					"tags": "images, local, canvas",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Editing an image privately while keeping a visual history.",
+					"url": "https://invoke.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "diffusionbee",
+				"status": "published",
+				"data": {
+					"name": "DiffusionBee",
+					"summary": "A simple app for generating images locally on an Apple computer.",
+					"category": "privacy-local",
+					"tags": "images, mac, local",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Making a picture on a Mac without an account or an internet connection.",
+					"url": "https://diffusionbee.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "upscayl",
+				"status": "published",
+				"data": {
+					"name": "Upscayl",
+					"summary": "Enlarges a small or soft image without sending it to a website.",
+					"category": "privacy-local",
+					"tags": "images, upscaling, local",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Making an old family photo large enough to print.",
+					"url": "https://upscayl.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "iopaint",
+				"status": "published",
+				"data": {
+					"name": "IOPaint",
+					"summary": "Removes objects and fills gaps in pictures, running on your own computer.",
+					"category": "privacy-local",
+					"tags": "images, remove, local",
+					"pricing": "open-source",
+					"privacy": "local",
+					"best_for": "Cleaning up a personal photo without uploading it.",
+					"url": "https://github.com/Sanster/IOPaint",
+					"featured": false
+				}
+			},
+			{
+				"id": "bitwarden",
+				"status": "published",
+				"data": {
+					"name": "Bitwarden",
+					"summary": "An open-source password manager with a free tier for one person.",
+					"category": "privacy-local",
+					"tags": "passwords, security, open-source",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping unique passwords without trying to remember them all.",
+					"url": "https://bitwarden.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "1password",
+				"status": "published",
+				"data": {
+					"name": "1Password",
+					"summary": "A polished password manager for families and small teams.",
+					"category": "privacy-local",
+					"tags": "passwords, families, security",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Sharing a few passwords safely with a partner or a small team.",
+					"url": "https://1password.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-ai-edge-eloquent",
+				"status": "published",
+				"data": {
+					"name": "Google AI Edge Eloquent",
+					"summary": "On-device writing and speech tools that work without sending text to a server.",
+					"category": "privacy-local",
+					"tags": "on-device, keyboard, google",
+					"pricing": "free",
+					"privacy": "local",
+					"best_for": "Getting writing suggestions on a phone that stays offline.",
+					"url": "https://ai.google.dev/edge",
+					"featured": false
+				}
+			},
+			{
+				"id": "perplexity",
+				"status": "published",
+				"data": {
+					"name": "Perplexity",
+					"summary": "Answers a question and shows the pages it used, so you can check them yourself.",
+					"category": "research-factcheck",
+					"tags": "search, sources, questions",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting a starting point on a topic with links you can open and verify.",
+					"url": "https://www.perplexity.ai/",
+					"featured": true
+				}
+			},
+			{
+				"id": "elicit",
+				"status": "published",
+				"data": {
+					"name": "Elicit",
+					"summary": "Finds research papers and pulls out the findings into a table you can scan.",
+					"category": "research-factcheck",
+					"tags": "research, papers, evidence",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Comparing what several studies say about the same question.",
+					"url": "https://elicit.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "consensus",
+				"status": "published",
+				"data": {
+					"name": "Consensus",
+					"summary": "Searches scientific papers and summarises what the evidence says, with citations.",
+					"category": "research-factcheck",
+					"tags": "research, evidence, health",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Checking whether a health claim is supported by more than one study.",
+					"url": "https://consensus.app/",
+					"featured": false
+				}
+			},
+			{
+				"id": "scispace",
+				"status": "published",
+				"data": {
+					"name": "SciSpace",
+					"summary": "Explains passages in academic papers and answers questions about the text.",
+					"category": "research-factcheck",
+					"tags": "papers, reading, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting through a dense paper when the methods section is unfamiliar.",
+					"url": "https://scispace.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "semantic-scholar",
+				"status": "published",
+				"data": {
+					"name": "Semantic Scholar",
+					"summary": "A free academic search engine that highlights influential papers and citations.",
+					"category": "research-factcheck",
+					"tags": "papers, citations, search",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Finding the key papers on a topic without wading through adverts.",
+					"url": "https://www.semanticscholar.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "research-rabbit",
+				"status": "published",
+				"data": {
+					"name": "ResearchRabbit",
+					"summary": "Maps related papers visually so you can see who builds on whom.",
+					"category": "research-factcheck",
+					"tags": "papers, mapping, research",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Exploring the neighbourhood around one paper you already trust.",
+					"url": "https://www.researchrabbit.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "scholarcy",
+				"status": "published",
+				"data": {
+					"name": "Scholarcy",
+					"summary": "Turns a long paper into a structured summary with key points and figures.",
+					"category": "research-factcheck",
+					"tags": "papers, summaries, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Deciding in five minutes whether a report is worth reading in full.",
+					"url": "https://www.scholarcy.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "scite",
+				"status": "published",
+				"data": {
+					"name": "Scite",
+					"summary": "Shows whether later papers support or dispute a claim, with the snippets to prove it.",
+					"category": "research-factcheck",
+					"tags": "citations, papers, evidence",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Checking whether a widely quoted finding still holds up.",
+					"url": "https://scite.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "connected-papers",
+				"status": "published",
+				"data": {
+					"name": "Connected Papers",
+					"summary": "Builds a graph of papers related to one you paste in.",
+					"category": "research-factcheck",
+					"tags": "papers, mapping, research",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Finding earlier work behind a paper you have been given.",
+					"url": "https://www.connectedpapers.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "litmaps",
+				"status": "published",
+				"data": {
+					"name": "Litmaps",
+					"summary": "Tracks new papers that cite the work you are following.",
+					"category": "research-factcheck",
+					"tags": "papers, mapping, alerts",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping up with a topic without checking the journal every week.",
+					"url": "https://www.litmaps.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "zotero",
+				"status": "published",
+				"data": {
+					"name": "Zotero",
+					"summary": "Free, open-source reference manager for collecting sources and building citations.",
+					"category": "research-factcheck",
+					"tags": "references, citations, notes",
+					"pricing": "open-source",
+					"privacy": "account-required",
+					"best_for": "Keeping every source for an essay in one place with its citation ready.",
+					"url": "https://www.zotero.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "notebooklm",
+				"status": "published",
+				"data": {
+					"name": "NotebookLM",
+					"summary": "Reads the documents and links you give it, then answers questions using only those sources.",
+					"category": "research-factcheck",
+					"tags": "notes, sources, summaries",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Getting answers from your own notes, with citations back to the passage.",
+					"url": "https://notebook.google.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "you-com",
+				"status": "published",
+				"data": {
+					"name": "You.com",
+					"summary": "A search engine with an AI assistant that can compare sources for you.",
+					"category": "research-factcheck",
+					"tags": "search, chat, sources",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Researching a product or service across several pages at once.",
+					"url": "https://you.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "kagi",
+				"status": "published",
+				"data": {
+					"name": "Kagi",
+					"summary": "A paid search engine with no adverts, plus helpers that summarise results.",
+					"category": "research-factcheck",
+					"tags": "search, no-ads, privacy",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Escaping advert-heavy search results when you need a straight answer.",
+					"url": "https://kagi.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "andi",
+				"status": "published",
+				"data": {
+					"name": "Andi",
+					"summary": "A small search assistant that answers questions and cites its sources.",
+					"category": "research-factcheck",
+					"tags": "search, answers, privacy",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "A quick, readable answer without creating an account.",
+					"url": "https://andisearch.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "glasp",
+				"status": "published",
+				"data": {
+					"name": "Glasp",
+					"summary": "Collects your highlights from articles and books, then summarises them.",
+					"category": "research-factcheck",
+					"tags": "highlights, reading, notes",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Keeping the useful sentences from a day of reading in one place.",
+					"url": "https://glasp.co/",
+					"featured": false
+				}
+			},
+			{
+				"id": "readwise-reader",
+				"status": "published",
+				"data": {
+					"name": "Readwise Reader",
+					"summary": "A reading app that saves long articles and turns highlights into searchable notes.",
+					"category": "research-factcheck",
+					"tags": "reading, highlights, newsletters",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Reading long reports later and still finding the quotes you need.",
+					"url": "https://readwise.io/read",
+					"featured": false
+				}
+			},
+			{
+				"id": "matter",
+				"status": "published",
+				"data": {
+					"name": "Matter",
+					"summary": "A calm reading app for saved articles, with highlights and a weekly digest.",
+					"category": "research-factcheck",
+					"tags": "reading, newsletters, highlights",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Keeping newsletters and essays in one place worth returning to.",
+					"url": "https://getmatter.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "humata",
+				"status": "published",
+				"data": {
+					"name": "Humata",
+					"summary": "Answers questions about a PDF and points to the page it used.",
+					"category": "research-factcheck",
+					"tags": "pdf, documents, questions",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Finding one clause in a long policy or contract.",
+					"url": "https://www.humata.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "chatpdf",
+				"status": "published",
+				"data": {
+					"name": "ChatPDF",
+					"summary": "Summarises a PDF and answers questions about its contents.",
+					"category": "research-factcheck",
+					"tags": "pdf, summaries, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting the main points of a research report before a meeting.",
+					"url": "https://www.chatpdf.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pdf-ai",
+				"status": "published",
+				"data": {
+					"name": "PDF.ai",
+					"summary": "A chat window for a single document, with answers tied to the text.",
+					"category": "research-factcheck",
+					"tags": "pdf, documents, chat",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Asking a manual or report a specific question instead of reading it all.",
+					"url": "https://pdf.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "explainpaper",
+				"status": "published",
+				"data": {
+					"name": "Explainpaper",
+					"summary": "Explains a highlighted sentence from an academic paper in plain English.",
+					"category": "research-factcheck",
+					"tags": "papers, study, plain-english",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting past one confusing sentence in a paper you need to understand.",
+					"url": "https://www.explainpaper.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-fact-check-explorer",
+				"status": "published",
+				"data": {
+					"name": "Google Fact Check Explorer",
+					"summary": "Searches fact-checking articles from around the world about a claim or topic.",
+					"category": "research-factcheck",
+					"tags": "fact-check, claims, news",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Seeing whether a viral claim has already been checked by a newsroom.",
+					"url": "https://toolbox.google.com/factcheck/explorer",
+					"featured": false
+				}
+			},
+			{
+				"id": "disco",
+				"status": "published",
+				"data": {
+					"name": "Disco",
+					"summary": "A Google Labs experiment that turns a topic into a browsable set of related ideas.",
+					"category": "research-factcheck",
+					"tags": "google, learning, exploration",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Exploring a new subject without knowing the right search words yet.",
+					"url": "https://labs.google/disco",
+					"featured": false
+				}
+			},
+			{
+				"id": "stax",
+				"status": "published",
+				"data": {
+					"name": "Stax",
+					"summary": "A Google Labs research notebook that helps organise material and follow leads.",
+					"category": "research-factcheck",
+					"tags": "google, research, notes",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Keeping a topic and its sources together while you investigate.",
+					"url": "https://labs.google/stax",
+					"featured": false
+				}
+			},
+			{
+				"id": "vantage",
+				"status": "published",
+				"data": {
+					"name": "Vantage",
+					"summary": "A Google Labs tool for comparing perspectives on a question.",
+					"category": "research-factcheck",
+					"tags": "google, analysis, exploration",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Seeing how different sources frame the same subject.",
+					"url": "https://labs.google/vantage",
+					"featured": false
+				}
+			},
+			{
+				"id": "scamadviser",
+				"status": "published",
+				"data": {
+					"name": "ScamAdviser",
+					"summary": "Gives a trust score for a shopping site and explains the signals behind it.",
+					"category": "safety-scams",
+					"tags": "websites, scams, checking",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking an unfamiliar shop before entering card details.",
+					"url": "https://www.scamadviser.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "virustotal",
+				"status": "published",
+				"data": {
+					"name": "VirusTotal",
+					"summary": "Checks a file or link against dozens of security scanners at once.",
+					"category": "safety-scams",
+					"tags": "files, links, malware",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking an unexpected attachment before opening it.",
+					"url": "https://www.virustotal.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "urlvoid",
+				"status": "published",
+				"data": {
+					"name": "URLVoid",
+					"summary": "Shows where a website is registered and whether it has a poor reputation.",
+					"category": "safety-scams",
+					"tags": "links, reputation, websites",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a link from a text message before tapping it.",
+					"url": "https://www.urlvoid.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-safe-browsing",
+				"status": "published",
+				"data": {
+					"name": "Google Safe Browsing",
+					"summary": "Checks whether a site is currently listed as unsafe by Google.",
+					"category": "safety-scams",
+					"tags": "links, google, safety",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "A second opinion on a suspicious web address.",
+					"url": "https://transparencyreport.google.com/safe-browsing/search",
+					"featured": false
+				}
+			},
+			{
+				"id": "have-i-been-pwned",
+				"status": "published",
+				"data": {
+					"name": "Have I Been Pwned",
+					"summary": "Tells you whether your email address appeared in a known data breach.",
+					"category": "safety-scams",
+					"tags": "breaches, email, passwords",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Deciding whether a password needs changing after a breach in the news.",
+					"url": "https://haveibeenpwned.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "hive-moderation",
+				"status": "published",
+				"data": {
+					"name": "Hive Moderation",
+					"summary": "Detects AI-generated images, video and text, with a demo you can try.",
+					"category": "safety-scams",
+					"tags": "images, deepfakes, moderation",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Testing whether a picture is likely to have been generated.",
+					"url": "https://hivemoderation.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "ai-or-not",
+				"status": "published",
+				"data": {
+					"name": "AI or Not",
+					"summary": "Uploads an image or audio clip and estimates whether it was AI-generated.",
+					"category": "safety-scams",
+					"tags": "images, deepfakes, detection",
+					"pricing": "freemium",
+					"privacy": "no-account",
+					"best_for": "A quick check on a portrait that looks slightly too polished.",
+					"url": "https://www.aiornot.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "deepware",
+				"status": "published",
+				"data": {
+					"name": "Deepware Scanner",
+					"summary": "Scans a video for signs that a face has been swapped or manipulated.",
+					"category": "safety-scams",
+					"tags": "video, deepfakes, detection",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a short clip before sharing it onwards.",
+					"url": "https://deepware.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "reality-defender",
+				"status": "published",
+				"data": {
+					"name": "Reality Defender",
+					"summary": "Detects manipulated audio, video and images for businesses and public bodies.",
+					"category": "safety-scams",
+					"tags": "deepfakes, enterprise, verification",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Verifying a video before it is used in a public statement.",
+					"url": "https://www.realitydefender.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "truepic",
+				"status": "published",
+				"data": {
+					"name": "Truepic",
+					"summary": "Captures photos and videos with information that can prove where they came from.",
+					"category": "safety-scams",
+					"tags": "verification, photos, provenance",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Recording evidence that needs a trustworthy time and place attached.",
+					"url": "https://truepic.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "invid",
+				"status": "published",
+				"data": {
+					"name": "InVID",
+					"summary": "A free browser extension for checking the source and history of a video.",
+					"category": "safety-scams",
+					"tags": "video, verification, browser",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Finding the original upload of a clip that is being shared out of context.",
+					"url": "https://www.invid-project.eu/",
+					"featured": false
+				}
+			},
+			{
+				"id": "fotoforensics",
+				"status": "published",
+				"data": {
+					"name": "FotoForensics",
+					"summary": "Analyses an image for signs of editing and shows the hidden metadata.",
+					"category": "safety-scams",
+					"tags": "images, forensics, editing",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Seeing whether a photo has been altered before you trust it.",
+					"url": "https://fotoforensics.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "forensically",
+				"status": "published",
+				"data": {
+					"name": "Forensically",
+					"summary": "Browser tools for zooming into an image and looking for edited regions.",
+					"category": "safety-scams",
+					"tags": "images, forensics, browser",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Looking closer at a picture without installing software.",
+					"url": "https://29a.ch/photo-forensics/",
+					"featured": false
+				}
+			},
+			{
+				"id": "tineye",
+				"status": "published",
+				"data": {
+					"name": "TinEye",
+					"summary": "Reverse image search that finds where else a picture has appeared.",
+					"category": "safety-scams",
+					"tags": "reverse-search, images, origin",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Tracking down the original of a photo used in a scam advert.",
+					"url": "https://tineye.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "google-lens",
+				"status": "published",
+				"data": {
+					"name": "Google Lens",
+					"summary": "Searches with a photo to identify objects, places and matching images.",
+					"category": "safety-scams",
+					"tags": "images, search, google",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking whether a profile picture has been used elsewhere online.",
+					"url": "https://lens.google/",
+					"featured": false
+				}
+			},
+			{
+				"id": "snopes",
+				"status": "published",
+				"data": {
+					"name": "Snopes",
+					"summary": "A long-running fact-checking site covering viral claims and hoaxes.",
+					"category": "safety-scams",
+					"tags": "fact-check, rumours, news",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a story that is spreading quickly in a family group chat.",
+					"url": "https://www.snopes.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "full-fact",
+				"status": "published",
+				"data": {
+					"name": "Full Fact",
+					"summary": "An independent UK fact-checking charity covering public claims and news.",
+					"category": "safety-scams",
+					"tags": "fact-check, uk, politics",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a claim about UK services or politics.",
+					"url": "https://fullfact.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "politifact",
+				"status": "published",
+				"data": {
+					"name": "PolitiFact",
+					"summary": "Rates the accuracy of claims made by public figures in the United States.",
+					"category": "safety-scams",
+					"tags": "fact-check, us, politics",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking a quote attributed to a politician.",
+					"url": "https://www.politifact.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "afp-fact-check",
+				"status": "published",
+				"data": {
+					"name": "AFP Fact Check",
+					"summary": "International fact-checking from AFP, with a searchable archive.",
+					"category": "safety-scams",
+					"tags": "fact-check, international, news",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Finding out whether a viral video has already been debunked.",
+					"url": "https://factcheck.afp.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "bbc-verify",
+				"status": "published",
+				"data": {
+					"name": "BBC Verify",
+					"summary": "The BBC's visual verification and fact-checking team, with explainers on what to check.",
+					"category": "safety-scams",
+					"tags": "fact-check, verification, news",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Learning how journalists confirm a photo or video is genuine.",
+					"url": "https://www.bbc.com/news/bbcverify",
+					"featured": false
+				}
+			},
+			{
+				"id": "get-safe-online",
+				"status": "published",
+				"data": {
+					"name": "Get Safe Online",
+					"summary": "Plain-English UK advice on scams, passwords and safer devices.",
+					"category": "safety-scams",
+					"tags": "advice, uk, safety",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking the right steps after a suspicious phone call.",
+					"url": "https://www.getsafeonline.org/",
+					"featured": false
+				}
+			},
+			{
+				"id": "action-fraud",
+				"status": "published",
+				"data": {
+					"name": "Action Fraud",
+					"summary": "The UK's national reporting service for fraud and cybercrime.",
+					"category": "safety-scams",
+					"tags": "reporting, uk, police",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Reporting a scam that has already cost money.",
+					"url": "https://www.actionfraud.police.uk/",
+					"featured": false
+				}
+			},
+			{
+				"id": "take-five",
+				"status": "published",
+				"data": {
+					"name": "Take Five",
+					"summary": "A UK campaign with simple pause-and-check advice for financial scams.",
+					"category": "safety-scams",
+					"tags": "fraud, advice, uk",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Remembering what to do when a message pressures you to pay quickly.",
+					"url": "https://takefive-stopfraud.org.uk/",
+					"featured": false
+				}
+			},
+			{
+				"id": "bitdefender-scamio",
+				"status": "published",
+				"data": {
+					"name": "Bitdefender Scamio",
+					"summary": "Paste a message or screenshot and it explains whether it looks like a scam.",
+					"category": "safety-scams",
+					"tags": "scams, messages, checking",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Getting a second opinion on a strange text before replying.",
+					"url": "https://scamio.bitdefender.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "norton-genie",
+				"status": "published",
+				"data": {
+					"name": "Norton Genie",
+					"summary": "A free assistant that reviews a suspicious message or link and explains the risk.",
+					"category": "safety-scams",
+					"tags": "scams, messages, checking",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Checking an email that claims to be from your bank.",
+					"url": "https://genie.norton.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "runway",
+				"status": "published",
+				"data": {
+					"name": "Runway",
+					"summary": "Video generation and editing tools, from short clips to removing objects from footage.",
+					"category": "video-audio",
+					"tags": "video, editing, generation",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a short visual for a talk without filming anything.",
+					"url": "https://runway.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "pika",
+				"status": "published",
+				"data": {
+					"name": "Pika",
+					"summary": "Turns a text prompt or a still image into a short moving clip.",
+					"category": "video-audio",
+					"tags": "video, generation, social",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Giving a still image a little movement for a social post.",
+					"url": "https://pika.art/",
+					"featured": false
+				}
+			},
+			{
+				"id": "luma-dream-machine",
+				"status": "published",
+				"data": {
+					"name": "Luma Dream Machine",
+					"summary": "Generates short video clips and camera moves from a description or image.",
+					"category": "video-audio",
+					"tags": "video, generation, 3d",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Testing a camera move before committing to a shoot.",
+					"url": "https://lumalabs.ai/dream-machine",
+					"featured": false
+				}
+			},
+			{
+				"id": "kling",
+				"status": "published",
+				"data": {
+					"name": "Kling AI",
+					"summary": "A video generator for short clips from text or a starting image.",
+					"category": "video-audio",
+					"tags": "video, generation, international",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a quick moving background for a short clip.",
+					"url": "https://kling.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "sora",
+				"status": "published",
+				"data": {
+					"name": "Sora",
+					"summary": "OpenAI's video generator for short scenes built from a written description.",
+					"category": "video-audio",
+					"tags": "video, generation, openai",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Roughing out a scene idea when no footage exists.",
+					"url": "https://openai.com/sora/",
+					"featured": false
+				}
+			},
+			{
+				"id": "heygen",
+				"status": "published",
+				"data": {
+					"name": "HeyGen",
+					"summary": "Makes a talking presenter video from a script, using an avatar or your own footage.",
+					"category": "video-audio",
+					"tags": "avatars, video, training",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Turning a written induction script into a short video.",
+					"url": "https://www.heygen.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "synthesia",
+				"status": "published",
+				"data": {
+					"name": "Synthesia",
+					"summary": "A business video platform for presenter-led training clips in many languages.",
+					"category": "video-audio",
+					"tags": "avatars, training, business",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Updating a staff training video without rebooking a presenter.",
+					"url": "https://www.synthesia.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "d-id",
+				"status": "published",
+				"data": {
+					"name": "D-ID",
+					"summary": "Animates a portrait photo to speak a short script.",
+					"category": "video-audio",
+					"tags": "avatars, video, photos",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a short welcome message from a still photograph.",
+					"url": "https://www.d-id.com/",
+					"safety_note": "Only animate a face you have permission to use, and say clearly that the result is generated.",
+					"featured": false
+				}
+			},
+			{
+				"id": "descript",
+				"status": "published",
+				"data": {
+					"name": "Descript",
+					"summary": "Edits audio and video by editing the transcript, with filler-word removal and studio sound.",
+					"category": "video-audio",
+					"tags": "podcast, editing, transcript",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Cutting the ums and long pauses out of a podcast recording.",
+					"url": "https://www.descript.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "capcut",
+				"status": "published",
+				"data": {
+					"name": "CapCut",
+					"summary": "A free video editor with captions, templates and background removal.",
+					"category": "video-audio",
+					"tags": "video, editing, mobile",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a captioned vertical video on a phone.",
+					"url": "https://www.capcut.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "invideo",
+				"status": "published",
+				"data": {
+					"name": "InVideo AI",
+					"summary": "Builds a video from a written brief using stock clips, voiceover and captions.",
+					"category": "video-audio",
+					"tags": "video, script, stock",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Producing a first draft explainer from a paragraph of text.",
+					"url": "https://invideo.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "pictory",
+				"status": "published",
+				"data": {
+					"name": "Pictory",
+					"summary": "Turns an article or script into a short video with matching visuals and captions.",
+					"category": "video-audio",
+					"tags": "video, articles, captions",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Reusing a blog post as a short video for social media.",
+					"url": "https://pictory.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "opusclip",
+				"status": "published",
+				"data": {
+					"name": "OpusClip",
+					"summary": "Finds the strongest moments in a long video and cuts them into short clips.",
+					"category": "video-audio",
+					"tags": "video, clips, social",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting six short clips out of one recorded talk.",
+					"url": "https://www.opus.pro/",
+					"featured": false
+				}
+			},
+			{
+				"id": "veed",
+				"status": "published",
+				"data": {
+					"name": "VEED",
+					"summary": "Browser video editing with automatic captions, translation and background removal.",
+					"category": "video-audio",
+					"tags": "video, captions, editing",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Adding accurate subtitles to a clip without editing software.",
+					"url": "https://www.veed.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "elevenlabs",
+				"status": "published",
+				"data": {
+					"name": "ElevenLabs",
+					"summary": "Converts written text into natural-sounding speech in many voices and languages.",
+					"category": "video-audio",
+					"tags": "voice, speech, narration",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Narrating a short explainer without recording your own voice.",
+					"url": "https://elevenlabs.io/",
+					"safety_note": "Do not clone someone's voice without their clear permission.",
+					"featured": false
+				}
+			},
+			{
+				"id": "murf",
+				"status": "published",
+				"data": {
+					"name": "Murf",
+					"summary": "A text-to-speech studio for presentations, training and explainer videos.",
+					"category": "video-audio",
+					"tags": "voice, narration, business",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Narrating a slide deck in a steady, clear voice.",
+					"url": "https://murf.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "resemble-ai",
+				"status": "published",
+				"data": {
+					"name": "Resemble AI",
+					"summary": "Generates and clones voices for narration and audio production.",
+					"category": "video-audio",
+					"tags": "voice, cloning, audio",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a narration voice that stays consistent across several clips.",
+					"url": "https://www.resemble.ai/",
+					"safety_note": "Only clone a voice you have permission to use.",
+					"featured": false
+				}
+			},
+			{
+				"id": "speechify",
+				"status": "published",
+				"data": {
+					"name": "Speechify",
+					"summary": "Reads documents, web pages and PDFs aloud in a natural voice.",
+					"category": "video-audio",
+					"tags": "reading, audio, accessibility",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Listening to a long report while walking or doing chores.",
+					"url": "https://speechify.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "adobe-podcast",
+				"status": "published",
+				"data": {
+					"name": "Adobe Podcast",
+					"summary": "Free browser tools for cleaning up speech and removing room echo.",
+					"category": "video-audio",
+					"tags": "audio, cleanup, podcast",
+					"pricing": "free",
+					"privacy": "account-required",
+					"best_for": "Making a phone recording sound as if it was made in a quiet room.",
+					"url": "https://podcast.adobe.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "auphonic",
+				"status": "published",
+				"data": {
+					"name": "Auphonic",
+					"summary": "Levels and cleans up recorded speech, with free hours each month.",
+					"category": "video-audio",
+					"tags": "audio, levels, podcast",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Matching the volume of two people recorded on different microphones.",
+					"url": "https://auphonic.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "krisp",
+				"status": "published",
+				"data": {
+					"name": "Krisp",
+					"summary": "Removes background noise and echo from calls and recordings.",
+					"category": "video-audio",
+					"tags": "noise, calls, meetings",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Taking a call from a noisy kitchen without apologising for it.",
+					"url": "https://krisp.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "lalal-ai",
+				"status": "published",
+				"data": {
+					"name": "LALAL.AI",
+					"summary": "Separates vocals and instruments from a recording into separate tracks.",
+					"category": "video-audio",
+					"tags": "stems, audio, music",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Pulling the vocals out of a song for a practice recording.",
+					"url": "https://www.lalal.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "moises",
+				"status": "published",
+				"data": {
+					"name": "Moises",
+					"summary": "Separates a track into parts and can slow it down or change its key.",
+					"category": "video-audio",
+					"tags": "music, practice, stems",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Learning a guitar part by slowing the original down.",
+					"url": "https://www.moises.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "suno",
+				"status": "published",
+				"data": {
+					"name": "Suno",
+					"summary": "Generates short songs with vocals from a description or lyrics.",
+					"category": "video-audio",
+					"tags": "music, generation, songs",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a playful birthday song when you have no musical skill.",
+					"url": "https://suno.com/",
+					"safety_note": "Keep voices and styles of real artists out of the prompt.",
+					"featured": false
+				}
+			},
+			{
+				"id": "udio",
+				"status": "published",
+				"data": {
+					"name": "Udio",
+					"summary": "Another music generator that builds a track from a prompt and lets you extend it.",
+					"category": "video-audio",
+					"tags": "music, generation, songs",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a short backing track for a home video.",
+					"url": "https://www.udio.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "soundraw",
+				"status": "published",
+				"data": {
+					"name": "Soundraw",
+					"summary": "Generates royalty-free background music by mood, length and tempo.",
+					"category": "video-audio",
+					"tags": "music, royalty-free, background",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "A calm background track for a presentation that will not trigger a copyright claim.",
+					"url": "https://soundraw.io/",
+					"featured": false
+				}
+			},
+			{
+				"id": "chatgpt",
+				"status": "published",
+				"data": {
+					"name": "ChatGPT",
+					"summary": "A general assistant for drafting, explaining and thinking out loud.",
+					"category": "writing-admin",
+					"tags": "writing, chat, everyday",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Rewriting a letter, planning a trip, or getting a plain-English explanation.",
+					"url": "https://chatgpt.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "claude",
+				"status": "published",
+				"data": {
+					"name": "Claude",
+					"summary": "A patient writing and reading assistant that handles long documents well.",
+					"category": "writing-admin",
+					"tags": "writing, documents, analysis",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Summarising a long report or tidying a piece of writing you already trust.",
+					"url": "https://claude.ai/",
+					"featured": true
+				}
+			},
+			{
+				"id": "google-gemini",
+				"status": "published",
+				"data": {
+					"name": "Google Gemini",
+					"summary": "Google's assistant for writing, planning and asking questions about what is on screen.",
+					"category": "writing-admin",
+					"tags": "writing, google, everyday",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Drafting a message or making sense of a long email thread.",
+					"url": "https://gemini.google.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "microsoft-copilot",
+				"status": "published",
+				"data": {
+					"name": "Microsoft Copilot",
+					"summary": "Microsoft's assistant for drafting, searching and working inside Office documents.",
+					"category": "writing-admin",
+					"tags": "writing, microsoft, work",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Turning rough notes into a tidy Word document or slide outline.",
+					"url": "https://copilot.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "grammarly",
+				"status": "published",
+				"data": {
+					"name": "Grammarly",
+					"summary": "Checks spelling, grammar and tone as you write, in the browser or in email.",
+					"category": "writing-admin",
+					"tags": "grammar, editing, email",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Catching a clumsy sentence before you send an important email.",
+					"url": "https://www.grammarly.com/",
+					"featured": true
+				}
+			},
+			{
+				"id": "quillbot",
+				"status": "published",
+				"data": {
+					"name": "QuillBot",
+					"summary": "Rewrites a sentence or paragraph in a different tone or length.",
+					"category": "writing-admin",
+					"tags": "paraphrase, editing, study",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a dense paragraph easier to read without changing its meaning.",
+					"url": "https://quillbot.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "wordtune",
+				"status": "published",
+				"data": {
+					"name": "Wordtune",
+					"summary": "Offers alternative ways to phrase a sentence you have already written.",
+					"category": "writing-admin",
+					"tags": "rewrite, editing, tone",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Finding a warmer or shorter way to say the same thing.",
+					"url": "https://www.wordtune.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "prowritingaid",
+				"status": "published",
+				"data": {
+					"name": "ProWritingAid",
+					"summary": "A detailed style and clarity checker for longer pieces of writing.",
+					"category": "writing-admin",
+					"tags": "editing, style, reports",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Editing a report or newsletter for repeated words and tangled sentences.",
+					"url": "https://prowritingaid.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "jasper",
+				"status": "published",
+				"data": {
+					"name": "Jasper",
+					"summary": "A writing tool aimed at marketing copy, with templates for campaigns and adverts.",
+					"category": "writing-admin",
+					"tags": "marketing, copywriting, brand",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Drafting several versions of a product description in one sitting.",
+					"url": "https://www.jasper.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "copy-ai",
+				"status": "published",
+				"data": {
+					"name": "Copy.ai",
+					"summary": "Generates marketing and sales copy, with workflows for repeated writing tasks.",
+					"category": "writing-admin",
+					"tags": "marketing, copywriting, workflow",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Writing a first draft of a landing page or a batch of social posts.",
+					"url": "https://www.copy.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "writesonic",
+				"status": "published",
+				"data": {
+					"name": "Writesonic",
+					"summary": "Blog and marketing writing help with search-friendly outlines and drafts.",
+					"category": "writing-admin",
+					"tags": "marketing, blog, seo",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Turning a rough outline into a readable first draft of an article.",
+					"url": "https://writesonic.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "rytr",
+				"status": "published",
+				"data": {
+					"name": "Rytr",
+					"summary": "A small, inexpensive writing assistant for short pieces and everyday messages.",
+					"category": "writing-admin",
+					"tags": "writing, short-form, budget",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Writing a short bio, caption or thank-you note quickly.",
+					"url": "https://rytr.me/",
+					"featured": false
+				}
+			},
+			{
+				"id": "notion-ai",
+				"status": "published",
+				"data": {
+					"name": "Notion AI",
+					"summary": "Writing and summarising help inside Notion pages and databases.",
+					"category": "writing-admin",
+					"tags": "notes, documents, workspace",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Summarising meeting notes or drafting a project brief in the page you already use.",
+					"url": "https://www.notion.com/product/ai",
+					"featured": false
+				}
+			},
+			{
+				"id": "shortwave",
+				"status": "published",
+				"data": {
+					"name": "Shortwave",
+					"summary": "An email client that can summarise threads and draft replies for you.",
+					"category": "writing-admin",
+					"tags": "email, inbox, search",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting the gist of a forty-message thread before replying.",
+					"url": "https://www.shortwave.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "superhuman",
+				"status": "published",
+				"data": {
+					"name": "Superhuman",
+					"summary": "A fast email client with AI writing and scheduling helpers.",
+					"category": "writing-admin",
+					"tags": "email, speed, inbox",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Working through a busy inbox without losing track of what matters.",
+					"url": "https://superhuman.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "sanebox",
+				"status": "published",
+				"data": {
+					"name": "SaneBox",
+					"summary": "Sorts less important email out of your inbox so the useful messages stand out.",
+					"category": "writing-admin",
+					"tags": "email, filters, focus",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Stopping newsletters and receipts from burying a message from a real person.",
+					"url": "https://www.sanebox.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "spark-mail",
+				"status": "published",
+				"data": {
+					"name": "Spark Mail",
+					"summary": "An email app with smart sorting and AI-assisted replies on phone and desktop.",
+					"category": "writing-admin",
+					"tags": "email, inbox, mobile",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Clearing a crowded inbox on your phone in a few minutes.",
+					"url": "https://sparkmailapp.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "text-blaze",
+				"status": "published",
+				"data": {
+					"name": "Text Blaze",
+					"summary": "Saves reusable snippets so you can type a whole reply with a short shortcut.",
+					"category": "writing-admin",
+					"tags": "snippets, email, admin",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Answering the same five support questions without retyping them.",
+					"url": "https://blaze.today/",
+					"featured": false
+				}
+			},
+			{
+				"id": "lavender",
+				"status": "published",
+				"data": {
+					"name": "Lavender",
+					"summary": "Coaches you towards shorter, clearer sales emails and scores a draft.",
+					"category": "writing-admin",
+					"tags": "email, sales, coaching",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Cutting a long outreach email down to the part someone will actually read.",
+					"url": "https://www.lavender.ai/",
+					"featured": false
+				}
+			},
+			{
+				"id": "lex",
+				"status": "published",
+				"data": {
+					"name": "Lex",
+					"summary": "A clean writing editor with an assistant for unblocking a stuck paragraph.",
+					"category": "writing-admin",
+					"tags": "writing, editor, drafting",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Getting past a blank page without leaving your draft.",
+					"url": "https://lex.page/",
+					"featured": false
+				}
+			},
+			{
+				"id": "sudowrite",
+				"status": "published",
+				"data": {
+					"name": "Sudowrite",
+					"summary": "A writing partner built for fiction, with help for scenes, characters and description.",
+					"category": "writing-admin",
+					"tags": "fiction, story, creative",
+					"pricing": "paid",
+					"privacy": "account-required",
+					"best_for": "Finding a different way to describe a scene in a short story.",
+					"url": "https://www.sudowrite.com/",
+					"featured": false
+				}
+			},
+			{
+				"id": "gamma",
+				"status": "published",
+				"data": {
+					"name": "Gamma",
+					"summary": "Turns an outline into a tidy presentation or one-page document.",
+					"category": "writing-admin",
+					"tags": "presentations, documents, slides",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a simple slide deck for a community talk in half an hour.",
+					"url": "https://gamma.app/",
+					"featured": false
+				}
+			},
+			{
+				"id": "deepl-write",
+				"status": "published",
+				"data": {
+					"name": "DeepL Write",
+					"summary": "Improves the wording and clarity of a sentence, with a strong ear for tone.",
+					"category": "writing-admin",
+					"tags": "editing, translation, clarity",
+					"pricing": "freemium",
+					"privacy": "account-required",
+					"best_for": "Making a formal paragraph sound natural without losing its meaning.",
+					"url": "https://www.deepl.com/write",
+					"featured": false
+				}
+			},
+			{
+				"id": "andromeda",
+				"status": "published",
+				"data": {
+					"name": "Andromeda",
+					"summary": "The OpenMind Foundation helper, built to answer beginner questions in plain English.",
+					"category": "writing-admin",
+					"tags": "questions, help, openmind",
+					"pricing": "free",
+					"privacy": "no-account",
+					"best_for": "Asking the question you think is too basic before you try a bigger tool.",
+					"url": "https://openmind.foundation/ask-andromeda",
+					"featured": true
 				}
 			}
 		],

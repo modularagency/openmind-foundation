@@ -89,12 +89,16 @@ describe("toToolView", () => {
 		expect(view).toMatchObject({
 			slug: "notebooklm",
 			name: "NotebookLM",
-			category: "everyday-help",
+			category: "writing-admin",
 			url: "",
 			pricing: "free",
+			tags: [],
+			featured: false,
 		});
 		expect(view.costNote).toBeUndefined();
 		expect(view.safetyNote).toBeUndefined();
+		expect(view.privacy).toBeUndefined();
+		expect(view.bestFor).toBeUndefined();
 	});
 });
 

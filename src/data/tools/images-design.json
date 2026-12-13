@@ -1,0 +1,393 @@
+[
+	{
+		"slug": "canva-magic-studio",
+		"name": "Canva Magic Studio",
+		"url": "https://www.canva.com/magic-studio/",
+		"category": "images-design",
+		"tags": [
+			"design",
+			"social",
+			"templates"
+		],
+		"summary": "Canva's AI tools for making posters, social posts and simple designs from templates.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a clean poster for a community event without a designer.",
+		"featured": true
+	},
+	{
+		"slug": "adobe-firefly",
+		"name": "Adobe Firefly",
+		"url": "https://firefly.adobe.com/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"generation",
+			"adobe"
+		],
+		"summary": "Adobe's image generator, designed to work with its stock library and editing apps.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a background image that matches a document or slide deck."
+	},
+	{
+		"slug": "photoshop",
+		"name": "Adobe Photoshop",
+		"url": "https://www.adobe.com/products/photoshop.html",
+		"category": "images-design",
+		"tags": [
+			"photo-editing",
+			"retouching",
+			"adobe"
+		],
+		"summary": "The long-standing photo editor, now with AI fill, remove and expand tools.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Removing an object from a photograph without leaving an obvious patch."
+	},
+	{
+		"slug": "adobe-express",
+		"name": "Adobe Express",
+		"url": "https://www.adobe.com/express/",
+		"category": "images-design",
+		"tags": [
+			"design",
+			"social",
+			"templates"
+		],
+		"summary": "A simpler Adobe editor for quick social posts, flyers and short videos.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a tidy flyer in ten minutes on a laptop."
+	},
+	{
+		"slug": "midjourney",
+		"name": "Midjourney",
+		"url": "https://www.midjourney.com/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"art",
+			"generation"
+		],
+		"summary": "An image generator known for artistic, atmospheric results from short descriptions.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Exploring a visual idea when you do not need a realistic photograph."
+	},
+	{
+		"slug": "dall-e",
+		"name": "DALL·E",
+		"url": "https://openai.com/index/dall-e-3/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"generation",
+			"openai"
+		],
+		"summary": "OpenAI's image generator, available inside ChatGPT for making and editing pictures.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a simple illustration to explain a concept."
+	},
+	{
+		"slug": "stable-diffusion",
+		"name": "Stable Diffusion",
+		"url": "https://stability.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"open-source",
+			"local"
+		],
+		"summary": "An open image model you can run on your own computer with the right software.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Generating images without sending anything to a company server."
+	},
+	{
+		"slug": "ideogram",
+		"name": "Ideogram",
+		"url": "https://ideogram.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"text-in-image",
+			"posters"
+		],
+		"summary": "An image generator that handles legible text inside pictures better than most.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a poster or sign where the words need to be readable."
+	},
+	{
+		"slug": "leonardo-ai",
+		"name": "Leonardo AI",
+		"url": "https://leonardo.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"game-art",
+			"generation"
+		],
+		"summary": "An image generator with presets for game art, product shots and concept work.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Creating a set of consistent images for a small project."
+	},
+	{
+		"slug": "playground-ai",
+		"name": "Playground AI",
+		"url": "https://playgroundai.com/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"editing",
+			"canvas"
+		],
+		"summary": "A browser canvas for generating and editing images side by side.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making and adjusting a picture without installing anything."
+	},
+	{
+		"slug": "freepik-ai",
+		"name": "Freepik AI",
+		"url": "https://www.freepik.com/ai/image-generator",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"stock",
+			"templates"
+		],
+		"summary": "Image generation built into a large stock library and design tool.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a supporting image in the same style as the rest of a page."
+	},
+	{
+		"slug": "recraft",
+		"name": "Recraft",
+		"url": "https://www.recraft.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"vectors",
+			"brand"
+		],
+		"summary": "Generates and edits vector illustrations, icons and brand assets.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a simple icon set that stays consistent."
+	},
+	{
+		"slug": "krea",
+		"name": "Krea",
+		"url": "https://www.krea.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"real-time",
+			"upscaling"
+		],
+		"summary": "A fast image playground with real-time generation and upscaling.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Sketching a visual idea and watching it change as you adjust the prompt."
+	},
+	{
+		"slug": "clipdrop",
+		"name": "Clipdrop",
+		"url": "https://clipdrop.co/",
+		"category": "images-design",
+		"tags": [
+			"photo-editing",
+			"remove",
+			"upscale"
+		],
+		"summary": "A set of one-job image tools: remove a background, clean up a photo, upscale it.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Removing a distracting object from a photo in one step."
+	},
+	{
+		"slug": "cleanup-pictures",
+		"name": "Cleanup.pictures",
+		"url": "https://cleanup.pictures/",
+		"category": "images-design",
+		"tags": [
+			"photo-editing",
+			"remove",
+			"quick"
+		],
+		"summary": "Brush over an unwanted object and it fills the space behind it.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "Taking a stranger out of the background of a holiday photo."
+	},
+	{
+		"slug": "photoroom",
+		"name": "Photoroom",
+		"url": "https://www.photoroom.com/",
+		"category": "images-design",
+		"tags": [
+			"product",
+			"background",
+			"marketplace"
+		],
+		"summary": "Product photo editor for clean backgrounds, shadows and marketplace-ready images.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a second-hand item photographed neatly for selling online."
+	},
+	{
+		"slug": "fotor",
+		"name": "Fotor",
+		"url": "https://www.fotor.com/",
+		"category": "images-design",
+		"tags": [
+			"photo-editing",
+			"retouch",
+			"design"
+		],
+		"summary": "An all-in-one photo editor with AI retouching, background removal and design templates.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Tidying a portrait and turning it into a simple profile picture."
+	},
+	{
+		"slug": "pixlr",
+		"name": "Pixlr",
+		"url": "https://pixlr.com/",
+		"category": "images-design",
+		"tags": [
+			"photo-editing",
+			"browser",
+			"quick"
+		],
+		"summary": "A capable photo editor that runs in the browser, with AI fill and cut-out tools.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "A quick crop, resize or clean-up without installing software."
+	},
+	{
+		"slug": "looka",
+		"name": "Looka",
+		"url": "https://looka.com/",
+		"category": "images-design",
+		"tags": [
+			"logo",
+			"brand",
+			"small-business"
+		],
+		"summary": "Generates logo options and brand kits for a small business or club.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Seeing a few logo directions before paying a designer for the final version."
+	},
+	{
+		"slug": "uizard",
+		"name": "Uizard",
+		"url": "https://uizard.io/",
+		"category": "images-design",
+		"tags": [
+			"design",
+			"prototype",
+			"apps"
+		],
+		"summary": "Turns a sketch or description into a clickable app or website mock-up.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Showing someone a rough screen layout before building it."
+	},
+	{
+		"slug": "figma-ai",
+		"name": "Figma AI",
+		"url": "https://www.figma.com/",
+		"category": "images-design",
+		"tags": [
+			"design",
+			"prototype",
+			"teams"
+		],
+		"summary": "Design and prototyping tools with AI help for first drafts and repetitive edits.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a quick prototype of a page layout with a team."
+	},
+	{
+		"slug": "draw-things",
+		"name": "Draw Things",
+		"url": "https://drawthings.ai/",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"local",
+			"mac"
+		],
+		"summary": "An image generator that runs entirely on your own Mac, iPhone or iPad.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Generating pictures privately, without an account or a cloud service."
+	},
+	{
+		"slug": "google-flow",
+		"name": "Google Flow",
+		"url": "https://flow.google.com/",
+		"category": "images-design",
+		"tags": [
+			"video",
+			"google",
+			"generation"
+		],
+		"summary": "A Google Labs tool for generating and editing short video clips from a prompt.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Trying a quick moving visual for a talk or social post."
+	},
+	{
+		"slug": "pomelli",
+		"name": "Pomelli",
+		"url": "https://labs.google/pomelli",
+		"category": "images-design",
+		"tags": [
+			"brand",
+			"google",
+			"content"
+		],
+		"summary": "A Google Labs experiment that helps shape a brand's visual and written style.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Giving a small project a consistent look and voice."
+	},
+	{
+		"slug": "stitch",
+		"name": "Stitch",
+		"url": "https://stitch.google.com/",
+		"category": "images-design",
+		"tags": [
+			"design",
+			"apps",
+			"google"
+		],
+		"summary": "Turns a description into an app screen design you can refine.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Sketching a phone screen for a community app idea."
+	},
+	{
+		"slug": "playground",
+		"name": "Google Playground",
+		"url": "https://labs.google/playground",
+		"category": "images-design",
+		"tags": [
+			"images",
+			"experiments",
+			"google"
+		],
+		"summary": "A Google Labs space for trying image generation and editing experiments.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Experimenting with a picture idea without committing to a paid tool."
+	}
+]

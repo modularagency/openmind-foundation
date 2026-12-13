@@ -1,0 +1,398 @@
+[
+	{
+		"slug": "runway",
+		"name": "Runway",
+		"url": "https://runway.com/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"editing",
+			"generation"
+		],
+		"summary": "Video generation and editing tools, from short clips to removing objects from footage.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a short visual for a talk without filming anything.",
+		"featured": true
+	},
+	{
+		"slug": "pika",
+		"name": "Pika",
+		"url": "https://pika.art/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"generation",
+			"social"
+		],
+		"summary": "Turns a text prompt or a still image into a short moving clip.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Giving a still image a little movement for a social post."
+	},
+	{
+		"slug": "luma-dream-machine",
+		"name": "Luma Dream Machine",
+		"url": "https://lumalabs.ai/dream-machine",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"generation",
+			"3d"
+		],
+		"summary": "Generates short video clips and camera moves from a description or image.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Testing a camera move before committing to a shoot."
+	},
+	{
+		"slug": "kling",
+		"name": "Kling AI",
+		"url": "https://kling.ai/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"generation",
+			"international"
+		],
+		"summary": "A video generator for short clips from text or a starting image.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a quick moving background for a short clip."
+	},
+	{
+		"slug": "sora",
+		"name": "Sora",
+		"url": "https://openai.com/sora/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"generation",
+			"openai"
+		],
+		"summary": "OpenAI's video generator for short scenes built from a written description.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Roughing out a scene idea when no footage exists."
+	},
+	{
+		"slug": "heygen",
+		"name": "HeyGen",
+		"url": "https://www.heygen.com/",
+		"category": "video-audio",
+		"tags": [
+			"avatars",
+			"video",
+			"training"
+		],
+		"summary": "Makes a talking presenter video from a script, using an avatar or your own footage.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning a written induction script into a short video."
+	},
+	{
+		"slug": "synthesia",
+		"name": "Synthesia",
+		"url": "https://www.synthesia.io/",
+		"category": "video-audio",
+		"tags": [
+			"avatars",
+			"training",
+			"business"
+		],
+		"summary": "A business video platform for presenter-led training clips in many languages.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Updating a staff training video without rebooking a presenter."
+	},
+	{
+		"slug": "d-id",
+		"name": "D-ID",
+		"url": "https://www.d-id.com/",
+		"category": "video-audio",
+		"tags": [
+			"avatars",
+			"video",
+			"photos"
+		],
+		"summary": "Animates a portrait photo to speak a short script.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a short welcome message from a still photograph.",
+		"safetyNote": "Only animate a face you have permission to use, and say clearly that the result is generated."
+	},
+	{
+		"slug": "descript",
+		"name": "Descript",
+		"url": "https://www.descript.com/",
+		"category": "video-audio",
+		"tags": [
+			"podcast",
+			"editing",
+			"transcript"
+		],
+		"summary": "Edits audio and video by editing the transcript, with filler-word removal and studio sound.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Cutting the ums and long pauses out of a podcast recording.",
+		"featured": true
+	},
+	{
+		"slug": "capcut",
+		"name": "CapCut",
+		"url": "https://www.capcut.com/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"editing",
+			"mobile"
+		],
+		"summary": "A free video editor with captions, templates and background removal.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a captioned vertical video on a phone."
+	},
+	{
+		"slug": "invideo",
+		"name": "InVideo AI",
+		"url": "https://invideo.io/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"script",
+			"stock"
+		],
+		"summary": "Builds a video from a written brief using stock clips, voiceover and captions.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Producing a first draft explainer from a paragraph of text."
+	},
+	{
+		"slug": "pictory",
+		"name": "Pictory",
+		"url": "https://pictory.ai/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"articles",
+			"captions"
+		],
+		"summary": "Turns an article or script into a short video with matching visuals and captions.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Reusing a blog post as a short video for social media."
+	},
+	{
+		"slug": "opusclip",
+		"name": "OpusClip",
+		"url": "https://www.opus.pro/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"clips",
+			"social"
+		],
+		"summary": "Finds the strongest moments in a long video and cuts them into short clips.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting six short clips out of one recorded talk."
+	},
+	{
+		"slug": "veed",
+		"name": "VEED",
+		"url": "https://www.veed.io/",
+		"category": "video-audio",
+		"tags": [
+			"video",
+			"captions",
+			"editing"
+		],
+		"summary": "Browser video editing with automatic captions, translation and background removal.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Adding accurate subtitles to a clip without editing software."
+	},
+	{
+		"slug": "elevenlabs",
+		"name": "ElevenLabs",
+		"url": "https://elevenlabs.io/",
+		"category": "video-audio",
+		"tags": [
+			"voice",
+			"speech",
+			"narration"
+		],
+		"summary": "Converts written text into natural-sounding speech in many voices and languages.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Narrating a short explainer without recording your own voice.",
+		"safetyNote": "Do not clone someone's voice without their clear permission."
+	},
+	{
+		"slug": "murf",
+		"name": "Murf",
+		"url": "https://murf.ai/",
+		"category": "video-audio",
+		"tags": [
+			"voice",
+			"narration",
+			"business"
+		],
+		"summary": "A text-to-speech studio for presentations, training and explainer videos.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Narrating a slide deck in a steady, clear voice."
+	},
+	{
+		"slug": "resemble-ai",
+		"name": "Resemble AI",
+		"url": "https://www.resemble.ai/",
+		"category": "video-audio",
+		"tags": [
+			"voice",
+			"cloning",
+			"audio"
+		],
+		"summary": "Generates and clones voices for narration and audio production.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a narration voice that stays consistent across several clips.",
+		"safetyNote": "Only clone a voice you have permission to use."
+	},
+	{
+		"slug": "speechify",
+		"name": "Speechify",
+		"url": "https://speechify.com/",
+		"category": "video-audio",
+		"tags": [
+			"reading",
+			"audio",
+			"accessibility"
+		],
+		"summary": "Reads documents, web pages and PDFs aloud in a natural voice.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Listening to a long report while walking or doing chores."
+	},
+	{
+		"slug": "adobe-podcast",
+		"name": "Adobe Podcast",
+		"url": "https://podcast.adobe.com/",
+		"category": "video-audio",
+		"tags": [
+			"audio",
+			"cleanup",
+			"podcast"
+		],
+		"summary": "Free browser tools for cleaning up speech and removing room echo.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Making a phone recording sound as if it was made in a quiet room."
+	},
+	{
+		"slug": "auphonic",
+		"name": "Auphonic",
+		"url": "https://auphonic.com/",
+		"category": "video-audio",
+		"tags": [
+			"audio",
+			"levels",
+			"podcast"
+		],
+		"summary": "Levels and cleans up recorded speech, with free hours each month.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Matching the volume of two people recorded on different microphones."
+	},
+	{
+		"slug": "krisp",
+		"name": "Krisp",
+		"url": "https://krisp.ai/",
+		"category": "video-audio",
+		"tags": [
+			"noise",
+			"calls",
+			"meetings"
+		],
+		"summary": "Removes background noise and echo from calls and recordings.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Taking a call from a noisy kitchen without apologising for it."
+	},
+	{
+		"slug": "lalal-ai",
+		"name": "LALAL.AI",
+		"url": "https://www.lalal.ai/",
+		"category": "video-audio",
+		"tags": [
+			"stems",
+			"audio",
+			"music"
+		],
+		"summary": "Separates vocals and instruments from a recording into separate tracks.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Pulling the vocals out of a song for a practice recording."
+	},
+	{
+		"slug": "moises",
+		"name": "Moises",
+		"url": "https://www.moises.ai/",
+		"category": "video-audio",
+		"tags": [
+			"music",
+			"practice",
+			"stems"
+		],
+		"summary": "Separates a track into parts and can slow it down or change its key.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Learning a guitar part by slowing the original down."
+	},
+	{
+		"slug": "suno",
+		"name": "Suno",
+		"url": "https://suno.com/",
+		"category": "video-audio",
+		"tags": [
+			"music",
+			"generation",
+			"songs"
+		],
+		"summary": "Generates short songs with vocals from a description or lyrics.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a playful birthday song when you have no musical skill.",
+		"safetyNote": "Keep voices and styles of real artists out of the prompt."
+	},
+	{
+		"slug": "udio",
+		"name": "Udio",
+		"url": "https://www.udio.com/",
+		"category": "video-audio",
+		"tags": [
+			"music",
+			"generation",
+			"songs"
+		],
+		"summary": "Another music generator that builds a track from a prompt and lets you extend it.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a short backing track for a home video."
+	},
+	{
+		"slug": "soundraw",
+		"name": "Soundraw",
+		"url": "https://soundraw.io/",
+		"category": "video-audio",
+		"tags": [
+			"music",
+			"royalty-free",
+			"background"
+		],
+		"summary": "Generates royalty-free background music by mood, length and tempo.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "A calm background track for a presentation that will not trigger a copyright claim."
+	}
+]

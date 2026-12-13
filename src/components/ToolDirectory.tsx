@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { filterTools } from "../lib/filter-tools";
+import { filterTools, sortToolsForDirectory } from "../lib/filter-tools";
 import ToolLogo from "./ToolLogo";
 import {
 	PRICING_LABELS,
 	TOOL_CATEGORIES,
 	TOOL_CATEGORY_LABELS,
+	TOOL_PRIVACY_LABELS,
 	type ToolCategory,
 	type ToolView,
 } from "../lib/types";
@@ -15,9 +16,11 @@ interface Props {
 	collapsible?: boolean;
 }
 
-/* Two clear rows of cards, then a sliver of the next row under the curtain. */
+/* The homepage preview shows two clear rows, then a sliver of the next. */
 const CLEAR_ROWS = 2;
 const PEEK_RATIO = 0.4;
+/* The full directory loads in steady pages rather than all at once. */
+const PAGE_SIZE = 24;
 
 const prefersReducedMotion = () =>
 	typeof window !== "undefined" &&
@@ -30,6 +33,13 @@ export default function ToolDirectory({
 }: Props) {
 	const [category, setCategory] = useState<ToolCategory | "all">("all");
 	const [query, setQuery] = useState("");
+	const [freeOnly, setFreeOnly] = useState(false);
+	const [noAccount, setNoAccount] = useState(false);
+	const [localOnly, setLocalOnly] = useState(false);
+	const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+	const [columns, setColumns] = useState(3);
+	const [collapsedMax, setCollapsedMax] = useState<number | null>(null);
+	const [peekVisible, setPeekVisible] = useState<number | null>(null);
 	const chipsRef = useRef<HTMLDivElement>(null);
 	const gridRef = useRef<HTMLUListElement>(null);
 	const frameRef = useRef<HTMLDivElement>(null);
@@ -37,26 +47,39 @@ export default function ToolDirectory({
 		canLeft: false,
 		canRight: false,
 	});
-	const [expanded, setExpanded] = useState(false);
-	const [columns, setColumns] = useState(3);
-	const [collapsedMax, setCollapsedMax] = useState<number | null>(null);
-	const [peekVisible, setPeekVisible] = useState<number | null>(null);
-	const [expandedMax, setExpandedMax] = useState<number | null>(null);
 
 	const results = useMemo(
-		() => filterTools(tools, category, searchable ? query : ""),
-		[tools, category, query, searchable],
+		() =>
+			sortToolsForDirectory(
+				filterTools(tools, {
+					category,
+					query: searchable ? query : "",
+					freeOnly,
+					noAccount,
+					localOnly,
+				}),
+			),
+		[tools, category, query, freeOnly, noAccount, localOnly, searchable],
 	);
 
 	const isFiltering =
-		category !== "all" || (searchable && query.trim().length > 0);
-	const showAll = !collapsible || expanded || isFiltering;
+		category !== "all" ||
+		(searchable && query.trim().length > 0) ||
+		freeOnly ||
+		noAccount ||
+		localOnly;
+
 	const clearCount = columns * CLEAR_ROWS;
-	const hasOverflow = collapsible && results.length > clearCount;
-	const isCollapsed = collapsible && !isFiltering && !expanded && hasOverflow;
-	const visible = showAll
-		? results
-		: results.slice(0, clearCount + columns);
+	const showCurtain = collapsible && !isFiltering && results.length > clearCount;
+	const previewCount = clearCount + columns;
+	const visible = collapsible
+		? results.slice(0, showCurtain ? previewCount : PAGE_SIZE)
+		: results.slice(0, visibleCount);
+
+	/* A filter change starts the page again, so the count always matches. */
+	useEffect(() => {
+		setVisibleCount(PAGE_SIZE);
+	}, [category, query, freeOnly, noAccount, localOnly]);
 
 	const syncRail = () => {
 		const chips = chipsRef.current;
@@ -105,11 +128,6 @@ export default function ToolDirectory({
 				return;
 			}
 
-			if (expanded) {
-				setExpandedMax(grid.scrollHeight);
-				return;
-			}
-
 			const firstPeek = grid.children[
 				nextColumns * CLEAR_ROWS
 			] as HTMLElement | undefined;
@@ -138,35 +156,7 @@ export default function ToolDirectory({
 			observer?.disconnect();
 			window.removeEventListener("resize", measure);
 		};
-	}, [collapsible, expanded, isFiltering, results, columns]);
-
-	const scrollToDirectory = () => {
-		const frame = frameRef.current;
-		if (!frame) return;
-		const top = window.scrollY + frame.getBoundingClientRect().top - 96;
-		window.scrollTo({
-			top: Math.max(0, top),
-			behavior: prefersReducedMotion() ? "auto" : "smooth",
-		});
-	};
-
-	const expand = () => {
-		const grid = gridRef.current;
-		setExpandedMax(grid ? grid.scrollHeight : null);
-		setExpanded(true);
-		requestAnimationFrame(() => {
-			requestAnimationFrame(() => {
-				if (grid) setExpandedMax(grid.scrollHeight);
-			});
-		});
-	};
-
-	const collapse = () => {
-		const grid = gridRef.current;
-		if (grid) setExpandedMax(grid.scrollHeight);
-		setExpanded(false);
-		scrollToDirectory();
-	};
+	}, [collapsible, isFiltering, results, columns]);
 
 	const scrollRail = (direction: -1 | 1) => {
 		const chips = chipsRef.current;
@@ -181,13 +171,41 @@ export default function ToolDirectory({
 	const reset = () => {
 		setCategory("all");
 		setQuery("");
+		setFreeOnly(false);
+		setNoAccount(false);
+		setLocalOnly(false);
 	};
 
-	const maxHeight = isCollapsed
-		? (collapsedMax ?? undefined)
-		: expanded && collapsible && !isFiltering
-			? (expandedMax ?? undefined)
-			: undefined;
+	const quickFilters = [
+		{
+			key: "free",
+			label: "Free or free tier",
+			active: freeOnly,
+			toggle: () => setFreeOnly((value) => !value),
+		},
+		{
+			key: "no-account",
+			label: "No account needed",
+			active: noAccount,
+			toggle: () => setNoAccount((value) => !value),
+		},
+		{
+			key: "local",
+			label: "Privacy & local",
+			active: localOnly,
+			toggle: () => setLocalOnly((value) => !value),
+		},
+	];
+
+	const countLabel = collapsible
+		? showCurtain
+			? `Showing ${clearCount} of ${results.length} tools`
+			: `Showing ${Math.min(PAGE_SIZE, results.length)} of ${results.length} ${
+					results.length === 1 ? "match" : "matches"
+				}`
+		: `Showing ${visible.length} of ${results.length} ${
+				results.length === 1 ? "tool" : "tools"
+			}`;
 
 	return (
 		<div className="directory">
@@ -200,7 +218,7 @@ export default function ToolDirectory({
 							type="search"
 							value={query}
 							onChange={(event) => setQuery(event.currentTarget.value)}
-							placeholder="Search by name or what it does"
+							placeholder="Search by name, task or keyword"
 							autoComplete="off"
 						/>
 					</div>
@@ -283,23 +301,54 @@ export default function ToolDirectory({
 						</button>
 					))}
 				</div>
+
+			</div>
+
+			<div className="directory__subfilters">
 				{searchable && (
-					<p className="directory__count" aria-live="polite">
-						{isCollapsed
-							? `Showing ${clearCount} of ${results.length} tools`
-							: `Showing ${results.length} ${
-									results.length === 1 ? "tool" : "tools"
-								}`}
-					</p>
+					<div
+						className="directory__quick"
+						role="group"
+						aria-label="Quick filters"
+					>
+						{quickFilters.map((filter) => (
+							<button
+								key={filter.key}
+								type="button"
+								className="chip chip--quick"
+								aria-pressed={filter.active}
+								onClick={filter.toggle}
+							>
+								{filter.label}
+							</button>
+						))}
+					</div>
 				)}
+
+				<div className="directory__count-row">
+					{searchable && (
+						<p className="directory__count" aria-live="polite">
+							{countLabel}
+						</p>
+					)}
+					{isFiltering && (
+						<button
+							type="button"
+							className="directory__reset"
+							onClick={reset}
+						>
+							Clear filters
+						</button>
+					)}
+				</div>
 			</div>
 
 			{results.length === 0 ? (
 				<div className="directory__empty">
 					<p>
 						{query.trim()
-							? "No tools match that search. Try a different word, or choose All."
-							: "Nothing in this category yet. Choose All to see every tool."}
+							? "No tools match that search. Try a different word, or clear the filters."
+							: "Nothing matches these filters. Clear them to see every tool."}
 					</p>
 					<button type="button" className="btn btn--tonal" onClick={reset}>
 						Clear filters
@@ -311,11 +360,15 @@ export default function ToolDirectory({
 						id="tool-directory-grid"
 						className="directory__grid"
 						ref={gridRef}
-						data-clipped={isCollapsed}
-						style={maxHeight ? { maxHeight: `${maxHeight}px` } : undefined}
+						data-clipped={showCurtain}
+						style={
+							showCurtain && collapsedMax
+								? { maxHeight: `${collapsedMax}px` }
+								: undefined
+						}
 					>
 						{visible.map((tool, index) => {
-							const peeking = isCollapsed && index >= clearCount;
+							const peeking = showCurtain && index >= clearCount;
 							return (
 								<li
 									key={tool.slug}
@@ -340,10 +393,21 @@ export default function ToolDirectory({
 										<div className="tool-card__body">
 											<h3>{tool.name}</h3>
 											<p className="tool-card__summary">{tool.summary}</p>
+											{tool.bestFor && (
+												<p className="tool-card__best">
+													<span>Best for:</span> {tool.bestFor}
+												</p>
+											)}
 											{tool.safetyNote && (
 												<p className="tool-card__safety">{tool.safetyNote}</p>
 											)}
 										</div>
+
+										{tool.privacy && (
+											<p className="tool-card__privacy">
+												{TOOL_PRIVACY_LABELS[tool.privacy]}
+											</p>
+										)}
 
 										{tool.url && (
 											<a
@@ -367,7 +431,7 @@ export default function ToolDirectory({
 						})}
 					</ul>
 
-					{isCollapsed && (
+					{showCurtain && (
 						<div
 							className="directory__curtain"
 							aria-hidden="true"
@@ -382,26 +446,38 @@ export default function ToolDirectory({
 						</div>
 					)}
 
-					{collapsible && !isFiltering && hasOverflow && (
+					{collapsible ? (
 						<div
 							className={
-								expanded
-									? "directory__toggle directory__toggle--inline"
-									: "directory__toggle"
+								showCurtain
+									? "directory__toggle"
+									: "directory__toggle directory__toggle--inline"
 							}
 						>
-							<button
-								type="button"
+							<a
 								className="btn btn--tonal directory__toggle-btn"
-								aria-expanded={expanded}
-								aria-controls="tool-directory-grid"
-								onClick={expanded ? collapse : expand}
+								href="/tools"
 							>
-								{expanded
-									? "Show fewer tools"
-									: `Show all ${results.length} tools`}
-							</button>
+								{`Browse all ${tools.length} tools`}
+							</a>
 						</div>
+					) : (
+						visibleCount < results.length && (
+							<div className="directory__footer">
+								<button
+									type="button"
+									className="btn btn--tonal directory__more"
+									onClick={() =>
+										setVisibleCount((count) => count + PAGE_SIZE)
+									}
+								>
+									{`Show ${Math.min(
+										PAGE_SIZE,
+										results.length - visibleCount,
+									)} more`}
+								</button>
+							</div>
+						)
 					)}
 				</div>
 			)}

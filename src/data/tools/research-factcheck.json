@@ -1,0 +1,394 @@
+[
+	{
+		"slug": "perplexity",
+		"name": "Perplexity",
+		"url": "https://www.perplexity.ai/",
+		"category": "research-factcheck",
+		"tags": [
+			"search",
+			"sources",
+			"questions"
+		],
+		"summary": "Answers a question and shows the pages it used, so you can check them yourself.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a starting point on a topic with links you can open and verify.",
+		"featured": true
+	},
+	{
+		"slug": "elicit",
+		"name": "Elicit",
+		"url": "https://elicit.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"research",
+			"papers",
+			"evidence"
+		],
+		"summary": "Finds research papers and pulls out the findings into a table you can scan.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Comparing what several studies say about the same question."
+	},
+	{
+		"slug": "consensus",
+		"name": "Consensus",
+		"url": "https://consensus.app/",
+		"category": "research-factcheck",
+		"tags": [
+			"research",
+			"evidence",
+			"health"
+		],
+		"summary": "Searches scientific papers and summarises what the evidence says, with citations.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Checking whether a health claim is supported by more than one study."
+	},
+	{
+		"slug": "scispace",
+		"name": "SciSpace",
+		"url": "https://scispace.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"reading",
+			"study"
+		],
+		"summary": "Explains passages in academic papers and answers questions about the text.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting through a dense paper when the methods section is unfamiliar."
+	},
+	{
+		"slug": "semantic-scholar",
+		"name": "Semantic Scholar",
+		"url": "https://www.semanticscholar.org/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"citations",
+			"search"
+		],
+		"summary": "A free academic search engine that highlights influential papers and citations.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Finding the key papers on a topic without wading through adverts."
+	},
+	{
+		"slug": "research-rabbit",
+		"name": "ResearchRabbit",
+		"url": "https://www.researchrabbit.ai/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"mapping",
+			"research"
+		],
+		"summary": "Maps related papers visually so you can see who builds on whom.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Exploring the neighbourhood around one paper you already trust."
+	},
+	{
+		"slug": "scholarcy",
+		"name": "Scholarcy",
+		"url": "https://www.scholarcy.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"summaries",
+			"study"
+		],
+		"summary": "Turns a long paper into a structured summary with key points and figures.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Deciding in five minutes whether a report is worth reading in full."
+	},
+	{
+		"slug": "scite",
+		"name": "Scite",
+		"url": "https://scite.ai/",
+		"category": "research-factcheck",
+		"tags": [
+			"citations",
+			"papers",
+			"evidence"
+		],
+		"summary": "Shows whether later papers support or dispute a claim, with the snippets to prove it.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Checking whether a widely quoted finding still holds up."
+	},
+	{
+		"slug": "connected-papers",
+		"name": "Connected Papers",
+		"url": "https://www.connectedpapers.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"mapping",
+			"research"
+		],
+		"summary": "Builds a graph of papers related to one you paste in.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Finding earlier work behind a paper you have been given."
+	},
+	{
+		"slug": "litmaps",
+		"name": "Litmaps",
+		"url": "https://www.litmaps.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"mapping",
+			"alerts"
+		],
+		"summary": "Tracks new papers that cite the work you are following.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping up with a topic without checking the journal every week."
+	},
+	{
+		"slug": "zotero",
+		"name": "Zotero",
+		"url": "https://www.zotero.org/",
+		"category": "research-factcheck",
+		"tags": [
+			"references",
+			"citations",
+			"notes"
+		],
+		"summary": "Free, open-source reference manager for collecting sources and building citations.",
+		"pricing": "open-source",
+		"privacy": "account-required",
+		"bestFor": "Keeping every source for an essay in one place with its citation ready."
+	},
+	{
+		"slug": "notebooklm",
+		"name": "NotebookLM",
+		"url": "https://notebook.google.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"notes",
+			"sources",
+			"summaries"
+		],
+		"summary": "Reads the documents and links you give it, then answers questions using only those sources.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Getting answers from your own notes, with citations back to the passage.",
+		"featured": true
+	},
+	{
+		"slug": "you-com",
+		"name": "You.com",
+		"url": "https://you.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"search",
+			"chat",
+			"sources"
+		],
+		"summary": "A search engine with an AI assistant that can compare sources for you.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Researching a product or service across several pages at once."
+	},
+	{
+		"slug": "kagi",
+		"name": "Kagi",
+		"url": "https://kagi.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"search",
+			"no-ads",
+			"privacy"
+		],
+		"summary": "A paid search engine with no adverts, plus helpers that summarise results.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Escaping advert-heavy search results when you need a straight answer."
+	},
+	{
+		"slug": "andi",
+		"name": "Andi",
+		"url": "https://andisearch.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"search",
+			"answers",
+			"privacy"
+		],
+		"summary": "A small search assistant that answers questions and cites its sources.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "A quick, readable answer without creating an account."
+	},
+	{
+		"slug": "glasp",
+		"name": "Glasp",
+		"url": "https://glasp.co/",
+		"category": "research-factcheck",
+		"tags": [
+			"highlights",
+			"reading",
+			"notes"
+		],
+		"summary": "Collects your highlights from articles and books, then summarises them.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Keeping the useful sentences from a day of reading in one place."
+	},
+	{
+		"slug": "readwise-reader",
+		"name": "Readwise Reader",
+		"url": "https://readwise.io/read",
+		"category": "research-factcheck",
+		"tags": [
+			"reading",
+			"highlights",
+			"newsletters"
+		],
+		"summary": "A reading app that saves long articles and turns highlights into searchable notes.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Reading long reports later and still finding the quotes you need."
+	},
+	{
+		"slug": "matter",
+		"name": "Matter",
+		"url": "https://getmatter.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"reading",
+			"newsletters",
+			"highlights"
+		],
+		"summary": "A calm reading app for saved articles, with highlights and a weekly digest.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping newsletters and essays in one place worth returning to."
+	},
+	{
+		"slug": "humata",
+		"name": "Humata",
+		"url": "https://www.humata.ai/",
+		"category": "research-factcheck",
+		"tags": [
+			"pdf",
+			"documents",
+			"questions"
+		],
+		"summary": "Answers questions about a PDF and points to the page it used.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Finding one clause in a long policy or contract."
+	},
+	{
+		"slug": "chatpdf",
+		"name": "ChatPDF",
+		"url": "https://www.chatpdf.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"pdf",
+			"summaries",
+			"study"
+		],
+		"summary": "Summarises a PDF and answers questions about its contents.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting the main points of a research report before a meeting."
+	},
+	{
+		"slug": "pdf-ai",
+		"name": "PDF.ai",
+		"url": "https://pdf.ai/",
+		"category": "research-factcheck",
+		"tags": [
+			"pdf",
+			"documents",
+			"chat"
+		],
+		"summary": "A chat window for a single document, with answers tied to the text.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Asking a manual or report a specific question instead of reading it all."
+	},
+	{
+		"slug": "explainpaper",
+		"name": "Explainpaper",
+		"url": "https://www.explainpaper.com/",
+		"category": "research-factcheck",
+		"tags": [
+			"papers",
+			"study",
+			"plain-english"
+		],
+		"summary": "Explains a highlighted sentence from an academic paper in plain English.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting past one confusing sentence in a paper you need to understand."
+	},
+	{
+		"slug": "google-fact-check-explorer",
+		"name": "Google Fact Check Explorer",
+		"url": "https://toolbox.google.com/factcheck/explorer",
+		"category": "research-factcheck",
+		"tags": [
+			"fact-check",
+			"claims",
+			"news"
+		],
+		"summary": "Searches fact-checking articles from around the world about a claim or topic.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Seeing whether a viral claim has already been checked by a newsroom."
+	},
+	{
+		"slug": "disco",
+		"name": "Disco",
+		"url": "https://labs.google/disco",
+		"category": "research-factcheck",
+		"tags": [
+			"google",
+			"learning",
+			"exploration"
+		],
+		"summary": "A Google Labs experiment that turns a topic into a browsable set of related ideas.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Exploring a new subject without knowing the right search words yet."
+	},
+	{
+		"slug": "stax",
+		"name": "Stax",
+		"url": "https://labs.google/stax",
+		"category": "research-factcheck",
+		"tags": [
+			"google",
+			"research",
+			"notes"
+		],
+		"summary": "A Google Labs research notebook that helps organise material and follow leads.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Keeping a topic and its sources together while you investigate."
+	},
+	{
+		"slug": "vantage",
+		"name": "Vantage",
+		"url": "https://labs.google/vantage",
+		"category": "research-factcheck",
+		"tags": [
+			"google",
+			"analysis",
+			"exploration"
+		],
+		"summary": "A Google Labs tool for comparing perspectives on a question.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Seeing how different sources frame the same subject."
+	}
+]

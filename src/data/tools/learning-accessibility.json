@@ -1,0 +1,409 @@
+[
+	{
+		"slug": "duolingo",
+		"name": "Duolingo",
+		"url": "https://www.duolingo.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"languages",
+			"practice",
+			"daily"
+		],
+		"summary": "Short daily language lessons with speaking, listening and reading practice.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Building a ten-minute language habit that survives a busy week.",
+		"featured": true
+	},
+	{
+		"slug": "khanmigo",
+		"name": "Khanmigo",
+		"url": "https://www.khanmigo.ai/",
+		"category": "learning-accessibility",
+		"tags": [
+			"tutoring",
+			"school",
+			"maths"
+		],
+		"summary": "Khan Academy's AI tutor, built to ask questions rather than hand over answers.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Working through a maths problem with a patient prompt at each step."
+	},
+	{
+		"slug": "quizlet",
+		"name": "Quizlet",
+		"url": "https://quizlet.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"flashcards",
+			"revision",
+			"study"
+		],
+		"summary": "Flashcards and practice tests, with AI help turning notes into cards.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Turning a page of notes into cards for a test next week."
+	},
+	{
+		"slug": "brainscape",
+		"name": "Brainscape",
+		"url": "https://www.brainscape.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"flashcards",
+			"spaced-repetition",
+			"study"
+		],
+		"summary": "Flashcards that schedule each card by how well you know it.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Remembering vocabulary or facts over months rather than one evening."
+	},
+	{
+		"slug": "anki",
+		"name": "Anki",
+		"url": "https://apps.ankiweb.net/",
+		"category": "learning-accessibility",
+		"tags": [
+			"flashcards",
+			"open-source",
+			"memory"
+		],
+		"summary": "A free, open-source flashcard app built around spaced repetition.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Serious long-term memorisation with your own card decks."
+	},
+	{
+		"slug": "remnote",
+		"name": "RemNote",
+		"url": "https://www.remnote.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"notes",
+			"flashcards",
+			"study"
+		],
+		"summary": "Notes that turn into flashcards as you write them.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Taking lecture notes that become revision cards automatically."
+	},
+	{
+		"slug": "memrise",
+		"name": "Memrise",
+		"url": "https://www.memrise.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"languages",
+			"video",
+			"practice"
+		],
+		"summary": "Language practice built around short clips of native speakers.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting used to how a language actually sounds in conversation."
+	},
+	{
+		"slug": "speak",
+		"name": "Speak",
+		"url": "https://www.speak.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"languages",
+			"speaking",
+			"pronunciation"
+		],
+		"summary": "Speaking practice with feedback on pronunciation and phrasing.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Rehearsing a few phrases before a trip or a call."
+	},
+	{
+		"slug": "elsa-speak",
+		"name": "ELSA Speak",
+		"url": "https://elsaspeak.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"pronunciation",
+			"english",
+			"speaking"
+		],
+		"summary": "Listens to your English and points out the specific sounds to work on.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Being understood more easily on work calls."
+	},
+	{
+		"slug": "deepl",
+		"name": "DeepL",
+		"url": "https://www.deepl.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"translation",
+			"languages",
+			"writing"
+		],
+		"summary": "Translation that keeps the tone of the original, with a free basic tier.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "Reading a letter or web page in another language."
+	},
+	{
+		"slug": "google-translate",
+		"name": "Google Translate",
+		"url": "https://translate.google.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"translation",
+			"camera",
+			"travel"
+		],
+		"summary": "Translates text, speech and photos, including signs through the camera.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Understanding a menu or road sign while travelling."
+	},
+	{
+		"slug": "microsoft-translator",
+		"name": "Microsoft Translator",
+		"url": "https://translator.microsoft.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"translation",
+			"conversation",
+			"microsoft"
+		],
+		"summary": "Text and conversation translation across phone, browser and Microsoft apps.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Two people having a slow face-to-face conversation in different languages."
+	},
+	{
+		"slug": "papago",
+		"name": "Papago",
+		"url": "https://papago.naver.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"translation",
+			"asian-languages",
+			"travel"
+		],
+		"summary": "A translation app with strong coverage of Korean, Japanese and Chinese.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Checking a Korean or Japanese phrase the main translators handle awkwardly."
+	},
+	{
+		"slug": "naturalreaders",
+		"name": "NaturalReader",
+		"url": "https://www.naturalreaders.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"read-aloud",
+			"accessibility",
+			"pdf"
+		],
+		"summary": "Reads documents, PDFs and web pages aloud in a choice of voices.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "Listening to a long document when reading on screen is tiring."
+	},
+	{
+		"slug": "voice-dream-reader",
+		"name": "Voice Dream Reader",
+		"url": "https://www.voicedream.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"read-aloud",
+			"dyslexia",
+			"app"
+		],
+		"summary": "A paid reading app with strong text-to-speech controls and dyslexia-friendly options.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Following long texts with adjustable speed, highlighting and fonts."
+	},
+	{
+		"slug": "glean",
+		"name": "Glean",
+		"url": "https://glean.co/",
+		"category": "learning-accessibility",
+		"tags": [
+			"note-taking",
+			"lectures",
+			"accessibility"
+		],
+		"summary": "Records a lecture and turns it into structured notes and a transcript.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Keeping up with a fast lecture when writing everything down is impossible."
+	},
+	{
+		"slug": "seeing-ai",
+		"name": "Seeing AI",
+		"url": "https://www.seeingai.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"blind",
+			"vision",
+			"phone"
+		],
+		"summary": "A free phone app that describes scenes, reads text and recognises products aloud.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Reading a label or hearing what is in front of you."
+	},
+	{
+		"slug": "be-my-eyes",
+		"name": "Be My Eyes",
+		"url": "https://www.bemyeyes.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"blind",
+			"volunteers",
+			"video"
+		],
+		"summary": "Connects a blind or low-vision person to a sighted volunteer or an AI description.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Getting help reading a form or checking a screen."
+	},
+	{
+		"slug": "envision",
+		"name": "Envision",
+		"url": "https://www.letsenvision.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"blind",
+			"documents",
+			"phone"
+		],
+		"summary": "An app that reads documents, scans barcodes and describes images aloud.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Getting through printed paperwork without sighted help."
+	},
+	{
+		"slug": "nvda",
+		"name": "NVDA",
+		"url": "https://www.nvaccess.org/",
+		"category": "learning-accessibility",
+		"tags": [
+			"screen-reader",
+			"blind",
+			"open-source"
+		],
+		"summary": "A free, open-source screen reader for Windows.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Using a Windows computer with speech output at no cost."
+	},
+	{
+		"slug": "goblin-tools",
+		"name": "Goblin Tools",
+		"url": "https://goblin.tools/",
+		"category": "learning-accessibility",
+		"tags": [
+			"neurodivergent",
+			"tasks",
+			"planning"
+		],
+		"summary": "Small tools that break a task into steps, estimate effort and rewrite tone.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Turning a vague, overwhelming job into a short list of next actions.",
+		"featured": true
+	},
+	{
+		"slug": "tiimo",
+		"name": "Tiimo",
+		"url": "https://www.tiimoapp.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"neurodivergent",
+			"visual",
+			"routine"
+		],
+		"summary": "A visual day planner with timers and routines for people who find time abstract.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Seeing the shape of a day and moving between tasks without losing track."
+	},
+	{
+		"slug": "structured",
+		"name": "Structured",
+		"url": "https://structured.app/",
+		"category": "learning-accessibility",
+		"tags": [
+			"adhd",
+			"planner",
+			"visual"
+		],
+		"summary": "A visual daily planner that places tasks on a timeline.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Planning a morning when several small tasks keep getting missed."
+	},
+	{
+		"slug": "learn-your-way",
+		"name": "Learn Your Way",
+		"url": "https://learnyourway.withgoogle.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"google",
+			"study",
+			"explanations"
+		],
+		"summary": "A Google Labs experiment that reshapes study material into different formats.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Coming at the same topic again in a different format when notes are not sticking."
+	},
+	{
+		"slug": "pi",
+		"name": "Pi",
+		"url": "https://pi.ai/",
+		"category": "learning-accessibility",
+		"tags": [
+			"conversation",
+			"companion",
+			"questions"
+		],
+		"summary": "A conversational assistant designed for patient, reflective back-and-forth.",
+		"pricing": "free",
+		"privacy": "account-required",
+		"bestFor": "Talking an idea through without needing a perfect prompt."
+	},
+	{
+		"slug": "knowt",
+		"name": "Knowt",
+		"url": "https://knowt.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"study",
+			"flashcards",
+			"notes"
+		],
+		"summary": "Free revision tools that turn notes into flashcards and practice tests.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Making a practice quiz from a chapter of notes."
+	},
+	{
+		"slug": "studyfetch",
+		"name": "StudyFetch",
+		"url": "https://www.studyfetch.com/",
+		"category": "learning-accessibility",
+		"tags": [
+			"study",
+			"tutor",
+			"documents"
+		],
+		"summary": "Turns course material into explanations, flashcards and practice questions.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Getting a second explanation of a topic you did not follow in class."
+	}
+]

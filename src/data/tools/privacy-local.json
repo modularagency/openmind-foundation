@@ -1,0 +1,394 @@
+[
+	{
+		"slug": "ollama",
+		"name": "Ollama",
+		"url": "https://ollama.com/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"models",
+			"open-source"
+		],
+		"summary": "Runs open language models on your own computer with a single command.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Trying a chatbot that never sends your typing anywhere.",
+		"featured": true
+	},
+	{
+		"slug": "lm-studio",
+		"name": "LM Studio",
+		"url": "https://lmstudio.ai/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"models",
+			"desktop"
+		],
+		"summary": "A desktop app for downloading and chatting with models on your own machine.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Using a local model with a normal chat window rather than a terminal."
+	},
+	{
+		"slug": "jan",
+		"name": "Jan",
+		"url": "https://jan.ai/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"chat",
+			"open-source"
+		],
+		"summary": "An open-source desktop chat app that runs models offline.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Working on a laptop with no internet connection."
+	},
+	{
+		"slug": "gpt4all",
+		"name": "GPT4All",
+		"url": "https://www.nomic.ai/gpt4all",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"desktop",
+			"documents"
+		],
+		"summary": "A free desktop app for local models that can answer questions about your own files.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Asking questions of private notes without uploading them."
+	},
+	{
+		"slug": "localai",
+		"name": "LocalAI",
+		"url": "https://localai.io/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"api",
+			"self-hosted"
+		],
+		"summary": "A self-hosted service that provides an OpenAI-style API for local models.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Running a private model for a small internal tool."
+	},
+	{
+		"slug": "llama-cpp",
+		"name": "llama.cpp",
+		"url": "https://github.com/ggml-org/llama.cpp",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"open-source",
+			"efficient"
+		],
+		"summary": "An efficient engine for running language models on ordinary hardware.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Running a model on a modest laptop or a small server."
+	},
+	{
+		"slug": "open-webui",
+		"name": "Open WebUI",
+		"url": "https://openwebui.com/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"interface",
+			"self-hosted"
+		],
+		"summary": "A friendly chat interface you can run in front of local or hosted models.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Giving a small team one private interface to several models."
+	},
+	{
+		"slug": "anythingllm",
+		"name": "AnythingLLM",
+		"url": "https://anythingllm.com/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"documents",
+			"workspace"
+		],
+		"summary": "A private workspace that lets you chat with your own documents.",
+		"pricing": "freemium",
+		"privacy": "local",
+		"bestFor": "Searching a folder of policy documents privately."
+	},
+	{
+		"slug": "librechat",
+		"name": "LibreChat",
+		"url": "https://www.librechat.ai/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"chat",
+			"self-hosted"
+		],
+		"summary": "A self-hosted chat interface that can connect to several model providers.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Trying different models in one private interface."
+	},
+	{
+		"slug": "privategpt",
+		"name": "PrivateGPT",
+		"url": "https://privategpt.dev/",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"documents",
+			"open-source"
+		],
+		"summary": "Asks questions of your documents entirely on your own machine.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Working with confidential files that cannot leave the building."
+	},
+	{
+		"slug": "whisper",
+		"name": "Whisper",
+		"url": "https://github.com/openai/whisper",
+		"category": "privacy-local",
+		"tags": [
+			"transcription",
+			"local",
+			"open-source"
+		],
+		"summary": "OpenAI's speech-to-text model, runnable on your own computer.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Transcribing a private recording without uploading it."
+	},
+	{
+		"slug": "faster-whisper",
+		"name": "faster-whisper",
+		"url": "https://github.com/SYSTRAN/faster-whisper",
+		"category": "privacy-local",
+		"tags": [
+			"transcription",
+			"local",
+			"fast"
+		],
+		"summary": "A quicker implementation of Whisper for local transcription.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Getting through a long recording on an ordinary computer."
+	},
+	{
+		"slug": "whisper-cpp",
+		"name": "whisper.cpp",
+		"url": "https://github.com/ggml-org/whisper.cpp",
+		"category": "privacy-local",
+		"tags": [
+			"transcription",
+			"local",
+			"small"
+		],
+		"summary": "A compact version of Whisper that runs on laptops and small devices.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Transcribing voice notes on a machine without a powerful graphics card."
+	},
+	{
+		"slug": "brave-leo",
+		"name": "Brave Leo",
+		"url": "https://brave.com/leo/",
+		"category": "privacy-local",
+		"tags": [
+			"browser",
+			"assistant",
+			"privacy"
+		],
+		"summary": "An AI assistant built into the Brave browser that can answer about the page you are on.",
+		"pricing": "freemium",
+		"privacy": "no-account",
+		"bestFor": "Summarising a long article without copying it into another tool."
+	},
+	{
+		"slug": "duckduckgo-ai-chat",
+		"name": "DuckDuckGo AI Chat",
+		"url": "https://duck.ai/",
+		"category": "privacy-local",
+		"tags": [
+			"chat",
+			"privacy",
+			"no-account"
+		],
+		"summary": "A free chat window that talks to several models without an account.",
+		"pricing": "free",
+		"privacy": "no-account",
+		"bestFor": "Asking a quick question without signing up to anything."
+	},
+	{
+		"slug": "hugging-face",
+		"name": "Hugging Face",
+		"url": "https://huggingface.co/",
+		"category": "privacy-local",
+		"tags": [
+			"models",
+			"open-source",
+			"community"
+		],
+		"summary": "A large library of open models and demos you can run or download.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Finding an open model for a specific task."
+	},
+	{
+		"slug": "pinokio",
+		"name": "Pinokio",
+		"url": "https://pinokio.co/",
+		"category": "privacy-local",
+		"tags": [
+			"installer",
+			"local",
+			"apps"
+		],
+		"summary": "A launcher that installs and runs local AI apps without command-line fuss.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Trying local image or chat tools when setup instructions are intimidating."
+	},
+	{
+		"slug": "text-generation-webui",
+		"name": "Text Generation WebUI",
+		"url": "https://github.com/oobabooga/text-generation-webui",
+		"category": "privacy-local",
+		"tags": [
+			"local",
+			"models",
+			"web-ui"
+		],
+		"summary": "A flexible web interface for running local language models.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Experimenting with different model files on your own machine."
+	},
+	{
+		"slug": "comfyui",
+		"name": "ComfyUI",
+		"url": "https://www.comfy.org/",
+		"category": "privacy-local",
+		"tags": [
+			"images",
+			"local",
+			"workflow"
+		],
+		"summary": "A node-based interface for building image-generation workflows on your own computer.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Repeating a careful image process with the same settings."
+	},
+	{
+		"slug": "invokeai",
+		"name": "InvokeAI",
+		"url": "https://invoke.ai/",
+		"category": "privacy-local",
+		"tags": [
+			"images",
+			"local",
+			"canvas"
+		],
+		"summary": "A local image studio with a canvas for editing and generating pictures.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Editing an image privately while keeping a visual history."
+	},
+	{
+		"slug": "diffusionbee",
+		"name": "DiffusionBee",
+		"url": "https://diffusionbee.com/",
+		"category": "privacy-local",
+		"tags": [
+			"images",
+			"mac",
+			"local"
+		],
+		"summary": "A simple app for generating images locally on an Apple computer.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Making a picture on a Mac without an account or an internet connection."
+	},
+	{
+		"slug": "upscayl",
+		"name": "Upscayl",
+		"url": "https://upscayl.org/",
+		"category": "privacy-local",
+		"tags": [
+			"images",
+			"upscaling",
+			"local"
+		],
+		"summary": "Enlarges a small or soft image without sending it to a website.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Making an old family photo large enough to print."
+	},
+	{
+		"slug": "iopaint",
+		"name": "IOPaint",
+		"url": "https://github.com/Sanster/IOPaint",
+		"category": "privacy-local",
+		"tags": [
+			"images",
+			"remove",
+			"local"
+		],
+		"summary": "Removes objects and fills gaps in pictures, running on your own computer.",
+		"pricing": "open-source",
+		"privacy": "local",
+		"bestFor": "Cleaning up a personal photo without uploading it."
+	},
+	{
+		"slug": "bitwarden",
+		"name": "Bitwarden",
+		"url": "https://bitwarden.com/",
+		"category": "privacy-local",
+		"tags": [
+			"passwords",
+			"security",
+			"open-source"
+		],
+		"summary": "An open-source password manager with a free tier for one person.",
+		"pricing": "freemium",
+		"privacy": "account-required",
+		"bestFor": "Keeping unique passwords without trying to remember them all.",
+		"featured": true
+	},
+	{
+		"slug": "1password",
+		"name": "1Password",
+		"url": "https://1password.com/",
+		"category": "privacy-local",
+		"tags": [
+			"passwords",
+			"families",
+			"security"
+		],
+		"summary": "A polished password manager for families and small teams.",
+		"pricing": "paid",
+		"privacy": "account-required",
+		"bestFor": "Sharing a few passwords safely with a partner or a small team."
+	},
+	{
+		"slug": "google-ai-edge-eloquent",
+		"name": "Google AI Edge Eloquent",
+		"url": "https://ai.google.dev/edge",
+		"category": "privacy-local",
+		"tags": [
+			"on-device",
+			"keyboard",
+			"google"
+		],
+		"summary": "On-device writing and speech tools that work without sending text to a server.",
+		"pricing": "free",
+		"privacy": "local",
+		"bestFor": "Getting writing suggestions on a phone that stays offline."
+	}
+]

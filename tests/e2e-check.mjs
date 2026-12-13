@@ -281,8 +281,8 @@ home.body.includes('aria-label="Scroll pathways right"')
 	: fail("home: online safety image or mockup removal missing");
 
 (home.body.match(/class="card tool-card"/g)?.length ?? 0) === 9 &&
-home.body.includes("Show all 59 tools") &&
-home.body.includes("Showing 6 of 59 tools") &&
+home.body.includes("Browse all 237 tools") &&
+home.body.includes("Showing 6 of 237 tools") &&
 home.body.includes('class="directory__curtain"') &&
 home.body.includes("directory__grid")
 	? pass("home: tool directory clips after six cards with a curtain")
@@ -527,7 +527,12 @@ promptsPage.body.includes("Prompts that work") &&
 	: fail("prompts: library missing");
 
 const toolsExpandedPage = await get("/tools");
-(toolsExpandedPage.body.match(/class="card tool-card"/g)?.length ?? 0) >= 59 &&
+(toolsExpandedPage.body.match(/class="card tool-card"/g)?.length ?? 0) === 24 &&
+toolsExpandedPage.body.includes("Showing 24 of 237 tools") &&
+toolsExpandedPage.body.includes("Free or free tier") &&
+toolsExpandedPage.body.includes("No account needed") &&
+toolsExpandedPage.body.includes("Privacy &amp; local") &&
+toolsExpandedPage.body.includes("Show 24 more") &&
 toolsExpandedPage.body.includes("QuillBot") &&
 toolsExpandedPage.body.includes("Google Flow") &&
 toolsExpandedPage.body.includes("Pomelli") &&
@@ -542,13 +547,19 @@ toolsExpandedPage.body.includes("OpenCode") &&
 toolsExpandedPage.body.includes("Codex") &&
 toolsExpandedPage.body.includes("Orca Browser") &&
 toolsExpandedPage.body.includes("T3 Code") &&
-toolsExpandedPage.body.includes("Draw Things")
-	? pass("tools: expanded directory with 59 entries")
-	: fail("tools: expanded directory missing");
+toolsExpandedPage.body.includes("Draw Things") &&
+toolsExpandedPage.body.includes("NotebookLM") &&
+toolsExpandedPage.body.includes("Otter.ai") &&
+toolsExpandedPage.body.includes("VirusTotal") &&
+toolsExpandedPage.body.includes("Duolingo") &&
+toolsExpandedPage.body.includes("DeepL Write") &&
+toolsExpandedPage.body.includes("GitHub Copilot")
+	? pass("tools: 237 curated tools with live search, filters and paging")
+	: fail("tools: expanded directory, filters or paging missing");
 
 !toolsExpandedPage.body.includes("directory__curtain") &&
 !toolsExpandedPage.body.includes("directory__toggle-btn")
-	? pass("tools: dedicated directory stays fully expanded")
+	? pass("tools: dedicated directory paginates instead of collapsing")
 	: fail("tools: dedicated directory should not collapse");
 
 const educatorsBleedPage = await get("/for-educators");

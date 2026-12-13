@@ -11,13 +11,14 @@ const tools = await loadTools();
 	title="AI Tool Directory"
 	description="Plain-English notes on the AI tools worth knowing, what they cost, and what to keep private."
 >
-	<section class="section">
+	<section class="section tools-intro">
 		<div class="container">
-			<h1>AI tools, explained <span class="accent-violet">like a person would</span></h1>
+			<h1>AI tools, explained like a person would</h1>
 			<p class="lead" style="margin-top: var(--space-4)">
-				Every tool here has been looked at by a human. We say what it does,
-				what it costs and what you should not put into it. Nobody pays to be
-				listed.
+				A working library of {tools.length} tools, from writing and research to
+				safety and local software. Search by the job you need done, filter by
+				what it costs or whether it needs an account, and read what it is
+				actually for. Nobody pays to be listed.
 			</p>
 		</div>
 	</section>
@@ -58,6 +59,10 @@ const tools = await loadTools();
 </Base>
 
 <style>
+	.tools-intro {
+		padding-bottom: var(--space-12);
+	}
+
 	.tools-advice {
 		display: grid;
 		gap: var(--space-6);

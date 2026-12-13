@@ -16,7 +16,8 @@
     "test": "vitest run",
     "check": "astro check",
     "seed": "emdash seed seed/seed.json",
-    "seed:validate": "emdash seed seed/seed.json --validate"
+    "seed:validate": "emdash seed seed/seed.json --validate",
+    "sync:tools": "node scripts/sync-tools-seed.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
