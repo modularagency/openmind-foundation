@@ -510,10 +510,14 @@ const starter = starterCourse?.view ?? null;
 			transform-origin: center;
 		}
 
+		/* Centre the sphere field inside the pink plate on stacked layouts
+		   instead of pinning it to the bottom edge. */
 		.hero__spheres {
 			left: -10%;
-			bottom: -8%;
+			top: 50%;
+			bottom: auto;
 			width: 122%;
+			transform: translateY(-48%);
 		}
 	}
 
