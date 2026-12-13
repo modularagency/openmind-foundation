@@ -361,6 +361,61 @@ const starter = starterCourse?.view ?? null;
 		filter: drop-shadow(0 30px 42px rgb(0 0 0 / 0.45));
 	}
 
+	/* Rack focus: the lens settles from a soft defocus with no slide. The copy
+	   resolves first and the artwork follows a beat behind. */
+	@keyframes hero-rack-text {
+		from {
+			opacity: 0.55;
+			filter: blur(20px);
+			transform: scale(1.015);
+		}
+		to {
+			opacity: 1;
+			filter: blur(0);
+			transform: scale(1);
+		}
+	}
+
+	@keyframes hero-rack-tracking {
+		from {
+			letter-spacing: 0.005em;
+		}
+		to {
+			letter-spacing: var(--tracking-display);
+		}
+	}
+
+	@keyframes hero-rack-art {
+		from {
+			opacity: 0.4;
+			filter: blur(24px);
+			transform: scale(1.015);
+		}
+		to {
+			opacity: 1;
+			filter: blur(0);
+			transform: scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hero__copy {
+			animation: hero-rack-text 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+			transform-origin: left center;
+		}
+
+		.hero h1 {
+			animation: hero-rack-tracking 1.4s cubic-bezier(0.16, 1, 0.3, 1)
+				backwards;
+		}
+
+		.hero__visual {
+			animation: hero-rack-art 1.4s cubic-bezier(0.16, 1, 0.3, 1) 120ms
+				backwards;
+			transform-origin: center;
+		}
+	}
+
 	.hero h1 {
 		font-size: clamp(36px, 3vw, 44px);
 		font-weight: 500;
