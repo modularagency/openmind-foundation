@@ -255,11 +255,11 @@ const doorFieldRule =
 	hoverCss.match(/\.door__media[^{]*:before\{[^}]*\}/)?.[0] ?? "";
 const scrubFieldRule =
 	hoverCss.match(/\.scrub__media--cutout[^{]*:before\{[^}]*\}/)?.[0] ?? "";
-heroBackdropRule.includes("scale(.92)") &&
-	heroBackdropRule.includes("transform-origin:100%") &&
+heroBackdropRule.includes("inset:0 0 0 -32px") &&
+	!heroBackdropRule.includes("scale(") &&
 	doorFieldRule.includes("inset:5%") &&
 	scrubFieldRule.includes("inset:5%")
-	? pass("cutouts: colour fields tightened without scaling the images")
+	? pass("cutouts: colour fields span their column without scaling the images")
 	: fail("cutouts: colour field tightening missing");
 
 (home.body.match(/class="feature-card feature-card--image-first"/g)?.length ?? 0) === 6 &&
@@ -389,7 +389,7 @@ const heroShellRule =
 heroShellRule.includes("var(--gutter-desktop)") &&
 	heroShellRule.includes("var(--content-max)") &&
 	heroShellRule.includes("100%") &&
-	hoverCss.includes("padding:var(--space-20) var(--space-16) var(--space-20) 0")
+	hoverCss.includes("padding:var(--space-20) var(--space-12) var(--space-20) 0")
 	? pass("home: hero copy aligns to the content container")
 	: fail("home: hero copy container alignment missing");
 

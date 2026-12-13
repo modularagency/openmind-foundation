@@ -333,7 +333,7 @@ const starter = starterCourse?.view ?? null;
 
 	.hero__shell {
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.02fr);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		gap: var(--space-16);
 		align-items: center;
 		margin: 0;
@@ -348,7 +348,7 @@ const starter = starterCourse?.view ?? null;
 
 	.hero__visual {
 		position: relative;
-		height: clamp(420px, 60vh, 660px);
+		height: clamp(440px, 62vh, 680px);
 		margin: 0;
 		overflow: visible;
 	}
@@ -361,19 +361,17 @@ const starter = starterCourse?.view ?? null;
 
 	.hero__backdrop {
 		position: absolute;
-		inset: 0 0 0 48px;
+		inset: 0 0 0 -32px;
 		border-radius: 24px 0 0 24px;
 		background: #e9773c;
 		box-shadow: 0 30px 90px -45px rgb(0 0 0 / 0.65);
-		transform: scale(0.92);
-		transform-origin: right center;
 	}
 
 	.hero__cutout {
 		position: absolute;
-		left: -20%;
+		left: -28%;
 		top: 50%;
-		width: 140%;
+		width: 148%;
 		max-width: none;
 		height: auto;
 		transform: translateY(-50%);
@@ -487,7 +485,7 @@ const starter = starterCourse?.view ?? null;
 		}
 
 		.hero__copy {
-			padding: var(--space-16) var(--space-16) var(--space-16) 0;
+			padding: var(--space-16) var(--space-12) var(--space-16) 0;
 		}
 	}
 
@@ -501,7 +499,7 @@ const starter = starterCourse?.view ?? null;
 		}
 
 		.hero__copy {
-			padding: var(--space-20) var(--space-16) var(--space-20) 0;
+			padding: var(--space-20) var(--space-12) var(--space-20) 0;
 		}
 	}
 
@@ -535,9 +533,15 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	@media (min-width: 960px) and (max-width: 1279px) {
+		.hero__visual {
+			height: clamp(400px, 54vh, 560px);
+		}
+	}
+
+	@media (min-width: 1280px) {
 		.hero__cutout {
-			left: -16%;
-			width: 132%;
+			left: -30%;
+			width: 150%;
 		}
 	}
 
