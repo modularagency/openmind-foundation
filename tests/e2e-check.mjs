@@ -261,8 +261,8 @@ home.body.includes("For work &amp; time") &&
 home.body.includes("For teaching &amp; communities") &&
 home.body.includes("For families &amp; older relatives") &&
 home.body.includes("For quick answers") &&
-home.body.includes("data-feature-track") &&
-home.body.includes("data-feature-next")
+home.body.includes('aria-label="Pathways"') &&
+home.body.includes('aria-label="Scroll pathways right"')
 	? pass("home: six image-first feature cards sit on one horizontal track")
 	: fail("home: image-first feature cards or track missing");
 

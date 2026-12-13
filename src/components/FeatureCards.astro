@@ -54,234 +54,31 @@ const cards = [
 ];
 ---
 
-<div class="feature-rail" data-feature-rail>
-	<div class="feature-rail__bar">
-		<div class="feature-rail__controls" role="group" aria-label="Scroll pathways">
-			<button
-				class="rail-btn"
-				type="button"
-				aria-label="Previous pathways"
-				data-feature-prev
-				disabled
-			>
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M15 18l-6-6 6-6" />
-				</svg>
-			</button>
-			<button
-				class="rail-btn"
-				type="button"
-				aria-label="Next pathways"
-				data-feature-next
-			>
-				<svg
-					width="20"
-					height="20"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="1.8"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M9 6l6 6-6 6" />
-				</svg>
-			</button>
-		</div>
-	</div>
-
-	<ul class="feature-track" data-feature-track tabindex="0" aria-label="Pathways">
-		{
-			cards.map((card) => (
-				<li class="feature-slide">
-					<FeatureCard
-						title={card.title}
-						body={card.body}
-						href={card.href}
-						variant={card.variant}
-						image={card.image}
-						imageAlt={card.imageAlt}
-					/>
-				</li>
-			))
-		}
-	</ul>
-</div>
-
-<script>
-	const initRail = (rail: HTMLElement) => {
-		if (rail.dataset.railReady === "true") return;
-		rail.dataset.railReady = "true";
-
-		const track = rail.querySelector<HTMLElement>("[data-feature-track]");
-		const prev = rail.querySelector<HTMLButtonElement>("[data-feature-prev]");
-		const next = rail.querySelector<HTMLButtonElement>("[data-feature-next]");
-		if (!track || !prev || !next) return;
-
-		const reduceMotion = () =>
-			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-		const step = () => {
-			const slide = track.querySelector<HTMLElement>(".feature-slide");
-			const gap =
-				Number.parseFloat(getComputedStyle(track).columnGap || "0") || 0;
-			const width = slide?.getBoundingClientRect().width ?? track.clientWidth * 0.8;
-			return width + gap;
-		};
-
-		const sync = () => {
-			const max = Math.max(0, track.scrollWidth - track.clientWidth);
-			prev.disabled = track.scrollLeft <= 2;
-			next.disabled = track.scrollLeft >= max - 2;
-		};
-
-		/* Drive the movement ourselves so the easing is identical in every
-		   browser, and so a second press retargets instead of queueing. */
-		let frame = 0;
-		let guard = 0;
-
-		const glidTo = (target: number) => {
-			const max = Math.max(0, track.scrollWidth - track.clientWidth);
-			const end = Math.max(0, Math.min(max, target));
-			cancelAnimationFrame(frame);
-			window.clearTimeout(guard);
-
-			if (reduceMotion()) {
-				track.scrollLeft = end;
-				sync();
-				return;
-			}
-
-			const start = track.scrollLeft;
-			const distance = end - start;
-			if (Math.abs(distance) < 1) {
-				sync();
-				return;
-			}
-
-			const duration = 420;
-			const begun = performance.now();
-			const ease = (p: number) => 1 - Math.pow(1 - p, 3);
-
-			const tick = (now: number) => {
-				const progress = Math.min(1, (now - begun) / duration);
-				track.scrollLeft = start + distance * ease(progress);
-				if (progress < 1) {
-					frame = requestAnimationFrame(tick);
-				} else {
-					sync();
-				}
-			};
-
-			frame = requestAnimationFrame(tick);
-
-			/* If frames are paused (background tab, headless capture), land the
-			   move on a timer so the control never feels stuck. */
-			guard = window.setTimeout(() => {
-				if (Math.abs(track.scrollLeft - start) < 2) {
-					track.scrollLeft = end;
-					sync();
-				}
-			}, 220);
-		};
-
-		prev.addEventListener("click", () => {
-			glidTo(track.scrollLeft - step());
-		});
-
-		next.addEventListener("click", () => {
-			glidTo(track.scrollLeft + step());
-		});
-
-		track.addEventListener("scroll", sync, { passive: true });
-		window.addEventListener("resize", sync);
-		window.addEventListener("load", sync);
-		sync();
-	};
-
-	const initRails = () => {
-		document
-			.querySelectorAll<HTMLElement>("[data-feature-rail]")
-			.forEach(initRail);
-	};
-
-	initRails();
-	document.addEventListener("astro:page-load", initRails);
-</script>
+<ul class="feature-track" data-rail aria-label="Pathways">
+	{
+		cards.map((card) => (
+			<li class="feature-slide">
+				<FeatureCard
+					title={card.title}
+					body={card.body}
+					href={card.href}
+					variant={card.variant}
+					image={card.image}
+					imageAlt={card.imageAlt}
+				/>
+			</li>
+		))
+	}
+</ul>
 
 <style>
-	.feature-rail {
-		position: relative;
-	}
-
-	.feature-rail__bar {
-		display: flex;
-		justify-content: flex-end;
-		gap: var(--space-2);
-		margin-bottom: var(--space-4);
-	}
-
-	.feature-rail__controls {
-		display: flex;
-		gap: var(--space-2);
-	}
-
-	.rail-btn {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		padding: 0;
-		border: var(--hairline) solid rgb(255 255 255 / 0.14);
-		border-radius: var(--radius-pill);
-		background: var(--md-sys-color-surface-container-high);
-		color: var(--md-sys-color-on-surface);
-		cursor: pointer;
-		transition:
-			background-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			border-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
-	}
-
-	.rail-btn:hover:not(:disabled),
-	.rail-btn:focus-visible:not(:disabled) {
-		background: var(--md-sys-color-surface-container-highest);
-		border-color: rgb(255 255 255 / 0.22);
-		color: var(--md-sys-color-on-surface);
-	}
-
-	.rail-btn:focus-visible {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 2px;
-	}
-
-	.rail-btn:disabled {
-		opacity: 0.35;
-		cursor: default;
-	}
-
-	/* The row starts on the page gutter and bleeds to the right edge of the
-	   viewport, so the next card is always visibly waiting. */
+	/* The row starts on the page gutter and bleeds to the right viewport edge,
+	   exactly like the courses rail, so the next card is always waiting. */
 	.feature-track {
 		display: flex;
 		align-items: stretch;
 		gap: var(--grid-gap);
-		margin: 0;
-		margin-right: calc(50% - 50vw);
+		margin: 0 calc(-1 * var(--container-padding-mobile)) 0 0;
 		padding: 0 var(--container-padding-mobile) 0 0;
 		list-style: none;
 		overflow-x: auto;
@@ -311,19 +108,23 @@ const cards = [
 
 	@media (min-width: 768px) {
 		.feature-track {
+			margin-right: calc(-1 * var(--container-padding-tablet));
 			padding-right: var(--container-padding-tablet);
 		}
 	}
 
 	@media (min-width: 1024px) {
 		.feature-track {
+			margin-right: calc(-1 * var(--container-padding-desktop));
 			padding-right: var(--container-padding-desktop);
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.rail-btn {
-			transition: none;
+	@media (min-width: 1320px) {
+		.feature-track {
+			margin-right: calc(
+				-1 * (var(--container-padding-desktop) + (100vw - var(--content-max)) / 2)
+			);
 		}
 	}
 </style>

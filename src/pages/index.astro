@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import StatementBand from "../components/editorial/StatementBand.astro";
 import EditorialTrack from "../components/editorial/EditorialTrack.astro";
 import ScrubStory from "../components/editorial/ScrubStory.astro";
 import DiscoveryBand from "../components/editorial/DiscoveryBand.astro";
@@ -76,13 +75,36 @@ const starter = starterCourse?.view ?? null;
 
 	<SectionBar />
 
-	<StatementBand
-		statement="Four ways to get comfortable"
-		support="Pick the one that sounds most like your week. Everything here is free to read, and nothing is sold to you."
-	/>
-
-	<section class="section" id="pathways" style="padding-top: 0">
+	<section class="section" id="pathways" data-rail-group>
 		<div class="container">
+			<SectionHeading
+				title="Four ways to get comfortable"
+				intro="Pick the one that sounds most like your week. Everything here is free to read, and nothing is sold to you."
+				tight
+			>
+				<div class="rail-controls" slot="actions">
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-prev
+						aria-label="Scroll pathways left"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M15 18l-6-6 6-6"></path>
+						</svg>
+					</button>
+					<button
+						class="rail-button"
+						type="button"
+						data-rail-next
+						aria-label="Scroll pathways right"
+					>
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M9 6l6 6-6 6"></path>
+						</svg>
+					</button>
+				</div>
+			</SectionHeading>
 			<FeatureCards />
 		</div>
 	</section>
