@@ -110,6 +110,78 @@ export const repos: Repo[] = [
 		url: "https://github.com/google-gemini/demolab",
 	},
 	{
+		slug: "craft-anything",
+		name: "Craft Anything",
+		category: "agent-workflows",
+		description:
+			"A coding-agent companion that studies websites, apps, games and files, then helps you build, compare and refine a project, with a Clean room mode for outside evidence and a Deep mode for a closer look.",
+		url: "https://github.com/storytold/craft-anything",
+	},
+	{
+		slug: "threejs-parallax-skill",
+		name: "Three.js Parallax Skill",
+		category: "design-craft",
+		description:
+			"A ready-made agent skill for building scroll-driven parallax scenes with Three.js, layering depth planes without losing the reader.",
+		url: "https://github.com/JudyZZ/threejs-parallax-skill",
+	},
+	{
+		slug: "threejs-skills",
+		name: "Three.js Skills",
+		category: "design-craft",
+		description:
+			"A practical collection of agent skills for Three.js, covering scene setup, materials, lighting and interaction for 3D work in the browser.",
+		url: "https://github.com/cloudai-x/threejs-skills",
+	},
+	{
+		slug: "threejs-ai-skills",
+		name: "Three.js AI Skills",
+		category: "design-craft",
+		description:
+			"Another set of Three.js skills for coding assistants, focused on quick 3D prototypes, camera moves and clean scene structure.",
+		url: "https://github.com/alton47/threejs-skills",
+	},
+	{
+		slug: "mcp-for-blender",
+		name: "MCP for Blender",
+		category: "design-craft",
+		description:
+			"An MCP server that lets an AI agent inspect and drive Blender, so scenes, models and renders can be built from a conversation.",
+		url: "https://github.com/ahujasid/mcp-for-blender",
+	},
+	{
+		slug: "blender-skills",
+		name: "Blender Skills",
+		category: "design-craft",
+		description:
+			"A set of agent skills for Blender workflows, from modelling and materials to scene assembly and rendering.",
+		url: "https://github.com/arjun988/blender-skills",
+	},
+	{
+		slug: "blender-mcp-assembly-skill",
+		name: "Blender MCP Assembly Skill",
+		category: "design-craft",
+		description:
+			"An assembly-focused Blender skill for agents, helping break a scene into parts, place them and keep the build organised.",
+		url: "https://github.com/ProfRino/Blender-MCP-Assembly-Skill",
+	},
+	{
+		slug: "ui-ux-pro-max-skill",
+		name: "UI UX Pro Max Skill",
+		category: "design-craft",
+		description:
+			"A design skill for coding agents that brings stronger layout, typography and interface judgement to front-end work.",
+		url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+	},
+	{
+		slug: "tailwind-skill",
+		name: "Tailwind Skill",
+		category: "web-local-ai",
+		description:
+			"An agent skill for working cleanly with Tailwind CSS, keeping utility classes readable and component styles consistent.",
+		url: "https://github.com/firedev/tailwind-skill",
+	},
+	{
 		slug: "opencode",
 		name: "OpenCode",
 		category: "agent-workflows",

@@ -166,6 +166,7 @@ const homeChecks = [
 	["top repos button", "Browse all repositories"],
 	["top repos nav", 'href="/repos"'],
 	["top repos demo lab", "Google Gemini DemoLab"],
+	["top repos craft anything", "Craft Anything"],
 	["community cutout image", "/images/home/hero-jumper.png"],
 	["community cutout container", "scrub__media--cutout"],
 	["news card image", 'class="news-card__media"'],
@@ -559,14 +560,21 @@ cheatSheetsPage.body.includes("Print all sheets") &&
 	: fail("cheat sheets: editorial bands missing");
 
 const reposPage = await get("/repos");
-(reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 12 &&
+(reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 21 &&
 reposPage.body.includes("Top repos") &&
 reposPage.body.includes("Artex") &&
 reposPage.body.includes("OpenCode") &&
 reposPage.body.includes("Google Gemini DemoLab") &&
 reposPage.body.includes("https://github.com/google-gemini/demolab") &&
+reposPage.body.includes("Craft Anything") &&
+reposPage.body.includes("https://github.com/storytold/craft-anything") &&
+reposPage.body.includes("Three.js Parallax Skill") &&
+reposPage.body.includes("MCP for Blender") &&
+reposPage.body.includes("Blender MCP Assembly Skill") &&
+reposPage.body.includes("UI UX Pro Max Skill") &&
+reposPage.body.includes("Tailwind Skill") &&
 reposPage.body.includes("Design &amp; craft")
-	? pass("repos: 12 curated repository cards")
+	? pass("repos: 21 curated repository cards")
 	: fail("repos: curated cards missing");
 
 const forum = await get("/forum");
