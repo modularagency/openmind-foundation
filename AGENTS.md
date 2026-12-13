@@ -11,6 +11,7 @@ npm run build          # production build
 npm test               # Vitest unit tests (pure logic only)
 npm run check          # astro check (expect 0 errors)
 npm run seed:validate  # validate seed/seed.json
+npm run seo:audit      # crawl local routes and check titles, descriptions, canonicals, robots and sitemap
 npx wrangler deploy --dry-run
 ```
 

@@ -7,6 +7,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import ChatWidget from "../components/ChatWidget.astro";
 import { loadSiteIdentity } from "../lib/site-info";
 import { absoluteUrl, publicOrigin } from "../lib/site";
+import { clampDescription, composeTitle } from "../lib/seo";
 import "../styles/tokens.css";
 import "../styles/global.css";
 
@@ -18,19 +19,28 @@ interface Props {
 	canonical?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Keep an account, portal or transactional page out of search engines. */
+	noindex?: boolean;
 }
 
-const { title, pageTitle, description, image, canonical, content } =
-	Astro.props;
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	canonical,
+	content,
+	noindex = false,
+} = Astro.props;
 
 const { siteTitle, siteTagline } = await loadSiteIdentity();
 
-const titleIncludesSiteName =
-	title === siteTitle ||
-	title.endsWith(` | ${siteTitle}`) ||
-	title.endsWith(` — ${siteTitle}`);
-const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
-const pageDescription = description ?? siteTagline;
+if (noindex) {
+	Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+}
+
+const fullTitle = composeTitle(title, siteTitle);
+const pageDescription = clampDescription(description ?? siteTagline);
 const siteUrl = publicOrigin(Astro.url.origin, import.meta.env.DEV);
 const canonicalHref = canonical ?? absoluteUrl(Astro.url.pathname, siteUrl);
 
@@ -41,13 +51,18 @@ const pageCtx = createPublicPageContext({
 	kind: content ? "content" : "custom",
 	pageType: "website",
 	title: fullTitle,
-	pageTitle: pageTitle ?? title,
+	pageTitle: pageTitle ?? fullTitle,
 	description: pageDescription,
 	canonical: canonicalHref,
 	image,
 	content,
 	siteUrl,
 	siteName: siteTitle,
+	seo: {
+		ogTitle: fullTitle,
+		ogDescription: pageDescription,
+		...(noindex ? { robots: "noindex, nofollow" } : {}),
+	},
 });
 ---
 

@@ -93,6 +93,26 @@ their own page; they link out from the directory.
 
 ---
 
+## Titles, descriptions and search
+
+Every page passes its title and description to the shared layout, which appends
+`— OpenMind™ Foundation`, keeps descriptions under 160 characters and keeps the
+canonical and social tags in step. Course and news pages use the entry's title
+and summary automatically, so a clear summary is also good search copy.
+
+The SEO panel on a course or news entry can override the title, description,
+image and canonical for that page. Leave it empty if the defaults read well.
+
+Student and account views (`/learn`, lesson pages, checkout, booking, organiser
+attendance and reporting) are deliberately marked `noindex, nofollow`, kept out
+of `sitemap.xml` and disallowed in `robots.txt`. Do not add them back to the
+sitemap.
+
+Run `npm run seo:audit` before a launch or after changing page copy. It crawls
+every public and private route and reports duplicate or missing tags.
+
+---
+
 ## Add a news post
 
 1. Go to **News → New news post**.

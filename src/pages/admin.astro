@@ -1,3 +1,9 @@
 ---
-return Astro.redirect("/_emdash/admin/", 302);
+return new Response(null, {
+	status: 302,
+	headers: {
+		Location: "/_emdash/admin/",
+		"X-Robots-Tag": "noindex, nofollow",
+	},
+});
 ---

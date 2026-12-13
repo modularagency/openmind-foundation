@@ -47,7 +47,8 @@ const others = (await loadNews())
 <Base
 	title={seo?.title ?? post.title}
 	pageTitle={seo?.ogTitle}
-	description={seo?.description ?? post.standfirst}
+	description={seo?.description ??
+		`${post.standfirst} What happened, why it matters, and what to do next.`}
 	image={seo?.ogImage}
 	canonical={seo?.canonical ??
 		absoluteUrl(

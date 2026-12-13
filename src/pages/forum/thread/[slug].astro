@@ -13,7 +13,10 @@ if (!thread) {
 }
 ---
 
-<Base title={`${thread.title} — Community Forum`} description={thread.excerpt}>
+<Base
+	title={thread.title}
+	description={`${thread.excerpt} Read the full thread and add your own answer in plain English.`}
+>
 	<div class="container forum-thread-page">
 		<a class="forum-back" href="/forum">← Community Forum</a>
 		<ForumThreadView thread={thread} client:load />

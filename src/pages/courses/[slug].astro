@@ -120,7 +120,8 @@ const railItems = [
 <Base
 	title={seo?.title ?? course.title}
 	pageTitle={seo?.ogTitle}
-	description={seo?.description ?? course.summary}
+	description={seo?.description ??
+		`${course.summary} Plain-English lessons, written for beginners and busy people.`}
 	image={seo?.ogImage}
 	canonical={seo?.canonical ??
 		absoluteUrl(

@@ -18,7 +18,10 @@ if (!category) {
 }
 ---
 
-<Base title={`${category.title} — Community Forum`} description={category.description}>
+<Base
+	title={`${category.shortTitle} forum`}
+	description={`${category.description} Ask, answer or find local help in plain English. Everyone is welcome.`}
+>
 	<header class="forum-category-hero">
 		<div class="container">
 			<a class="forum-back" href="/forum">← Community Forum</a>

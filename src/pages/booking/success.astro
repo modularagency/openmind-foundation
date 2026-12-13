@@ -9,6 +9,7 @@ const reference = requestRef ?? (sessionId ? sessionId.slice(-12) : null);
 ---
 
 <Base
+	noindex
 	title={isRequest ? "Booking request received" : "Booking confirmed"}
 	description={
 		isRequest

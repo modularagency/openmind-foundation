@@ -86,6 +86,36 @@ edsLogoResponse.ok &&
 	: fail("footer: Edinburgh Design Studio mark missing");
 
 const learnPage = await get("/learn");
+const lessonPage = await get("/courses/foundation-artificial-intelligence/learn");
+const robotsTxt = await get("/robots.txt");
+const sitemapXml = await get("/sitemap.xml");
+const homeSeo = await get("/");
+
+learnPage.body.includes('name="robots" content="noindex, nofollow"') &&
+	lessonPage.body.includes('name="robots" content="noindex, nofollow"') &&
+	robotsTxt.body.includes("Disallow: /learn") &&
+	robotsTxt.body.includes("Disallow: /courses/*/learn") &&
+	robotsTxt.body.includes("Disallow: /checkout/") &&
+	robotsTxt.body.includes("Sitemap: https://openmind.foundation/sitemap.xml") &&
+	sitemapXml.body.includes("https://openmind.foundation/courses/first-hour-ai") &&
+	sitemapXml.body.includes("https://openmind.foundation/news/why-ai-makes-things-up") &&
+	!sitemapXml.body.includes("https://openmind.foundation/learn") &&
+	!sitemapXml.body.includes("/checkout/") &&
+	!sitemapXml.body.includes("/workshops/confirmed/")
+	? pass("seo: student pages are noindex and kept out of robots and sitemap")
+	: fail("seo: student pages or crawl rules are wrong");
+
+homeSeo.body.includes(
+	"<title>Free AI lessons for everyday life — OpenMind™ Foundation</title>",
+) &&
+	homeSeo.body.match(/<meta name="description" content="[^"]{100,159}"/) &&
+	homeSeo.body.includes('<link rel="canonical" href="https://openmind.foundation/"') &&
+	homeSeo.body.includes(
+		'<meta property="og:title" content="Free AI lessons for everyday life — OpenMind™ Foundation"',
+	) &&
+	homeSeo.body.match(/<meta name="twitter:card" content="summary/)
+	? pass("seo: page title, description, canonical and social tags agree")
+	: fail("seo: head tags are missing or out of sync");
 learnPage.body.includes('class="learn-hero"') &&
 	learnPage.body.includes("Learn AI, one calm step at a time") &&
 	learnPage.body.includes('class="learn-hero__media"') &&
