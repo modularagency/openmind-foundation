@@ -599,6 +599,8 @@ const starter = starterCourse?.view ?? null;
 		content: "";
 		position: absolute;
 		inset: 5%;
+		/* Lower the plate's top edge so the blue arch crest breaks above it. */
+		top: calc(5% + clamp(16px, 1.6vw, 24px));
 		border-radius: inherit;
 		background: #f7c600;
 		box-shadow: 0 24px 80px -40px rgb(247 198 0 / 0.45);
