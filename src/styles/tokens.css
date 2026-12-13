@@ -43,9 +43,9 @@
 	--glass-saturate: 140%;
 	--outline-pill: rgb(255 255 255 / 0.18);
 
-	/* Floating section bar: one step lighter than cards so it reads as a layer. */
-	--pill-bar-surface: rgb(34 34 38 / 0.95);
-	--pill-bar-hover: #2a2a2d;
+	/* Floating section bar: smoked glass that matches the chat launcher. */
+	--pill-bar-surface: rgb(22 22 24 / 0.76);
+	--pill-bar-hover: rgb(255 255 255 / 0.08);
 
 	/* Editorial accents, used sparingly on dark surfaces. */
 	--accent-amber: #f6c177;
