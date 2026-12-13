@@ -208,6 +208,9 @@ export default function BookingWorkshop({
 		const first = sessionsByDate.get(date)?.[0];
 		setSelectedDate(date);
 		setSelectedSessionId(first?.id ?? "");
+		setTickets((value) =>
+			Math.min(value, first?.spots ?? MAX_TICKETS, MAX_TICKETS),
+		);
 		setConfirmation(null);
 		setFormError("");
 	};
@@ -444,6 +447,9 @@ export default function BookingWorkshop({
 								aria-pressed={session.id === selectedSession?.id}
 								onClick={() => {
 									setSelectedSessionId(session.id);
+									setTickets((value) =>
+										Math.min(value, session.spots, MAX_TICKETS),
+									);
 									setConfirmation(null);
 								}}
 							>
