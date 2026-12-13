@@ -165,6 +165,7 @@ const homeChecks = [
 	["top repos section", "Top repos for building with AI"],
 	["top repos button", "Browse all repositories"],
 	["top repos nav", 'href="/repos"'],
+	["top repos demo lab", "Google Gemini DemoLab"],
 	["community cutout image", "/images/home/hero-jumper.png"],
 	["community cutout container", "scrub__media--cutout"],
 	["news card image", 'class="news-card__media"'],
@@ -558,12 +559,14 @@ cheatSheetsPage.body.includes("Print all sheets") &&
 	: fail("cheat sheets: editorial bands missing");
 
 const reposPage = await get("/repos");
-(reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 11 &&
+(reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 12 &&
 reposPage.body.includes("Top repos") &&
 reposPage.body.includes("Artex") &&
 reposPage.body.includes("OpenCode") &&
+reposPage.body.includes("Google Gemini DemoLab") &&
+reposPage.body.includes("https://github.com/google-gemini/demolab") &&
 reposPage.body.includes("Design &amp; craft")
-	? pass("repos: 11 curated repository cards")
+	? pass("repos: 12 curated repository cards")
 	: fail("repos: curated cards missing");
 
 const forum = await get("/forum");

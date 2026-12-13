@@ -102,6 +102,14 @@ export const repos: Repo[] = [
 		url: "https://github.com/ollama/ollama",
 	},
 	{
+		slug: "google-gemini-demolab",
+		name: "Google Gemini DemoLab",
+		category: "design-craft",
+		description:
+			"A working lab of Gemini demos covering multiplane parallax storytelling, front-end design and deep research workflows, with practical notes you can borrow for your own projects.",
+		url: "https://github.com/google-gemini/demolab",
+	},
+	{
 		slug: "opencode",
 		name: "OpenCode",
 		category: "agent-workflows",
