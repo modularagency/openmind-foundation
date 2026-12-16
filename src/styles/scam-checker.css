@@ -166,9 +166,9 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: var(--space-2);
+	gap: calc(var(--space-2) + var(--space-8)); /* more breathing room between the four cards */
 	min-height: 120px;
-	padding: var(--space-5);
+	padding: var(--space-6);
 	border: 1px solid var(--scam-border);
 	border-radius: 18px;
 	background: var(--scam-surface);
@@ -177,6 +177,7 @@
 	cursor: pointer;
 	font-family: var(--font-sans);
 }
+
 
 .scam-mode-button:hover {
 	background: var(--md-sys-color-surface-container);
@@ -188,16 +189,41 @@
 }
 
 .scam-mode-button strong {
-	font-size: 18px;
+	font-size: 20px;
 	font-weight: 500;
 	line-height: 1.35;
 }
 
 .scam-mode-button span {
-	color: var(--md-sys-color-on-surface-variant);
-	font-size: 15px;
-	line-height: 1.5;
+	color: var(--text-surface-variant);
+	font-size: 16px;
+	line-height: 1.55;
 }
+
+/* Grid gap between the four mode cards */
+.scam-tool__stage {
+	gap: var(--space-8);
+}
+
+/* Accent-coloured indicator circle at the top of each mode card */
+.scam-mode-button {
+	position: relative;
+}
+.scam-mode-button::before {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--accent);
+	margin-bottom: var(--space-4);
+}
+
+/* Per‑card accent colours (matched to the quick‑start tile palette) */
+.scam-mode-button:nth-child(1) { --accent: #8AB4F8; } /* Sky – Something just happened */
+.scam-mode-button:nth-child(2) { --accent: #FDD663; } /* Warm Amber – They're contacting me */
+.scam-mode-button:nth-child(3) { --accent: #F28B82; } /* Coral – I've already paid */
+.scam-mode-button:nth-child(4) { --accent: #81C995; } /* Mint – Help someone else */
 
 .scam-tool {
 	display: grid;
@@ -1121,8 +1147,8 @@
 
 .scam-mode-button {
 	min-height: 132px;
-	gap: var(--space-3);
-	padding: var(--space-5);
+	gap: calc(var(--space-2) + var(--space-8));
+	padding: var(--space-6);
 	border-radius: 20px;
 	transition:
 		background-color 180ms var(--md-sys-motion-easing-standard),
@@ -1136,14 +1162,34 @@
 }
 
 .scam-mode-button strong {
-	font-size: 17px;
-	line-height: 1.4;
+	font-size: 20px;
+	font-weight: 500;
+	line-height: 1.35;
 }
 
 .scam-mode-button span {
-	font-size: 14px;
+	color: var(--text-surface-variant);
+	font-size: 16px;
 	line-height: 1.55;
 }
+
+/* Accent-coloured indicator circle at the top of each mode card */
+.scam-mode-button::before {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--accent);
+	margin-bottom: var(--space-4);
+}
+
+/* Per‑card accent colours (matched to the quick‑start tile palette) */
+.scam-mode-button:nth-child(1) { --accent: #8AB4F8; } /* Sky – Something just happened */
+.scam-mode-button:nth-child(2) { --accent: #FDD663; } /* Warm Amber – They're contacting me */
+.scam-mode-button:nth-child(3) { --accent: #F28B82; } /* Coral – I've already paid */
+.scam-mode-button:nth-child(4) { --accent: #81C995; } /* Mint – Help someone else */
+
 
 /* Situation finder */
 .scam-finder {
@@ -1655,6 +1701,11 @@
 /* Stage: open mode tiles, one calm surface for the active step */
 .scam-experience .scam-stage-section {
 	padding-block: clamp(36px, 5vw, 56px) clamp(56px, 7vw, 88px);
+	margin-top: var(--space-12); /* push the section below the initial fold */
+}
+
+#tool-title {
+	scroll-margin-top: 80px; /* clears the sticky header on smooth scroll */
 }
 
 .scam-experience .scam-section__head {
@@ -1978,6 +2029,35 @@
 	gap: 12px;
 	width: 100%;
 	margin-inline: auto;
+}
+
+.scam-explore-button {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-5);
+	background: var(--md-sys-color-surface-container-highest);
+	color: var(--md-sys-color-on-surface);
+	border: 1px solid var(--md-sys-color-outline);
+	border-radius: 9999px;
+	font-size: 16px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition:
+		background-color 180ms var(--md-sys-motion-easing-standard),
+		border-color 180ms var(--md-sys-motion-easing-standard),
+		color 180ms var(--md-sys-motion-easing-standard);
+}
+
+.scam-explore-button:hover {
+	background: var(--md-sys-color-surface-container);
+	border-color: var(--md-sys-color-outline-variant);
+}
+
+.scam-explore-button .icon-down {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
 }
 
 .scam-quick-card {
