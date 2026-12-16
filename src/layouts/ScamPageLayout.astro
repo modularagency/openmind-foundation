@@ -42,25 +42,26 @@ const subnav = [
 				{!minimal && <p class="scam-eyebrow">{eyebrow}</p>}
 				{!minimal && <h1>{heading ?? title}</h1>}
 				{!minimal && lead && <p class="scam-page__lead">{lead}</p>}
-				<nav class="scam-subnav" aria-label="Scam Checker sections">
-					{
-						subnav.map((item) => (
-							<a
-								href={item.href}
-								class:list={["scam-subnav__link", item.key === active && "is-active"]}
-								aria-current={item.key === active ? "page" : undefined}
-							>
-								{item.label}
-							</a>
-						))
-					}
-				</nav>
 			</div>
 		</header>
 
 		<main class="scam-page__main">
 			<slot />
 		</main>
+
+		<nav class="scam-subnav" aria-label="Scam Checker sections">
+			{
+				subnav.map((item) => (
+					<a
+						href={item.href}
+						class:list={["scam-subnav__link", item.key === active && "is-active"]}
+						aria-current={item.key === active ? "page" : undefined}
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
 
 		<section class="scam-disclaimer" aria-label="Important information">
 			<div class="container">
