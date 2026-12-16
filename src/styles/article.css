@@ -474,18 +474,35 @@
 	margin: 0;
 }
 
-.article-rich > * + *,
 .article-field > * + * {
-	margin-top: 1.3em;
+	margin-top: 2.25rem;
 }
 
 .article-copy > * + * {
-	margin-top: 2.2em;
+	margin-top: 2.25rem;
+}
+
+.article-field > h2 {
+	margin-top: 2.25rem;
+	margin-bottom: 0.75rem;
+}
+
+.article-field > p {
+	margin-bottom: 1.5rem;
+	line-height: 1.7;
 }
 
 .article-copy p,
 .article-copy li {
 	color: rgba(255, 255, 255, 0.82);
+	line-height: 1.7;
+	margin-bottom: 1.5rem;
+}
+
+.article-page p,
+.article-page li {
+	line-height: 1.7;
+	margin-bottom: 1.5rem;
 }
 
 .article-copy strong {
@@ -538,7 +555,7 @@
 
 .article-rich > * + h2,
 .article-rich > * + h3 {
-	margin-top: 2.1em;
+	margin-top: 2.25rem;
 }
 
 .heading-anchor {
@@ -948,6 +965,13 @@
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: 12.5px;
 	line-height: 1.55;
+}
+
+/* Blank / spacer paragraphs from the EmDash editor */
+.article-page p:empty,
+.article-rich p:empty {
+	display: block;
+	height: 1em;
 }
 
 /* Toast */

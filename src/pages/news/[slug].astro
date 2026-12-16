@@ -89,6 +89,25 @@ const whatId = post.whatHappened ? uniqueId("what-happened") : null;
 if (whatId) sections.push({ id: whatId, label: "What happened" });
 
 const preparedBody = bodyBlocks.map((block) => {
+	// Normalize spans with array text → separate spans with string text
+	// (PortableText's isPortableTextSpan requires string text; array text falls through to UnknownType)
+	if (block._type === "block" && Array.isArray(block.children)) {
+		const children = block.children.flatMap((child) => {
+			if (
+				child &&
+				typeof child === "object" &&
+				child._type === "span" &&
+				Array.isArray(child.text)
+			) {
+				return child.text.filter(
+					(t: unknown): t is string => typeof t === "string",
+				).map((text: string) => ({ _type: "span", text }));
+			}
+			return child;
+		});
+		block = { ...block, children };
+	}
+
 	if (
 		block._type === "block" &&
 		(block.style === "h2" || block.style === "h3")
