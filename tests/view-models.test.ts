@@ -118,6 +118,35 @@ describe("toNewsView", () => {
 		expect(view.readTime).toBeUndefined();
 	});
 
+	it("resolves an EmDash managed local media object from its storage key", () => {
+		const view = toNewsView({
+			id: "jim-browning-helping-everyday-people-stay-safe-from-scams",
+			data: {
+				title: "Jim Browning",
+				standfirst: "A test entry.",
+				featured_image: {
+					id: "01M9YTR3X2EQE3T1KV4BMEJTHV",
+					provider: "local",
+					filename: "Jim Browning Article.avif",
+					mimeType: "image/avif",
+					width: 1920,
+					height: 1080,
+					alt: "A busy call centre.",
+					meta: {
+						storageKey: "01M9YTR3X2S0N84EF7NH190R5G.01M9YTR44VMGCBJ3FFYEAZBR5A.avif",
+					},
+				},
+			},
+		});
+
+		expect(view.image).toEqual({
+			src: "/_emdash/api/media/file/01M9YTR3X2S0N84EF7NH190R5G.01M9YTR44VMGCBJ3FFYEAZBR5A.avif",
+			alt: "A busy call centre.",
+			width: 1920,
+			height: 1080,
+		});
+	});
+
 	it("tolerates a missing body and date", () => {
 		const view = toNewsView({
 			id: "bare",

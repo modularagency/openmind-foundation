@@ -20,6 +20,9 @@ const columns = [
 		links: [
 			{ label: "AI Tool Directory", href: "/tools" },
 			{ label: "Scam Checker", href: "/scam-checker" },
+			{ label: "Scam library", href: "/scam-checker/scam-library" },
+			{ label: "Report & recover", href: "/scam-checker/report-and-recover" },
+			{ label: "Protect yourself", href: "/scam-checker/protect-yourself" },
 			{ label: "Cheat sheets", href: "/cheat-sheets" },
 			{ label: "Knowledge base", href: "/knowledge-base" },
 		],
@@ -186,7 +189,8 @@ const columns = [
 	.footer-nav {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-16) var(--space-8);
+		gap: var(--space-12) var(--space-10);
+		align-items: start;
 	}
 
 	.footer-nav__column {
@@ -216,7 +220,7 @@ const columns = [
 
 	.footer-nav ul {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-2);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -225,11 +229,14 @@ const columns = [
 	.footer-nav li a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 20px;
+		min-height: 24px;
+		padding-block: 1px;
 		color: var(--footer-link);
 		font-size: 13px;
 		line-height: 1.45;
 		text-decoration: none;
+		border-radius: 4px;
+		transition: color 160ms var(--md-sys-motion-easing-standard);
 	}
 
 	.footer-nav a:hover,
@@ -239,12 +246,14 @@ const columns = [
 	}
 
 	.footer-nav__primary {
-		margin-top: var(--space-5);
+		margin-top: var(--space-6);
 		color: var(--md-sys-color-on-surface);
 		font-size: 13px;
 		font-weight: 500;
 		line-height: 1.45;
 		text-decoration: none;
+		border-radius: 4px;
+		transition: color 160ms var(--md-sys-motion-easing-standard);
 	}
 
 	.footer-nav__primary:hover,

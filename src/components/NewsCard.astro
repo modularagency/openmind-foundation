@@ -1,7 +1,7 @@
 ---
 import type { NewsView } from "../lib/types";
 import { formatDate } from "../lib/format";
-import { newsVisual } from "../data/news-visuals";
+import { resolveNewsVisual } from "../data/news-visuals";
 
 interface Props {
 	post: NewsView;
@@ -9,7 +9,7 @@ interface Props {
 
 const { post } = Astro.props;
 const formattedDate = formatDate(post.publishedAt);
-const visual = newsVisual(post.slug, post.topic);
+const visual = resolveNewsVisual(post);
 ---
 
 <article class="card news-card">
@@ -75,7 +75,7 @@ const visual = newsVisual(post.slug, post.topic);
 
 	.news-card h3 {
 		font-size: var(--text-h4);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.news-card h3 a {

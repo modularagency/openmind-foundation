@@ -19,8 +19,14 @@ const officialOrigin = "https://openmind.foundation";
 const seed = JSON.parse(fs.readFileSync("seed/seed.json", "utf8"));
 const forumSource = fs.readFileSync("src/data/forum.ts", "utf8");
 
-const courseSlugs = seed.content.courses.map((entry) => entry.id);
-const newsSlugs = seed.content.news_posts.map((entry) => entry.id);
+/* Draft/archived seed entries are not public pages; audit only live ones,
+   and separately assert below that drafts never reach the sitemap. */
+const isLive = (entry) => entry.status === undefined || entry.status === "published";
+const courseSlugs = seed.content.courses.filter(isLive).map((entry) => entry.id);
+const newsSlugs = seed.content.news_posts.filter(isLive).map((entry) => entry.id);
+const draftNewsSlugs = seed.content.news_posts
+	.filter((entry) => !isLive(entry))
+	.map((entry) => entry.id);
 
 /* Forum categories are the first block of slugs; threads the second. */
 const forumCategorySlugs = [
@@ -58,6 +64,15 @@ const publicRoutes = [
 	"/prompts",
 	"/repos",
 	"/scam-checker",
+	"/scam-checker/about-this-tool",
+	"/scam-checker/changelog",
+	"/scam-checker/check-a-company",
+	"/scam-checker/glossary",
+	"/scam-checker/help-someone-else",
+	"/scam-checker/protect-yourself",
+	"/scam-checker/report-and-recover",
+	"/scam-checker/scam-library",
+	"/scam-checker/trusted-sources",
 	"/tools",
 	"/workshops",
 	...courseSlugs.map((slug) => `/courses/${slug}`),
@@ -221,6 +236,11 @@ for (const privatePath of [
 ]) {
 	if (sitemap.includes(privatePath)) {
 		note(`sitemap.xml contains a private route (${privatePath})`);
+	}
+}
+for (const draftSlug of draftNewsSlugs) {
+	if (sitemap.includes(`/news/${draftSlug}`)) {
+		note(`sitemap.xml lists a draft news post (${draftSlug})`);
 	}
 }
 if (!sitemap.includes(`${officialOrigin}/courses/`)) {

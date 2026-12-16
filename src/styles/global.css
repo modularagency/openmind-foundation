@@ -480,7 +480,7 @@ a.card:hover {
 .card h3 {
 	color: var(--md-sys-color-on-surface);
 	font-size: var(--text-h3);
-	line-height: 1.25;
+	line-height: var(--leading-card-title);
 }
 
 .card p {
@@ -836,7 +836,7 @@ a.card:hover {
 .tool-card h3 {
 	margin-top: 0;
 	font-size: var(--text-h3);
-	line-height: 1.25;
+	line-height: var(--leading-card-title);
 }
 
 .tool-card .tool-card__summary {

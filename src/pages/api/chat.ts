@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import {
 	buildKnowledge,
 	fallbackReply,
+	sanitiseArticle,
 	sanitiseMessages,
 	type ChatMessage,
 } from "../../lib/chat-knowledge";
@@ -32,12 +33,15 @@ export const POST: APIRoute = async ({ request }) => {
 		(payload as { messages?: unknown } | null)?.messages,
 	);
 	if (messages.length === 0) return json({ error: "no message" }, 400);
+	const article = sanitiseArticle(
+		(payload as { article?: unknown } | null)?.article,
+	);
 
 	const courses = await loadCourses();
 	const lastUser =
 		[...messages].reverse().find((message: ChatMessage) => message.role === "user")
 			?.content ?? "";
-	const fallback = fallbackReply(lastUser, courses);
+	const fallback = fallbackReply(lastUser, courses, article);
 
 	const env = mergeEnv(workerBindings);
 	const apiKey = env.CHAT_API_KEY ?? env.OPENAI_API_KEY;
@@ -57,6 +61,14 @@ export const POST: APIRoute = async ({ request }) => {
 		"If the question needs a person, or is legal, medical or financial advice, say so",
 		"and point to hello@openmind.foundation or /book. Do not collect personal details.",
 		"",
+		...(article
+			? [
+					`The reader is currently reading the article "${article.title}" under the category "${article.category}".`,
+					`Article summary: ${article.summary}`,
+					"When they ask about this article, use only this summary and never invent details beyond it. If they need more detail, say you only have the summary and suggest re-reading the article. Explain any technical terms in plain English.",
+					"",
+				]
+			: []),
 		"Site knowledge:",
 		buildKnowledge(courses),
 	].join("\n");

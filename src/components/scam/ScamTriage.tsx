@@ -608,18 +608,29 @@ export default function ScamTriage() {
 							</button>
 						</div>
 					</form>
-					<div className="scam-finder__shortcuts scam-finder__shortcuts--prompt">
-						<button type="button" className="scam-text-link" onClick={() => applySituation("live-now")}>They're contacting me right now</button>
-					</div>
 					{finderNote && <p className="scam-finder__note" role="status" aria-live="polite">{finderNote}</p>}
 				</div>
 				<div className="scam-quick-row" role="group" aria-label="Quick situations">
+					<button
+						type="button"
+						className="scam-quick-card scam-quick-card--lead"
+						aria-pressed={activeSituation === "live-now"}
+						onClick={() => applySituation("live-now")}
+					>
+						<span className="scam-quick-card__icon scam-quick-card__icon--lead">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+								<path d="M12 9v4" />
+								<path d="M12 17h.01" />
+							</svg>
+						</span>
+						<span className="scam-quick-card__title">They're contacting me</span>
+					</button>
 					{SITUATION_CARDS.map((card, index) => (
 						<button
 							key={card.id}
 							type="button"
 							className="scam-quick-card"
-							style={{ "--i": index } as CSSProperties}
+							style={{ "--i": index + 1 } as CSSProperties}
 							aria-pressed={activeSituation === card.id}
 							onClick={() => applySituation(card.id)}
 						>

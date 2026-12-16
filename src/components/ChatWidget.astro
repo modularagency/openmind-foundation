@@ -125,6 +125,45 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 			sendButton &&
 			log
 		) {
+			const articleRoot = document.querySelector<HTMLElement>(
+				"[data-article-context]",
+			);
+			const article = articleRoot
+				? {
+						title: articleRoot.dataset.articleTitle ?? "",
+						category: articleRoot.dataset.articleCategory ?? "",
+						topic: articleRoot.dataset.articleTopic ?? "",
+						summary: articleRoot.dataset.articleSummary ?? "",
+						url: articleRoot.dataset.articleUrl ?? "",
+					}
+				: null;
+
+			if (article && starters) {
+				const topicPrompt: Record<string, string> = {
+					"safety-scams": "How do I stay safe from scams like this?",
+					"everyday-tools": "How could I use this in everyday life?",
+					"work-skills": "How could I use this at work?",
+					"policy-society": "What does this mean for people like me?",
+					guide: "What should I try first from this guide?",
+				};
+				const title = article.title.trim();
+				const contextual = [
+					title
+						? `What are the key points of "${title}"?`
+						: "What are the key points of this article?",
+					topicPrompt[article.topic] ?? "What does this mean for me?",
+					"Explain the jargon in plain English.",
+					"What should I do next?",
+				];
+				const buttons = Array.from(
+					starters.querySelectorAll<HTMLButtonElement>("[data-chat-starter]"),
+				);
+				buttons.forEach((button, index) => {
+					const prompt = contextual[index];
+					if (prompt) button.textContent = prompt;
+				});
+			}
+
 			const history: Array<{ role: "user" | "assistant"; content: string }> =
 				[];
 			let returnFocus: HTMLElement | null = null;
@@ -246,7 +285,10 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 					const response = await fetch("/api/chat", {
 						method: "POST",
 						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ messages: history }),
+						body: JSON.stringify({
+							messages: history,
+							...(article ? { article } : {}),
+						}),
 					});
 					if (!response.ok) throw new Error(`status ${response.status}`);
 

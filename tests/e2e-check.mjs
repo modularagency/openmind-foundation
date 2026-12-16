@@ -21,6 +21,15 @@ const routes = [
 	"/news",
 	"/news/why-ai-makes-things-up",
 	"/scam-checker",
+	"/scam-checker/scam-library",
+	"/scam-checker/report-and-recover",
+	"/scam-checker/check-a-company",
+	"/scam-checker/protect-yourself",
+	"/scam-checker/help-someone-else",
+	"/scam-checker/glossary",
+	"/scam-checker/trusted-sources",
+	"/scam-checker/about-this-tool",
+	"/scam-checker/changelog",
 	"/for-educators",
 	"/book",
 	"/booking/success",
@@ -420,16 +429,13 @@ const megaBridgeRule =
 	? pass("header: mega panels animate in place with a hover bridge")
 	: fail("header: mega panel transition or hover bridge missing");
 
-const navTriggerRule =
-	hoverCss.match(/\.nav__trigger\[[^\]]*\]\{[^}]*transition[^}]*\}/)?.[0] ?? "";
+const navTriggerBaseRule =
+	hoverCss.match(/\.nav__trigger\{[^}]*\}/)?.[0] ?? "";
 !hoverCss.includes(".nav__indicator") &&
-	navTriggerRule.includes(".14s") &&
-	navTriggerRule.includes("background-color") &&
-	navTriggerRule.includes("box-shadow") &&
-	!navTriggerRule.includes("transform") &&
-	!navTriggerRule.includes("width")
-	? pass("header: nav pills use short colour transitions, never layout")
-	: fail("header: nav pill still animates layout or is missing");
+	!navTriggerBaseRule.includes("transition") &&
+	!hoverCss.includes("transform 240ms")
+	? pass("header: nav links change state without sliding or animation")
+	: fail("header: nav link animation or indicator still present");
 
 const heroShellRule =
 	hoverCss.match(/\.hero__shell[^{]*\{[^}]*padding-left[^}]*\}/)?.[0] ?? "";
@@ -899,20 +905,42 @@ impactPage.body.includes("Take part")
 	: fail("community impact: showcases or cards missing");
 
 const scamPage = await get("/scam-checker");
-scamPage.body.includes("Would you spot the scam?") &&
-scamPage.body.includes("Check this type") &&
-scamPage.body.includes("Paste it here") &&
-scamPage.body.includes("scam-message") &&
-scamPage.body.includes("Four checks that catch most of them") &&
-scamPage.body.includes("How people spot them") &&
-scamPage.body.includes("Pause is the defence")
-	? pass("scam checker: hero, cards, checker, flags and examples")
-	: fail("scam checker: sections missing");
+const scamLibraryPage = await get("/scam-checker/scam-library");
+const scamRecoverPage = await get("/scam-checker/report-and-recover");
+const scamCompanyPage = await get("/scam-checker/check-a-company");
+const scamProtectPage = await get("/scam-checker/protect-yourself");
+const scamCarerPage = await get("/scam-checker/help-someone-else");
+const scamGlossaryPage = await get("/scam-checker/glossary");
+const scamSourcesPage = await get("/scam-checker/trusted-sources");
+const scamAboutPage = await get("/scam-checker/about-this-tool");
+const scamChangelogPage = await get("/scam-checker/changelog");
 
-scamPage.body.match(/data-scam-example=/g)?.length >= 4 &&
-scamPage.body.match(/scam-example"/g)?.length >= 3
-	? pass("scam checker: four cards and three examples")
-	: fail("scam checker: cards or examples missing");
+scamPage.body.includes("Pause. Check. Then decide.") &&
+scamPage.body.includes("Something just happened") &&
+scamPage.body.includes("They&#x27;re contacting me right now") &&
+scamPage.body.includes("Help someone else") &&
+scamPage.body.includes("What this tool will and will not say") &&
+scamPage.body.includes("Scam library")
+	? pass("scam checker: four modes, calm hero and privacy")
+	: fail("scam checker: core sections missing");
+
+scamLibraryPage.body.includes("Scam library") &&
+scamLibraryPage.body.includes("Browse 23 patterns") &&
+scamRecoverPage.body.includes("Report and recover") &&
+scamRecoverPage.body.includes("7 October 2024") &&
+scamRecoverPage.body.includes("0800 023 4567") &&
+scamCompanyPage.body.includes("FCA Firm Checker") &&
+scamCompanyPage.body.includes("Companies House") &&
+scamProtectPage.body.includes("The golden rule") &&
+scamProtectPage.body.includes("Family safe word guide") &&
+scamCarerPage.body.includes("Printable one-page sheets") &&
+scamGlossaryPage.body.includes("Deepfake") &&
+scamGlossaryPage.body.includes("Quishing") &&
+scamSourcesPage.body.includes("Tier 1") &&
+scamAboutPage.body.includes("Privacy notice") &&
+scamChangelogPage.body.includes("16 December 2026")
+	? pass("scam checker: library, recovery, checkers, scripts, glossary and sources")
+	: fail("scam checker: subpage content missing");
 
 const glossaryPage = await get("/glossary");
 glossaryPage.body.includes("Every term, in one sentence") &&

@@ -2,11 +2,16 @@
 import { decodeSlug, getSeoMeta } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
-import NewsCard from "../../components/NewsCard.astro";
-import { loadNews, loadNewsPost } from "../../lib/content";
+import ArticleBlock from "../../components/blocks/ArticleBlock.astro";
+import NewsBodyImage from "../../components/blocks/NewsBodyImage.astro";
+import Icon from "../../components/Icon.astro";
+import { articleHeroFor, resolveNewsVisual } from "../../data/news-visuals";
+import glossaryData from "../../data/glossary.json";
+import { loadNewsFeed, loadNewsPost } from "../../lib/content";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
 import { formatDate } from "../../lib/format";
 import { NEWS_TOPIC_LABELS } from "../../lib/types";
+import "../../styles/article.css";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -23,6 +28,12 @@ if (!result) {
 }
 
 const post = result.view;
+const hero = articleHeroFor(post) ?? resolveNewsVisual(post);
+const heroImage = absoluteUrl(
+	hero.src,
+	publicOrigin(Astro.url.origin, import.meta.env.DEV),
+);
+const heroCaption = post.image?.caption ?? "";
 
 if (Astro.cache?.enabled && result.cacheHint) {
 	Astro.cache.set(result.cacheHint as never);
@@ -37,19 +48,234 @@ const seo = result.entry
 	: null;
 
 const formattedDate = formatDate(post.publishedAt);
-const hasMeta = Boolean(formattedDate) || Boolean(post.readTime);
 
-const others = (await loadNews())
-	.filter((entry) => entry.slug !== post.slug)
-	.slice(0, 3);
+type BodyBlock = Record<string, any>;
+const bodyBlocks = (Array.isArray(post.body) ? post.body : []) as BodyBlock[];
+
+const blockText = (block: BodyBlock): string => {
+	if (!block || typeof block !== "object") return "";
+	if (Array.isArray(block.children)) {
+		return block.children
+			.map((child: BodyBlock) =>
+				typeof child?.text === "string" ? child.text : "",
+			)
+			.join("");
+	}
+	if (typeof block.code === "string") return block.code;
+	return "";
+};
+
+const slugify = (value: string) =>
+	value
+		.toLowerCase()
+		.normalize("NFKD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.replace(/['’]/g, "")
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "")
+		.slice(0, 64) || "section";
+
+const usedIds = new Set<string>(["article-start"]);
+const uniqueId = (base: string) => {
+	let id = base || "section";
+	let suffix = 2;
+	while (usedIds.has(id)) id = `${base}-${suffix++}`;
+	usedIds.add(id);
+	return id;
+};
+
+const sections: Array<{ id: string; label: string }> = [];
+const whatId = post.whatHappened ? uniqueId("what-happened") : null;
+if (whatId) sections.push({ id: whatId, label: "What happened" });
+
+const preparedBody = bodyBlocks.map((block) => {
+	if (
+		block._type === "block" &&
+		(block.style === "h2" || block.style === "h3")
+	) {
+		const text = blockText(block).trim();
+		if (!text) return block;
+		const id = uniqueId(slugify(text));
+		if (block.style === "h2") sections.push({ id, label: text });
+		return { ...block, anchorId: id };
+	}
+	return block;
+});
+
+const whyId = post.whyItMatters ? uniqueId("why-it-matters") : null;
+if (whyId) sections.push({ id: whyId, label: "Why it matters in plain English" });
+const takeawayId = post.takeaway ? uniqueId("practical-takeaway") : null;
+if (takeawayId) sections.push({ id: takeawayId, label: "Practical takeaway" });
+if (sections.length === 0) sections.push({ id: "article-start", label: "Article" });
+
+const fieldTexts = [post.whatHappened, post.whyItMatters, post.takeaway]
+	.filter((value): value is string => Boolean(value && value.trim()))
+	.join(" ");
+const bodyTextForCount = bodyBlocks
+	.filter((block) => block._type === "block")
+	.map(blockText)
+	.join(" ");
+const wordCount = `${bodyTextForCount} ${fieldTexts}`
+	.trim()
+	.split(/\s+/)
+	.filter(Boolean).length;
+const readMinutes = Math.max(1, Math.round(wordCount / 220));
+
+const firstSentence = (text: string) => {
+	const clean = text.replace(/\s+/g, " ").trim();
+	const match = clean.match(/^(.+?[.!?])(?:\s|$)/);
+	return (match ? match[1] : clean).trim();
+};
+
+const shorten = (text: string, max = 190) => {
+	const clean = text.replace(/\s+/g, " ").trim();
+	if (clean.length <= max) return clean;
+	const cut = clean.slice(0, max);
+	const space = cut.lastIndexOf(" ");
+	const base = space > 80 ? cut.slice(0, space) : cut;
+	return `${base.replace(/[,;:.\s]+$/, "")}…`;
+};
+
+const fieldTakeaways = [post.whatHappened, post.whyItMatters, post.takeaway]
+	.filter((value): value is string => Boolean(value && value.trim()))
+	.map((value) => shorten(firstSentence(value)));
+
+const autoTakeaways: string[] = [];
+for (let i = 0; i < bodyBlocks.length; i += 1) {
+	const block = bodyBlocks[i];
+	if (block._type === "block" && block.style === "h2") {
+		for (let j = i + 1; j < bodyBlocks.length; j += 1) {
+			const next = bodyBlocks[j];
+			if (
+				next._type === "block" &&
+				["h1", "h2", "h3", "h4", "h5", "h6"].includes(next.style ?? "")
+			) {
+				break;
+			}
+			if (
+				next._type === "block" &&
+				(next.style ?? "normal") === "normal" &&
+				!next.listItem
+			) {
+				const text = blockText(next).trim();
+				if (text) {
+					autoTakeaways.push(shorten(firstSentence(text)));
+					break;
+				}
+			}
+		}
+	}
+}
+if (autoTakeaways.length < 3) {
+	for (const block of bodyBlocks) {
+		if (block._type !== "block") continue;
+		if (block.style === "h2") break;
+		if ((block.style ?? "normal") === "normal" && !block.listItem) {
+			const text = blockText(block).trim();
+			if (text) autoTakeaways.push(shorten(firstSentence(text)));
+		}
+	}
+}
+if (autoTakeaways.length < 3) {
+	for (const sentence of post.standfirst.split(/(?<=[.!?])\s+/)) {
+		if (sentence.trim()) autoTakeaways.push(shorten(sentence));
+	}
+}
+const takeaways = Array.from(
+	new Set([...fieldTakeaways, ...autoTakeaways].filter(Boolean)),
+).slice(0, 3);
+
+const glossary = glossaryData as Array<{ term: string; definition: string }>;
+const escapeRegExp = (value: string) =>
+	value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const matchText = bodyBlocks
+	.filter(
+		(block) =>
+			block._type === "block" &&
+			(!block.style || block.style === "normal" || block.style === "blockquote"),
+	)
+	.map(blockText)
+	.join(" ")
+	.concat(" ", fieldTexts);
+const glossaryCandidates = glossary
+	.map((entry) => {
+		const pattern = new RegExp(
+			`\\b${escapeRegExp(entry.term)}(?:s|es)?\\b`,
+			"i",
+		);
+		const match = pattern.exec(matchText);
+		return match ? { ...entry, index: match.index } : null;
+	})
+	.filter((entry): entry is { term: string; definition: string; index: number } => entry !== null)
+	.sort((a, b) => a.index - b.index);
+const glossaryNotes: typeof glossary = [];
+const chosenRanges: Array<{ start: number; end: number }> = [];
+for (const candidate of glossaryCandidates) {
+	if (glossaryNotes.length >= 2) break;
+	const end = candidate.index + candidate.term.length;
+	if (chosenRanges.some((range) => candidate.index < range.end && end > range.start)) {
+		continue;
+	}
+	glossaryNotes.push({ term: candidate.term, definition: candidate.definition });
+	chosenRanges.push({ start: candidate.index, end });
+}
+
+const allPosts = await loadNewsFeed();
+const otherPosts = allPosts.filter((entry) => entry.slug !== post.slug);
+const sameTopic = otherPosts.filter((entry) => entry.topic === post.topic);
+const currentDate = post.publishedAt ?? "";
+const olderInTopic = sameTopic.filter(
+	(entry) => (entry.publishedAt ?? "") < currentDate,
+);
+const nextPost = olderInTopic[0] ?? sameTopic[0] ?? otherPosts[0] ?? null;
+
+const topicPaths: Record<
+	string,
+	{ title: string; body: string; cta: string; href: string }
+> = {
+	"policy-society": {
+		title: "Bring this conversation to your group",
+		body: "A calm, practical workshop for teams, libraries and community groups, built around the questions your people are asking.",
+		cta: "Book a Class",
+		href: "/book",
+	},
+	"safety-scams": {
+		title: "Spotting AI scams and deepfakes",
+		body: "Short lessons on suspicious texts, cloned voices and fake messages, with habits to check before you reply.",
+		cta: "Start the free course",
+		href: "/courses/spotting-ai-scams-deepfakes",
+	},
+	"everyday-tools": {
+		title: "Your First Hour with AI",
+		body: "A gentle, practical start: what AI is, what it is not, and how to try it safely.",
+		cta: "Start the free course",
+		href: "/courses/first-hour-ai",
+	},
+	"work-skills": {
+		title: "AI at Work, Without the Hype",
+		body: "Drafting, summarising and everyday admin, with clear lines for what stays out of the chat.",
+		cta: "Start the free course",
+		href: "/courses/ai-at-work",
+	},
+	guide: {
+		title: "The learning hub",
+		body: "Short, plain-English lessons, guides and checklists for everyday life and work.",
+		cta: "Explore learning",
+		href: "/learn",
+	},
+};
+const pathway = topicPaths[post.topic] ?? topicPaths.guide;
 ---
 
 <Base
 	title={seo?.title ?? post.title}
 	pageTitle={seo?.ogTitle}
 	description={seo?.description ??
-		`${post.standfirst} What happened, why it matters, and what to do next.`}
-	image={seo?.ogImage}
+		(post.standfirst.length >= 120
+			? post.standfirst
+			: `${post.standfirst} What happened, why it matters, and what to do next.`)}
+	image={seo?.ogImage ?? heroImage}
+	keywords={post.keywords}
 	canonical={seo?.canonical ??
 		absoluteUrl(
 			`/news/${post.slug}`,
@@ -59,146 +285,302 @@ const others = (await loadNews())
 		? { collection: "news_posts", id: result.entry.data.id, slug }
 		: undefined}
 >
-	<article class="section">
-		<div class="container article">
-			<header class="article__head">
-				<span class="badge">{NEWS_TOPIC_LABELS[post.topic]}</span>
-				<h1>{post.title}</h1>
-				<p class="lead">{post.standfirst}</p>
-				{
-					hasMeta && (
-						<p class="article__meta muted">
-							{formattedDate}
-							{formattedDate && post.readTime && <span>, </span>}
-							{post.readTime}
-						</p>
-					)
-				}
-			</header>
-
-			{
-				post.whatHappened && (
-					<section class="news-section">
-						<h2>What happened</h2>
-						<p>{post.whatHappened}</p>
-					</section>
-				)
-			}
-
-			{
-				post.body && post.body.length > 0 && (
-					<div class="prose">
-						<PortableText value={post.body as never} />
+	<article
+		class="article-page"
+		data-article-context
+		data-article-title={post.title}
+		data-article-category={NEWS_TOPIC_LABELS[post.topic]}
+		data-article-topic={post.topic}
+		data-article-summary={post.standfirst}
+		data-article-url={`/news/${post.slug}`}
+	>
+		<header class="article-hero">
+			<div class="article-shell">
+				<div class="article-hero__grid">
+					<div class="article-hero__copy">
+						<span class="badge article-badge">
+							{NEWS_TOPIC_LABELS[post.topic]}
+						</span>
+						<h1>{post.title}</h1>
+						<p class="article-deck">{post.standfirst}</p>
+						<div class="article-meta">
+							{
+								formattedDate && (
+									<time datetime={post.publishedAt}>{formattedDate}</time>
+								)
+							}
+							{
+								formattedDate && (
+									<span class="article-meta__sep" aria-hidden="true" />
+								)
+							}
+							<span>{readMinutes} min read</span>
+							<button
+								type="button"
+								class="listen-pill"
+								data-listen
+								data-state="idle"
+								aria-pressed="false"
+								aria-label="Listen to this article"
+							>
+								<span class="listen-pill__icon" aria-hidden="true">
+									<svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+										<path d="M8 5.5v13l11-6.5-11-6.5Z"></path>
+									</svg>
+									<svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor">
+										<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>
+									</svg>
+								</span>
+								<span data-listen-label>Listen to article</span>
+								<span class="listen-pill__progress" aria-hidden="true">
+									<span class="listen-pill__fill" data-listen-fill></span>
+								</span>
+							</button>
+						</div>
 					</div>
-				)
-			}
 
-			{
-				post.whyItMatters && (
-					<section class="news-section">
-						<h2>Why it matters in plain English</h2>
-						<p>{post.whyItMatters}</p>
-					</section>
-				)
-			}
+					<figure class="article-hero__media">
+						<div class="article-hero__frame">
+							<img
+								src={hero.src}
+								alt={hero.alt}
+								width={hero.width}
+								height={hero.height}
+								loading="eager"
+								decoding="async"
+								fetchpriority="high"
+							/>
+							{heroCaption && (
+								<figcaption class="article-hero__caption">
+									{heroCaption}
+								</figcaption>
+							)}
+						</div>
+					</figure>
+				</div>
+			</div>
+		</header>
 
-			{
-				post.takeaway && (
-					<aside class="takeaway">
-						<h2>Practical takeaway</h2>
-						<p>{post.takeaway}</p>
-					</aside>
-				)
-			}
+		<div class="article-shell">
+			<div class="article-divider" aria-hidden="true"></div>
 
-			<a class="btn btn--text article__back" href="/news">← All news</a>
-		</div>
-	</article>
+			<div class="article-canvas">
+				<aside class="article-rail article-rail--left" aria-label="Article navigation and tools">
+					<div class="article-rail__sticky">
+						<div class="rail-progress" aria-hidden="true">
+							<span></span>
+						</div>
 
-	{
-		others.length > 0 && (
-			<section class="section section--tint">
-				<div class="container">
-					<h2 style="margin-bottom: var(--space-6)">More news</h2>
-					<div class="grid-3">
-						{others.map((entry) => (
-							<NewsCard post={entry} />
-						))}
+						<nav class="toc" aria-labelledby="toc-title">
+							<p class="rail-label" id="toc-title">In this article</p>
+							<ol class="toc-list">
+								{
+									sections.map((section, index) => (
+										<li>
+											<a
+												class:list={[
+													"toc-link",
+													index === 0 && "is-active",
+												]}
+												href={`#${section.id}`}
+												data-toc-link={section.id}
+												aria-current={index === 0 ? "true" : undefined}
+											>
+												{section.label}
+											</a>
+										</li>
+									))
+								}
+							</ol>
+						</nav>
+
+						<div class="rail-controls">
+							<button
+								type="button"
+								class="rail-btn"
+								data-copy-link
+								aria-label="Copy link to this article"
+							>
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.8"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1" />
+									<path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1" />
+								</svg>
+								<span data-copy-label>Copy link</span>
+							</button>
+							<div class="rail-size" role="group" aria-label="Article text size">
+								<button type="button" data-text-size="down" aria-label="Decrease text size">
+									A−
+								</button>
+								<button type="button" data-text-size="up" aria-label="Increase text size">
+									A+
+								</button>
+							</div>
+							<span class="visually-hidden" aria-live="polite" data-size-status></span>
+						</div>
+					</div>
+				</aside>
+
+				<div class="article-center">
+					{
+						takeaways.length > 0 && (
+							<section class="takeaways" aria-labelledby="takeaways-title">
+								<p class="takeaways__title" id="takeaways-title">
+									Key takeaways
+								</p>
+								<ol class="takeaways__list">
+									{takeaways.map((point, index) => (
+										<li class="takeaways__item">
+											<span class="takeaways__num" aria-hidden="true">
+												{String(index + 1).padStart(2, "0")}
+											</span>
+											<span>{point}</span>
+										</li>
+									))}
+								</ol>
+							</section>
+						)
+					}
+
+					<div class="article-copy" id="article-start">
+						{
+							post.whatHappened && whatId && (
+								<section class="article-field">
+									<h2 id={whatId} class="article-heading">
+										<a
+											class="heading-anchor"
+											href={`#${whatId}`}
+											aria-hidden="true"
+											tabindex="-1"
+										/>
+										What happened
+									</h2>
+									<p>{post.whatHappened}</p>
+								</section>
+							)
+						}
+
+						{
+							preparedBody.length > 0 && (
+								<div class="article-rich">
+									<PortableText
+										value={preparedBody as never}
+										components={{
+											block: ArticleBlock,
+											type: { image: NewsBodyImage },
+										}}
+									/>
+								</div>
+							)
+						}
+
+						{
+							post.whyItMatters && whyId && (
+								<section class="article-field">
+									<h2 id={whyId} class="article-heading">
+										<a
+											class="heading-anchor"
+											href={`#${whyId}`}
+											aria-hidden="true"
+											tabindex="-1"
+										/>
+										Why it matters in plain English
+									</h2>
+									<p>{post.whyItMatters}</p>
+								</section>
+							)
+						}
+
+						{
+							post.takeaway && takeawayId && (
+								<aside class="article-field article-takeaway">
+									<h2 id={takeawayId} class="article-heading">
+										<a
+											class="heading-anchor"
+											href={`#${takeawayId}`}
+											aria-hidden="true"
+											tabindex="-1"
+										/>
+										Practical takeaway
+									</h2>
+									<p>{post.takeaway}</p>
+								</aside>
+							)
+						}
 					</div>
 				</div>
-			</section>
-		)
-	}
+
+				<aside class="article-rail article-rail--right" aria-label="Plain English notes">
+					<div class="article-rail__sticky">
+						{
+							glossaryNotes.length > 0 && (
+								<section class="plain-notes" aria-labelledby="plain-notes-title">
+									<p class="rail-label" id="plain-notes-title">
+										Plain English
+									</p>
+									<dl class="plain-notes__list">
+										{glossaryNotes.map((note) => (
+											<div class="plain-notes__item">
+												<dt class="plain-notes__term">{note.term}</dt>
+												<dd class="plain-notes__def">{note.definition}</dd>
+											</div>
+										))}
+									</dl>
+									<a class="plain-notes__link" href="/glossary">
+										Open the full glossary
+									</a>
+								</section>
+							)
+						}
+					</div>
+				</aside>
+			</div>
+		</div>
+
+		<footer class="article-footer">
+			<div class="article-shell">
+				<h2 class="article-footer__title">Continue your pathway</h2>
+				<div class="pathway-grid">
+					{
+						nextPost && (
+							<a class="pathway-card" href={`/news/${nextPost.slug}`}>
+								<p class="pathway-card__eyebrow">
+									Next in {NEWS_TOPIC_LABELS[post.topic]}
+								</p>
+								<h3 class="pathway-card__title">{nextPost.title}</h3>
+								<p class="pathway-card__body">{nextPost.standfirst}</p>
+								<span class="pathway-card__cta">
+									Read next
+									<Icon name="arrow_forward" size={16} />
+								</span>
+							</a>
+						)
+					}
+					<a class="pathway-card" href={pathway.href}>
+						<p class="pathway-card__eyebrow">Explore the Pathway</p>
+						<h3 class="pathway-card__title">{pathway.title}</h3>
+						<p class="pathway-card__body">{pathway.body}</p>
+						<span class="pathway-card__cta">
+							{pathway.cta}
+							<Icon name="arrow_forward" size={16} />
+						</span>
+					</a>
+				</div>
+				<a class="article-footer__back" href="/news">← All news</a>
+			</div>
+		</footer>
+
+		<div class="article-toast" data-copy-toast role="status" aria-live="polite"></div>
+	</article>
 </Base>
 
-<style>
-	.article {
-		max-width: 780px;
-	}
-
-	.article__head {
-		display: grid;
-		gap: var(--space-3);
-		margin-bottom: var(--space-8);
-	}
-
-	.article__head .badge {
-		justify-self: start;
-	}
-
-	.article__meta {
-		font-size: var(--text-label);
-	}
-
-	.news-section {
-		margin-top: var(--space-8);
-	}
-
-	.news-section h2 {
-		font-size: var(--text-h3);
-		margin-bottom: var(--space-2);
-	}
-
-	.news-section p {
-		color: var(--md-sys-color-on-surface);
-	}
-
-	.article .prose {
-		margin-top: var(--space-6);
-	}
-
-	.takeaway {
-		margin-top: var(--space-8);
-		padding: var(--space-6);
-		background: var(--md-sys-color-primary-container);
-		color: var(--md-sys-color-on-primary-container);
-		border-radius: var(--md-sys-shape-corner-md);
-	}
-
-	.takeaway h2 {
-		font-size: var(--text-h3);
-		margin-bottom: var(--space-2);
-	}
-
-	.article__back {
-		margin-top: var(--space-8);
-	}
-
-	.grid-3 {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--grid-gap);
-	}
-
-	@media (max-width: 1200px) {
-		.grid-3 {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 720px) {
-		.grid-3 {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+<script>
+	import "../../scripts/article";
+</script>

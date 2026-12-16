@@ -463,7 +463,7 @@
 .forum-thread__title {
 	margin: 0;
 	font-size: var(--text-h3);
-	line-height: 1.22;
+	line-height: var(--leading-card-title);
 	letter-spacing: var(--tracking-heading);
 }
 

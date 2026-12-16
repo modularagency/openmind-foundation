@@ -14,7 +14,8 @@ export type NewsTopic =
 	| "safety-scams"
 	| "everyday-tools"
 	| "work-skills"
-	| "policy-society";
+	| "policy-society"
+	| "guide";
 export type CourseFormat = "self-paced" | "online" | "in-person";
 export type ToolPricing = "free" | "freemium" | "paid" | "open-source";
 
@@ -89,11 +90,21 @@ export interface ToolCatalogueEntry {
 	featured?: boolean;
 }
 
+export interface NewsImage {
+	src: string;
+	alt: string;
+	caption?: string;
+	width?: number;
+	height?: number;
+}
+
 export interface NewsView {
 	slug: string;
 	title: string;
 	standfirst: string;
 	topic: NewsTopic;
+	image?: NewsImage;
+	keywords?: string[];
 	readTime?: string;
 	publishedAt?: string;
 	body?: unknown[];
@@ -156,6 +167,7 @@ export const NEWS_TOPIC_LABELS: Record<NewsTopic, string> = {
 	"everyday-tools": "Everyday Tools",
 	"work-skills": "Work & Skills",
 	"policy-society": "Policy & Society",
+	guide: "Guide",
 };
 
 export const NEWS_TOPICS: NewsTopic[] = [
@@ -163,6 +175,7 @@ export const NEWS_TOPICS: NewsTopic[] = [
 	"everyday-tools",
 	"work-skills",
 	"policy-society",
+	"guide",
 ];
 
 export const PRICING_LABELS: Record<ToolPricing, string> = {

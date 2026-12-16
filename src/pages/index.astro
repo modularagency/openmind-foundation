@@ -13,12 +13,12 @@ import Icon from "../components/Icon.astro";
 import CourseCard from "../components/CourseCard.astro";
 import NewsCard from "../components/NewsCard.astro";
 import ToolDirectory from "../components/ToolDirectory";
-import { loadCourse, loadCourses, loadNews, loadTools } from "../lib/content";
+import { loadCourse, loadCourses, loadNewsFeed, loadTools } from "../lib/content";
 
 const [courses, tools, news, starterCourse] = await Promise.all([
 	loadCourses(9),
 	loadTools(),
-	loadNews(9),
+	loadNewsFeed(9),
 	loadCourse("first-hour-ai"),
 ]);
 

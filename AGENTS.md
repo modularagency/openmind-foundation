@@ -11,6 +11,11 @@ npm run build          # production build
 npm test               # Vitest unit tests (pure logic only)
 npm run check          # astro check (expect 0 errors)
 npm run seed:validate  # validate seed/seed.json
+npm run lint:articles  # audit article prose (bullets, paragraph ceiling, rhythm, slop, meta, UK English)
+npm run seed           # apply seed to the local EmDash database (skips existing slugs)
+npm run seed:update    # upsert seed/seed.json locally, overwriting existing slugs
+npm run publish:article -- <slug>  # lint → validate → remote D1 upsert → deploy → verify live
+npm run deploy         # build + wrangler deploy
 npm run seo:audit      # crawl local routes and check titles, descriptions, canonicals, robots and sitemap
 npx wrangler deploy --dry-run
 ```
@@ -44,4 +49,32 @@ npx wrangler deploy --dry-run
 - Buttons, badges and chips are pills (`border-radius: 9999px`).
 - British English in visible copy. Never invent prices, accreditation or
   partner claims.
+- Article copy uses UK English spelling and terminology throughout (headings,
+  body, meta titles/descriptions, alt text, image titles) — `-ise`/`-isation`,
+  `colour`, `centre`, `analyse`, `£`, UK date order when written out — except
+  verbatim quotes, proper names, and code/identifiers.
+- Article prose keeps most paragraphs to 1–3 sentences (roughly 35–65 words); no
+  paragraph over 75 words or 4+ sentences (linter `paragraph-length` FAIL,
+  `paragraph-sentences` WARN). Break multi-point explanations into short paragraphs.
+- Deliberately mix sentence lengths (short 4–10, medium 12–20, occasional 22–28
+  words); never write three consecutive sentences within 4 words of each other
+  (`monotone-rhythm` WARN).
+- Every article includes at least one grounded editorial observation, practical
+  judgement or documented real-world experience (from project/author context, never
+  invented — use `[NEEDS HUMAN: add personal example/take]` when a personal story
+  would elevate the piece).
+- Every article edit runs `npm run lint:articles` (or
+  `npm run lint:articles -- --slug <slug>`) and must pass with zero FAILs; stop
+  immediately on any FAIL or error.
+- Once an article's audit gate passes (zero FAILs) and `npm run seed:validate` /
+  `npm run build` succeed, publish with `npm run publish:article -- <slug>` (lint →
+  validate → remote D1 upsert → `npm run deploy` → live verification) or the equivalent
+  manual steps. Update the target data/database (remote D1/EmDash where applicable),
+  upserting/overwriting existing slugs rather than skipping them (`npm run seed` only
+  updates local `data.db` and skips existing slugs). `git add` only the changed
+  article/seed/asset files for this task, never `git add -A` or unrelated dirty files;
+  commit if appropriate and push if a remote exists. Purge or bypass cache if needed and
+  verify the live URL before finishing. Report the publish/deploy status (commit hash or
+  status, build/seed result, remote D1 update, deploy status, live URL) in the final
+  summary.
 - Contact address is `hello@openmind.foundation`.

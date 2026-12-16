@@ -7,6 +7,30 @@ export const STARTER_PROMPTS = [
 	"How do I book a class or ask a question?",
 ];
 
+export interface ArticleContext {
+	title: string;
+	category: string;
+	summary: string;
+	url?: string;
+}
+
+/** Keep a page's article context short and safe before it reaches the prompt. */
+export function sanitiseArticle(input: unknown): ArticleContext | null {
+	if (typeof input !== "object" || input === null) return null;
+	const record = input as Record<string, unknown>;
+	const title = typeof record.title === "string" ? record.title.trim().slice(0, 180) : "";
+	const category =
+		typeof record.category === "string" ? record.category.trim().slice(0, 80) : "";
+	const summary =
+		typeof record.summary === "string" ? record.summary.trim().slice(0, 600) : "";
+	const url =
+		typeof record.url === "string" && record.url.startsWith("/")
+			? record.url.slice(0, 200)
+			: undefined;
+	if (!title || !category || !summary) return null;
+	return { title, category, summary, ...(url ? { url } : {}) };
+}
+
 export interface ChatMessage {
 	role: "user" | "assistant";
 	content: string;
@@ -80,8 +104,26 @@ export function buildKnowledge(courses: CourseView[]): string {
 export function fallbackReply(
 	message: string,
 	courses: CourseView[],
+	article?: ArticleContext | null,
 ): FallbackAnswer {
 	const text = message.toLowerCase();
+
+	if (
+		article &&
+		/(this article|key points|jargon|plain english|mean for me|mean for people|what does .* mean|what should i do next|summary|takeaway|try first|use this)/.test(
+			text,
+		)
+	) {
+		return {
+			reply: `This article is about "${article.title}". In short: ${article.summary} If a term is unclear, ask me to explain it in plain English.`,
+			links: [
+				...(article.url
+					? [{ label: "Back to the article", href: article.url }]
+					: []),
+				{ label: "Open the glossary", href: "/glossary" },
+			],
+		};
+	}
 
 	if (
 		/(scam|phish|dodgy|fake|suspicious|link|text message|whatsapp|fraud)/.test(

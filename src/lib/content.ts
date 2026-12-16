@@ -66,6 +66,24 @@ export async function loadNews(limit?: number): Promise<NewsView[]> {
 	);
 }
 
+/**
+ * The single news feed rule shared by every surface (homepage rail, /news
+ * index): every published EmDash news post (or its starter fallback),
+ * newest first. Because both surfaces call this, a newly published story
+ * appears on the homepage and on /news automatically — no page needs its
+ * own hard-coded entries.
+ */
+export async function loadNewsFeed(limit?: number): Promise<NewsView[]> {
+	const published = await loadNews();
+	const sorted = published.slice().sort(
+		(a, b) =>
+			(b.publishedAt ?? "").localeCompare(a.publishedAt ?? "") ||
+			Number(Boolean(b.featured)) - Number(Boolean(a.featured)) ||
+			a.slug.localeCompare(b.slug),
+	);
+	return limit ? sorted.slice(0, limit) : sorted;
+}
+
 export async function loadCourse(
 	slug: string,
 ): Promise<DetailResult<CourseView> | null> {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	fallbackReply,
+	sanitiseArticle,
 	sanitiseMessages,
 	STARTER_PROMPTS,
 } from "../src/lib/chat-knowledge";
@@ -62,6 +63,41 @@ describe("fallbackReply", () => {
 		const answer = fallbackReply("something unrelated", STARTER_COURSES);
 		expect(answer.reply.length).toBeGreaterThan(20);
 		expect(answer.links.length).toBeGreaterThan(0);
+	});
+});
+
+describe("article context", () => {
+	const article = {
+		title: "Make a Game with AI",
+		category: "Guide",
+		summary: "A practical loop for turning a written brief into a playable build.",
+		url: "/news/make-a-game-with-ai",
+	};
+
+	it("keeps a trimmed, bounded article context", () => {
+		expect(sanitiseArticle(article)).toEqual(article);
+	});
+
+	it("rejects incomplete or off-site context", () => {
+		expect(sanitiseArticle(null)).toBeNull();
+		expect(sanitiseArticle({ title: "Missing summary" })).toBeNull();
+		expect(
+			sanitiseArticle({ ...article, url: "https://example.com/news" }),
+		).toEqual({ title: article.title, category: article.category, summary: article.summary });
+	});
+
+	it("answers article questions from the supplied summary only", () => {
+		const answer = fallbackReply(
+			"What are the key points of this article?",
+			STARTER_COURSES,
+			article,
+		);
+
+		expect(answer.reply).toContain("Make a Game with AI");
+		expect(answer.reply).toContain(article.summary);
+		expect(
+			answer.links.some((link) => link.href === "/news/make-a-game-with-ai"),
+		).toBe(true);
 	});
 });
 

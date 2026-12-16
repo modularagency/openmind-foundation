@@ -3,6 +3,7 @@ import type {
 	CourseLesson,
 	CourseLevel,
 	CourseView,
+	NewsImage,
 	NewsTopic,
 	NewsView,
 	Pathway,
@@ -25,6 +26,73 @@ const asNumber = (value: unknown): number =>
 
 const asBlocks = (value: unknown): unknown[] | undefined =>
 	Array.isArray(value) && value.length > 0 ? value : undefined;
+
+const LOCAL_MEDIA_FILE_PREFIX = "/_emdash/api/media/file/";
+
+const localMediaFileUrl = (key: string): string =>
+	key
+		? `${LOCAL_MEDIA_FILE_PREFIX}${key
+				.split("/")
+				.map((segment) => encodeURIComponent(segment))
+				.join("/")}`
+		: "";
+
+/**
+ * A CMS featured_image may arrive as a managed media object ({ src, alt }),
+ * a seed $media reference, or a plain URL string. Normalise all three.
+ */
+const asNewsImage = (value: unknown): NewsImage | undefined => {
+	if (typeof value === "string") {
+		return value.length > 0 ? { src: value, alt: "" } : undefined;
+	}
+	if (typeof value !== "object" || value === null) return undefined;
+	const record = value as Record<string, any>;
+	const media =
+		typeof record.$media === "object" && record.$media !== null
+			? (record.$media as Record<string, any>)
+			: null;
+	const meta =
+		typeof record.meta === "object" && record.meta !== null
+			? (record.meta as Record<string, any>)
+			: null;
+	const provider = asString(record.provider);
+	const storageKey = asString(meta?.storageKey) || asString(record.storageKey);
+	const id = asString(record.id);
+	const src =
+		asString(record.src) ||
+		asString(media?.url) ||
+		asString(record.url) ||
+		(storageKey && (!provider || provider === "local")
+			? localMediaFileUrl(storageKey)
+			: "") ||
+		(provider === "local" && id ? localMediaFileUrl(id) : "");
+	if (!src) return undefined;
+	return {
+		src,
+		alt: asString(record.alt) || asString(media?.alt),
+		...(asOptionalString(record.caption)
+			? { caption: asOptionalString(record.caption) }
+			: {}),
+		width: typeof record.width === "number" ? record.width : undefined,
+		height: typeof record.height === "number" ? record.height : undefined,
+	};
+};
+
+const asKeywords = (value: unknown): string[] => {
+	if (Array.isArray(value)) {
+		return value
+			.filter((item): item is string => typeof item === "string")
+			.map((item) => item.trim())
+			.filter(Boolean);
+	}
+	if (typeof value === "string") {
+		return value
+			.split(",")
+			.map((item) => item.trim())
+			.filter(Boolean);
+	}
+	return [];
+};
 
 const asLesson = (item: unknown): CourseLesson | null => {
 	if (typeof item !== "object" || item === null) return null;
@@ -125,6 +193,7 @@ const NEWS_TOPICS: readonly NewsTopic[] = [
 	"everyday-tools",
 	"work-skills",
 	"policy-society",
+	"guide",
 ];
 
 function toIsoDate(value: unknown): string | undefined {
@@ -194,11 +263,15 @@ export function toToolView(entry: EntryLike): ToolView {
 }
 
 export function toNewsView(entry: EntryLike): NewsView {
+	const image = asNewsImage(entry.data.featured_image);
+	const keywords = asKeywords(entry.data.keywords);
 	return {
 		slug: entry.id,
 		title: asString(entry.data.title),
 		standfirst: asString(entry.data.standfirst),
 		topic: oneOf(entry.data.topic, NEWS_TOPICS, "policy-society"),
+		...(image ? { image } : {}),
+		...(keywords.length > 0 ? { keywords } : {}),
 		readTime: asOptionalString(entry.data.read_time),
 		publishedAt: toIsoDate(entry.data.publishedAt),
 		body: asBlocks(entry.data.body),

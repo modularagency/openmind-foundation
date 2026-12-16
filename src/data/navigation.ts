@@ -71,7 +71,7 @@ export const megaMenus: MegaMenu[] = [
 			},
 			{
 				title: "Scam Checker",
-				description: "Four realistic messages and the signs that give them away.",
+				description: "Guided help for before, during and after a scam.",
 				href: "/scam-checker",
 			},
 			{

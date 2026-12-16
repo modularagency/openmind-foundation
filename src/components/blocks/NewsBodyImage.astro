@@ -1,0 +1,65 @@
+---
+/**
+ * Inline image block for news articles.
+ *
+ * Renders plain public-folder images referenced from article body
+ * Portable Text (`_type: "image"` blocks with src/alt/caption), with
+ * responsive sizing. Registered as the `image` Portable Text type
+ * component on the news article page.
+ */
+export interface Props {
+	node: {
+		_type: "image";
+		_key: string;
+		src?: string;
+		alt?: string;
+		caption?: string;
+		width?: number;
+		height?: number;
+	};
+}
+
+const { node } = Astro.props;
+const src = node?.src;
+const alt = node?.alt ?? "";
+const caption = node?.caption;
+const width = node?.width;
+const height = node?.height;
+---
+
+{
+	src && (
+		<figure class="news-image">
+			<img
+				src={src}
+				alt={alt}
+				width={width}
+				height={height}
+				loading="lazy"
+				decoding="async"
+			/>
+			{caption && <figcaption>{caption}</figcaption>}
+		</figure>
+	)
+}
+
+<style>
+	.news-image {
+		margin: var(--space-8) 0;
+	}
+
+	.news-image img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--md-sys-shape-corner-md);
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.news-image figcaption {
+		margin-top: var(--space-2);
+		font-size: var(--text-caption);
+		line-height: 1.5;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+</style>

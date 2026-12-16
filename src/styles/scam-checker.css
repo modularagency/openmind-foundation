@@ -1365,6 +1365,55 @@
 .scam-quick-card:nth-child(5) .scam-quick-card__icon svg { fill: #F28B82; stroke: #F28B82; }
 .scam-quick-card:nth-child(6) .scam-quick-card__icon svg { fill: #78D9EC; stroke: #78D9EC; }
 
+/* Lead tile - exclamation icon with gentle glow animation */
+.scam-quick-card--lead {
+  position: relative;
+}
+
+.scam-quick-card--lead .scam-quick-card__icon--lead {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  transform: scale(1);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.scam-quick-card--lead .scam-quick-card__icon--lead svg {
+  width: 18px;
+  height: 18px;
+  stroke: #F28B82; /* Coral color for exclamation */
+  fill: none;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.scam-quick-card--lead:hover .scam-quick-card__icon--lead {
+  transform: scale(1.1);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(242, 139, 130, 0.4);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 8px rgba(242, 139, 130, 0.2);
+  }
+}
+
+.scam-quick-card--lead .scam-quick-card__title {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--md-sys-color-on-surface);
+}
+
 .scam-quick-card__copy {
 	display: grid;
 	gap: 2px;

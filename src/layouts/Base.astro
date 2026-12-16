@@ -21,6 +21,8 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 	/** Keep an account, portal or transactional page out of search engines. */
 	noindex?: boolean;
+	/** Optional SEO keywords for article pages. */
+	keywords?: string[] | string | null;
 }
 
 const {
@@ -31,6 +33,7 @@ const {
 	canonical,
 	content,
 	noindex = false,
+	keywords = null,
 } = Astro.props;
 
 const { siteTitle, siteTagline } = await loadSiteIdentity();
@@ -43,6 +46,12 @@ const fullTitle = composeTitle(title, siteTitle);
 const pageDescription = clampDescription(description ?? siteTagline);
 const siteUrl = publicOrigin(Astro.url.origin, import.meta.env.DEV);
 const canonicalHref = canonical ?? absoluteUrl(Astro.url.pathname, siteUrl);
+
+const keywordList = Array.isArray(keywords)
+	? keywords
+	: typeof keywords === "string"
+		? keywords.split(",").map((item) => item.trim()).filter(Boolean)
+		: [];
 
 const faviconVersion = "20261212";
 
@@ -102,6 +111,9 @@ const pageCtx = createPublicPageContext({
 			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_forward,check,check_circle,mail,menu,person&display=block"
 		/>
 		<title>{fullTitle}</title>
+		{keywordList.length > 0 && (
+			<meta name="keywords" content={keywordList.join(", ")} />
+		)}
 		<EmDashHead page={pageCtx} />
 	</head>
 	<body>
