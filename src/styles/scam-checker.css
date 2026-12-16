@@ -1355,7 +1355,7 @@
 	color: var(--md-sys-color-on-surface);
 }
 
-/* Material Design 3 vibrant accents for the six quick-start tile icons.
+/* Material Design 3 vibrant accents for the quick-start tile icons.
    Each icon keeps its crisp contrast on the dark tile surface; only stroke/fill
    is tinted with the matching M3 tone designed for #0D0D0D–#141414 surfaces. */
 .scam-quick-card:nth-child(1) .scam-quick-card__icon svg { fill: #8AB4F8; stroke: #8AB4F8; }
@@ -1364,55 +1364,7 @@
 .scam-quick-card:nth-child(4) .scam-quick-card__icon svg { fill: #C58AF9; stroke: #C58AF9; }
 .scam-quick-card:nth-child(5) .scam-quick-card__icon svg { fill: #F28B82; stroke: #F28B82; }
 .scam-quick-card:nth-child(6) .scam-quick-card__icon svg { fill: #78D9EC; stroke: #78D9EC; }
-
-/* Lead tile - exclamation icon with gentle glow animation */
-.scam-quick-card--lead {
-  position: relative;
-}
-
-.scam-quick-card--lead .scam-quick-card__icon--lead {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 9999px;
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
-  transform: scale(1);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.scam-quick-card--lead .scam-quick-card__icon--lead svg {
-  width: 18px;
-  height: 18px;
-  stroke: #F28B82; /* Coral color for exclamation */
-  fill: none;
-  animation: pulse 2.5s ease-in-out infinite;
-}
-
-.scam-quick-card--lead:hover .scam-quick-card__icon--lead {
-  transform: scale(1.1);
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 0 0 rgba(242, 139, 130, 0.4);
-  }
-  50% {
-    opacity: 0.6;
-    box-shadow: 0 0 0 8px rgba(242, 139, 130, 0.2);
-  }
-}
-
-.scam-quick-card--lead .scam-quick-card__title {
-  margin-top: 4px;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--md-sys-color-on-surface);
-}
+.scam-quick-card:nth-child(7) .scam-quick-card__icon svg { fill: #F28B82; stroke: #F28B82; }
 
 .scam-quick-card__copy {
 	display: grid;
@@ -1973,11 +1925,9 @@
 
 .scam-checker-home .scam-finder--prompt {
 	display: grid;
-	gap: clamp(40px, 6vw, 64px);
-	max-width: 1080px;
-	margin-inline: auto;
-	padding-block: clamp(56px, 8vw, 104px) clamp(48px, 6vw, 80px);
-	text-align: center;
+	gap: var(--space-4);
+	margin-bottom: var(--space-6);
+	padding-block: clamp(80px, 10vw, 120px) clamp(56px, 6vw, 88px);
 }
 
 .scam-finder__prompt {
@@ -2080,16 +2030,21 @@
 	margin-inline: auto;
 }
 
-.scam-explore-button {
+.scam-scroll-button {
 	display: inline-flex;
 	align-items: center;
 	gap: var(--space-2);
-	padding: var(--space-3) var(--space-5);
-	background: var(--md-sys-color-surface-container-highest);
-	color: var(--md-sys-color-on-surface);
-	border: 1px solid var(--md-sys-color-outline);
+	min-height: 40px;
+	padding: 0 var(--space-4);
+	border: 1px solid rgb(255 255 255 / 0.14);
 	border-radius: 9999px;
-	font-size: 16px;
+	background: rgb(255 255 255 / 0.05);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	color: var(--md-sys-color-on-surface);
+	font-family: var(--font-sans);
+	font-size: 14px;
+	font-weight: 500;
 	line-height: 1.4;
 	cursor: pointer;
 	transition:
@@ -2098,12 +2053,12 @@
 		color 180ms var(--md-sys-motion-easing-standard);
 }
 
-.scam-explore-button:hover {
-	background: var(--md-sys-color-surface-container);
-	border-color: var(--md-sys-color-outline-variant);
+.scam-scroll-button:hover {
+	background: rgb(255 255 255 / 0.08);
+	border-color: rgb(255 255 255 / 0.24);
 }
 
-.scam-explore-button .icon-down {
+.scam-scroll-button .icon-down {
 	width: 18px;
 	height: 18px;
 	fill: currentColor;
