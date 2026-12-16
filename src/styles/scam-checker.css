@@ -2145,7 +2145,7 @@
 }
 
 .scam-result__card > :first-child {
-	margin-top: 0;
+	margin-top: var(--space-6);
 }
 
 .scam-result__card > :last-child {

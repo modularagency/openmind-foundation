@@ -136,7 +136,7 @@ export interface TriageResult {
 export const TIER_LABELS: Record<TriageTier, string> = {
 	none: "No strong warning signs — but stay cautious",
 	some: "Several warning signs — verify before doing anything",
-	strong: "Strong warning signs — stop contact and verify out-of-band",
+	strong: "Strong warning signs — stop contacting the organisation and verify using an independent route you started yourself",
 };
 
 export const REASSURANCE =
