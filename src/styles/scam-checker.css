@@ -72,6 +72,8 @@
 	flex-wrap: wrap;
 	gap: var(--space-2);
 	margin-top: var(--space-6);
+	position: relative;
+	z-index: 1; /* sits above the header gradient overlay ::before (z-index 0) */
 }
 
 .scam-subnav__link {
@@ -86,6 +88,8 @@
 	font-weight: 500;
 	line-height: 1.2;
 	text-decoration: none !important;
+	position: relative;
+	z-index: 2;
 }
 
 .scam-subnav__link:hover {
@@ -1307,6 +1311,16 @@
 	color: var(--md-sys-color-on-surface);
 }
 
+/* Material Design 3 vibrant accents for the six quick-start tile icons.
+   Each icon keeps its crisp contrast on the dark tile surface; only stroke/fill
+   is tinted with the matching M3 tone designed for #0D0D0D–#141414 surfaces. */
+.scam-quick-card:nth-child(1) .scam-quick-card__icon svg { fill: #8AB4F8; stroke: #8AB4F8; }
+.scam-quick-card:nth-child(2) .scam-quick-card__icon svg { fill: #FDD663; stroke: #FDD663; }
+.scam-quick-card:nth-child(3) .scam-quick-card__icon svg { fill: #81C995; stroke: #81C995; }
+.scam-quick-card:nth-child(4) .scam-quick-card__icon svg { fill: #C58AF9; stroke: #C58AF9; }
+.scam-quick-card:nth-child(5) .scam-quick-card__icon svg { fill: #F28B82; stroke: #F28B82; }
+.scam-quick-card:nth-child(6) .scam-quick-card__icon svg { fill: #78D9EC; stroke: #78D9EC; }
+
 .scam-quick-card__copy {
 	display: grid;
 	gap: 2px;
@@ -1533,11 +1547,15 @@
 .scam-page__hero .scam-subnav {
 	gap: 6px;
 	margin-top: var(--space-6);
+	position: relative;
+	z-index: 1; /* sits above the header gradient overlay ::before (z-index 0) */
 }
 
 .scam-page__hero .scam-subnav__link {
 	min-height: 40px;
 	padding-inline: var(--space-3);
+	position: relative;
+	z-index: 2;
 }
 
 .scam-checker-home {
