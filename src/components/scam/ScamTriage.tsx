@@ -282,10 +282,6 @@ function ResultView({ result, onRestart }: { result: TriageResult; onRestart: ()
 	return (
 		<div className="scam-result scam-result--panel" aria-live="polite">
 			<div data-print-full>
-				<section className="scam-result__card scam-result__verdict" data-tier={result.tier} aria-label="Risk summary">
-					<p className="scam-result__tier">{result.tierLabel}</p>
-				</section>
-
 				{result.sensitiveFindings.length > 0 && (
 					<p className="scam-warning-inline" role="alert">
 						It looks like the text you pasted may contain a card number, password or one-time code. We have not repeated it back. Please do not paste real credentials here. If this is real, contact your bank and change that password now.
