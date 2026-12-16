@@ -1,0 +1,82 @@
+---
+import Base from "./Base.astro";
+import "../styles/scam-checker.css";
+
+interface Props {
+	title: string;
+	description: string;
+	eyebrow?: string;
+	heading?: string;
+	lead?: string;
+	active?: string;
+	/** Ultra-slim header: keeps the section nav, drops the title/lead block. */
+	minimal?: boolean;
+}
+const {
+	title,
+	description,
+	eyebrow = "Scam Checker",
+	heading,
+	lead,
+	active = "",
+	minimal = false,
+} = Astro.props;
+
+const subnav = [
+	{ label: "Checker", href: "/scam-checker", key: "checker" },
+	{ label: "Scam library", href: "/scam-checker/scam-library", key: "library" },
+	{ label: "Report & recover", href: "/scam-checker/report-and-recover", key: "recover" },
+	{ label: "Check a company", href: "/scam-checker/check-a-company", key: "company" },
+	{ label: "Protect yourself", href: "/scam-checker/protect-yourself", key: "protect" },
+	{ label: "Help someone else", href: "/scam-checker/help-someone-else", key: "carer" },
+	{ label: "Glossary", href: "/scam-checker/glossary", key: "glossary" },
+	{ label: "Trusted sources", href: "/scam-checker/trusted-sources", key: "sources" },
+	{ label: "About this tool", href: "/scam-checker/about-this-tool", key: "about" },
+];
+---
+
+<Base title={title} description={description}>
+	<div class="scam-page">
+		<header class:list={["scam-page__hero", minimal && "scam-page__hero--minimal"]}>
+			<div class="container">
+				{!minimal && <p class="scam-eyebrow">{eyebrow}</p>}
+				{!minimal && <h1>{heading ?? title}</h1>}
+				{!minimal && lead && <p class="scam-page__lead">{lead}</p>}
+				<nav class="scam-subnav" aria-label="Scam Checker sections">
+					{
+						subnav.map((item) => (
+							<a
+								href={item.href}
+								class:list={["scam-subnav__link", item.key === active && "is-active"]}
+								aria-current={item.key === active ? "page" : undefined}
+							>
+								{item.label}
+							</a>
+						))
+					}
+				</nav>
+			</div>
+		</header>
+
+		<main class="scam-page__main">
+			<slot />
+		</main>
+
+		<section class="scam-disclaimer" aria-label="Important information">
+			<div class="container">
+				<p>
+					This is educational guidance and scam-pattern checking only. It is not legal, financial or emergency police advice. If money or personal data is involved, speak with your bank, a trusted family member or one of the official services listed here. In immediate danger, call 999.
+				</p>
+				<p class="scam-disclaimer__meta">
+					Last reviewed 16 December 2026. UK-wide, with Scotland-specific routes included.
+				</p>
+			</div>
+		</section>
+	</div>
+</Base>
+
+<script>
+	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-scam-print]")) {
+		button.addEventListener("click", () => window.print());
+	}
+</script>

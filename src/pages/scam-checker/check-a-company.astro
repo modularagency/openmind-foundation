@@ -1,0 +1,86 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { getContact } from "../../data/scams/contacts";
+import GlossaryTerm from "../../components/scam/GlossaryTerm.astro";
+
+const sections = [
+	{
+		title: "Financial firms and investments",
+		intro: "Check whether a firm is authorised before sending money or sharing details. A smart website proves nothing: the padlock only means the connection is encrypted, not that the company has been vetted.",
+		keys: ["fca-firm-checker", "fca-warning-list", "fca-scamsmart", "fscs", "fca-consumer-helpline"] as const,
+		note: "Crypto is not protected by FSCS. If a firm is not on the FCA register, do not invest.",
+	},
+	{
+		title: "Companies and charities",
+		intro: "Check the public register. Look at how long a company has existed, whether accounts have been filed, and whether a charity is registered.",
+		keys: ["companies-house", "charity-commission", "oscr"] as const,
+		note: "In Scotland, check charities on OSCR, the Scottish Charity Regulator.",
+	},
+	{
+		title: "Travel, holidays and tickets",
+		intro: "Check the company on the relevant register before paying. Use a card with buyer protection where possible, not a bank transfer.",
+		keys: ["abta", "atol", "star"] as const,
+	},
+	{
+		title: "Apps, AI tools and websites",
+		intro: "Check the publisher name in the official app store, compare download counts and recent reviews, and look at the permissions requested. A free AI tool or browser extension that asks to read all your sites is a warning sign.",
+		keys: ["ncsc-scams-advice", "ncsc-scam-websites"] as const,
+		note: "Prefer typing the official address yourself rather than clicking an advert or search result.",
+	},
+];
+---
+
+<ScamPageLayout
+	title="Check a company"
+	description="Is this company or person legitimate? Calm guidance and direct links to the FCA register, Companies House, charity registers and travel checks."
+	heading="Is this company or person legitimate?"
+	lead="A smart-looking website proves nothing. A padlock means the connection is encrypted, not that the company has been vetted. Scammers impersonate real firms too. Use the official registers below and check through a route you start yourself."
+	active="company"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Start with the basics</h2>
+				<ul class="scam-result__list">
+					<li>Type the organisation's address yourself or open its official app.</li>
+					<li>Do not use contact details from the message or advert.</li>
+					<li>Check the register below before paying or sharing documents.</li>
+					<li>A familiar name, logo or <GlossaryTerm id="caller-id" /> number can be copied. <GlossaryTerm id="spoofing">Spoofing</GlossaryTerm> makes a fake call or message look like it comes from someone else.</li>
+				</ul>
+			</div>
+		</section>
+
+		{sections.map((section) => (
+			<section class="scam-section">
+				<div class="scam-section__head">
+					<h2>{section.title}</h2>
+					<p>{section.intro}</p>
+				</div>
+				<ul class="scam-contact-list">
+					{section.keys.map((key) => {
+						const c = getContact(key);
+						return (
+							<li class="scam-contact">
+								<span class="scam-contact__label">{c.label}</span>
+								<span class="scam-contact__lines">
+									{c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>}
+									{c.url && <a href={c.url} target="_blank" rel="noopener noreferrer">{c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>}
+								</span>
+								<p>{c.description}</p>
+							</li>
+						);
+					})}
+				</ul>
+				{section.note && <p class="scam-privacy">{section.note}</p>}
+			</section>
+		))}
+
+		<section class="scam-section">
+			<div class="scam-card">
+				<h3>Found a fake website?</h3>
+				<p>Report it to the NCSC so it can be investigated and removed. If you have sent money or shared details, use the <a href="/scam-checker/report-and-recover">report and recover hub</a>.</p>
+				<p><button type="button" class="scam-btn" data-scam-print>Print / Save as PDF</button></p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

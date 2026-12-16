@@ -1,0 +1,93 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import GlossaryTerm from "../../components/scam/GlossaryTerm.astro";
+import { BANK_SCRIPT, CALLBACK_SCRIPTS, GOLDEN_RULE, SAFE_WORD_GUIDE } from "../../data/scripts";
+---
+
+<ScamPageLayout
+	title="Protect yourself"
+	description="Practical prevention habits: passkeys, two-step verification, safe words, out-of-band verification and exact callback scripts."
+	heading="Protect yourself"
+	lead="Small habits beat memorising a list of scams. Check through a route you start yourself, slow down on urgency, and make your accounts harder to take over."
+	active="protect"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>The golden rule</h2>
+				<p><strong>{GOLDEN_RULE}</strong></p>
+				<p>End the call or message. Wait a moment: some scammers keep the line open. Hang up, wait for the dialling tone, or use a different phone. Call back on the number you already have — the one on your card, your bank statement, or saved in your phone.</p>
+				<p>This is called <GlossaryTerm id="out-of-band-verification" />. It is the core habit for <GlossaryTerm id="smishing">smishing</GlossaryTerm> texts, <GlossaryTerm id="vishing">vishing</GlossaryTerm> calls, <GlossaryTerm id="quishing">quishing</GlossaryTerm> QR codes and <GlossaryTerm id="deepfake">deepfake</GlossaryTerm> video calls.</p>
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-section__head">
+				<h2>Four habits to set up this week</h2>
+			</div>
+			<div class="scam-grid scam-grid--2">
+				<article class="scam-card">
+					<h3>Turn on passkeys or two-step verification</h3>
+					<p>A <GlossaryTerm id="passkey" /> lets you sign in with your face, fingerprint or device PIN instead of a password. Where passkeys are not available, use <GlossaryTerm id="two-step-verification" /> or an authenticator app. Never share a code or approve a prompt you did not start.</p>
+				</article>
+				<article class="scam-card">
+					<h3>Agree a family safe word</h3>
+					<p>A <GlossaryTerm id="safe-word" /> is a private phrase your family agrees in person. Never text it or post it. If someone claims to be a relative in trouble, ask for the word and ring their usual number. <GlossaryTerm id="voice-cloning">Voice cloning</GlossaryTerm> makes a familiar voice easy to fake.</p>
+				</article>
+				<article class="scam-card">
+					<h3>Slow down on urgency and secrecy</h3>
+					<p>No genuine bank, council or delivery firm needs an answer in ten minutes. Being asked not to tell family or your bank is a strong warning sign.</p>
+				</article>
+				<article class="scam-card">
+					<h3>Keep personal details out of AI chats</h3>
+					<p>Do not paste passwords, card or bank details, full addresses, health information or other people's private details into online AI tools. Use a known source when downloading any local tool.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="scam-section" id="safe-words">
+			<div class="scam-section__head">
+				<h2>{SAFE_WORD_GUIDE.title}</h2>
+				<p>{SAFE_WORD_GUIDE.what}</p>
+			</div>
+			<div class="scam-grid scam-grid--2">
+				<article class="scam-card">
+					<h3>How to set one</h3>
+					<ol class="scam-steps">
+						{SAFE_WORD_GUIDE.howToSet.map((step) => <li>{step}</li>)}
+					</ol>
+				</article>
+				<article class="scam-card">
+					<h3>What to say</h3>
+					<blockquote class="scam-script">{SAFE_WORD_GUIDE.conversationScript}</blockquote>
+					<p><strong>If they refuse:</strong> {SAFE_WORD_GUIDE.refusalScript}</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-section__head">
+				<h2>Callback scripts</h2>
+				<p>Exact words to use when you call back on a number you trust.</p>
+			</div>
+			<div class="scam-grid scam-grid--2">
+				{[BANK_SCRIPT, ...CALLBACK_SCRIPTS].map((script) => (
+					<article class="scam-card">
+						<h3>{script.title}</h3>
+						<p class="scam-privacy">{script.whenToUse}</p>
+						<blockquote class="scam-script">{script.script}</blockquote>
+						{script.note && <p class="scam-privacy">{script.note}</p>}
+					</article>
+				))}
+			</div>
+			<p><button type="button" class="scam-btn" data-scam-print>Print / Save as PDF</button></p>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>If you are not sure</h2>
+				<p>Use the <a href="/scam-checker">guided checker</a>, browse the <a href="/scam-checker/scam-library">scam library</a>, or read our <a href="/scam-checker/about-this-tool">method and sources</a>.</p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

@@ -1,0 +1,42 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+
+const entries = [
+	{
+		date: "16 December 2026",
+		title: "Expanded Scam Checker launched",
+		items: [
+			"Added four visitor modes: guided triage, live incident, recovery and help someone else.",
+			"Published 23 scam records across six categories with source references and review dates.",
+			"Added recovery hub, reverse-checker hub, protection scripts, carer printable sheets, glossary and public source registry.",
+			"Added pure-function triage engine with tests and golden fixtures.",
+			"Added Scotland-specific reporting and consumer advice routes throughout.",
+		],
+	},
+];
+---
+
+<ScamPageLayout
+	title="Scam Checker change log"
+	description="What changed in the OpenMind Foundation Scam Checker and when each review took place."
+	heading="Scam Checker change log"
+	lead="A plain record of what changed, when, and what was reviewed."
+	active="about"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-grid">
+				{entries.map((entry) => (
+					<article class="scam-card">
+						<p class="scam-eyebrow">{entry.date}</p>
+						<h2>{entry.title}</h2>
+						<ul class="scam-result__list">
+							{entry.items.map((item) => <li>{item}</li>)}
+						</ul>
+					</article>
+				))}
+			</div>
+			<p><a class="scam-btn" href="/scam-checker/about-this-tool">Back to about this tool</a></p>
+		</section>
+	</div>
+</ScamPageLayout>

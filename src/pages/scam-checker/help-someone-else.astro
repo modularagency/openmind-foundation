@@ -1,0 +1,86 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { PRINT_SHEETS, SAFE_WORD_GUIDE } from "../../data/scripts";
+import { getContact } from "../../data/scams/contacts";
+
+const stop159 = getContact("stop-scams-159");
+const emergency999 = getContact("emergency-999");
+const victimSupport = getContact("victim-support");
+const ageUk = getContact("age-uk");
+const silverLine = getContact("silver-line");
+const samaritans = getContact("samaritans");
+const tel = (value?: string) => value?.replace(/[^\d+]/g, "");
+---
+
+<ScamPageLayout
+	title="Help someone else"
+	description="A calm carer and family guide for helping someone who has been targeted by a scam, with conversation scripts and printable one-page cheat sheets."
+	heading="Help someone else"
+	lead="If you are supporting a parent, neighbour or friend, your calm presence matters more than perfect answers. Start with one clear step, avoid blame, and help them check through a route they trust."
+	active="carer"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-grid scam-grid--2">
+				<article class="scam-card">
+					<h3>Start with reassurance</h3>
+					<p>Say plainly: “Scams are designed to fool intelligent, careful people. Nothing about feeling fooled means you were careless.”</p>
+					<p>Avoid blaming language. Ask what happened, then pick one next step together.</p>
+				</article>
+				<article class="scam-card">
+					<h3>Then take one step</h3>
+					<ol class="scam-steps">
+						<li>If money or card details were shared, help them call the bank on the number on their card or dial <a href={`tel:${tel(stop159.phone)}`}>{stop159.phone}</a>.</li>
+						<li>If a password or code was shared, help them change the email password first.</li>
+						<li>If a courier is on the way or someone is waiting, call <a href={`tel:${tel(emergency999.phone)}`}>{emergency999.phone}</a>.</li>
+						<li>Report it together to Report Fraud on 0300 123 2040, or Police Scotland on 101 in Scotland.</li>
+					</ol>
+				</article>
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-section__head">
+				<h2>Talking about a suspicious call</h2>
+				<p>Keep it calm and practical. You can say:</p>
+			</div>
+			<div class="scam-grid scam-grid--2">
+				<article class="scam-card">
+					<blockquote class="scam-script">“I've heard about scammers using fake voices. Could we agree a private word that only we know? If someone calls asking for money and can't give it, I'll hang up and ring you back on your usual number.”</blockquote>
+					<p class="scam-privacy">{SAFE_WORD_GUIDE.what}</p>
+				</article>
+				<article class="scam-card">
+					<h3>If they are on the phone now</h3>
+					<p>You can say: “You can put the phone down. Genuine organisations will understand. If you haven't paid anything, you can stop here. Nothing is lost.”</p>
+					<p>Then help them call back on a trusted number from their card or statement.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="scam-section" aria-labelledby="print-sheets-title">
+			<div class="scam-section__head">
+				<h2 id="print-sheets-title">Printable one-page sheets</h2>
+				<p>Print these and keep them by the phone, on the fridge or in a wallet. The print layout is clean, high-contrast and hides the site navigation.</p>
+				<p><button type="button" class="scam-btn scam-btn--primary" data-scam-print>Print / Save as PDF</button></p>
+			</div>
+			<div class="scam-grid">
+				{PRINT_SHEETS.map((sheet) => (
+					<article class="scam-card">
+						<h3>{sheet.title}</h3>
+						<ol class="scam-steps">
+							{sheet.items.map((item) => <li>{item}</li>)}
+						</ol>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Support for both of you</h2>
+				<p>If the person you are helping feels shaken, {victimSupport.label} is free and confidential on <a href={`tel:${tel(victimSupport.phone)}`}>{victimSupport.phone}</a> ({victimSupport.hours}). {ageUk.label} is <a href={`tel:${tel(ageUk.phone)}`}>{ageUk.phone}</a>, {silverLine.label} is <a href={`tel:${tel(silverLine.phone)}`}>{silverLine.phone}</a>, and {samaritans.label} is <a href={`tel:${tel(samaritans.phone)}`}>{samaritans.phone}</a>.</p>
+				<p>Read more in <a href="/scam-checker/report-and-recover">report and recover</a> and <a href="/scam-checker/protect-yourself">protect yourself</a>.</p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

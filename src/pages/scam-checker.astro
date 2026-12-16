@@ -1,609 +1,71 @@
 ---
-import Base from "../layouts/Base.astro";
+import ScamPageLayout from "../layouts/ScamPageLayout.astro";
+import ScamTriage from "../components/scam/ScamTriage";
 import Icon from "../components/Icon.astro";
-import ScamTextChecker from "../components/ScamTextChecker";
-import { editorialVisuals } from "../data/editorial-visuals";
 
-const areas = [
-	{
-		id: "payment",
-		title: "Urgent payment and bank requests",
-		body: "A message about a payment, a refund or a suspended account, with a deadline attached to stop you checking.",
-		image: editorialVisuals.courseCheck,
-	},
-	{
-		id: "impersonation",
-		title: "Impersonation and fake support",
-		body: "Someone claiming to be your bank, a courier, Microsoft or the tax office, often with a logo copied from the real thing.",
-		image: editorialVisuals.coursePrompt,
-	},
-	{
-		id: "phishing",
-		title: "Phishing links and lookalike sites",
-		body: "A link that looks almost right, a domain with an extra word, or a shortener hiding where it really goes.",
-		image: editorialVisuals.scamsSignals,
-	},
-	{
-		id: "voice",
-		title: "Voice, deepfake and job scams",
-		body: "A cloned voice, a recorded message, or a job offer that asks for money or bank details before anything is signed.",
-		image: editorialVisuals.knowledgeWords,
-	},
+const promises = [
+	{ title: "Certainty, honestly", body: "It says “this pattern is consistent with a well-documented scam type”, not “you have been scammed”. Only your bank, the FCA register or the police can confirm some things." },
+	{ title: "No blame", body: "Scams are designed to fool intelligent, careful people. Nothing about feeling fooled means you were careless." },
+	{ title: "AI polishes old tricks", body: "AI mostly speeds up and polishes familiar scams. It removes the old “look for typos” clue, rather than inventing magic new tricks." },
+	{ title: "Verify out of band", body: "Checking through a channel you start yourself — the number on your card, an official app, a number already saved in your phone — is the core habit." },
 ];
 
-const checks = [
-	{
-		title: "A deadline",
-		body: "Urgency is the oldest tool in the book. Nothing legitimate needs an answer in the next ten minutes.",
-		href: "#checker",
-		label: "Run the check",
-		icon: "clock",
-	},
-	{
-		title: "A change of payment",
-		body: "New bank details, a small fee or a refund you did not ask for. Call the number you already have.",
-		href: "/knowledge-base",
-		label: "Longer answer",
-		icon: "card",
-	},
-	{
-		title: "A code or a password",
-		body: "No real support agent needs a one-time code. A code read aloud is often the whole scam.",
-		href: "/courses/first-hour-ai",
-		label: "Take the lesson",
-		icon: "lock",
-	},
-	{
-		title: "A link to somewhere else",
-		body: "Type the address yourself or open the official app. Do not trust the link in the message.",
-		href: "/tools",
-		label: "Tool notes",
-		icon: "link",
-	},
-];
-
-const examples = [
-	{
-		quote:
-			"Your parcel is held. Pay the £1.45 redelivery fee within 12 hours or it will be returned.",
-		note: "A small fee, a deadline, and a link that is not the courier's address.",
-		image: editorialVisuals.knowledgeSafety,
-	},
-	{
-		quote:
-			"Hi Mum, I've dropped my phone. This is my new number. Can you send £900 today?",
-		note: "A new number, a family emergency, and a request not to call.",
-		image: editorialVisuals.coursePrompt,
-	},
-	{
-		quote:
-			"This is Microsoft Support. We have detected a virus. Please install this remote-access tool.",
-		note: "Support calls you first, then asks for control of your computer.",
-		image: editorialVisuals.scamsSignals,
-	},
+const moreHelp = [
+	{ title: "Scam library", href: "/scam-checker/scam-library", body: "Browse 23 scam patterns with calm signals, exact verification scripts and trusted sources." },
+	{ title: "Report & recover", href: "/scam-checker/report-and-recover", body: "What to do after paying by bank transfer, card, crypto or cash, or after sharing a password or details." },
+	{ title: "Check a company", href: "/scam-checker/check-a-company", body: "Direct links to the FCA register, Companies House, charity registers and travel checks." },
+	{ title: "Protect yourself", href: "/scam-checker/protect-yourself", body: "Passkeys, two-step verification, safe words and the call-back scripts to use." },
+	{ title: "Help someone else", href: "/scam-checker/help-someone-else", body: "A carer and family guide, with printable one-page sheets for the fridge or wallet." },
+	{ title: "Plain-English glossary", href: "/scam-checker/glossary", body: "Deepfake, quishing, APP fraud, chargeback, Section 75, money mule and more." },
 ];
 ---
 
-<Base
-	title="Check a suspicious message"
-	description="Paste a suspicious text, email or link for a calm read of the warning signs, what to verify independently, and what to do next. Two minutes, no sign-up."
+<ScamPageLayout
+	title="Scam Checker"
+	description="Calm, practical help for before, during and after a scam. Check warning signs without pasting a message, find recovery steps and verify who you are really speaking to."
+	active="checker"
+	minimal
 >
-	<section class="scam-hero">
-		<div class="container scam-hero__copy">
-			<h1>Would you spot the scam?</h1>
-			<p class="scam-hero__lead">
-				Paste a text, email or link for a calm read of the warning signs, what
-				to check independently, and what to do next. The check runs in this
-				page, so nothing is sent anywhere.
-			</p>
-		</div>
-	</section>
+	<div class="container scam-checker-home">
+		<ScamTriage client:load />
 
-	<section class="section scam-areas" aria-labelledby="areas-title">
-		<div class="container">
-			<h2 class="visually-hidden" id="areas-title">Four kinds of scam</h2>
-			<ul class="scam-areas__grid">
-				{
-					areas.map((area) => (
-						<li class="scam-area">
-							<figure class="scam-area__media">
-								<img
-									src={area.image.src}
-									alt={area.image.alt}
-									width="1200"
-									height="750"
-									loading="lazy"
-									decoding="async"
-								/>
-							</figure>
-							<div class="scam-area__body">
-								<h3>{area.title}</h3>
-								<p>{area.body}</p>
-							</div>
-							<a
-								class="btn btn--tonal scam-area__action"
-								href="#checker"
-								data-scam-example={area.id}
-							>
-								Check this type
-								<Icon name="arrow_forward" size={16} />
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
-
-	<section class="section scam-panel-section" id="checker" aria-labelledby="checker-title">
-		<div class="container">
-			<div class="scam-panel">
-				<header class="scam-panel__head">
-					<h2 id="checker-title">Paste it here</h2>
-					<p>
-						Include the sender and any link. The reading appears as you type,
-						and it is a set of signs, never proof.
-					</p>
-				</header>
-				<ScamTextChecker client:load />
+		<section class="scam-section" aria-labelledby="promise-title">
+			<div class="scam-section__head">
+				<h2 id="promise-title">What this tool will and will not say</h2>
+				<p>The checker never declares “this IS a scam”. It describes patterns, explains the warning signs, and points you to the people who can confirm the facts.</p>
 			</div>
-		</div>
-	</section>
-
-	<section class="section scam-checks" aria-labelledby="checks-title">
-		<div class="container">
-			<header class="scam-checks__head">
-				<h2 id="checks-title">Four checks that catch most of them</h2>
-				<p>Pause long enough to work through these, and most fakes fall apart.</p>
-			</header>
-
-			<ul class="scam-checks__grid">
-				{
-					checks.map((check) => (
-						<li class="scam-check">
-							<span class="scam-check__icon" aria-hidden="true">
-								{check.icon === "clock" && (
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-										<circle cx="12" cy="12" r="9" />
-										<path d="M12 7v5l3 2" />
-									</svg>
-								)}
-								{check.icon === "card" && (
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-										<rect x="3" y="6" width="18" height="13" rx="2" />
-										<path d="M3 10h18" />
-										<path d="M7 15h4" />
-									</svg>
-								)}
-								{check.icon === "lock" && (
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-										<rect x="5" y="10" width="14" height="10" rx="2" />
-										<path d="M8 10V7a4 4 0 0 1 8 0v3" />
-									</svg>
-								)}
-								{check.icon === "link" && (
-									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-										<path d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1.5 1.5" />
-										<path d="M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1.5-1.5" />
-									</svg>
-								)}
-							</span>
-							<h3>{check.title}</h3>
-							<p>{check.body}</p>
-							<a class="scam-check__link" href={check.href}>
-								{check.label}
-								<span aria-hidden="true">→</span>
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</section>
-
-	<section
-		class="section scam-examples"
-		data-rail-group
-		aria-labelledby="examples-title"
-	>
-		<div class="container scam-examples__head">
-			<div class="scam-examples__copy">
-				<h2 id="examples-title">How people spot them</h2>
-				<p>Three messages, and the detail that gives each one away.</p>
+			<div class="scam-grid scam-grid--2">
+				{promises.map((promise, index) => (
+					<article class="scam-card" style={`--i:${index}`}>
+						<h3>{promise.title}</h3>
+						<p>{promise.body}</p>
+					</article>
+				))}
 			</div>
-			<div class="rail-controls">
-				<button class="rail-button" type="button" data-rail-prev aria-label="Scroll examples left">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M15 18l-6-6 6-6" />
-					</svg>
-				</button>
-				<button class="rail-button" type="button" data-rail-next aria-label="Scroll examples right">
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-						<path d="M9 6l6 6-6 6" />
-					</svg>
-				</button>
+		</section>
+
+		<section class="scam-section" aria-labelledby="more-title">
+			<div class="scam-section__head">
+				<h2 id="more-title">More help, without the panic</h2>
+				<p>Short guides you can use now, print, or share with someone else.</p>
 			</div>
-		</div>
-
-		<div class="container">
-			<div class="scam-examples__track" data-rail>
-				{
-					examples.map((example) => (
-						<figure class="scam-example">
-							<figure class="scam-example__media">
-								<img
-									src={example.image.src}
-									alt={example.image.alt}
-									width="1024"
-									height="768"
-									loading="lazy"
-									decoding="async"
-								/>
-							</figure>
-							<blockquote>{example.quote}</blockquote>
-							<figcaption>{example.note}</figcaption>
-						</figure>
-					))
-				}
+			<div class="scam-grid scam-grid--3">
+				{moreHelp.map((item, index) => (
+					<a class="scam-card scam-card--link" href={item.href} style={`--i:${index}`}>
+						<h3>{item.title}</h3>
+						<p>{item.body}</p>
+						<span class="scam-card__more">Open guide <span class="scam-card__arrow" aria-hidden="true">→</span></span>
+					</a>
+				))}
 			</div>
-		</div>
-	</section>
+		</section>
 
-	<section class="section scam-close">
-		<div class="container scam-close__inner">
-			<blockquote>
-				“Pause is the defence. Nothing legitimate needs an answer in the next
-				ten minutes.”
-			</blockquote>
-			<a class="btn btn--filled" href="/courses">
-				Learn the habits in a course
-				<Icon name="arrow_forward" size={20} />
-			</a>
-		</div>
-	</section>
-</Base>
-
-<script>
-	for (const link of document.querySelectorAll<HTMLAnchorElement>(
-		"[data-scam-example]",
-	)) {
-		link.addEventListener("click", () => {
-			const id = link.dataset.scamExample;
-			if (!id) return;
-			window.dispatchEvent(
-				new CustomEvent("scam:example", { detail: { id } }),
-			);
-		});
-	}
-</script>
-
-<style>
-	.scam-hero {
-		padding-block: var(--space-24) var(--space-12);
-	}
-
-	.scam-hero__copy {
-		display: grid;
-		justify-items: center;
-		gap: var(--space-5);
-		max-width: 760px;
-		margin-inline: auto;
-		text-align: center;
-	}
-
-	.scam-hero h1 {
-		font-size: clamp(44px, 5vw + 10px, 76px);
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
-		max-width: 18ch;
-	}
-
-	.scam-hero__lead {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-body-lg);
-		line-height: 1.7;
-		max-width: 62ch;
-	}
-
-	.scam-areas {
-		padding-top: 0;
-	}
-
-	.scam-areas__grid {
-		display: grid;
-		gap: var(--grid-gap);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.scam-area {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-4);
-		padding: var(--space-5);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.scam-area__media {
-		margin: 0;
-		overflow: hidden;
-		border-radius: var(--md-sys-shape-corner-lg);
-	}
-
-	.scam-area__media img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 16 / 10;
-		object-fit: cover;
-	}
-
-	.scam-area__body {
-		display: grid;
-		gap: var(--space-2);
-	}
-
-	.scam-area h3 {
-		font-size: var(--text-h3);
-		line-height: 1.25;
-	}
-
-	.scam-area__body p {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-ui);
-		line-height: 1.6;
-	}
-
-	.scam-area__action {
-		align-self: flex-start;
-		margin-top: auto;
-	}
-
-	.scam-panel-section {
-		padding-block: var(--space-12) var(--space-16);
-	}
-
-	.scam-panel {
-		display: grid;
-		gap: var(--space-6);
-		padding: var(--space-6);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container-low);
-	}
-
-	.scam-panel__head {
-		display: grid;
-		gap: var(--space-3);
-		max-width: 58ch;
-	}
-
-	.scam-panel__head h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
-	}
-
-	.scam-panel__head p {
-		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
-	}
-
-	.scam-checks__head {
-		display: grid;
-		gap: var(--space-3);
-		max-width: 56ch;
-		margin-bottom: var(--space-8);
-	}
-
-	.scam-checks__head h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
-	}
-
-	.scam-checks__head p {
-		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
-	}
-
-	.scam-checks__grid {
-		display: grid;
-		gap: var(--space-8);
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.scam-check {
-		display: grid;
-		align-content: start;
-		gap: var(--space-3);
-	}
-
-	.scam-check__icon {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 14px;
-		background: #222226;
-		color: var(--md-sys-color-on-surface);
-	}
-
-	.scam-check h3 {
-		font-size: var(--text-h3);
-		line-height: 1.25;
-	}
-
-	.scam-check p {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-ui);
-		line-height: 1.65;
-	}
-
-	.scam-check__link {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-1);
-		color: var(--md-sys-color-on-surface);
-		font-size: var(--text-small);
-		font-weight: 500;
-		text-decoration: none;
-	}
-
-	.scam-check__link:hover,
-	.scam-check__link:focus-visible {
-		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
-	}
-
-	.scam-examples {
-		overflow-x: clip;
-		padding-block: var(--space-12) var(--space-16);
-	}
-
-	.scam-examples__head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: var(--space-4);
-		margin-bottom: var(--space-6);
-	}
-
-	.scam-examples__copy {
-		display: grid;
-		gap: var(--space-2);
-		max-width: 52ch;
-	}
-
-	.scam-examples__copy h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
-	}
-
-	.scam-examples__copy p {
-		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
-	}
-
-	.scam-examples__track {
-		display: flex;
-		gap: var(--space-6);
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scroll-snap-type: x mandatory;
-		scrollbar-width: none;
-		margin-right: calc(-1 * var(--container-padding-mobile));
-		padding-right: var(--container-padding-mobile);
-	}
-
-	.scam-examples__track::-webkit-scrollbar {
-		display: none;
-	}
-
-	.scam-example {
-		flex: none;
-		display: grid;
-		align-content: start;
-		gap: var(--space-4);
-		width: clamp(300px, 34vw, 460px);
-		margin: 0;
-		padding: var(--space-8);
-		border-radius: var(--radius-card);
-		background: var(--md-sys-color-surface-container);
-		scroll-snap-align: start;
-	}
-
-	.scam-example__media {
-		margin: 0 0 var(--space-2);
-		overflow: hidden;
-		border-radius: var(--md-sys-shape-corner-lg);
-	}
-
-	.scam-example__media img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 16 / 10;
-		object-fit: cover;
-	}
-
-	.scam-example blockquote {
-		color: var(--md-sys-color-on-surface);
-		font-size: var(--text-body-lg);
-		line-height: 1.55;
-	}
-
-	.scam-example figcaption {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-ui);
-		line-height: 1.65;
-	}
-
-	.scam-close {
-		padding-block: var(--space-16) var(--space-20);
-	}
-
-	.scam-close__inner {
-		display: grid;
-		justify-items: center;
-		gap: var(--space-6);
-		max-width: 820px;
-		margin-inline: auto;
-		text-align: center;
-	}
-
-	.scam-close blockquote {
-		font-size: clamp(28px, 2.8vw + 10px, 44px);
-		line-height: 1.25;
-		letter-spacing: -0.02em;
-		color: var(--md-sys-color-on-surface);
-	}
-
-	@media (min-width: 768px) {
-		.scam-areas__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.scam-checks__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.scam-panel {
-			padding: var(--space-8);
-		}
-
-		.scam-examples__track {
-			margin-right: calc(-1 * var(--container-padding-tablet));
-			padding-right: var(--container-padding-tablet);
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.scam-hero {
-			padding-block: var(--space-30) var(--space-16);
-		}
-
-		.scam-areas__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-
-		.scam-checks__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: var(--space-16);
-		}
-
-		.scam-panel {
-			padding: var(--space-10);
-		}
-
-		.scam-examples__track {
-			margin-right: calc(
-				-1 * (var(--container-padding-desktop) + (100vw - var(--content-max)) / 2)
-			);
-			padding-right: var(--container-padding-desktop);
-		}
-	}
-</style>
+		<section class="scam-section" aria-labelledby="privacy-title">
+			<div class="scam-section__head">
+				<h2 id="privacy-title">Your privacy</h2>
+				<p>This tool never asks for your name, address, phone number, account number, password or code. If you paste a message, it stays in your browser and is not stored, sent or saved. Please never paste real passwords, card numbers or one-time codes.</p>
+				<p><a class="scam-btn" href="/scam-checker/about-this-tool">Read how this tool works <Icon name="arrow_forward" size={16} /></a></p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

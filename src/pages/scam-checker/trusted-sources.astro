@@ -1,0 +1,72 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { ALL_SOURCES } from "../../data/scams/sources";
+import { contacts, type ContactEntry } from "../../data/scams/contacts";
+import { SCAM_REVIEW_DATE } from "../../data/scams";
+
+const tiers = [1, 2, 3, 4] as const;
+const tierNames: Record<number, string> = {
+	1: "Tier 1 — government, regulator and public services",
+	2: "Tier 2 — industry and official campaigns",
+	3: "Tier 3 — consumer and support organisations",
+	4: "Tier 4 — reputable journalism (case examples only, never advice)",
+};
+const contactList = Object.entries(contacts) as Array<[string, ContactEntry]>;
+---
+
+<ScamPageLayout
+	title="Trusted sources"
+	description="The public registry of sources and contacts behind the OpenMind Foundation Scam Checker, with tiers, organisations and review dates."
+	heading="Trusted sources"
+	lead="Every claim in the Scam Checker ties back to a named organisation and a date where possible. This is the public register of sources and contacts we check when we review the tool."
+	active="sources"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Source policy</h2>
+				<p>Tier 1 is government, regulators, police and public services. Tier 2 is industry and official campaigns. Tier 3 is consumer and support organisations. Tier 4 is reputable journalism, used only for case examples and never for advice.</p>
+				<p>Where sources disagree, Tier 1 takes priority and the conflict is flagged in our review notes. Every record and contact carries a review date. We aim to re-check all phone numbers and URLs every quarter.</p>
+				<p class="scam-privacy">Registry last reviewed {SCAM_REVIEW_DATE}. This page has no affiliate links, ads or third-party trackers.</p>
+			</div>
+		</section>
+
+		{tiers.map((tier) => (
+			<section class="scam-section">
+				<div class="scam-section__head"><h2>{tierNames[tier]}</h2></div>
+				<ul class="scam-contact-list">
+					{ALL_SOURCES.filter((source) => source.tier === tier).map((source) => (
+						<li class="scam-contact">
+							<span class="scam-contact__label">{source.label}</span>
+							<span class="scam-contact__lines">
+								<span>{source.organization}</span>
+								<a href={source.url} target="_blank" rel="noopener noreferrer">{source.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+							</span>
+							<p>Tier {source.tier}. Reviewed {SCAM_REVIEW_DATE}.</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
+
+		<section class="scam-section">
+			<div class="scam-section__head">
+				<h2>Contacts registry</h2>
+				<p>Phone numbers and links are stored once in our contacts registry and rendered from there, so the pages do not hard-code separate numbers.</p>
+			</div>
+			<ul class="scam-contact-list">
+				{contactList.map(([key, c]) => (
+					<li class="scam-contact" id={`contact-${key}`}>
+						<span class="scam-contact__label">{c.label}</span>
+						<span class="scam-contact__lines">
+							{c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>}
+							{c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+							{c.url && <a href={c.url} target="_blank" rel="noopener noreferrer">{c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>}
+						</span>
+						<p>{c.description} Tier {c.tier}. Last verified {c.lastVerified}.</p>
+					</li>
+				))}
+			</ul>
+		</section>
+	</div>
+</ScamPageLayout>

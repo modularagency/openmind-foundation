@@ -1,0 +1,27 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { SCAM_GLOSSARY } from "../../data/scams/glossary";
+---
+
+<ScamPageLayout
+	title="Scam glossary"
+	description="Plain-English definitions of deepfake, voice cloning, spoofing, caller ID, quishing, smishing, vishing, passkey, two-step verification, APP fraud, chargeback, Section 75, money mule, safe word and out-of-band verification."
+	heading="Plain-English scam glossary"
+	lead="Short definitions for the words that turn up in scam warnings and bank letters. Each one explains what it means and what to do."
+	active="glossary"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-grid scam-grid--2">
+				{SCAM_GLOSSARY.map((entry) => (
+					<article class="scam-card" id={entry.id}>
+						<h2>{entry.term}</h2>
+						<p><strong>{entry.short}</strong></p>
+						<p>{entry.long}</p>
+					</article>
+				))}
+			</div>
+			<p class="scam-footnote">Terms are explained at first use across the Scam Checker. Last reviewed 16 December 2026.</p>
+		</section>
+	</div>
+</ScamPageLayout>

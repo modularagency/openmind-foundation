@@ -1,0 +1,47 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { SCAM_RECORDS } from "../../data/scams";
+---
+
+<ScamPageLayout
+	title="About this tool"
+	description="How the OpenMind Foundation Scam Checker works, its limits, privacy notice, review process and change log."
+	heading="About this tool"
+	lead="The Scam Checker is a calm, static-first guide to common scam patterns. It helps you pause, check and take one clear next step. It does not replace your bank, the FCA register, the police or emergency services."
+	active="about"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-grid scam-grid--2">
+				<article class="scam-card">
+					<h2>Method and limits</h2>
+					<p>The checker asks short questions about what happened and matches your answers to a library of {SCAM_RECORDS.length} documented scam patterns. It uses certainty-limited language: it describes warning patterns, not proof. It never declares “you have been scammed”.</p>
+					<p>Only your bank, the FCA register, police or another official body can confirm some facts. The tool gives one clear next step and links to those services.</p>
+				</article>
+				<article class="scam-card">
+					<h2>Privacy notice</h2>
+					<p>We do not ask for your name, address, phone number, account number, password or code. Anything you paste or type stays in your browser, in page memory only. It is not saved, sent, logged or shared with a third party.</p>
+					<p>There are no cookies for tracking, no analytics scripts, no ads and no affiliate links on Scam Checker pages. This is a static tool on Cloudflare Workers with no runtime network calls for checking. Processing is session-only and aligns with UK GDPR data minimisation.</p>
+					<p>Please never paste real passwords, card numbers or one-time codes here, or anywhere else.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Review process</h2>
+				<p>Every scam record, source and contact carries a last-reviewed date. We re-verify all phone numbers and URLs every quarter, refresh statistics and examples, and update the change log. Statistics only appear with an organisation and year. Advice is grounded in Tier 1 and Tier 2 sources. Tier 4 journalism is used only for case examples.</p>
+				<p>Scam records live in <code>src/data/scams/</code>, one file per category. Contacts and sources live in single registries so numbers are not hard-coded across pages. Triage logic is pure TypeScript with automated tests and a golden fixture set. When outside scam-advice websites are audited, each intake records URL, organisation, tier, date reviewed, key claims, and mapped records; duplicates merge and conflicts with Tier 1 are flagged.</p>
+				<p>Read the <a href="/scam-checker/changelog">change log</a> or the <a href="/scam-checker/trusted-sources">trusted sources registry</a>.</p>
+			</div>
+		</section>
+
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Disclaimer</h2>
+				<p>Educational guidance and scam-pattern checking only — not legal, financial or emergency police advice. If money or personal data is involved, speak with your bank, a trusted family member, or the official services listed on this site. In immediate danger, call 999.</p>
+				<p><button type="button" class="scam-btn" data-scam-print>Print / Save as PDF</button></p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

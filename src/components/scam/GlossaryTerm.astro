@@ -1,0 +1,16 @@
+---
+import { getGlossaryTerm } from "../../data/scams/glossary";
+
+interface Props {
+	id: string;
+	text?: string;
+}
+const { id, text } = Astro.props;
+const entry = getGlossaryTerm(id);
+if (!entry) throw new Error(`Unknown glossary term: ${id}`);
+---
+
+<span class="glossary-inline" tabindex="0" data-glossary-term={entry.id}>
+	<slot>{text ?? entry.term}</slot>
+	<span class="glossary-inline__tip" role="tooltip">{entry.short}</span>
+</span>

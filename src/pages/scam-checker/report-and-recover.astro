@@ -1,0 +1,115 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import { RECOVERY_FLOWS } from "../../data/scams/recovery";
+import { getContact } from "../../data/scams/contacts";
+import { GOLDEN_RULE } from "../../data/scripts";
+
+const supportKeys = ["victim-support", "age-uk", "silver-line", "samaritans"] as const;
+const support = supportKeys.map((key) => ({ key, ...getContact(key) }));
+const stop159 = getContact("stop-scams-159");
+const emergency999 = getContact("emergency-999");
+const stop159Tel = stop159.phone?.replace(/[^\d+]/g, "");
+const emergencyTel = emergency999.phone?.replace(/[^\d+]/g, "");
+---
+
+<ScamPageLayout
+	title="Report and recover"
+	description="Clear recovery steps after a scam: bank transfer APP fraud reimbursement, card chargeback and Section 75, passwords, remote access, identity data and sextortion."
+	heading="Report and recover"
+	lead="If you have already paid, clicked or shared details, you are not alone and you are not to blame. Find the closest situation below. Each guide starts with one clear step, then explains your rights and where to get support."
+	active="recover"
+>
+	<div class="container">
+		<section class="scam-section">
+			<div class="scam-card">
+				<h2>Do this first</h2>
+				<p>Money sent by bank transfer: call your bank on <a href={`tel:${stop159Tel}`}>{stop159.phone}</a> or the number on your card. Say: “I think I've been scammed. I need help stopping a payment.”</p>
+				<p>Card details shared: call your bank and cancel or replace the card. Shared a password: change your email password first, then other accounts, from a device you trust.</p>
+				<p>If a courier is on the way or cash has just been collected, call <a href={`tel:${emergencyTel}`}>{emergency999.phone}</a>.</p>
+				<p class="scam-privacy">{GOLDEN_RULE}</p>
+				<p><button type="button" class="scam-btn scam-btn--primary" data-scam-print>Print / Save as PDF</button></p>
+			</div>
+		</section>
+
+		<nav class="scam-section" aria-label="Recovery guides">
+			<div class="scam-section__head"><h2>Jump to your situation</h2></div>
+			<div class="scam-filter-row">
+				{RECOVERY_FLOWS.map((flow) => (
+					<a class="scam-subnav__link" href={`#${flow.key}`}>{flow.title}</a>
+				))}
+			</div>
+		</nav>
+
+		{RECOVERY_FLOWS.map((flow) => (
+			<section class="scam-section" id={flow.key} aria-labelledby={`${flow.key}-title`}>
+				<article class="scam-recovery-flow">
+					<div>
+						<p class="scam-eyebrow">{flow.shortWhen}</p>
+						<h2 id={`${flow.key}-title`}>{flow.title}</h2>
+						<p>{flow.plainSummary}</p>
+					</div>
+					<div class="scam-result__now">
+						<span class="scam-result__now-num" aria-hidden="true">1</span>
+						<div><h3>Do this now</h3><p>{flow.firstStep}</p></div>
+					</div>
+					<div class="scam-recovery-flow__grid">
+						<div>
+							<h3>Step by step</h3>
+							<ol class="scam-steps">
+								{flow.steps.map((step) => <li>{step}</li>)}
+							</ol>
+						</div>
+						<div>
+							{flow.rights && (
+								<>
+									<h3>Your rights and what to expect</h3>
+									<ul class="scam-result__list">
+										{flow.rights.map((right) => <li>{right}</li>)}
+									</ul>
+								</>
+							)}
+							<h3>Contacts</h3>
+							<ul class="scam-contact-list">
+								{flow.contacts.map((key) => {
+									const c = getContact(key);
+									return (
+										<li class="scam-contact">
+											<span class="scam-contact__label">{c.label}</span>
+											<span class="scam-contact__lines">
+												{c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>}
+												{c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+												{c.url && <a href={c.url} target="_blank" rel="noopener noreferrer">{c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>}
+											</span>
+											<p>{c.description}</p>
+										</li>
+									);
+								})}
+							</ul>
+							{flow.secondaryScamWarning && <p class="scam-warning-inline">{flow.secondaryScamWarning}</p>}
+						</div>
+					</div>
+				</article>
+			</section>
+		))}
+
+		<section class="scam-section" aria-labelledby="support-title">
+			<div class="scam-support">
+				<h2 id="support-title">You are not alone</h2>
+				<p>Scams are designed to fool intelligent, careful people. Nothing about feeling fooled means you were careless. Free, confidential support is available.</p>
+				<ul class="scam-contact-list">
+					{support.map((c) => (
+						<li class="scam-contact">
+							<span class="scam-contact__label">{c.label}</span>
+							<span class="scam-contact__lines">
+								{c.phone && <a href={`tel:${c.phone.replace(/[^\d+]/g, "")}`}>{c.phone}</a>}
+								{c.url && <a href={c.url} target="_blank" rel="noopener noreferrer">{c.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>}
+							</span>
+							<p>{c.description}</p>
+						</li>
+					))}
+				</ul>
+				<p class="scam-warning-inline">Secondary scam warning: nobody legitimate cold-calls or emails offering to recover your money for a fee. That is a second scam.</p>
+			</div>
+		</section>
+	</div>
+</ScamPageLayout>

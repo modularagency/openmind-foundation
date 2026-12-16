@@ -1,0 +1,23 @@
+---
+import ScamPageLayout from "../../layouts/ScamPageLayout.astro";
+import ScamLibrary from "../../components/scam/ScamLibrary";
+import { SCAM_RECORDS } from "../../data/scams";
+---
+
+<ScamPageLayout
+	title="Scam library"
+	description="Browse 23 calm, plain-English scam patterns with example wording, how AI changes them, verification scripts, UK support and trusted sources."
+	heading="Scam library"
+	lead="A calm reference for the patterns people meet most often. Search by word, filter by channel, and open a card for the full guidance. Each record is dated and linked to its sources."
+	active="library"
+>
+	<div class="container">
+		<section class="scam-section" aria-labelledby="library-title">
+			<div class="scam-section__head">
+				<h2 id="library-title">Browse {SCAM_RECORDS.length} patterns</h2>
+				<p>Every record says what usually happens, how AI changes it, what to say when you verify, and where to get help in the UK and Scotland.</p>
+			</div>
+			<ScamLibrary client:load />
+		</section>
+	</div>
+</ScamPageLayout>
