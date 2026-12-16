@@ -1702,11 +1702,15 @@
 /* Stage: open mode tiles, one calm surface for the active step */
 .scam-experience .scam-stage-section {
 	padding-block: clamp(36px, 5vw, 56px) clamp(56px, 7vw, 88px);
-	margin-top: var(--space-12); /* push the section below the initial fold */
+	margin-top: clamp(80px, 10vw, 140px); /* push the section below the fold */
 }
 
 #tool-title {
-	scroll-margin-top: 80px; /* clears the sticky header on smooth scroll */
+	scroll-margin-top: 100px; /* clears the sticky header on smooth scroll */
+}
+
+.scam-scroll-button-row {
+	margin-top: var(--space-28);
 }
 
 .scam-experience .scam-section__head {
