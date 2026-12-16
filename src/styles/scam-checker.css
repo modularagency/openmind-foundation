@@ -1710,6 +1710,8 @@
 }
 
 .scam-scroll-button-row {
+	display: flex;
+	justify-content: center;
 	margin-top: var(--space-28);
 }
 
@@ -1929,7 +1931,7 @@
 
 .scam-checker-home .scam-finder--prompt {
 	display: grid;
-	gap: var(--space-4);
+	gap: 0;
 	margin-bottom: var(--space-6);
 	padding-block: clamp(80px, 10vw, 120px) clamp(56px, 6vw, 88px);
 }
@@ -1937,14 +1939,14 @@
 .scam-finder__prompt {
 	display: grid;
 	justify-items: center;
-	gap: var(--space-6);
+	gap: 0;
 	width: 100%;
 }
 
 .scam-finder__title {
-	margin: 0;
+	margin: 0 0 var(--space-6);
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(32px, 3.4vw + 10px, 52px);
+	font-size: clamp(16px, 1.7vw + 5px, 26px);
 	font-weight: 500;
 	line-height: 1.08;
 	letter-spacing: -0.035em;
@@ -2021,7 +2023,7 @@
 
 .scam-finder__note {
 	max-width: 60ch;
-	margin-inline: auto;
+	margin: var(--space-4) auto 0;
 	text-align: center;
 }
 
@@ -2029,9 +2031,9 @@
 	display: flex;
 	flex-wrap: nowrap;
 	justify-content: center;
-	gap: 12px;
+	gap: 8px;
 	width: 100%;
-	margin-inline: auto;
+	margin: var(--space-6) auto 0;
 }
 
 .scam-scroll-button {
@@ -2072,15 +2074,15 @@
 	display: flex;
 	align-items: center;
 	justify-content: flex-start;
-	gap: 10px;
-	min-height: 56px;
-	padding: 10px 14px;
+	gap: 8px;
+	min-height: 34px;
+	padding: 6px 12px;
 	border: 1px solid rgb(255 255 255 / 0.09);
-	border-radius: 14px;
+	border-radius: 9999px;
 	background: rgb(255 255 255 / 0.022);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 14px;
+	font-size: 0.8125rem;
 	font-weight: 500;
 	line-height: 1.2;
 	text-align: left;
@@ -2106,16 +2108,16 @@
 	display: inline-grid;
 	place-items: center;
 	flex: none;
-	width: 30px;
-	height: 30px;
+	width: 24px;
+	height: 24px;
 	border-radius: 9999px;
 	background: rgb(255 255 255 / 0.055);
 	color: var(--md-sys-color-on-surface);
 }
 
 .scam-quick-card__icon svg {
-	width: 17px;
-	height: 17px;
+	width: 14px;
+	height: 14px;
 }
 
 .scam-quick-card__title {
@@ -2127,7 +2129,7 @@
 		display: flex;
 		flex-wrap: nowrap;
 		justify-content: flex-start;
-		gap: 10px;
+		gap: 8px;
 		overflow-x: auto;
 		padding: 2px 2px 10px;
 		scrollbar-width: thin;
@@ -2161,12 +2163,12 @@
 	}
 
 	.scam-checker-home .scam-finder--prompt {
-		gap: var(--space-8);
+		gap: 0;
 		padding-block: var(--space-12);
 	}
 
 	.scam-finder__title {
-		font-size: clamp(28px, 8vw, 36px);
+		font-size: clamp(14px, 4vw, 18px);
 	}
 
 	.scam-finder__input-wrap--prompt {
