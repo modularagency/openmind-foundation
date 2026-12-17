@@ -22,7 +22,8 @@
 		"seo:audit": "node scripts/seo-audit.mjs",
 		"qa:scam-links": "node scripts/check-scam-links.mjs",
 		"lint:articles": "node scripts/audit-articles.mjs seed/seed.json",
-		"publish:article": "node scripts/publish-article.mjs"
+		"publish:article": "node scripts/publish-article.mjs",
+		"article:generate": "node scripts/generate-article.mjs"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.3.1",
