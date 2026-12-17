@@ -297,10 +297,78 @@ function normalizeBodyBlocks(body, errors) {
       "list-item": "list-item",
       bullet: "list-item",
       li: "list-item",
+      image: "image",
     };
-    const style = styleMap[rawStyle];
+    let style = styleMap[rawStyle];
+    if (!style && rawBlock._type === "image") style = "image";
     if (!style) {
       errors.push(`body[${index}]: unsupported style "${rawStyle || "(missing)"}"`);
+      continue;
+    }
+    if (style === "image") {
+      if (first) errors.push("body: cannot start with an image block");
+      flushList();
+      const src = clean(rawBlock.src);
+      const alt = clean(rawBlock.alt);
+      const caption = clean(rawBlock.caption);
+      const slot = clean(rawBlock.slot);
+      const descriptor = clean(rawBlock.descriptor);
+      const credit = clean(rawBlock.credit);
+      const width = rawBlock.width;
+      const height = rawBlock.height;
+      if (!src) {
+        errors.push(`body[${index}]: image block needs src`);
+      } else if (/\*\*|__|^#{1,6}\s|\[[^\]]+\]\([^)]+\)/i.test(src)) {
+        errors.push(`body[${index}]: image src must be a plain asset path`);
+      }
+      if (!alt) {
+        errors.push(`body[${index}]: image block needs alt text`);
+      } else {
+        if (alt.length > 125) {
+          errors.push(`body[${index}]: image alt text is ${alt.length} chars (max 125)`);
+        }
+        if (/\bai[- ]generated\b/i.test(alt)) {
+          errors.push(
+            `body[${index}]: image alt text must describe the visible scene, not the AI disclosure`,
+          );
+        }
+      }
+      if (!Number.isInteger(width) || width <= 0) {
+        errors.push(`body[${index}]: image width must be a positive integer`);
+      }
+      if (!Number.isInteger(height) || height <= 0) {
+        errors.push(`body[${index}]: image height must be a positive integer`);
+      }
+      if (slot && !["inline-1", "inline-2"].includes(slot)) {
+        errors.push(
+          `body[${index}]: image slot "${slot}" must be inline-1 or inline-2`,
+        );
+      }
+      if (descriptor && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(descriptor)) {
+        errors.push(
+          `body[${index}]: image descriptor must be short kebab-case`,
+        );
+      }
+      if (
+        rawBlock.placeholder !== undefined &&
+        typeof rawBlock.placeholder !== "boolean"
+      ) {
+        errors.push(`body[${index}]: image placeholder must be a boolean`);
+      }
+      const image = {
+        style: "image",
+        src,
+        alt,
+        width,
+        height,
+        ...(caption ? { caption } : {}),
+        ...(slot ? { slot } : {}),
+        ...(descriptor ? { descriptor } : {}),
+        ...(credit ? { credit } : {}),
+        ...(rawBlock.placeholder === true ? { placeholder: true } : {}),
+      };
+      normalized.push(image);
+      first = false;
       continue;
     }
     if (style === "list-item") {
@@ -422,9 +490,10 @@ export function validateAndNormalizeArticle(raw, context) {
   }
 
   const body = normalizeBodyBlocks(raw.body, errors);
-  const bodyText = body.map((block) => block.text).join("\n");
+  const textBlocks = body.filter((block) => block.style !== "image");
+  const bodyText = textBlocks.map((block) => block.text).join("\n");
   const totalWords =
-    body.reduce((sum, block) => sum + wordCount(block.text), 0) +
+    textBlocks.reduce((sum, block) => sum + wordCount(block.text), 0) +
     whyWords +
     takeawayWords;
   if (totalWords < 450) errors.push(`body: article is only ${totalWords} words (minimum 450)`);
@@ -442,6 +511,11 @@ export function validateAndNormalizeArticle(raw, context) {
     if (!text) continue;
     scanText(text, label, errors);
   }
+  for (const block of body) {
+    if (block.style !== "image") continue;
+    scanText(block.alt, "image alt", errors);
+    if (block.caption) scanText(block.caption, "image caption", errors);
+  }
 
   if (errors.length > 0) throw new ValidationError(errors);
 
@@ -449,6 +523,21 @@ export function validateAndNormalizeArticle(raw, context) {
   let spanIndex = 0;
   const portableBody = body.map((block) => {
     blockIndex += 1;
+    if (block.style === "image") {
+      return {
+        _type: "image",
+        _key: `b${blockIndex}`,
+        src: block.src,
+        alt: block.alt,
+        width: block.width,
+        height: block.height,
+        ...(block.caption ? { caption: block.caption } : {}),
+        ...(block.slot ? { slot: block.slot } : {}),
+        ...(block.descriptor ? { descriptor: block.descriptor } : {}),
+        ...(block.credit ? { credit: block.credit } : {}),
+        ...(block.placeholder ? { placeholder: true } : {}),
+      };
+    }
     spanIndex += 1;
     const portable = {
       _type: "block",
@@ -505,6 +594,7 @@ export function validateAndNormalizeArticle(raw, context) {
       words: totalWords,
       readTime: `${readMinutes} min read`,
       blocks: portableBody.length,
+      images: portableBody.filter((block) => block._type === "image").length,
     },
   };
 }

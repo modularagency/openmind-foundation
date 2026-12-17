@@ -102,6 +102,113 @@ describe("article automation generator", () => {
 		});
 	});
 
+	it("accepts optional inline image blocks without changing legacy articles", () => {
+		const legacy = validateAndNormalizeArticle(validRaw(), context());
+		expect(
+			legacy.entry.data.body.filter(
+				(block: { _type?: string }) => block._type === "image",
+			),
+		).toHaveLength(0);
+		expect(legacy.summary.images).toBe(0);
+
+		const withImages = validRaw();
+		const body = withImages.body as Array<Record<string, unknown>>;
+		body.splice(2, 0, {
+			style: "image",
+			slot: "inline-1",
+			descriptor: "sender-check",
+			src: "/images/news/check-suspicious-message-before-acting-sender-check.webp",
+			alt: "A person checking a suspicious text beside a printed checklist.",
+			caption: "Illustration: created with AI",
+			width: 1152,
+			height: 768,
+			placeholder: true,
+		});
+		body.splice(11, 0, {
+			style: "image",
+			slot: "inline-2",
+			descriptor: "pause-before-sharing",
+			src: "/images/news/check-suspicious-message-before-acting-pause-before-sharing.webp",
+			alt: "A phone resting beside a handwritten pause note on a wooden table.",
+			caption: "Illustration: created with AI",
+			width: 1152,
+			height: 768,
+			placeholder: true,
+		});
+
+		const result = validateAndNormalizeArticle(withImages, context());
+		const images = result.entry.data.body.filter(
+			(block: { _type?: string }) => block._type === "image",
+		);
+		expect(images).toHaveLength(2);
+		expect(images[0]).toMatchObject({
+			_type: "image",
+			slot: "inline-1",
+			descriptor: "sender-check",
+			src: "/images/news/check-suspicious-message-before-acting-sender-check.webp",
+			alt: "A person checking a suspicious text beside a printed checklist.",
+			caption: "Illustration: created with AI",
+			width: 1152,
+			height: 768,
+			placeholder: true,
+		});
+		expect(images[1]).toMatchObject({
+			_type: "image",
+			slot: "inline-2",
+			descriptor: "pause-before-sharing",
+			width: 1152,
+			height: 768,
+			placeholder: true,
+		});
+		expect(result.summary.images).toBe(2);
+		expect(
+			result.entry.data.body.some(
+				(block: { _type?: string }) => block._type === "block",
+			),
+		).toBe(true);
+	});
+
+	it("rejects malformed optional inline image blocks", () => {
+		const badAlt = validRaw();
+		(badAlt.body as Array<Record<string, unknown>>).splice(2, 0, {
+			style: "image",
+			slot: "inline-1",
+			src: "/images/news/example.webp",
+			alt: "AI generated image of a desk",
+			width: 1152,
+			height: 768,
+		});
+		expect(() => validateAndNormalizeArticle(badAlt, context())).toThrow(
+			/alt text must describe the visible scene/,
+		);
+
+		const badSlot = validRaw();
+		(badSlot.body as Array<Record<string, unknown>>).splice(2, 0, {
+			style: "image",
+			slot: "hero",
+			src: "/images/news/example.webp",
+			alt: "A desk with a printed checklist and a cup of tea.",
+			width: 1152,
+			height: 768,
+		});
+		expect(() => validateAndNormalizeArticle(badSlot, context())).toThrow(
+			/inline-1 or inline-2/,
+		);
+
+		const missingAlt = validRaw();
+		(missingAlt.body as Array<Record<string, unknown>>).splice(2, 0, {
+			style: "image",
+			slot: "inline-2",
+			src: "/images/news/example.webp",
+			alt: "",
+			width: 1152,
+			height: 768,
+		});
+		expect(() => validateAndNormalizeArticle(missingAlt, context())).toThrow(
+			/needs alt text/,
+		);
+	});
+
 	it("rejects duplicate slugs, wrong topics and more than one bullet list", () => {
 		const duplicate = validRaw();
 		duplicate.slug = "existing-article";
