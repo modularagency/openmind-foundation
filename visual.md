@@ -53,3 +53,15 @@ photography of everyday British homes and ordinary routines, not technology adve
 - **Variation:** rotate shot type, POV, composition and human presence across hero,
   inline-1 and inline-2 so each frame depicts a distinct moment while staying clearly
   part of one household series.
+
+## Series anchor — `ai-accessibility-tools`
+
+- **Lighting family:** soft north-facing window daylight with one restrained warm lamp or
+  late-afternoon low-sun accent.
+- **Texture vocabulary:** warm oak grain, cream paper, matte ceramic and soft wool knit.
+- **Lens and colour feel:** 35mm editorial documentary perspective, restrained depth,
+  cool-neutral daylight with warm oak/amber accents.
+- **Variation:** hero is a wide establishing shot from behind with the reader at the
+  table; inline-1 is a close detail, hands only, showing a phone camera describing the
+  kitchen; inline-2 is a high-angle workspace with an empty scene bearing evidence, for
+  checking answers against the original letter.

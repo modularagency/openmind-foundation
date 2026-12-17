@@ -29,6 +29,34 @@
         "inline-2"
       ],
       "vettriano_series": "voice-cloning-scams"
+    },
+    {
+      "slug": "ai-accessibility-tools",
+      "date": "2026-12-17",
+      "seed_id": "20261217openmind-foundationai-accessibility-tools",
+      "seed_hash": "b52813766f2b6968185c13e1b440d6201e34c857cceab2c2775588262f80e3cb",
+      "opening_move": "cold-open scene",
+      "archetype": "myth-bust",
+      "rhythm_dial": "standard",
+      "evidence_texture": "story-led",
+      "closing_move": "callback to the opening",
+      "headline_pattern": "How-to",
+      "list_usage": "lists-allowed",
+      "subhead_voice": "plain descriptive",
+      "person": "second person",
+      "metaphor_budget": 2,
+      "fieldnotes_used": [],
+      "title": "How to use AI accessibility tools without losing privacy",
+      "keyword": "AI accessibility tools",
+      "status": "published",
+      "live_url": "https://openmind.foundation/news/ai-accessibility-tools",
+      "drafting_model": "google/gemma-4-e4b (Mac mini LM Studio)",
+      "images": [
+        "hero",
+        "inline-1",
+        "inline-2"
+      ],
+      "vettriano_series": "ai-accessibility-tools"
     }
   ]
 }

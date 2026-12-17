@@ -2,12 +2,12 @@
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
   "meta": {
-    "name": "OpenMind\u2122 Foundation",
+    "name": "OpenMind™ Foundation",
     "description": "Plain-English AI literacy and digital safety guidance",
-    "author": "OpenMind\u2122 Foundation"
+    "author": "OpenMind™ Foundation"
   },
   "settings": {
-    "title": "OpenMind\u2122 Foundation",
+    "title": "OpenMind™ Foundation",
     "tagline": "Plain-English AI skills and digital safety",
     "timezone": "Europe/London",
     "postsPerPage": 12
@@ -481,7 +481,7 @@
                   "_type": "span",
                   "text": [
                     "A label tells you a file or message may have been made with AI.",
-                    "It is not a certificate of quality \u2014 that distinction belongs to testing and reviews, not a badge on a file."
+                    "It is not a certificate of quality — that distinction belongs to testing and reviews, not a badge on a file."
                   ]
                 },
                 {
@@ -534,7 +534,7 @@
                   "_type": "span",
                   "text": [
                     "If a label appears without a source, or the source cannot be opened and checked,",
-                    "treat it as invisible \u2014 the label does the work of informing only when you can verify who placed it and why."
+                    "treat it as invisible — the label does the work of informing only when you can verify who placed it and why."
                   ]
                 }
               ],
@@ -603,7 +603,7 @@
                   "_type": "span",
                   "text": [
                     "Turn on message filtering for unknown senders so scam texts never reach your inbox.",
-                    "Add a screen lock with a passcode, not just a swipe \u2014 a swipe is trivial to bypass."
+                    "Add a screen lock with a passcode, not just a swipe — a swipe is trivial to bypass."
                   ]
                 },
                 {
@@ -641,7 +641,7 @@
                 {
                   "_type": "span",
                   "text": [
-                    "Scammers look for the path of least resistance \u2014 a visible code, an unchecked app permission, a missing passcode."
+                    "Scammers look for the path of least resistance — a visible code, an unchecked app permission, a missing passcode."
                   ]
                 },
                 {
@@ -667,7 +667,7 @@
         "slug": "why-ai-makes-things-up",
         "status": "published",
         "data": {
-          "title": "Why AI makes things up (and how to spot it) \ud83d\udd0d",
+          "title": "Why AI makes things up (and how to spot it) 🔍",
           "standfirst": "Chatbots produce plausible sentences not verified facts. That explains a lot. I tested three everyday chatbots against twenty factual questions.",
           "featured": true,
           "body": [
@@ -710,7 +710,7 @@
                 {
                   "_type": "span",
                   "text": [
-                    "Fluency and accuracy are separate things \u2014 a chatbot can be smooth and wrong at the same time."
+                    "Fluency and accuracy are separate things — a chatbot can be smooth and wrong at the same time."
                   ]
                 }
               ],
@@ -1093,7 +1093,7 @@
         "slug": "maryland-ai-state-of-emergency",
         "status": "published",
         "data": {
-          "title": "Maryland\u2019s AI State of Emergency: What Happens When Public Portals Go Dark?",
+          "title": "Maryland’s AI State of Emergency: What Happens When Public Portals Go Dark?",
           "standfirst": "Maryland has become the first US state to declare a state of emergency over AI-driven cyber incidents, shutting its unemployment portal and calling in the National Guard. Here is what happened, why it matters, and what to watch for.",
           "topic": "policy-society",
           "read_time": "6 min read",
@@ -1653,7 +1653,7 @@
               "_key": "b13",
               "src": "/media/news/maryland-digital-shield.jpg",
               "alt": "A support worker in a cobalt blazer holding a phone with a glowing shield above it, speaking with a visitor across a desk.",
-              "caption": "Basic security hygiene \u2014 stronger verification on sensitive changes \u2014 still decides many outcomes.",
+              "caption": "Basic security hygiene — stronger verification on sensitive changes — still decides many outcomes.",
               "width": 1400,
               "height": 1050
             },
@@ -1974,7 +1974,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Axes deserve the same treatment, named once and held to by everyone. Blender works with Z up and a front view that looks along negative Y, then exports to glTF as Y up with negative Z forward. Godot is Y up, negative Z forward, in metres, while Unreal is the awkward one: Z up, X forward, left-handed, in centimetres. The glTF format itself is Y up, negative Z forward, in metres. Once the convention is settled, say plainly what it means for the code, in the spirit of \"In this Godot project, forward is \u2212Z. The player's facing vector must use \u2212Z. Do not use +Z forward.\" An agent that mixes conventions produces a character that walks backwards, and every later animation inherits the mistake. When the asset pipeline crosses engines, one further sentence about scale prevents the most common import disaster: \"Blender exports at 1 unit = 1 metre; Unreal imports at 100\u00d7 to convert metres to centimetres.\" Write it down before the first import, not after the first wall collapses.",
+                  "text": "Axes deserve the same treatment, named once and held to by everyone. Blender works with Z up and a front view that looks along negative Y, then exports to glTF as Y up with negative Z forward. Godot is Y up, negative Z forward, in metres, while Unreal is the awkward one: Z up, X forward, left-handed, in centimetres. The glTF format itself is Y up, negative Z forward, in metres. Once the convention is settled, say plainly what it means for the code, in the spirit of \"In this Godot project, forward is −Z. The player's facing vector must use −Z. Do not use +Z forward.\" An agent that mixes conventions produces a character that walks backwards, and every later animation inherits the mistake. When the asset pipeline crosses engines, one further sentence about scale prevents the most common import disaster: \"Blender exports at 1 unit = 1 metre; Unreal imports at 100× to convert metres to centimetres.\" Write it down before the first import, not after the first wall collapses.",
                   "_key": "b11s1"
                 }
               ],
@@ -1998,7 +1998,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The model's most expensive habit is declaring \"the implementation is complete\" without having run anything at all. The remedy is to make the evidence part of the task itself. The agent should run the project in the engine rather than only running the tests, print the player's position, velocity and grounded state once a second for ten seconds, capture a screenshot at 1280\u00d7720 and another at 390\u00d7844, and show the last thirty lines of the engine log alongside a list of every file it changed. If a check fails, it should stop and report the failure rather than working around it silently. A prompt can demand all of that in a single paragraph. A rules file goes one better by making the demands the default, whether or not the prompt remembered to ask.",
+                  "text": "The model's most expensive habit is declaring \"the implementation is complete\" without having run anything at all. The remedy is to make the evidence part of the task itself. The agent should run the project in the engine rather than only running the tests, print the player's position, velocity and grounded state once a second for ten seconds, capture a screenshot at 1280×720 and another at 390×844, and show the last thirty lines of the engine log alongside a list of every file it changed. If a check fails, it should stop and report the failure rather than working around it silently. A prompt can demand all of that in a single paragraph. A rules file goes one better by making the demands the default, whether or not the prompt remembered to ask.",
                   "_key": "b13s1"
                 }
               ],
@@ -2031,7 +2031,7 @@
             {
               "_type": "code",
               "_key": "b16",
-              "code": "Build a playable vertical slice in Godot 4 (or Unreal 5 / a browser engine).\n\nCore loop: One room, 8 x 6 m, ceiling 3 m. The player walks and jumps, collects three glowing cubes, and exits through a door. The door opens only when all three cubes are collected. A HUD shows \"Cubes 0/3\" and a short prompt when the door opens.\n\nFixed numbers: Player capsule 1.8 m tall, 0.6 m diameter, with the feet at the capsule base. Walk 4.5 m/s, run 7 m/s, jump 1.1 m from the feet. Gravity 9.81 m/s\u00b2, fixed physics step 60 Hz. Camera: third person, 70-degree FOV, 4 m behind, 2 m above, smooth follow. World axes: Y up, -Z forward. Use metres everywhere.\n\nScope: No menus, save system, inventory, shop or generated textures. Use engine primitives and one flat material per object. Keep the project runnable with one command.\n\nDefinition of done: The project launches and the player can complete the loop. A headless check asserts the player starts grounded, the jump apex is 1.1 m \u00b1 0.1, collecting three cubes opens the door, and the exit triggers a win state. Commit after each passing check. Capture one screenshot at 1280x720 and one at 390x844 and show the paths. Report the exact commands run and the last 30 lines of output.",
+              "code": "Build a playable vertical slice in Godot 4 (or Unreal 5 / a browser engine).\n\nCore loop: One room, 8 x 6 m, ceiling 3 m. The player walks and jumps, collects three glowing cubes, and exits through a door. The door opens only when all three cubes are collected. A HUD shows \"Cubes 0/3\" and a short prompt when the door opens.\n\nFixed numbers: Player capsule 1.8 m tall, 0.6 m diameter, with the feet at the capsule base. Walk 4.5 m/s, run 7 m/s, jump 1.1 m from the feet. Gravity 9.81 m/s², fixed physics step 60 Hz. Camera: third person, 70-degree FOV, 4 m behind, 2 m above, smooth follow. World axes: Y up, -Z forward. Use metres everywhere.\n\nScope: No menus, save system, inventory, shop or generated textures. Use engine primitives and one flat material per object. Keep the project runnable with one command.\n\nDefinition of done: The project launches and the player can complete the loop. A headless check asserts the player starts grounded, the jump apex is 1.1 m ± 0.1, collecting three cubes opens the door, and the exit triggers a win state. Commit after each passing check. Capture one screenshot at 1280x720 and one at 390x844 and show the paths. Report the exact commands run and the last 30 lines of output.",
               "language": "text"
             },
             {
@@ -2384,7 +2384,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "A passing test can still produce a grey box in a grey room, so the frame itself has to be captured and inspected. In Godot, the routine is to wait for the frame, take the viewport texture, and save a PNG. In Unreal, the console screenshot command or the Movie Render Queue produces a clean frame. In a browser build, Playwright screenshots the canvas at 1280\u00d7720 and at 390\u00d7844. Whatever the route, the agent should be asked for the file path and a one-sentence description of what changed, and the new frame should be compared against the previous one, because a regression is often visual before it is numerical.",
+                  "text": "A passing test can still produce a grey box in a grey room, so the frame itself has to be captured and inspected. In Godot, the routine is to wait for the frame, take the viewport texture, and save a PNG. In Unreal, the console screenshot command or the Movie Render Queue produces a clean frame. In a browser build, Playwright screenshots the canvas at 1280×720 and at 390×844. Whatever the route, the agent should be asked for the file path and a one-sentence description of what changed, and the new frame should be compared against the previous one, because a regression is often visual before it is numerical.",
                   "_key": "b31s1"
                 }
               ],
@@ -2835,7 +2835,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Sixty hertz is a good default for that step. When fast objects tunnel through walls, the answer is continuous collision detection or substepped physics rather than substepping the whole game, and gravity stays expressed in metres per second squared with the conversion documented once, since Unreal's \u2212980 centimetres per second squared is the same number wearing different clothes. The numbers then get tested directly instead of being judged by feel: a cube dropped from two metres settles at half its height above the floor, a jump reaches its asserted apex, and a character walking into a wall does not pass through it. Those checks catch the bugs that make a game feel broken before anyone can quite describe why.",
+                  "text": "Sixty hertz is a good default for that step. When fast objects tunnel through walls, the answer is continuous collision detection or substepped physics rather than substepping the whole game, and gravity stays expressed in metres per second squared with the conversion documented once, since Unreal's −980 centimetres per second squared is the same number wearing different clothes. The numbers then get tested directly instead of being judged by feel: a cube dropped from two metres settles at half its height above the floor, a jump reaches its asserted apex, and a character walking into a wall does not pass through it. Those checks catch the bugs that make a game feel broken before anyone can quite describe why.",
                   "_key": "b49s1"
                 }
               ],
@@ -3323,7 +3323,7 @@
         "status": "published",
         "data": {
           "title": "What uncensored AI models like Qwen4-35B mean for everyday safety",
-          "standfirst": "Alibaba\u2019s Qwen4-35B-A3B is fast, capable and free to download. Within days, developers had stripped out its safety refusals and published more than a thousand modified versions. Here is what happened, what the risks really are, and the habits that still protect you.",
+          "standfirst": "Alibaba’s Qwen4-35B-A3B is fast, capable and free to download. Within days, developers had stripped out its safety refusals and published more than a thousand modified versions. Here is what happened, what the risks really are, and the habits that still protect you.",
           "featured_image": {
             "src": "/media/news/qwen4-uncensored-models-editorial.jpg",
             "alt": "A calm editorial illustration of layered translucent cream, coral and amber glass panels on a dark studio floor, with one panel slid aside and warm light spilling through.",
@@ -3340,7 +3340,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Open-weight AI models are not new. What is changing is how quickly a capable one can be copied, edited and shared \u2014 and how little time passes before someone removes the safety behaviour the original developer built in.",
+                  "text": "Open-weight AI models are not new. What is changing is how quickly a capable one can be copied, edited and shared — and how little time passes before someone removes the safety behaviour the original developer built in.",
                   "_key": "b1s1"
                 }
               ],
@@ -3376,7 +3376,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Qwen4-35B-A3B is the first open-weight model in Alibaba\u2019s Qwen 4 family. It is a mixture-of-experts design: about 35 billion parameters in total, with around 3 billion active for each word it generates. In plain English, that means a large model built to answer quickly without needing a data-centre to run.",
+                  "text": "Qwen4-35B-A3B is the first open-weight model in Alibaba’s Qwen 4 family. It is a mixture-of-experts design: about 35 billion parameters in total, with around 3 billion active for each word it generates. In plain English, that means a large model built to answer quickly without needing a data-centre to run.",
                   "_key": "b4s1"
                 }
               ],
@@ -3388,7 +3388,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Its model card lists a native context window of 1,048,576 tokens. A token is a small chunk of text \u2014 roughly a word or part of a word \u2014 so the model can keep an unusually long document or conversation in view at once. The weights are released under the Apache 2.0 licence, which lets anyone use, modify and share them, including commercially.",
+                  "text": "Its model card lists a native context window of 1,048,576 tokens. A token is a small chunk of text — roughly a word or part of a word — so the model can keep an unusually long document or conversation in view at once. The weights are released under the Apache 2.0 licence, which lets anyone use, modify and share them, including commercially.",
                   "_key": "b5s1"
                 }
               ],
@@ -3433,7 +3433,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "What \u2018abliterated\u2019 and \u2018uncensored\u2019 mean",
+                  "text": "What ‘abliterated’ and ‘uncensored’ mean",
                   "_key": "b7s1"
                 }
               ],
@@ -3445,7 +3445,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Mainstream AI models are trained to refuse requests that could cause serious harm. Those refusals are not a separate filter bolted onto the outside. They are learned behaviour stored in the model\u2019s weights \u2014 the billions of numbers that shape its responses.",
+                  "text": "Mainstream AI models are trained to refuse requests that could cause serious harm. Those refusals are not a separate filter bolted onto the outside. They are learned behaviour stored in the model’s weights — the billions of numbers that shape its responses.",
                   "_key": "b8s1"
                 }
               ],
@@ -3457,7 +3457,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Abliteration is an editing technique that finds the internal pattern linked to refusing a request and adjusts the weights to reduce it, usually without retraining the whole model. \u2018Uncensored\u2019 describes the aim; \u2018abliterated\u2019 describes one common method. Done well, the model keeps most of its ability while saying no far less often. Done badly, it can lose accuracy or still refuse unpredictably.",
+                  "text": "Abliteration is an editing technique that finds the internal pattern linked to refusing a request and adjusts the weights to reduce it, usually without retraining the whole model. ‘Uncensored’ describes the aim; ‘abliterated’ describes one common method. Done well, the model keeps most of its ability while saying no far less often. Done badly, it can lose accuracy or still refuse unpredictably.",
                   "_key": "b9s1"
                 }
               ],
@@ -3490,7 +3490,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " reported that uncensored variants had been downloaded more than 10 million times. One build from Atomic Chat had 4.3 million downloads; another from OpenUncensored had 3.8 million; a \u2018Heretic\u2019 version from synthetic0x had nearly 2 million.",
+                  "text": " reported that uncensored variants had been downloaded more than 10 million times. One build from Atomic Chat had 4.3 million downloads; another from OpenUncensored had 3.8 million; a ‘Heretic’ version from synthetic0x had nearly 2 million.",
                   "_key": "b10s3"
                 }
               ],
@@ -3502,7 +3502,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "In the developers\u2019 own tests, OpenUncensored\u2019s version cut refusals on 100 harmful prompts from 99 to about 1, and gave a full answer to around two-thirds. Atomic Chat\u2019s build refused 1 of 20 harmful prompts, down from 19 of 20. Those are self-reported benchmarks, not an independent safety audit. They show how far the behaviour can move, not how every copy will behave.",
+                  "text": "In the developers’ own tests, OpenUncensored’s version cut refusals on 100 harmful prompts from 99 to about 1, and gave a full answer to around two-thirds. Atomic Chat’s build refused 1 of 20 harmful prompts, down from 19 of 20. Those are self-reported benchmarks, not an independent safety audit. They show how far the behaviour can move, not how every copy will behave.",
                   "_key": "b11s1"
                 }
               ],
@@ -3557,7 +3557,7 @@
               "_type": "embed",
               "_key": "b14",
               "url": "https://www.youtube.com/watch?v=i9Q_FWShZWo",
-              "caption": "Qwen4 35B A3B: Is Uncensored Really Smarter? \u2014 Fahd Mirza"
+              "caption": "Qwen4 35B A3B: Is Uncensored Really Smarter? — Fahd Mirza"
             },
             {
               "_type": "block",
@@ -3627,12 +3627,12 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "That is why \u2018look for typos\u2019 is no longer enough on its own. The ",
+                  "text": "That is why ‘look for typos’ is no longer enough on its own. The ",
                   "_key": "b19s1"
                 },
                 {
                   "_type": "span",
-                  "text": "NCSC\u2019s phishing guidance",
+                  "text": "NCSC’s phishing guidance",
                   "marks": [
                     "b19l1"
                   ],
@@ -3640,7 +3640,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " puts pressure, unexpected links and requests for personal or financial information ahead of spelling and grammar for a reason \u2014 and the ",
+                  "text": " puts pressure, unexpected links and requests for personal or financial information ahead of spelling and grammar for a reason — and the ",
                   "_key": "b19s3"
                 },
                 {
@@ -3677,7 +3677,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The same tools can help write phone scripts, chat replies and follow-up messages, or imitate the tone of a bank, delivery firm, utility or colleague. They can also sit inside an agent \u2014 software given a goal and allowed to take several steps using tools \u2014 to run a conversation or a campaign with little human involvement. The result is not necessarily a perfect imitation. It only needs to be good enough to make someone pause and click.",
+                  "text": "The same tools can help write phone scripts, chat replies and follow-up messages, or imitate the tone of a bank, delivery firm, utility or colleague. They can also sit inside an agent — software given a goal and allowed to take several steps using tools — to run a conversation or a campaign with little human involvement. The result is not necessarily a perfect imitation. It only needs to be good enough to make someone pause and click.",
                   "_key": "b21s1"
                 }
               ],
@@ -3722,7 +3722,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " the weaknesses being exploited are mostly familiar ones \u2014 credentials left in code repositories, default or missing authentication, weak APIs, insecure cloud configurations and unpatched internet-facing systems. What has changed is how quickly and persistently automated tools can look for them.",
+                  "text": " the weaknesses being exploited are mostly familiar ones — credentials left in code repositories, default or missing authentication, weak APIs, insecure cloud configurations and unpatched internet-facing systems. What has changed is how quickly and persistently automated tools can look for them.",
                   "_key": "b23s3"
                 }
               ],
@@ -3818,7 +3818,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " Treat unexpected payment requests, changed bank details and unexpected links as unverified \u2014 even when the message is polite, local and free of typos. A real bank, council or delivery firm can wait while you check.",
+                  "text": " Treat unexpected payment requests, changed bank details and unexpected links as unverified — even when the message is polite, local and free of typos. A real bank, council or delivery firm can wait while you check.",
                   "_key": "b27s2"
                 }
               ],
@@ -3840,7 +3840,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " Call back using a number you already trust: the number printed on your bank card, the organisation\u2019s official website or app, or a number you already have for the person. Never use the number or link supplied in the message itself.",
+                  "text": " Call back using a number you already trust: the number printed on your bank card, the organisation’s official website or app, or a number you already have for the person. Never use the number or link supplied in the message itself.",
                   "_key": "b28s2"
                 }
               ],
@@ -3862,7 +3862,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " Where a service offers passkeys \u2014 a sign-in method tied to your device, face or fingerprint \u2014 switch it on, especially for email, banking and any account that can reset the others. Where passkeys are not available, use two-step verification or an authenticator app. Turn on spam filters and report suspicious messages.",
+                  "text": " Where a service offers passkeys — a sign-in method tied to your device, face or fingerprint — switch it on, especially for email, banking and any account that can reset the others. Where passkeys are not available, use two-step verification or an authenticator app. Turn on spam filters and report suspicious messages.",
                   "_key": "b29s2"
                 }
               ],
@@ -3884,7 +3884,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " Do not paste passwords, card or bank details, full addresses, health information or other people\u2019s private details into an online chat. If you download a local model, treat the file like any other software from the internet: use a known source, and remember that a community copy with its safety behaviour removed has no built-in restraint.",
+                  "text": " Do not paste passwords, card or bank details, full addresses, health information or other people’s private details into an online chat. If you download a local model, treat the file like any other software from the internet: use a known source, and remember that a community copy with its safety behaviour removed has no built-in restraint.",
                   "_key": "b30s2"
                 }
               ],
@@ -4000,7 +4000,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " notes that once weights are released they cannot be recalled, and safeguards such as refusal training can be removed or bypassed. The UK\u2019s four stated guardrails \u2014 human control, transparency and rapid reporting, independent verification, and keeping AI out of the hands of bad actors \u2014 frame that work. For a plain-English look at how AI policy affects daily life, see our earlier explainer, ",
+                  "text": " notes that once weights are released they cannot be recalled, and safeguards such as refusal training can be removed or bypassed. The UK’s four stated guardrails — human control, transparency and rapid reporting, independent verification, and keeping AI out of the hands of bad actors — frame that work. For a plain-English look at how AI policy affects daily life, see our earlier explainer, ",
                   "_key": "b34s3"
                 },
                 {
@@ -4057,7 +4057,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "For organisations, the NCSC\u2019s advice is practical rather than futuristic: know what is exposed to the internet, patch quickly, retire legacy systems, use passkeys or multi-factor authentication, keep tested backups and rehearse incident response. For individuals, the same principle applies in miniature: reduce what a scammer can exploit, and check before you act.",
+                  "text": "For organisations, the NCSC’s advice is practical rather than futuristic: know what is exposed to the internet, patch quickly, retire legacy systems, use passkeys or multi-factor authentication, keep tested backups and rehearse incident response. For individuals, the same principle applies in miniature: reduce what a scammer can exploit, and check before you act.",
                   "_key": "b36s1"
                 }
               ],
@@ -4317,7 +4317,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "If you have received an unexpected text, email, delivery alert, or phone call\u2014and your stomach has dropped\u2014you are not alone. Scams are getting more convincing, especially as scammers use AI to polish messages, mimic familiar brands, and sound urgent.",
+                  "text": "If you have received an unexpected text, email, delivery alert, or phone call—and your stomach has dropped—you are not alone. Scams are getting more convincing, especially as scammers use AI to polish messages, mimic familiar brands, and sound urgent.",
                   "_key": "b1s1"
                 }
               ],
@@ -4475,7 +4475,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Artificial urgency: \u201cYour account will be suspended today\u201d or \u201cFinal notice\u201d designed to rush you.",
+                  "text": "Artificial urgency: “Your account will be suspended today” or “Final notice” designed to rush you.",
                   "_key": "b12s1"
                 }
               ],
@@ -4601,7 +4601,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": ": Official UK government guidance on how AI is used in fraud\u2014including more convincing phishing\u2014and key principles around accuracy, privacy, and human oversight.",
+                  "text": ": Official UK government guidance on how AI is used in fraud—including more convincing phishing—and key principles around accuracy, privacy, and human oversight.",
                   "_key": "b19s2"
                 }
               ],
@@ -4717,7 +4717,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "If you have already clicked a link, shared personal information, or sent money, try not to blame yourself\u2014scammers are practised at catching people off guard.",
+                  "text": "If you have already clicked a link, shared personal information, or sent money, try not to blame yourself—scammers are practised at catching people off guard.",
                   "_key": "b24s1"
                 }
               ],
@@ -4743,7 +4743,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Change passwords on any affected accounts\u2014and anywhere you reused the same password\u2014starting with your email account.",
+                  "text": "Change passwords on any affected accounts—and anywhere you reused the same password—starting with your email account.",
                   "_key": "b26s1"
                 }
               ],
@@ -4804,7 +4804,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Working under the pseudonym Jim Browning, he uses technical skill, patience and dry humour to pull back the curtain on how scam call centres and online fraud networks actually operate \u2014 showing viewers step by step how tricks unfold so they are far easier to spot in real life.",
+                  "text": "Working under the pseudonym Jim Browning, he uses technical skill, patience and dry humour to pull back the curtain on how scam call centres and online fraud networks actually operate — showing viewers step by step how tricks unfold so they are far easier to spot in real life.",
                   "_key": "s3"
                 }
               ],
@@ -4828,7 +4828,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Jim Browning is a software engineer from Northern Ireland who began investigating technical support scammers after seeing how aggressively ordinary people \u2014 often older adults or anyone unfamiliar with computer pop-ups \u2014 were being targeted.",
+                  "text": "Jim Browning is a software engineer from Northern Ireland who began investigating technical support scammers after seeing how aggressively ordinary people — often older adults or anyone unfamiliar with computer pop-ups — were being targeted.",
                   "_key": "s7"
                 }
               ],
@@ -4876,7 +4876,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Over the past few years, his work has grown well beyond individual YouTube investigations into broader public education and international collaboration. Alongside documenting everyday tech-support and bank-impersonation scams, his investigations have uncovered large-scale international fraud compounds, including undercover reporting into \u201cpig butchering\u201d investment scams that helped prompt major law-enforcement action.",
+                  "text": "Over the past few years, his work has grown well beyond individual YouTube investigations into broader public education and international collaboration. Alongside documenting everyday tech-support and bank-impersonation scams, his investigations have uncovered large-scale international fraud compounds, including undercover reporting into “pig butchering” investment scams that helped prompt major law-enforcement action.",
                   "_key": "s15"
                 }
               ],
@@ -4926,7 +4926,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": ", his newer videos keep unpacking evolving threats \u2014 from multi-million-pound call-centre operations to how AI and deepfakes are being used to make impersonation scams more convincing. If you want to learn to spot those fakes yourself, our ",
+                  "text": ", his newer videos keep unpacking evolving threats — from multi-million-pound call-centre operations to how AI and deepfakes are being used to make impersonation scams more convincing. If you want to learn to spot those fakes yourself, our ",
                   "_key": "s24"
                 },
                 {
@@ -5058,7 +5058,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "You do not need technical training \u2014 and should never try to \u201chack back\u201d or engage with scammers yourself \u2014 to make a real difference. Scammers rely on isolation and silence, so calm, everyday actions are the most effective way to help. If a parent or older relative has already been caught out, our ",
+                  "text": "You do not need technical training — and should never try to “hack back” or engage with scammers yourself — to make a real difference. Scammers rely on isolation and silence, so calm, everyday actions are the most effective way to help. If a parent or older relative has already been caught out, our ",
                   "_key": "s44"
                 },
                 {
@@ -5249,7 +5249,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "OpenMind Foundation\u2122",
+                  "text": "OpenMind Foundation™",
                   "marks": [
                     "b3l1"
                   ],
@@ -5422,7 +5422,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "OpenMind Foundation\u2122",
+                  "text": "OpenMind Foundation™",
                   "marks": [
                     "b11l1"
                   ],
@@ -5444,8 +5444,8 @@
         "slug": "burnham-ai-warning-obrien",
         "status": "draft",
         "data": {
-          "title": "Burnham\u2019s AI Warning: What O\u2019Brien Heard",
-          "standfirst": "Burnham warns AI could bring a dangerous incident within weeks. James O\u2019Brien asks why nobody will name it, and what it means for public services.",
+          "title": "Burnham’s AI Warning: What O’Brien Heard",
+          "standfirst": "Burnham warns AI could bring a dangerous incident within weeks. James O’Brien asks why nobody will name it, and what it means for public services.",
           "featured_image": {
             "src": "/media/news/andy-burnham-ai-warning.jpg",
             "alt": "Official portrait of UK Prime Minister Andy Burnham wearing glasses, a dark suit and a green tie against a softly blurred garden background.",
@@ -5454,7 +5454,7 @@
             "caption": "Official portrait of Prime Minister Andy Burnham, 22 July 2026. Photo: Alecsandra Dragoi / No 10 Downing Street, OGL 3."
           },
           "topic": "policy-society",
-          "keywords": "AI regulation, public sector AI, Andy Burnham, James O\u2019Brien, UK AI policy, AI Security Institute, G20 AI safety, AI cyber security",
+          "keywords": "AI regulation, public sector AI, Andy Burnham, James O’Brien, UK AI policy, AI Security Institute, G20 AI safety, AI cyber security",
           "read_time": "10 min read",
           "body": [
             {
@@ -5484,7 +5484,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " \u201cpotentially months, possibly weeks away from quite a dangerous incident\u201d involving artificial intelligence. He had met senior figures from OpenAI, Apple, Salesforce and Anthropic the night before. He did not say what kind of incident he feared.",
+                  "text": " “potentially months, possibly weeks away from quite a dangerous incident” involving artificial intelligence. He had met senior figures from OpenAI, Apple, Salesforce and Anthropic the night before. He did not say what kind of incident he feared.",
                   "_key": "b0s3"
                 }
               ],
@@ -5497,7 +5497,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The next morning, James O\u2019Brien played the clip on LBC and asked the question many people were thinking: if a dangerous incident could be weeks away, why will nobody say what it is? His reaction\u2014curious, frustrated and darkly funny by turns\u2014is a useful way into the larger questions about ",
+                  "text": "The next morning, James O’Brien played the clip on LBC and asked the question many people were thinking: if a dangerous incident could be weeks away, why will nobody say what it is? His reaction—curious, frustrated and darkly funny by turns—is a useful way into the larger questions about ",
                   "_key": "b1s1"
                 },
                 {
@@ -5533,7 +5533,7 @@
               "_type": "embed",
               "_key": "b2",
               "url": "https://www.youtube.com/watch?v=0g4WiX3wTwk",
-              "caption": "James O\u2019Brien reacts to Andy Burnham\u2019s stark AI warning \u2014 LBC, 15 December 2026"
+              "caption": "James O’Brien reacts to Andy Burnham’s stark AI warning — LBC, 15 December 2026"
             },
             {
               "_type": "block",
@@ -5595,7 +5595,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Burnham\u2019s warning followed a 90-minute meeting in Miami with OpenAI\u2019s Sam Altman, Apple\u2019s Tim Cook, Salesforce chief executive Marc Benioff and Anthropic\u2019s chief of global affairs Tino Cuellar. The Chancellor, John Healey, the Foreign Secretary, Ed Miliband, and the Prime Minister\u2019s chief business adviser, Varun Chandra, also attended. ",
+                  "text": "Burnham’s warning followed a 90-minute meeting in Miami with OpenAI’s Sam Altman, Apple’s Tim Cook, Salesforce chief executive Marc Benioff and Anthropic’s chief of global affairs Tino Cuellar. The Chancellor, John Healey, the Foreign Secretary, Ed Miliband, and the Prime Minister’s chief business adviser, Varun Chandra, also attended. ",
                   "_key": "b5s1"
                 },
                 {
@@ -5628,7 +5628,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "That was not the first time he had raised the alarm. At the Liaison Committee on 30 November, he told MPs that AI could be a major force for good but that the world was at a \u201c",
+                  "text": "That was not the first time he had raised the alarm. At the Liaison Committee on 30 November, he told MPs that AI could be a major force for good but that the world was at a “",
                   "_key": "b6s1"
                 },
                 {
@@ -5641,7 +5641,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " where it could tip into a technology that creates significant harm\u201d (",
+                  "text": " where it could tip into a technology that creates significant harm” (",
                   "_key": "b6s3"
                 },
                 {
@@ -5654,7 +5654,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "). He also said a major cyber attack on the Department for Work and Pensions (DWP) had been \u201cenabled using AI tools\u201d, and that more AI-assisted cyber attacks were reported to the National Cyber Security Centre (NCSC) in November alone than in the previous six months combined.",
+                  "text": "). He also said a major cyber attack on the Department for Work and Pensions (DWP) had been “enabled using AI tools”, and that more AI-assisted cyber attacks were reported to the National Cyber Security Centre (NCSC) in November alone than in the previous six months combined.",
                   "_key": "b6s5"
                 }
               ],
@@ -5687,7 +5687,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": ", the government\u2019s technical AI research body. It said that AI capabilities are advancing rapidly and that AI companies are now using AI to build their next models. It raised the prospect of \u201c",
+                  "text": ", the government’s technical AI research body. It said that AI capabilities are advancing rapidly and that AI companies are now using AI to build their next models. It raised the prospect of “",
                   "_key": "b7s3"
                 },
                 {
@@ -5700,7 +5700,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "\u201d\u2014AI helping to create more capable AI with less human involvement\u2014and concluded that, on the current course, capabilities could advance faster than the ability to oversee and control them.",
+                  "text": "”—AI helping to create more capable AI with less human involvement—and concluded that, on the current course, capabilities could advance faster than the ability to oversee and control them.",
                   "_key": "b7s5"
                 }
               ],
@@ -5838,7 +5838,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "His AI minister, Kanishka Narayan, appeared on Nick Ferrari\u2019s LBC breakfast programme the next morning. He called AI a \u201cmajor economic moment\u201d with \u201cmajor risks\u201d. One major negative, he said, was \u201ca capability running out of human control\u201d and a level of cyber security risk \u201cwhich can shut down important bits of infrastructure in countries\u201d (",
+                  "text": "His AI minister, Kanishka Narayan, appeared on Nick Ferrari’s LBC breakfast programme the next morning. He called AI a “major economic moment” with “major risks”. One major negative, he said, was “a capability running out of human control” and a level of cyber security risk “which can shut down important bits of infrastructure in countries” (",
                   "_key": "b14s1"
                 },
                 {
@@ -5864,7 +5864,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Narayan declined to name specific sectors or services that might be affected. It was right to be alert, he said, but \u201cbeing specific and saying \u2018your particular thing is going to be affected tomorrow\u2019 is not the appropriate thing to do\u201d. He also described a \u201ctotal reshuffling of national security advantage\u201d, in which smaller countries can now contest the military and technological power of larger ones.",
+                  "text": "Narayan declined to name specific sectors or services that might be affected. It was right to be alert, he said, but “being specific and saying ‘your particular thing is going to be affected tomorrow’ is not the appropriate thing to do”. He also described a “total reshuffling of national security advantage”, in which smaller countries can now contest the military and technological power of larger ones.",
                   "_key": "b15s1"
                 }
               ],
@@ -5877,7 +5877,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "What James O\u2019Brien heard",
+                  "text": "What James O’Brien heard",
                   "_key": "b16s1"
                 }
               ],
@@ -5890,12 +5890,12 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "O\u2019Brien opened his programme by noting that, while the show was on air, the Finnish president had warned of an AI catastrophe. He then played Burnham\u2019s warning and summarised the problem as he saw it: \u201c",
+                  "text": "O’Brien opened his programme by noting that, while the show was on air, the Finnish president had warned of an AI catastrophe. He then played Burnham’s warning and summarised the problem as he saw it: “",
                   "_key": "b17s1"
                 },
                 {
                   "_type": "span",
-                  "text": "Something absolutely awful is possibly going to happen very soon, but I can\u2019t tell you what it is.",
+                  "text": "Something absolutely awful is possibly going to happen very soon, but I can’t tell you what it is.",
                   "marks": [
                     "strong"
                   ],
@@ -5903,7 +5903,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "\u201d",
+                  "text": "”",
                   "_key": "b17s3"
                 }
               ],
@@ -5916,7 +5916,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "He compared it to a colleague who says they have some \u201cabsolutely banging gossip\u201d and then refuses to share it. His response was not to dismiss the risk. He described his state of mind as \u201ca curious mixture of curiosity and concern\u201d, and later settled on three Cs: ",
+                  "text": "He compared it to a colleague who says they have some “absolutely banging gossip” and then refuses to share it. His response was not to dismiss the risk. He described his state of mind as “a curious mixture of curiosity and concern”, and later settled on three Cs: ",
                   "_key": "b18s1"
                 },
                 {
@@ -5942,7 +5942,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "His central question was about specificity: \u201cWhy can\u2019t he tell us more? Does he not know any more than that? And if he does know, is he not telling us because we would all panic?\u201d He tested what a concrete warning might sound like\u2014planes falling out of the sky, banks stopping, the internet closing\u2014and noted the practical advice people often give in such moments, such as keeping some cash at home. He reminded listeners of the time Marks & Spencer could only take cash after its card payment system failed, as an example of how quickly ordinary life depends on quiet systems working.",
+                  "text": "His central question was about specificity: “Why can’t he tell us more? Does he not know any more than that? And if he does know, is he not telling us because we would all panic?” He tested what a concrete warning might sound like—planes falling out of the sky, banks stopping, the internet closing—and noted the practical advice people often give in such moments, such as keeping some cash at home. He reminded listeners of the time Marks & Spencer could only take cash after its card payment system failed, as an example of how quickly ordinary life depends on quiet systems working.",
                   "_key": "b19s1"
                 }
               ],
@@ -5955,7 +5955,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "O\u2019Brien also played a long extract of Ferrari\u2019s interview with Narayan, in which the minister talked about \u201cpace and scale\u201d and \u201cmajor risks\u201d while avoiding specifics. O\u2019Brien\u2019s verdict, borrowing a line from Alan Partridge, was that this was \u201c",
+                  "text": "O’Brien also played a long extract of Ferrari’s interview with Narayan, in which the minister talked about “pace and scale” and “major risks” while avoiding specifics. O’Brien’s verdict, borrowing a line from Alan Partridge, was that this was “",
                   "_key": "b20s1"
                 },
                 {
@@ -5968,7 +5968,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "\u201d. He asked whether ministers do not know what they are warning about, or do know and will not say. And he raised a question that is harder than it sounds: \u201cWould it have been better for him to say nothing?\u201d",
+                  "text": "”. He asked whether ministers do not know what they are warning about, or do know and will not say. And he raised a question that is harder than it sounds: “Would it have been better for him to say nothing?”",
                   "_key": "b20s3"
                 }
               ],
@@ -5981,7 +5981,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "That last question is the hinge of the discussion. O\u2019Brien was not arguing that the danger is imaginary. He was pointing at the gap between a warning and an explanation. Telling the public that something dangerous may happen \u201cwithin weeks\u201d, without saying what kind of event or what \u201cacting\u201d would involve, leaves people unable to judge what is being done or how they would know if it was working. That is a problem for public trust as much as for risk management.",
+                  "text": "That last question is the hinge of the discussion. O’Brien was not arguing that the danger is imaginary. He was pointing at the gap between a warning and an explanation. Telling the public that something dangerous may happen “within weeks”, without saying what kind of event or what “acting” would involve, leaves people unable to judge what is being done or how they would know if it was working. That is a problem for public trust as much as for risk management.",
                   "_key": "b21s1"
                 }
               ],
@@ -6007,7 +6007,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "This is not only a debate about the distant future. The government has already pointed to a real public sector incident. The DWP administers benefits, pensions and payments for millions of people. After the November cyber attack, Burnham told MPs that the \u201cspeed and nature of the activity\u201d indicated an attack enabled using AI tools. Services were taken offline as a precaution; he said there was no evidence at that point that personal data had been taken, and payments were continuing.",
+                  "text": "This is not only a debate about the distant future. The government has already pointed to a real public sector incident. The DWP administers benefits, pensions and payments for millions of people. After the November cyber attack, Burnham told MPs that the “speed and nature of the activity” indicated an attack enabled using AI tools. Services were taken offline as a precaution; he said there was no evidence at that point that personal data had been taken, and payments were continuing.",
                   "_key": "b23s1"
                 }
               ],
@@ -6066,7 +6066,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The UK\u2019s response has focused on practical controls. The government\u2019s ",
+                  "text": "The UK’s response has focused on practical controls. The government’s ",
                   "_key": "b25s1"
                 },
                 {
@@ -6079,7 +6079,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " sets out voluntary expectations across the life of an AI system, from secure design and development to monitoring and disposal. The NCSC\u2019s guidance on ",
+                  "text": " sets out voluntary expectations across the life of an AI system, from secure design and development to monitoring and disposal. The NCSC’s guidance on ",
                   "_key": "b25s3"
                 },
                 {
@@ -6246,7 +6246,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The structural impact is therefore wider than one cyber attack. AI changes who does which work, how quickly decisions are made, and where power sits between governments, contractors and technology companies. Burnham\u2019s own language\u2014an economy being shuffled up and down\u2014is an admission that the change is not only technical. The question is who gets to shape it, and who checks the results.",
+                  "text": "The structural impact is therefore wider than one cyber attack. AI changes who does which work, how quickly decisions are made, and where power sits between governments, contractors and technology companies. Burnham’s own language—an economy being shuffled up and down—is an admission that the change is not only technical. The question is who gets to shape it, and who checks the results.",
                   "_key": "b33s1"
                 }
               ],
@@ -6272,7 +6272,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The four principles are broad, and the hard questions are about implementation. Who decides what \u201chuman control\u201d means for a benefits assessment or a hospital triage tool? Who audits a model that keeps changing after it is deployed? What counts as an incident that must be reported, to whom, and how quickly? Who gets to inspect a frontier lab\u2019s internal tests?",
+                  "text": "The four principles are broad, and the hard questions are about implementation. Who decides what “human control” means for a benefits assessment or a hospital triage tool? Who audits a model that keeps changing after it is deployed? What counts as an incident that must be reported, to whom, and how quickly? Who gets to inspect a frontier lab’s internal tests?",
                   "_key": "b35s1"
                 }
               ],
@@ -6337,7 +6337,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The UK\u2019s regulatory position is still taking shape. The Cyber Security and Resilience Bill is moving through Parliament, and an AI bill had been promised in the King\u2019s Speech. At the Liaison Committee, Burnham argued for an international conversation first, comparing the task to the 2008 financial crisis, when governments set global standards before national laws caught up. His critics might reply that AI capabilities are moving faster than either track. The AISI\u2019s warning that oversight could lag behind capability was, after all, the reason he chose to speak out.",
+                  "text": "The UK’s regulatory position is still taking shape. The Cyber Security and Resilience Bill is moving through Parliament, and an AI bill had been promised in the King’s Speech. At the Liaison Committee, Burnham argued for an international conversation first, comparing the task to the 2008 financial crisis, when governments set global standards before national laws caught up. His critics might reply that AI capabilities are moving faster than either track. The AISI’s warning that oversight could lag behind capability was, after all, the reason he chose to speak out.",
                   "_key": "b37s1"
                 }
               ],
@@ -6357,7 +6357,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The G20 setting matters because AI regulation is not a purely domestic question. Models are developed and deployed across borders, and the largest labs operate in the United States, China and Europe. The UK\u2019s presidency gives it a convening role and a public platform, but no direct authority over those companies. The ",
+                  "text": "The G20 setting matters because AI regulation is not a purely domestic question. Models are developed and deployed across borders, and the largest labs operate in the United States, China and Europe. The UK’s presidency gives it a convening role and a public platform, but no direct authority over those companies. The ",
                   "_key": "b38s1"
                 },
                 {
@@ -6383,7 +6383,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "So the debate is not simply \u201cmore regulation versus less\u201d. The questions are what the rules should require, how compliance is checked, and how fast. Burnham\u2019s four principles map neatly onto those questions: control, transparency, independent verification and public benefit. The next test is whether any of them become duties with evidence behind them.",
+                  "text": "So the debate is not simply “more regulation versus less”. The questions are what the rules should require, how compliance is checked, and how fast. Burnham’s four principles map neatly onto those questions: control, transparency, independent verification and public benefit. The next test is whether any of them become duties with evidence behind them.",
                   "_key": "b39s1"
                 }
               ],
@@ -6409,7 +6409,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "O\u2019Brien\u2019s discomfort will be recognisable to anyone who has followed a public risk warning. Governments often hold back details for defensible reasons: naming a vulnerability could invite attackers, reveal intelligence, or cause a specific service or company to fail. Ministers are not obliged to publish a list of targets on television.",
+                  "text": "O’Brien’s discomfort will be recognisable to anyone who has followed a public risk warning. Governments often hold back details for defensible reasons: naming a vulnerability could invite attackers, reveal intelligence, or cause a specific service or company to fail. Ministers are not obliged to publish a list of targets on television.",
                   "_key": "b41s1"
                 }
               ],
@@ -6422,7 +6422,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "But a warning without any detail can do damage too. It can leave people anxious and unable to prepare, feed speculation, and weaken trust in the institutions that later have to explain what happened. The opposite danger is complacency: if people hear \u201csomething bad might happen\u201d often enough, they stop listening.",
+                  "text": "But a warning without any detail can do damage too. It can leave people anxious and unable to prepare, feed speculation, and weaken trust in the institutions that later have to explain what happened. The opposite danger is complacency: if people hear “something bad might happen” often enough, they stop listening.",
                   "_key": "b42s1"
                 }
               ],
@@ -6435,7 +6435,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The alternative to secrecy or total disclosure is calibrated openness. People need to know the kind of systems at risk, the realistic timeframe, who is responsible, what \u201cacting\u201d means, and what they can do. That is different from publishing vulnerable addresses. O\u2019Brien\u2019s question\u2014\u201cwhat would acting look like?\u201d\u2014is the right question to ask of a government that has raised the alarm.",
+                  "text": "The alternative to secrecy or total disclosure is calibrated openness. People need to know the kind of systems at risk, the realistic timeframe, who is responsible, what “acting” means, and what they can do. That is different from publishing vulnerable addresses. O’Brien’s question—“what would acting look like?”—is the right question to ask of a government that has raised the alarm.",
                   "_key": "b43s1"
                 }
               ],
@@ -6474,7 +6474,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "The UK\u2019s G20 presidency.",
+                  "text": "The UK’s G20 presidency.",
                   "marks": [
                     "strong"
                   ],
@@ -6482,7 +6482,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " Britain takes over from the United States, with a leaders\u2019 summit planned for Manchester in 2027. Watch whether the four principles turn into shared standards, testing and incident reporting.",
+                  "text": " Britain takes over from the United States, with a leaders’ summit planned for Manchester in 2027. Watch whether the four principles turn into shared standards, testing and incident reporting.",
                   "_key": "b46s2"
                 }
               ],
@@ -6505,7 +6505,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " The King\u2019s Speech promised one, and the Cyber Security and Resilience Bill is already moving. Watch whether legislation covers evaluation, incident reporting and independent oversight, and how it treats frontier systems.",
+                  "text": " The King’s Speech promised one, and the Cyber Security and Resilience Bill is already moving. Watch whether legislation covers evaluation, incident reporting and independent oversight, and how it treats frontier systems.",
                   "_key": "b47s2"
                 }
               ],
@@ -6520,7 +6520,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "AISI\u2019s technical work.",
+                  "text": "AISI’s technical work.",
                   "marks": [
                     "strong"
                   ],
@@ -6822,7 +6822,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "LBC: Dangerous AI incident could be just \u2018weeks away\u2019, Burnham warns after meeting tech bosses",
+                  "text": "LBC: Dangerous AI incident could be just ‘weeks away’, Burnham warns after meeting tech bosses",
                   "marks": [
                     "b59l1"
                   ],
@@ -6852,7 +6852,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "LBC: AI minister says it\u2019s \u2018not appropriate\u2019 to point out specific risks after PM claims world could be weeks from \u2018dangerous incident\u2019",
+                  "text": "LBC: AI minister says it’s ‘not appropriate’ to point out specific risks after PM claims world could be weeks from ‘dangerous incident’",
                   "marks": [
                     "b60l1"
                   ],
@@ -6882,7 +6882,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "LBC: Burnham warns AI could cause \u2018significant harm\u2019 without new rules",
+                  "text": "LBC: Burnham warns AI could cause ‘significant harm’ without new rules",
                   "marks": [
                     "b61l1"
                   ],
@@ -6912,7 +6912,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "LBC on YouTube: James O\u2019Brien reacts to Andy Burnham\u2019s stark AI warning",
+                  "text": "LBC on YouTube: James O’Brien reacts to Andy Burnham’s stark AI warning",
                   "marks": [
                     "b62l1"
                   ],
@@ -6942,7 +6942,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "AI Security Institute: Towards safer frontier AI development \u2014 our first technical best practices",
+                  "text": "AI Security Institute: Towards safer frontier AI development — our first technical best practices",
                   "marks": [
                     "b63l1"
                   ],
@@ -7706,7 +7706,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Google published early endorsements from Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake and Zscaler. Some partners said Titanium found more flaws, faster. Chainguard's chief executive put it bluntly in Google's announcement: \u201cwe all now have a lot more bugs to fix\u201d.",
+                  "text": "Google published early endorsements from Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake and Zscaler. Some partners said Titanium found more flaws, faster. Chainguard's chief executive put it bluntly in Google's announcement: “we all now have a lot more bugs to fix”.",
                   "_key": "s92"
                 }
               ],
@@ -7970,7 +7970,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Voice cloning scams use AI to make a copy of someone\u2019s voice and use it to impersonate them. The aim is usually money or personal information. Because the voice sounds familiar, the request can feel more believable than a text or email.",
+                  "text": "Voice cloning scams use AI to make a copy of someone’s voice and use it to impersonate them. The aim is usually money or personal information. Because the voice sounds familiar, the request can feel more believable than a text or email.",
                   "_key": "b4s1"
                 }
               ],
@@ -8105,7 +8105,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": " about the same pattern in family emergency scams. Scammers may clone a loved one\u2019s voice or create a fake video, claim they need money for bail or car repairs, use details from social media and tell you to keep the request secret. They may push wire transfers, cryptocurrency, payment apps or gift cards.",
+                  "text": " about the same pattern in family emergency scams. Scammers may clone a loved one’s voice or create a fake video, claim they need money for bail or car repairs, use details from social media and tell you to keep the request secret. They may push wire transfers, cryptocurrency, payment apps or gift cards.",
                   "_key": "b10s3"
                 }
               ],
@@ -8187,7 +8187,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "Ofcom\u2019s advice on scam calls",
+                  "text": "Ofcom’s advice on scam calls",
                   "marks": [
                     "b14l1"
                   ],
@@ -8320,7 +8320,7 @@
               "children": [
                 {
                   "_type": "span",
-                  "text": "Next, make your voice harder to copy and your household harder to trick. Police Scotland suggests avoiding calls from unknown numbers and asking your phone provider to block incoming or anonymous calls. Check your phone\u2019s call-blocking settings, and remember that caller ID can be spoofed.",
+                  "text": "Next, make your voice harder to copy and your household harder to trick. Police Scotland suggests avoiding calls from unknown numbers and asking your phone provider to block incoming or anonymous calls. Check your phone’s call-blocking settings, and remember that caller ID can be spoofed.",
                   "_key": "b23s1"
                 }
               ],
@@ -8423,6 +8423,611 @@
           "featured_image": {
             "src": "/media/news/voice-cloning-scams-hero.webp",
             "alt": "An older woman in a grey cardigan holds a landline receiver while reading an address book at a hall table.",
+            "caption": "Illustration: created with AI",
+            "width": 1200,
+            "height": 675
+          }
+        }
+      },
+      {
+        "id": "ai-accessibility-tools",
+        "slug": "ai-accessibility-tools",
+        "status": "published",
+        "data": {
+          "title": "How to use AI accessibility tools without losing privacy",
+          "standfirst": "AI accessibility tools can help with reading, writing, speech and images. Learn how to use them safely, check answers and protect your privacy.",
+          "topic": "everyday-tools",
+          "keywords": "AI accessibility tools, accessibility apps, AI privacy, AI reading tools, speech to text, digital accessibility, OpenMind Foundation",
+          "read_time": "5 min read",
+          "why_it_matters": "AI accessibility tools can turn an inaccessible chart, form or screen into something you can use. The useful question is whether the tool fits your needs, and whether your privacy and choices stay under your control.",
+          "practical_takeaway": "Start with one low-stakes task, check privacy and permission settings first, and verify anything important with a trusted source or person. A helpful tool should support your judgement, not replace it.",
+          "featured": false,
+          "body": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A letter arrives with a dense table of figures, and the words swim on the page. You open the camera on your phone and ask an app to read the table aloud. The voice explains each row in plain English.",
+                  "_key": "b1s1"
+                }
+              ],
+              "_key": "b1"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That is one small example of what AI accessibility tools can do. They can turn visual information into speech, reshape text, or help you write by voice. They can also be confidently wrong, and they can collect far more information than you might expect.",
+                  "_key": "b2s1"
+                }
+              ],
+              "_key": "b2"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What AI accessibility tools can do",
+                  "_key": "b3s1"
+                }
+              ],
+              "_key": "b3"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The range is broader than many people realise. ",
+                  "_key": "b4s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "AbilityNet’s Robin Christopherson describes",
+                  "marks": [
+                    "b4l1"
+                  ],
+                  "_key": "b4s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " how AI can describe a complex chart, graphic or spreadsheet for someone with sight loss, reword information in shorter sentences for dyslexia, or help someone with a motor impairment compose and edit text by voice.",
+                  "_key": "b4s3"
+                }
+              ],
+              "_key": "b4",
+              "markDefs": [
+                {
+                  "_key": "b4l1",
+                  "_type": "link",
+                  "href": "https://abilitynet.org.uk/news-blogs/everyone%E2%80%99s-talking-chatgpt-so-let%E2%80%99s-make-it-accessible",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Some tools are built for specific access needs. The Voice app helps people with impaired speech train phrases and commands so the app can recognise their pronunciation, then speak the matching phrase and show it on screen, according to an ",
+                  "_key": "b5s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "AbilityNet factsheet",
+                  "marks": [
+                    "b5l1"
+                  ],
+                  "_key": "b5s2"
+                },
+                {
+                  "_type": "span",
+                  "text": ". Microsoft’s Seeing AI uses a phone camera to speak aloud what it sees, such as a table in the way or a dog in a picture.",
+                  "_key": "b5s3"
+                }
+              ],
+              "_key": "b5",
+              "markDefs": [
+                {
+                  "_key": "b5l1",
+                  "_type": "link",
+                  "href": "https://abilitynet.org.uk/factsheets/what-ai-and-how-do-i-use-it",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "img1",
+              "src": "/media/news/ai-accessibility-tools-inline-1.webp",
+              "alt": "An older person’s hands in cream knitted sleeves hold a smartphone showing a mug and window on its screen.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Other examples are closer to everyday assistance. Generative AI can help older people draft letters and emails or research a topic. In Scotland, ALISS uses an AI search assistant called Heather to help people find local services, groups and activities for health and wellbeing, the same factsheet notes.",
+                  "_key": "b6s1"
+                }
+              ],
+              "_key": "b6"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Accessibility is personal. A tool that helps one person may annoy or exclude another. The useful question is not whether AI is universally good or bad, but whether a particular tool helps you do a particular task.",
+                  "_key": "b7s1"
+                }
+              ],
+              "_key": "b7"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Myth: AI accessibility tools are only for experts",
+                  "_key": "b8s1"
+                }
+              ],
+              "_key": "b8"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AI accessibility tools are not reserved for people with technical jobs. Many live inside everyday phones, laptops and apps, often behind a settings menu or a microphone button. You do not need to understand how a model works to ask your phone to read text aloud or caption a video.",
+                  "_key": "b9s1"
+                }
+              ],
+              "_key": "b9"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That does not mean every tool is easy to use. Menus move and buttons change names. Some features only work on newer devices, so a tool can help with one step while leaving the next one difficult.",
+                  "_key": "b10s1"
+                }
+              ],
+              "_key": "b10"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AbilityNet’s accessibility lead notes",
+                  "marks": [
+                    "b11l1"
+                  ],
+                  "_key": "b11s1"
+                },
+                {
+                  "_type": "span",
+                  "text": " that automated results still need interpretation and human judgement. A tool may detect alternative text or confirm keyboard operation while the wider experience remains confusing, inefficient or impossible to use with confidence. Understanding what helps diverse users still needs people, context and lived experience.",
+                  "_key": "b11s2"
+                }
+              ],
+              "_key": "b11",
+              "markDefs": [
+                {
+                  "_key": "b11l1",
+                  "_type": "link",
+                  "href": "https://abilitynet.org.uk/news-blogs/ai-and-accessibility-questions-every-organisation-asking",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If you want a gentle start, the ",
+                  "_key": "b12s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "First Hour with AI course",
+                  "marks": [
+                    "b12l1"
+                  ],
+                  "_key": "b12s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " explains the basics without jargon. It is fine to bring a support worker, friend or family member into the setup too.",
+                  "_key": "b12s3"
+                }
+              ],
+              "_key": "b12",
+              "markDefs": [
+                {
+                  "_key": "b12l1",
+                  "_type": "link",
+                  "href": "/courses/first-hour-ai"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Myth: a confident answer means it is right",
+                  "_key": "b13s1"
+                }
+              ],
+              "_key": "b13"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AI text tools can sound certain even when they are wrong. They predict which words are likely to come next, rather than looking up a verified fact. AbilityNet calls this a hallucination: the answer looks polished, but it can be inaccurate or invented.",
+                  "_key": "b14s1"
+                }
+              ],
+              "_key": "b14"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That matters most with health, money, benefits or legal questions. AbilityNet advises treating AI output as a draft and checking facts yourself, especially where a mistake could cost you. You can ask the tool where its information came from, but you still need to open a trusted source or ask a person who knows the subject.",
+                  "_key": "b15s1"
+                }
+              ],
+              "_key": "b15"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "OpenMind’s explainer on ",
+                  "_key": "b16s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "why AI makes things up",
+                  "marks": [
+                    "b16l1"
+                  ],
+                  "_key": "b16s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " looks at why confident wording is not evidence. A second check is simpler: ask the tool to explain its reasoning, then compare the answer with an official source or a person you trust.",
+                  "_key": "b16s3"
+                }
+              ],
+              "_key": "b16",
+              "markDefs": [
+                {
+                  "_key": "b16l1",
+                  "_type": "link",
+                  "href": "/news/why-ai-makes-things-up"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For accessibility tasks, verification is often straightforward. Check the spoken description against the screen, read the simplified letter against the original, or ask a trusted person to look at the chart with you. Small checks catch most problems.",
+                  "_key": "b17s1"
+                }
+              ],
+              "_key": "b17"
+            },
+            {
+              "_type": "image",
+              "_key": "img2",
+              "src": "/media/news/ai-accessibility-tools-inline-2.webp",
+              "alt": "A wooden kitchen table holds a printed table of figures, reading glasses, an open notebook, a phone and a mug.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Myth: helpful tools are automatically private",
+                  "_key": "b18s1"
+                }
+              ],
+              "_key": "b18"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A tool can be genuinely useful and still collect information. Everything you type into a chat or upload to an app could potentially be stored or analysed to improve future models, depending on the service. AbilityNet warns that it is easy to forget this when a tool feels like a helpful assistant.",
+                  "_key": "b19s1"
+                }
+              ],
+              "_key": "b19"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The ",
+                  "_key": "b20s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "ICO and CMA’s advice for anyone using an AI agent or chatbot",
+                  "marks": [
+                    "b20l1"
+                  ],
+                  "_key": "b20s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " is practical. Check what information the service says it will use, how it will use it and whether it can be used to train AI or personalise content and advertising. Look at the privacy and data-sharing controls before you start, not after.",
+                  "_key": "b20s3"
+                }
+              ],
+              "_key": "b20",
+              "markDefs": [
+                {
+                  "_key": "b20l1",
+                  "_type": "link",
+                  "href": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Permissions deserve a second look. Check how much the tool can do without asking, what accounts or files it can access, and whether a permission lasts for one task or ongoing use. Start with the most limited mode and review the settings again later.",
+                  "_key": "b21s1"
+                }
+              ],
+              "_key": "b21"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Memory is another setting to find. If a service remembers past conversations, check whether you can switch that off, edit saved information or delete it. The ICO and CMA also warn you to think carefully about sharing sensitive information about yourself and about other people.",
+                  "_key": "b22s1"
+                }
+              ],
+              "_key": "b22"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That last point matters when you are helping someone else. Do not paste a relative’s letter, medical details or benefits information into a chatbot just because it is convenient. Ask first, or use a tool that keeps the information on your own device.",
+                  "_key": "b23s1"
+                }
+              ],
+              "_key": "b23"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How to try AI accessibility tools safely",
+                  "_key": "b24s1"
+                }
+              ],
+              "_key": "b24"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You do not need a grand plan. Pick one task that would make a real difference, such as reading a stubborn form or drafting a short email, and try it with a tool you can trust. Keep the original nearby so you can compare, and use four simple habits:",
+                  "_key": "b25s1"
+                }
+              ],
+              "_key": "b25"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Start with a low-stakes task and one tool at a time.",
+                  "_key": "b26s1"
+                }
+              ],
+              "_key": "b26",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Check privacy, memory and permission settings before entering personal details.",
+                  "_key": "b27s1"
+                }
+              ],
+              "_key": "b27",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Verify anything important with an official source, a trusted person or the original document.",
+                  "_key": "b28s1"
+                }
+              ],
+              "_key": "b28",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ask a friend, carer or local support service for help with settings if you need it.",
+                  "_key": "b29s1"
+                }
+              ],
+              "_key": "b29",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "There are also practical safety nets. Keep a copy of the original document, use a device you control, and write down the steps that worked so you can repeat them. If a tool asks for a password, payment details or a scan of your ID before it has explained what it does, stop and ask someone you trust.",
+                  "_key": "b30s1"
+                }
+              ],
+              "_key": "b30"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If a tool or message asks you to pay, share a password or move money before you understand the service, pause. OpenMind’s ",
+                  "_key": "b31s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Scam Checker",
+                  "marks": [
+                    "b31l1"
+                  ],
+                  "_key": "b31s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " can help you think through the request.",
+                  "_key": "b31s3"
+                }
+              ],
+              "_key": "b31",
+              "markDefs": [
+                {
+                  "_key": "b31l1",
+                  "_type": "link",
+                  "href": "/scam-checker"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our printable ",
+                  "_key": "b32s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "cheat sheets",
+                  "marks": [
+                    "b32l1"
+                  ],
+                  "_key": "b32s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " also cover calm digital safety habits you can keep beside your laptop.",
+                  "_key": "b32s3"
+                }
+              ],
+              "_key": "b32",
+              "markDefs": [
+                {
+                  "_key": "b32l1",
+                  "_type": "link",
+                  "href": "/cheat-sheets"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Back at the kitchen table, the letter is still complicated. This time the spoken table makes sense, and you can check each figure against the paper in front of you. The tool did not replace your judgement; it gave you another way in.",
+                  "_key": "b33s1"
+                }
+              ],
+              "_key": "b33"
+            }
+          ],
+          "featured_image": {
+            "src": "/media/news/ai-accessibility-tools-hero.webp",
+            "alt": "An older woman in a grey cardigan holds a smartphone over a printed table of figures at a kitchen table.",
             "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675
@@ -9005,7 +9610,7 @@
         "id": "dall-e",
         "status": "published",
         "data": {
-          "name": "DALL\u00b7E",
+          "name": "DALL·E",
           "summary": "OpenAI's image generator, available inside ChatGPT for making and editing pictures.",
           "category": "images-design",
           "tags": "images, generation, openai",

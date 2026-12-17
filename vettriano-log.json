@@ -149,6 +149,139 @@
       "filePath": "public/media/news/voice-cloning-scams-hall-table.webp",
       "alt": "A landline phone on a wooden hall table beside a notebook, reading glasses, keys and a blue coat.",
       "caption": "Illustration: created with AI"
+    },
+    {
+      "slug": "ai-accessibility-tools",
+      "slot": "hero",
+      "series": "ai-accessibility-tools",
+      "prompt": "Editorial photograph, wide establishing shot from behind. An older woman in a grey wool cardigan sits at a wooden kitchen table, holding a smartphone above a printed letter with a faint table of figures. A steaming ceramic mug, reading glasses and a warm desk lamp sit beside her, with a quiet kitchen dresser behind. Soft north-facing window light mixes with amber lamp glow, shadows gentle. Muted charcoal, warm oak and cream palette. Wool, oak grain, paper and ceramic textures. She sits left of centre, the right third plain painted wall.",
+      "promptPath": ".vettriano/prompts/ai-accessibility-tools-hero.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 76198525,
+      "seedInput": "20261217openmind-foundationai-accessibility-tools-hero",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1200,
+        "height": 675
+      },
+      "generationDimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "attemptCount": 1,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "pass",
+          "note": "swap test passes; woman seen from behind; natural phone hand; faint unreadable table on letter; north window light with amber lamp; right fourth quiet wall; clean edges"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "older woman seen from behind in grey wool cardigan",
+            "wooden kitchen table with warm desk lamp, mug and reading glasses",
+            "smartphone above a printed table of figures",
+            "soft north-facing window light with amber lamp glow",
+            "plain right side for copy space"
+          ],
+          "change": "initial generation"
+        }
+      ],
+      "filePath": "public/media/news/ai-accessibility-tools-hero.webp",
+      "alt": "An older woman in a grey cardigan holds a smartphone over a printed table of figures at a kitchen table.",
+      "caption": "Illustration: created with AI"
+    },
+    {
+      "slug": "ai-accessibility-tools",
+      "slot": "inline-1",
+      "series": "ai-accessibility-tools",
+      "prompt": "Editorial photograph, close detail shot. Two older hands in cream knitted sleeves hold a smartphone upright, its camera aimed at a wooden kitchen counter with a ceramic mug and a small potted herb. The hands and phone fill the lower-left foreground, with the counter receding to a softly blurred kitchen window in the background. Late-afternoon low sun crosses the oak with long gentle shadows and drifting dust motes. Muted warm oak, cream and sage palette. Wool knit, oak grain, ceramic glaze and glass textures. Balanced composition centred on the phone.",
+      "promptPath": ".vettriano/prompts/ai-accessibility-tools-inline-1.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 1702014188,
+      "seedInput": "20261217openmind-foundationai-accessibility-tools-inline-1",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "generationDimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "attemptCount": 1,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "pass",
+          "note": "swap test passes; hands natural with clean grip; screen preview free of text or UI; soft late-sun oak shadows; oak/cream/sage palette; clean edges"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "close detail of older hands in cream knit sleeves holding phone",
+            "screen showing ceramic mug and window scene without text",
+            "late-afternoon low sun with long shadows and dust motes",
+            "warm oak counter, mug and potted herb"
+          ],
+          "change": "initial generation"
+        }
+      ],
+      "filePath": "public/media/news/ai-accessibility-tools-inline-1.webp",
+      "alt": "An older person’s hands in cream knitted sleeves hold a smartphone showing a mug and window on its screen.",
+      "caption": "Illustration: created with AI"
+    },
+    {
+      "slug": "ai-accessibility-tools",
+      "slot": "inline-2",
+      "series": "ai-accessibility-tools",
+      "prompt": "Editorial photograph, high-angle workspace shot looking down. A wooden kitchen table holds a printed letter with a faint table of figures, reading glasses and an open notebook with soft pencil marks, while a smartphone rests face-down to the right beside a half-full ceramic mug. A window frame sits at the top background. Overcast north-facing daylight falls evenly, shadows soft and short. Muted warm oak, cream and charcoal palette. Oak grain, paper and ceramic textures. The letter sits on the left third, the phone on the right third.",
+      "promptPath": ".vettriano/prompts/ai-accessibility-tools-inline-2.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 338914297,
+      "seedInput": "20261217openmind-foundationai-accessibility-tools-inline-2",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "generationDimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "attemptCount": 1,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "pass",
+          "note": "swap test passes; empty scene with evidence; phone screen blank; notebook lined and unmarked; letter shows faint illegible table lines only; overcast north daylight; clean edges; thirds composition intact"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "high-angle workspace view of oak kitchen table",
+            "printed letter with faint table of figures",
+            "reading glasses, open lined notebook, blank phone and ceramic mug",
+            "overcast north-facing daylight with soft short shadows"
+          ],
+          "change": "initial generation"
+        }
+      ],
+      "filePath": "public/media/news/ai-accessibility-tools-inline-2.webp",
+      "alt": "A wooden kitchen table holds a printed table of figures, reading glasses, an open notebook, a phone and a mug.",
+      "caption": "Illustration: created with AI"
     }
   ]
 }
