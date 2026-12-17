@@ -27,6 +27,7 @@ const entryId = (entry: SeedEntry) => entry.slug ?? entry.id;
 
 /** The seed carries no publication dates; these give the fallback a stable order. */
 const STARTER_NEWS_DATES: Record<string, string> = {
+	"gemini-titanium-cyber-defence": "2026-12-17T09:00:00.000Z",
 	"jim-browning-helping-everyday-people-stay-safe-from-scams": "2026-12-16T15:00:00.000Z",
 	"upgraded-scam-checker-check-suspicious-messages-ai-scams": "2026-12-16T12:00:00.000Z",
 	"qwen4-35b-uncensored-ai-everyday-safety": "2026-12-16T09:00:00.000Z",

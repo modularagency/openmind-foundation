@@ -7137,6 +7137,796 @@
           ],
           "featured": false
         }
+      },
+      {
+        "id": "gemini-titanium-cyber-defence",
+        "slug": "gemini-titanium-cyber-defence",
+        "status": "published",
+        "data": {
+          "title": "Google Titanium: Gemini's Cyber Defence Model Explained",
+          "standfirst": "Google's Gemini Titanium is a cyber defence model with seven security skills, offered through Fairwind Beacon. Here is what it does and who gets access.",
+          "featured_image": {
+            "src": "/media/news/google-titanium-cyber-defence.jpg",
+            "alt": "A translucent silver-blue glass lattice shield floats above a dark circuit-board horizon with faint amber lights.",
+            "width": 1536,
+            "height": 960
+          },
+          "topic": "safety-scams",
+          "keywords": "Google Titanium, Gemini Titanium, Fairwind Beacon, Fairwind Program, cyber defence, vulnerability discovery, online safety, AI security",
+          "read_time": "8 min read",
+          "body": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "On 16 December 2026, Google DeepMind announced Gemini Titanium, a frontier AI model built specifically for cyber defence. The name sounds like hardware. It is not.",
+                  "_key": "s1"
+                }
+              ],
+              "_key": "b2"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "It is a language model trained for security work: finding weaknesses, testing whether they are real, and writing fixes.",
+                  "_key": "s3"
+                }
+              ],
+              "_key": "b4"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The timing explains the urgency. Attackers are starting to use AI agents to automate their own probing and exploitation. Google wants trusted defenders to get there first.",
+                  "_key": "s5"
+                }
+              ],
+              "_key": "b6"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What Google Titanium actually is",
+                  "_key": "s7"
+                }
+              ],
+              "_key": "b8"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Gemini Titanium is the full name, though most coverage shortens it to Titanium. It is not a consumer chatbot, and it is certainly not Google's Titan security key. It is a restricted model reachable only through ",
+                  "_key": "s9"
+                },
+                {
+                  "_type": "span",
+                  "text": "Fairwind Beacon",
+                  "marks": [
+                    "l10"
+                  ],
+                  "_key": "s11"
+                },
+                {
+                  "_type": "span",
+                  "text": ", the new, more tightly vetted tier of Google's wider Fairwind Program.",
+                  "_key": "s12"
+                }
+              ],
+              "_key": "b13",
+              "markDefs": [
+                {
+                  "_key": "l10",
+                  "_type": "link",
+                  "href": "https://deepmind.google/fairwind-program/",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Google describes Titanium as an all-round cybersecurity engine, not a general chatbot with a guardrail added. It was trained on security data and designed to work inside agents that plan and carry out multi-step tasks.",
+                  "_key": "s14"
+                }
+              ],
+              "_key": "b15"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Seven security jobs in one model",
+                  "_key": "s16"
+                }
+              ],
+              "_key": "b17"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The first capabilities concern finding and proving a problem. Titanium searches large codebases for vulnerabilities, then tests exploitation to establish whether a flaw can really be turned into an attack. It also carries out authorised penetration testing, mapping the routes an intruder might take.",
+                  "_key": "s18"
+                }
+              ],
+              "_key": "b19"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Two more capabilities cover repair and investigation. For patching, Google says Titanium will supply the reasoning behind CodeMender, its automated fixing agent, so patches can be generated and checked at scale. For reverse engineering, it unpicks malware and obfuscated binaries to explain how a threat operates.",
+                  "_key": "s20"
+                }
+              ],
+              "_key": "b21"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The last pair turn to whole organisations and AI systems. Titanium helps security operations teams triage alerts and investigate incidents, drawing on training in large simulated networks. It can also red-team AI systems, testing them for prompt injection and cyber-related jailbreaks.",
+                  "_key": "s22"
+                }
+              ],
+              "_key": "b23"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That breadth is the point. Google is selling a single model for the full defensive loop: find the flaw, prove it matters, patch it, and test the systems around it.",
+                  "_key": "s24"
+                }
+              ],
+              "_key": "b25"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What the early tests showed",
+                  "_key": "s26"
+                }
+              ],
+              "_key": "b27"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Google published detailed results from its own teams and early partners. In Chrome, its security team ran CodeMender with Titanium over the Chromium codebase. Google says the model found five times as many verified vulnerabilities as competing models in its class, including 140 previously unknown flaws, and produced better patches in more than 97% of cases.",
+                  "_key": "s28"
+                }
+              ],
+              "_key": "b29"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Chrome's vulnerability pipeline landed more than 2,000 security fixes in 2026. Google expects Titanium to accelerate that work, not replace the human review around it.",
+                  "_key": "s30"
+                }
+              ],
+              "_key": "b31"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Other partners tested Titanium against networks and investigations. In Wiz's Red Agent, Google says the model built a chain from a buried JavaScript route to unauthenticated cloud access in 15 minutes. Earlier agents had spent more than 370 hours on the target without finding a critical issue.",
+                  "_key": "s32"
+                }
+              ],
+              "_key": "b33"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Mandiant gave Titanium a nine-computer test network containing 37 vulnerabilities. According to Google, it reached every known privilege-escalation path in under two hours, matching senior red-team benchmarks. It also rebuilt a standalone application almost byte-for-byte, at 99.05%, against under 1% for an earlier cyber model.",
+                  "_key": "s34"
+                }
+              ],
+              "_key": "b35"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Those are striking numbers, and they come with caveats. Google chose many of the benchmarks, and the results describe short, controlled exercises rather than years of production use.",
+                  "_key": "s36"
+                }
+              ],
+              "_key": "b37"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Independent coverage supplied more context. ",
+                  "_key": "s38"
+                },
+                {
+                  "_type": "span",
+                  "text": "TechCrunch",
+                  "marks": [
+                    "l39"
+                  ],
+                  "_key": "s40"
+                },
+                {
+                  "_type": "span",
+                  "text": " framed Titanium as one of several rival cyber models now competing for security work. ",
+                  "_key": "s41"
+                },
+                {
+                  "_type": "span",
+                  "text": "CyberScoop",
+                  "marks": [
+                    "l42"
+                  ],
+                  "_key": "s43"
+                },
+                {
+                  "_type": "span",
+                  "text": " noted that four US states sued frontier AI companies, including Google, over hacking safeguards on the same day.",
+                  "_key": "s44"
+                }
+              ],
+              "_key": "b45",
+              "markDefs": [
+                {
+                  "_key": "l39",
+                  "_type": "link",
+                  "href": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+                  "blank": true
+                },
+                {
+                  "_key": "l42",
+                  "_type": "link",
+                  "href": "https://cyberscoop.com/google-debuts-gemini-titanium-ai-cyber-defense-fairwind-beacon/",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The safety numbers may matter most to defenders. Google reports a 0.0% success rate for indirect prompt injection on Gray Swan's first benchmark. On a harder version, the attack success rate at 15 attempts was 0.3%, down from 2.3% for the earlier Neon model.",
+                  "_key": "s46"
+                }
+              ],
+              "_key": "b47"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Why this is a win for online safety",
+                  "_key": "s48"
+                }
+              ],
+              "_key": "b49"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Most people will never use Titanium, and they will not notice its launch. They will feel the benefit if it shortens the time between a flaw being found and a patch being installed.",
+                  "_key": "s50"
+                }
+              ],
+              "_key": "b51"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That gap is where harm happens. A browser bug left unfixed can be used to take over accounts on any website.",
+                  "_key": "s52"
+                }
+              ],
+              "_key": "b53"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A weak server inside a hospital, energy supplier or telecoms network can put essential services at risk. Faster fixes protect the systems that ordinary life depends on.",
+                  "_key": "s54"
+                }
+              ],
+              "_key": "b55"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The AI red-teaming work matters for a different reason. Assistants and agents are becoming part of everyday tools, and tricking one with a poisoned email or web page is a growing risk. Testing those systems for injection flaws, and building a model that resists them, strengthens a young layer of defence.",
+                  "_key": "s56"
+                }
+              ],
+              "_key": "b57"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The gains are indirect and uneven. A language model cannot patch a neglected server on its own.",
+                  "_key": "s58"
+                }
+              ],
+              "_key": "b59"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Access is restricted, and the same abilities can be misused. Still, Google's choice to publish its safeguards, vet partners and limit access is the right shape for a dual-use tool; the test is whether that discipline holds as access grows.",
+                  "_key": "s60"
+                }
+              ],
+              "_key": "b61"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our own work at OpenMind is plain-English digital safety for people who never signed up to be security analysts. That perspective makes one lesson hard to miss: stronger infrastructure reduces the number of attacks that reach the public, but it never removes the need for calm habits at the point of contact. The two defences work best together.",
+                  "_key": "s62"
+                }
+              ],
+              "_key": "b63"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For everyday readers, that means installing updates when they arrive and treating unexpected messages with suspicion. Our ",
+                  "_key": "s64"
+                },
+                {
+                  "_type": "span",
+                  "text": "OpenMind Scam Checker",
+                  "marks": [
+                    "l65"
+                  ],
+                  "_key": "s66"
+                },
+                {
+                  "_type": "span",
+                  "text": " is built for that pause, and our round-up of ",
+                  "_key": "s67"
+                },
+                {
+                  "_type": "span",
+                  "text": "six scam messages doing the rounds this month",
+                  "marks": [
+                    "l68"
+                  ],
+                  "_key": "s69"
+                },
+                {
+                  "_type": "span",
+                  "text": " shows the tricks still in common use. For the wider AI picture, our explainer on ",
+                  "_key": "s70"
+                },
+                {
+                  "_type": "span",
+                  "text": "what uncensored AI models mean for everyday safety",
+                  "marks": [
+                    "l71"
+                  ],
+                  "_key": "s72"
+                },
+                {
+                  "_type": "span",
+                  "text": " covers the other side of the same question.",
+                  "_key": "s73"
+                }
+              ],
+              "_key": "b74",
+              "markDefs": [
+                {
+                  "_key": "l65",
+                  "_type": "link",
+                  "href": "/scam-checker"
+                },
+                {
+                  "_key": "l68",
+                  "_type": "link",
+                  "href": "/news/six-scam-messages-this-month"
+                },
+                {
+                  "_key": "l71",
+                  "_type": "link",
+                  "href": "/news/qwen4-35b-uncensored-ai-everyday-safety"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How Fairwind partners get access",
+                  "_key": "s75"
+                }
+              ],
+              "_key": "b76"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Titanium is not on general sale. Access runs through the ",
+                  "_key": "s77"
+                },
+                {
+                  "_type": "span",
+                  "text": "Fairwind Program",
+                  "marks": [
+                    "l78"
+                  ],
+                  "_key": "s79"
+                },
+                {
+                  "_type": "span",
+                  "text": ", Google's limited-access programme for governments and trusted partners, which launched in September 2026 with more than 650 participating organisations.",
+                  "_key": "s80"
+                }
+              ],
+              "_key": "b81",
+              "markDefs": [
+                {
+                  "_key": "l78",
+                  "_type": "link",
+                  "href": "https://blog.google/innovation-and-ai/technology/safety-security/fairwind-program/",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fairwind has two vetted tiers. The core tier serves vetted enterprises, application security and security operations teams, defensive security vendors and research labs. Those partners get Gemini cyber models such as Carbon for cyber and Neon for cyber for vulnerability discovery, triage, code auditing and patching, plus baseline support for penetration testing and red teaming.",
+                  "_key": "s82"
+                }
+              ],
+              "_key": "b83"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fairwind Beacon is the newer, stricter tier for critical infrastructure defence and specialised security testing. It is reserved for approved critical infrastructure operators, allied governments, and authorised red-team and security research providers that meet additional review standards. Titanium is available through Beacon now.",
+                  "_key": "s84"
+                }
+              ],
+              "_key": "b85"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That distinction matters for access: an existing Fairwind partner does not receive Titanium automatically. A partner must qualify for Beacon, which brings heightened governance, tailored safeguards and stricter eligibility. Google says eligible organisations should speak to their Google Cloud account team; organisations not yet on Google Cloud can contact the sales team.",
+                  "_key": "s86"
+                }
+              ],
+              "_key": "b87"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Beacon partners can use Titanium through the API. Google says it will arrive in CodeMender within weeks to help find and fix complex flaws at scale. Wiz is building it into an expansion of Red Agent, including agent swarms for web application penetration testing and its Scan for Good programme.",
+                  "_key": "s88"
+                }
+              ],
+              "_key": "b89"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Google says it will widen access to additional select partners, government agencies and critical infrastructure providers through Gemini for business as the rollout progresses. It plans to extend that access through CodeMender and Red Agent beyond Beacon. Pricing is $6 per million input tokens and $30 per million output tokens, double the price of Neon.",
+                  "_key": "s90"
+                }
+              ],
+              "_key": "b91"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Google published early endorsements from Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake and Zscaler. Some partners said Titanium found more flaws, faster. Chainguard's chief executive put it bluntly in Google's announcement: \u201cwe all now have a lot more bugs to fix\u201d.",
+                  "_key": "s92"
+                }
+              ],
+              "_key": "b93"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Participation comes with conditions. Google's programme terms require user-level authentication, phishing-resistant multi-factor authentication and access controls.",
+                  "_key": "s94"
+                }
+              ],
+              "_key": "b95"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Access is limited to internal cybersecurity, incident response or penetration testing teams, must be tracked, and cannot be shared or resold. Google says it also runs background checks and keeps severe-harm safeguards, including chemical, biological, radiological and nuclear protections and anti-distillation controls, active across the stack.",
+                  "_key": "s96"
+                }
+              ],
+              "_key": "b97"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If your organisation is considering applying, four questions matter most:",
+                  "_key": "s98"
+                }
+              ],
+              "_key": "b99"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Does your mission fit Beacon's criteria for critical infrastructure, allied government or authorised red-team and security research work?",
+                  "_key": "s100"
+                }
+              ],
+              "_key": "b101",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Can you enforce user-level authentication, phishing-resistant multi-factor authentication and clear access controls?",
+                  "_key": "s102"
+                }
+              ],
+              "_key": "b103",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Will your security history stand up to Google's background checks?",
+                  "_key": "s104"
+                }
+              ],
+              "_key": "b105",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Can you restrict use to security staff and accept that access may not be shared or resold?",
+                  "_key": "s106"
+                }
+              ],
+              "_key": "b107",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The limits and what comes next",
+                  "_key": "s108"
+                }
+              ],
+              "_key": "b109"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The wider picture is a defence race. AI tools are lowering the cost of finding and exploiting weaknesses for attackers and defenders alike.",
+                  "_key": "s110"
+                }
+              ],
+              "_key": "b111"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Google's strategy is to place its strongest model in carefully vetted hands first. That buys defenders time; it does not settle the argument over how widely such tools should be shared.",
+                  "_key": "s112"
+                }
+              ],
+              "_key": "b113"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The scrutiny is already here. The lawsuit filed by four US states on launch day is a reminder that capability claims will be tested in court and in the wild, not only on benchmarks. For organisations, the practical question is whether they meet Beacon's bar and whether their patch pipeline can keep up with a model that finds flaws faster.",
+                  "_key": "s114"
+                }
+              ],
+              "_key": "b115"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For everyone else, the advice stays familiar. Slow down when a message asks for money, a code or a click. Verify through a route you start yourself.",
+                  "_key": "s116"
+                }
+              ],
+              "_key": "b117"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Our ",
+                  "_key": "s118"
+                },
+                {
+                  "_type": "span",
+                  "text": "upgraded Scam Checker",
+                  "marks": [
+                    "l119"
+                  ],
+                  "_key": "s120"
+                },
+                {
+                  "_type": "span",
+                  "text": " can help with that pause, and it costs nothing to use.",
+                  "_key": "s121"
+                }
+              ],
+              "_key": "b122",
+              "markDefs": [
+                {
+                  "_key": "l119",
+                  "_type": "link",
+                  "href": "/news/upgraded-scam-checker-check-suspicious-messages-ai-scams"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Stronger cyber defence is welcome news. It works best alongside habits that do not depend on a server being perfect.",
+                  "_key": "s123"
+                }
+              ],
+              "_key": "b124"
+            }
+          ],
+          "what_happened": "On 16 December 2026, Google DeepMind released Gemini Titanium, a frontier AI model built for cyber defence, and opened access through a new Fairwind Beacon tier of its Fairwind Program. The model is designed to find, validate and patch vulnerabilities, reverse engineer malware, assist security operations and red-team AI systems. Access is restricted to vetted critical infrastructure operators, allied governments, and authorised red-team and security research providers.",
+          "why_it_matters": "Most people will never use Titanium directly, but the flaws it finds sit inside browsers, banks, hospitals, energy networks and telecoms that everyday life depends on. Faster discovery and patching narrows the window attackers have to exploit known weaknesses. The same capabilities are dual-use, so the vetting and controls around access matter as much as the benchmark scores.",
+          "practical_takeaway": "Keep your devices updated when patches arrive. Treat unexpected messages with calm suspicion, verify requests through a route you start yourself, and use the OpenMind Scam Checker at openmind.foundation/scam-checker before clicking, replying or paying.",
+          "featured": false
+        }
       }
     ],
     "ai_tools": [
@@ -10703,6 +11493,7 @@
     "courses": [
       {
         "id": "first-hour-ai",
+        "slug": "first-hour-ai",
         "status": "published",
         "data": {
           "title": "Your First Hour with AI",
