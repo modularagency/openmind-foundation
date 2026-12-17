@@ -43,6 +43,17 @@
 	--glass-saturate: 140%;
 	--outline-pill: rgb(255 255 255 / 0.18);
 
+	/* Solid dark neutral surfaces for the mega menu panel and its tiles.
+	   Deliberately opaque so page copy underneath never bleeds through. */
+	--mega-panel-surface: #0d0d0d;
+	--mega-panel-border: rgb(255 255 255 / 0.12);
+	--mega-item-surface: #151515;
+	--mega-item-hover: #1f1f1f;
+	--mega-item-border: rgb(255 255 255 / 0.08);
+	--mega-item-border-hover: rgb(255 255 255 / 0.22);
+	--mega-action-surface: #222222;
+	--mega-action-hover: #2b2b2b;
+
 	/* Floating section bar: smoked glass that matches the chat launcher. */
 	--pill-bar-surface: rgb(22 22 24 / 0.76);
 	--pill-bar-hover: rgb(255 255 255 / 0.08);

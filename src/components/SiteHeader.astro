@@ -577,26 +577,10 @@ const compactLinks = [
 		flex-direction: column;
 		width: min(620px, calc(100vw - 2 * var(--gutter-desktop)));
 		padding: var(--space-10);
-		background: transparent;
-		-webkit-backdrop-filter: blur(var(--glass-blur))
-			saturate(var(--glass-saturate));
-		backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-		border: 1px solid var(--glass-border);
-		border-radius: var(--md-sys-shape-corner-lg);
-		box-shadow: var(--md-sys-elevation-menu),
-			inset 0 1px 0 var(--glass-highlight);
-		isolation: isolate;
-	}
-
-	/* The fill sits above the blurred backdrop. Chromium otherwise composites
-	   the backdrop over the panel fill and lets page text ghost through. */
-	.mega__panel::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		border-radius: inherit;
-		background: var(--glass-surface);
+		background: var(--mega-panel-surface);
+		border: 1px solid var(--mega-panel-border);
+		border-radius: 20px;
+		box-shadow: var(--md-sys-elevation-menu);
 	}
 
 	.mega__head {
@@ -620,12 +604,14 @@ const compactLinks = [
 		min-height: var(--control-height-compact);
 		padding-inline: var(--space-5);
 		flex: none;
+		background: var(--mega-action-surface);
+		border-color: var(--mega-item-border);
 	}
 
 	.mega__cta:hover,
 	.mega__cta:focus-visible {
-		background: rgb(0 0 0 / 0.34);
-		border-color: rgb(255 255 255 / 0.16);
+		background: var(--mega-action-hover);
+		border-color: var(--mega-item-border-hover);
 		color: var(--md-sys-color-on-surface);
 	}
 
@@ -649,9 +635,9 @@ const compactLinks = [
 		align-content: center;
 		gap: var(--space-1);
 		padding: var(--space-6) calc(var(--space-6) + var(--space-1));
-		border: 1px solid transparent;
-		border-radius: var(--md-sys-shape-corner-md);
-		background: rgb(255 255 255 / 0.03);
+		border: 1px solid var(--mega-item-border);
+		border-radius: 20px;
+		background: var(--mega-item-surface);
 		text-decoration: none;
 		transition:
 			background-color var(--md-sys-motion-duration-150)
@@ -660,12 +646,12 @@ const compactLinks = [
 				var(--md-sys-motion-easing-standard);
 	}
 
-	/* Hover sinks the tile below the panel's glass tone and traces a hairline
-	   edge, so the active target reads without any glow or movement. */
+	/* Hover lifts the tile one neutral step and brightens its hairline edge,
+	   keeping the target crisp on the solid dark panel. */
 	.mega__link:hover,
 	.mega__link:focus-visible {
-		background: rgb(0 0 0 / 0.34);
-		border-color: rgb(255 255 255 / 0.16);
+		background: var(--mega-item-hover);
+		border-color: var(--mega-item-border-hover);
 		text-decoration: none;
 	}
 
@@ -780,12 +766,9 @@ const compactLinks = [
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: var(--space-8) var(--space-6) var(--space-6);
-		background: var(--glass-surface-mobile);
-		-webkit-backdrop-filter: blur(var(--glass-blur))
-			saturate(var(--glass-saturate));
-		backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-		border: 1px solid var(--glass-border);
-		border-radius: var(--radius-card);
+		background: var(--mega-panel-surface);
+		border: 1px solid var(--mega-panel-border);
+		border-radius: 20px;
 		box-shadow: var(--md-sys-elevation-menu);
 	}
 
@@ -850,8 +833,8 @@ const compactLinks = [
 	.menu__panel nav a:hover,
 	.menu__panel nav a:focus-visible,
 	.menu__panel nav a[aria-current="page"] {
-		background: rgb(0 0 0 / 0.34);
-		border-color: rgb(255 255 255 / 0.16);
+		background: var(--mega-item-hover);
+		border-color: var(--mega-item-border-hover);
 		color: var(--md-sys-color-on-surface);
 		text-decoration: none;
 	}
@@ -865,15 +848,6 @@ const compactLinks = [
 
 	.menu__actions .header-login {
 		justify-content: center;
-	}
-
-	@supports not (
-		(backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))
-	) {
-		.mega__panel,
-		.menu__panel {
-			background: #1c1c1f;
-		}
 	}
 
 	@media (max-width: 900px) {
