@@ -56,7 +56,6 @@ const publicRoutes = [
 	"/for-educators",
 	"/forum",
 	"/glossary",
-	"/inspiration",
 	"/knowledge-base",
 	"/news",
 	"/pathways",
