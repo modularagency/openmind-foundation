@@ -844,13 +844,14 @@
 
 .pathway-grid {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 20px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
 }
 
 .pathway-card {
 	display: flex;
 	flex-direction: column;
+	min-width: 0;
 	overflow: hidden;
 	border: 1px solid var(--article-card-border);
 	border-radius: 20px;
@@ -1170,6 +1171,13 @@
 
 	.article-canvas {
 		column-gap: 16px;
+	}
+}
+
+@media (max-width: 1023px) {
+	.pathway-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
 	}
 }
 

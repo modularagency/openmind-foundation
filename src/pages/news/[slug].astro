@@ -6,12 +6,11 @@ import ArticleBlock from "../../components/blocks/ArticleBlock.astro";
 import NewsBodyImage from "../../components/blocks/NewsBodyImage.astro";
 import Icon from "../../components/Icon.astro";
 import { articleHeroFor, resolveNewsVisual } from "../../data/news-visuals";
-import { courseImage } from "../../data/course-images";
 import glossaryData from "../../data/glossary.json";
-import { loadCourse, loadNewsFeed, loadNewsPost } from "../../lib/content";
+import { loadNewsFeed, loadNewsPost } from "../../lib/content";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
 import { formatDate } from "../../lib/format";
-import { NEWS_TOPIC_LABELS } from "../../lib/types";
+import { NEWS_TOPIC_LABELS, type NewsView } from "../../lib/types";
 import "../../styles/article.css";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -245,57 +244,14 @@ const currentDate = post.publishedAt ?? "";
 const olderInTopic = sameTopic.filter(
 	(entry) => (entry.publishedAt ?? "") < currentDate,
 );
-const nextPost = olderInTopic[0] ?? sameTopic[0] ?? otherPosts[0] ?? null;
-
-const topicPaths: Record<
-	string,
-	{ title: string; body: string; cta: string; href: string; meta: string }
-> = {
-	"policy-society": {
-		title: "Bring this conversation to your group",
-		body: "A calm, practical workshop for teams, libraries and community groups, built around the questions your people are asking.",
-		cta: "Book a Class",
-		href: "/book",
-		meta: "Workshop",
-	},
-	"safety-scams": {
-		title: "Spotting AI scams and deepfakes",
-		body: "Short lessons on suspicious texts, cloned voices and fake messages, with habits to check before you reply.",
-		cta: "Start the free course",
-		href: "/courses/spotting-ai-scams-deepfakes",
-		meta: "Free course",
-	},
-	"everyday-tools": {
-		title: "Your First Hour with AI",
-		body: "A gentle, practical start: what AI is, what it is not, and how to try it safely.",
-		cta: "Start the free course",
-		href: "/courses/first-hour-ai",
-		meta: "Free course",
-	},
-	"work-skills": {
-		title: "AI at Work, Without the Hype",
-		body: "Drafting, summarising and everyday admin, with clear lines for what stays out of the chat.",
-		cta: "Start the free course",
-		href: "/courses/ai-at-work",
-		meta: "Free course",
-	},
-	guide: {
-		title: "The learning hub",
-		body: "Short, plain-English lessons, guides and checklists for everyday life and work.",
-		cta: "Explore learning",
-		href: "/learn",
-		meta: "Learning hub",
-	},
-};
-const pathway = topicPaths[post.topic] ?? topicPaths.guide;
-const nextPostImage = nextPost ? resolveNewsVisual(nextPost) : null;
-const pathwayCourseSlug = pathway.href.match(/^\/courses\/([^/?#]+)/)?.[1] ?? null;
-const pathwayCourseResult = pathwayCourseSlug
-	? await loadCourse(decodeURIComponent(pathwayCourseSlug))
-	: null;
-const pathwayImage = pathwayCourseResult
-	? courseImage(pathwayCourseResult.view)
-	: null;
+const relatedPosts: NewsView[] = [];
+const seenRelated = new Set<string>();
+for (const entry of [...olderInTopic, ...sameTopic, ...otherPosts]) {
+	if (seenRelated.has(entry.slug)) continue;
+	seenRelated.add(entry.slug);
+	relatedPosts.push(entry);
+	if (relatedPosts.length === 3) break;
+}
 ---
 
 <Base
@@ -569,73 +525,46 @@ const pathwayImage = pathwayCourseResult
 				</div>
 				<div class="pathway-grid">
 					{
-						nextPost && (
-							<a class="pathway-card" href={`/news/${nextPost.slug}`}>
-								<figure class="pathway-card__media">
-									{nextPostImage ? (
+						relatedPosts.map((relatedPost) => {
+							const relatedImage = resolveNewsVisual(relatedPost);
+							return (
+								<a
+									class="pathway-card"
+									href={`/news/${relatedPost.slug}`}
+								>
+									<figure class="pathway-card__media">
 										<img
-											src={nextPostImage.src}
-											alt={nextPostImage.alt}
-											width={nextPostImage.width}
-											height={nextPostImage.height}
+											src={relatedImage.src}
+											alt={relatedImage.alt}
+											width={relatedImage.width}
+											height={relatedImage.height}
 											loading="lazy"
 											decoding="async"
 										/>
-									) : (
-										<div
-											class="pathway-card__fallback"
-											aria-hidden="true"
-										/>
-									)}
-								</figure>
-								<div class="pathway-card__content">
-									<p class="pathway-card__meta">
-										<span class="pathway-card__pill">
-											{nextPost.readTime
-												? `Article · ${nextPost.readTime}`
-												: "Article"}
+									</figure>
+									<div class="pathway-card__content">
+										<p class="pathway-card__meta">
+											<span class="pathway-card__pill">
+												{relatedPost.readTime
+													? `Article · ${relatedPost.readTime}`
+													: "Article"}
+											</span>
+										</p>
+										<h3 class="pathway-card__title">
+											{relatedPost.title}
+										</h3>
+										<p class="pathway-card__body">
+											{relatedPost.standfirst}
+										</p>
+										<span class="pathway-card__cta">
+											Read article
+											<Icon name="arrow_forward" size={16} />
 										</span>
-									</p>
-									<h3 class="pathway-card__title">{nextPost.title}</h3>
-									<p class="pathway-card__body">{nextPost.standfirst}</p>
-									<span class="pathway-card__cta">
-										Read next
-										<Icon name="arrow_forward" size={16} />
-									</span>
-								</div>
-							</a>
-						)
+									</div>
+								</a>
+							);
+						})
 					}
-					<a class="pathway-card" href={pathway.href}>
-						<figure class="pathway-card__media">
-							{pathwayImage ? (
-								<img
-									src={pathwayImage.src}
-									alt={pathwayImage.alt}
-									width={pathwayImage.width}
-									height={pathwayImage.height}
-									loading="lazy"
-									decoding="async"
-								/>
-							) : (
-								<div
-									class="pathway-card__fallback"
-									aria-hidden="true"
-								/>
-							)}
-						</figure>
-						<div class="pathway-card__content">
-							<p class="pathway-card__meta">
-								<span class="pathway-card__pill">{pathway.meta}</span>
-							</p>
-							<h3 class="pathway-card__title">{pathway.title}</h3>
-							<p class="pathway-card__body">{pathway.body}</p>
-							<span class="pathway-card__cta">
-								{pathway.cta}
-								<Icon name="arrow_forward" size={16} />
-							</span>
-						</div>
-					</a>
 				</div>
 			</div>
 		</footer>
