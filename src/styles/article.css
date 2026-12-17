@@ -785,19 +785,55 @@
 	color: var(--md-sys-color-on-surface);
 }
 
-/* --------------------------------------------------- Continue your pathway */
+/* ----------------------------------------------------------- Keep reading */
 .article-footer {
 	padding-top: 56px;
 	padding-bottom: 72px;
 	border-top: 1px solid var(--article-hairline);
 }
 
+.article-footer__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 14px 24px;
+	margin-bottom: 28px;
+}
+
 .article-footer__title {
-	margin: 0 0 24px;
-	font-size: 1.1rem;
+	margin: 0;
+	color: var(--md-sys-color-on-surface);
+	font-size: clamp(1.75rem, 1.2vw + 1.45rem, 2rem);
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+}
+
+.article-footer__all {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--md-sys-color-outline);
+	font-size: var(--text-small);
 	font-weight: 500;
-	line-height: 1.35;
-	letter-spacing: -0.015em;
+	line-height: 1.4;
+	text-decoration: none;
+	transition: color 180ms var(--md-sys-motion-easing-standard);
+}
+
+.article-footer__all:hover {
+	color: var(--md-sys-color-on-surface);
+}
+
+.article-footer__all svg {
+	width: 16px;
+	height: 16px;
+	transition: transform 180ms var(--md-sys-motion-easing-standard);
+}
+
+.article-footer__all:hover svg {
+	transform: translateX(3px);
 }
 
 .pathway-grid {
@@ -809,21 +845,20 @@
 .pathway-card {
 	display: flex;
 	flex-direction: column;
-	gap: 12px;
-	padding: 40px;
+	overflow: hidden;
 	border: 1px solid var(--article-card-border);
-	border-radius: 32px;
-	background: var(--article-card);
+	border-radius: 20px;
+	background: var(--md-sys-color-surface-container-lowest);
 	color: inherit;
 	text-decoration: none;
 	transition:
-		background-color 140ms var(--md-sys-motion-easing-standard),
-		border-color 140ms var(--md-sys-motion-easing-standard);
+		background-color 300ms var(--md-sys-motion-easing-standard),
+		border-color 300ms var(--md-sys-motion-easing-standard);
 }
 
 .pathway-card:hover {
-	border-color: rgba(255, 255, 255, 0.16);
-	background: rgba(255, 255, 255, 0.055);
+	border-color: rgba(255, 255, 255, 0.22);
+	background: var(--md-sys-color-surface-container-low);
 }
 
 .pathway-card:focus-visible {
@@ -831,27 +866,77 @@
 	outline-offset: 3px;
 }
 
-.pathway-card__eyebrow {
+.pathway-card__media {
 	margin: 0;
-	color: var(--md-sys-color-outline);
-	font-size: 11px;
-	font-weight: 500;
-	letter-spacing: 0.1em;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background: var(--md-sys-color-surface-container-high);
+}
+
+.pathway-card__media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transform: scale(1);
+	transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pathway-card:hover .pathway-card__media img,
+.pathway-card:focus-visible .pathway-card__media img {
+	transform: scale(1.03);
+}
+
+.pathway-card__fallback {
+	width: 100%;
+	height: 100%;
+	background:
+		radial-gradient(
+			120% 130% at 18% 0%,
+			rgba(255, 255, 255, 0.12),
+			transparent 55%
+		),
+		linear-gradient(135deg, #1c1c1d 0%, #121213 55%, #0a0a0b 100%);
+}
+
+.pathway-card__content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px;
+}
+
+.pathway-card .pathway-card__meta {
+	margin: 0;
 	line-height: 1.4;
-	text-transform: uppercase;
+}
+
+.pathway-card .pathway-card__pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 10px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 9999px;
+	background: rgba(255, 255, 255, 0.03);
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: 0.01em;
 }
 
 .pathway-card__title {
 	margin: 0;
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(20px, 0.8vw + 16px, 24px);
-	font-weight: 500;
-	line-height: var(--leading-card-title);
+	font-size: clamp(1.125rem, 0.35vw + 1rem, 1.25rem);
+	font-weight: 600;
+	line-height: 1.35;
 	letter-spacing: -0.015em;
 	text-wrap: balance;
 }
 
-.pathway-card__body {
+.pathway-card .pathway-card__body {
 	margin: 0;
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
@@ -876,23 +961,17 @@
 .pathway-card__cta svg {
 	width: 16px;
 	height: 16px;
-	transition: transform 140ms var(--md-sys-motion-easing-standard);
+	transition: transform 180ms var(--md-sys-motion-easing-standard);
 }
 
 .pathway-card:hover .pathway-card__cta svg {
 	transform: translateX(3px);
 }
 
-.article-footer__back {
-	display: inline-flex;
-	margin-top: 28px;
-	color: var(--md-sys-color-on-surface-variant);
-	font-size: var(--text-small);
-	text-decoration: none;
-}
-
-.article-footer__back:hover {
-	color: var(--md-sys-color-on-surface);
+@media (min-width: 768px) {
+	.pathway-card__content {
+		padding: 28px;
+	}
 }
 
 /* --------------------------------------------------------------- Glossary */
