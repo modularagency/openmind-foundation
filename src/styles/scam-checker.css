@@ -404,6 +404,13 @@
 	resize: vertical;
 }
 
+.scam-page .scam-text-field textarea:focus,
+.scam-page .scam-text-field textarea:focus-visible {
+	outline: 0;
+	box-shadow: none;
+	border-color: rgb(255 255 255 / 0.42);
+}
+
 .scam-warning-inline {
 	padding: var(--space-3) var(--space-4);
 	border-radius: 12px;
@@ -1251,15 +1258,19 @@
 	font-family: var(--font-sans);
 	font-size: 17px;
 	line-height: 1.4;
-	outline: none;
+	appearance: none;
+	outline: 0;
 }
 
 .scam-finder__input::placeholder {
 	color: var(--md-sys-color-outline);
 }
 
-.scam-finder__input:focus-visible {
-	outline: none;
+.scam-page .scam-finder__input,
+.scam-page .scam-finder__input:focus,
+.scam-page .scam-finder__input:focus-visible {
+	outline: 0;
+	box-shadow: none;
 }
 
 .scam-finder__submit {
@@ -1991,6 +2002,13 @@
 	min-height: 54px;
 	padding: 0;
 	font-size: 17px;
+}
+
+.scam-page .scam-finder__input-wrap--prompt .scam-finder__input,
+.scam-page .scam-finder__input-wrap--prompt .scam-finder__input:focus,
+.scam-page .scam-finder__input-wrap--prompt .scam-finder__input:focus-visible {
+	outline: 0;
+	box-shadow: none;
 }
 
 .scam-finder__arrow {
