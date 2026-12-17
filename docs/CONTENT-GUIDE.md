@@ -119,14 +119,13 @@ every public and private route and reports duplicate or missing tags.
 2. **Title** and **Standfirst** (the line under the title).
 3. Choose a **Topic** (Safety & Scams, Everyday Tools, Work & Skills, Policy &
    Society) and add a **Read time** ("3 min read").
-4. Fill in **What happened** — two or three sentences on the facts.
-5. Write the **Article** for the detail behind the summary.
-6. Fill in **Why it matters in plain English** — what changes for a normal
+4. Write the **Article** for the detail behind the summary.
+5. Fill in **Why it matters in plain English** — what changes for a normal
    person.
-7. Fill in **Practical takeaway** — one thing the reader can do today. This is
+6. Fill in **Practical takeaway** — one thing the reader can do today. This is
    the highlighted box at the end.
-8. Tick **Feature on homepage** for the lead story at the top of `/news`.
-9. **Publish**.
+7. Tick **Feature on homepage** for the lead story at the top of `/news`.
+8. **Publish**.
 
 ---
 

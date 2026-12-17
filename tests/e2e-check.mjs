@@ -733,11 +733,11 @@ newsPage.body.includes("Make a Game with AI") &&
 	: fail("news: the game-building guide is missing");
 
 const newsArticle = await get("/news/why-ai-makes-things-up");
-newsArticle.body.includes("What happened") &&
+!newsArticle.body.includes("What happened") &&
 newsArticle.body.includes("Why it matters in plain English") &&
 newsArticle.body.includes("Practical takeaway")
-	? pass("news: structured article sections")
-	: fail("news: article sections missing");
+	? pass("news: article opens on the main body without a What happened section")
+	: fail("news: article still renders What happened or is missing sections");
 
 const course = await get("/courses/first-hour-ai");
 course.body.includes("Start Course") && course.body.includes("Your lessons")

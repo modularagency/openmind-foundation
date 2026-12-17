@@ -395,12 +395,6 @@
           "searchable": true
         },
         {
-          "slug": "what_happened",
-          "label": "What happened",
-          "type": "text",
-          "searchable": true
-        },
-        {
           "slug": "why_it_matters",
           "label": "Why it matters in plain English",
           "type": "text"
@@ -792,7 +786,6 @@
           "topic": "work-skills",
           "read_time": "4 min read",
           "featured": false,
-          "what_happened": "More workplaces are adding AI helpers to email, documents and meeting notes, often without a clear policy.",
           "why_it_matters": "Work documents can contain other people's data. A quick summary can quietly move confidential information into a tool your employer has not approved.",
           "practical_takeaway": "Ask three questions first: is this tool approved, does this document contain personal data, and would I be comfortable if the output were forwarded?",
           "body": [
@@ -845,7 +838,6 @@
           "topic": "policy-society",
           "read_time": "3 min read",
           "featured": false,
-          "what_happened": "Governments and regulators are publishing guidance for AI tools, with different rules for different services and countries.",
           "why_it_matters": "Most of it will not change your day tomorrow. The useful parts are about transparency, what companies must tell you, and how to complain when something goes wrong.",
           "practical_takeaway": "Look for a clear privacy page, a way to contact a human, and a statement about where your data goes. If a tool has none of those, be cautious.",
           "body": [
@@ -936,7 +928,6 @@
               "_key": "s3b"
             }
           ],
-          "what_happened": "Six repeat scam messages are circulating again, each with a different story and the same urgency.",
           "why_it_matters": "The stories are designed to make you act before you check, and a small fee or a family emergency is enough to catch most people once.",
           "practical_takeaway": "Use one route you already trust: the courier app, the bank number on your card, or a call to the person on a number you already have."
         }
@@ -989,7 +980,6 @@
               "_key": "k3b"
             }
           ],
-          "what_happened": "Most beginner guides assume you want to set up an account, compare models and learn a new interface before you get anything useful.",
           "why_it_matters": "A small, familiar task is the quickest way to see what these tools are good at, and where they still need a person to check the result.",
           "practical_takeaway": "Choose one task, remove the private details, ask for a structure, and keep the final judgement for yourself."
         }
@@ -1042,7 +1032,6 @@
               "_key": "r3b"
             }
           ],
-          "what_happened": "Community sessions work best when they begin with something concrete and familiar, not with a slide of vocabulary.",
           "why_it_matters": "People remember the scam example and the conversation long after they forget the difference between a model and a chatbot.",
           "practical_takeaway": "Open with a real message, keep the jargon for the final ten minutes, and send everyone home with one habit."
         }
@@ -1095,7 +1084,6 @@
               "_key": "w3b"
             }
           ],
-          "what_happened": "More people are using AI for admin, and the awkward question is how to get the benefit without putting confidential notes into a chat window.",
           "why_it_matters": "A small amount of redaction keeps the useful part of the tool while protecting the people whose information you hold.",
           "practical_takeaway": "Remove names and identifying figures, ask for a structure, and keep the real details in your own system."
         }
@@ -4301,7 +4289,6 @@
               "level": 1
             }
           ],
-          "what_happened": "On 4 December 2026, Alibaba\u2019s Qwen team released Qwen4-35B-A3B, an open-weight AI model with a 1-million-token context window that can run on consumer hardware. Because its Apache 2.0 licence allows people to modify and share it, developers published more than 1,000 variations within days \u2014 including many with the model\u2019s safety refusals edited out. Uncensored versions have since been downloaded millions of times.",
           "why_it_matters": "Most people will never download Qwen4-35B, but models that rarely refuse make it cheaper and faster for criminals to write convincing phishing messages, automate scams and probe weak systems. The answer is not alarm; it is calm verification, stronger account security and keeping personal details out of AI chats.",
           "practical_takeaway": "Slow down before acting on any unexpected message. Check the request using a number or app you trust, turn on two-step verification or passkeys where you can, and never paste personal or financial details into an online AI tool.",
           "featured": true
@@ -7922,7 +7909,6 @@
               "_key": "b124"
             }
           ],
-          "what_happened": "On 16 December 2026, Google DeepMind released Gemini Titanium, a frontier AI model built for cyber defence, and opened access through a new Fairwind Beacon tier of its Fairwind Program. The model is designed to find, validate and patch vulnerabilities, reverse engineer malware, assist security operations and red-team AI systems. Access is restricted to vetted critical infrastructure operators, allied governments, and authorised red-team and security research providers.",
           "why_it_matters": "Most people will never use Titanium directly, but the flaws it finds sit inside browsers, banks, hospitals, energy networks and telecoms that everyday life depends on. Faster discovery and patching narrows the window attackers have to exploit known weaknesses. The same capabilities are dual-use, so the vetting and controls around access matter as much as the benchmark scores.",
           "practical_takeaway": "Keep your devices updated when patches arrive. Treat unexpected messages with calm suspicion, verify requests through a route you start yourself, and use the OpenMind Scam Checker at openmind.foundation/scam-checker before clicking, replying or paying.",
           "featured": false

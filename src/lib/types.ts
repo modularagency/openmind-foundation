@@ -108,7 +108,6 @@ export interface NewsView {
 	readTime?: string;
 	publishedAt?: string;
 	body?: unknown[];
-	whatHappened?: string;
 	whyItMatters?: string;
 	takeaway?: string;
 	featured?: boolean;

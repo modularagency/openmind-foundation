@@ -86,8 +86,6 @@ const uniqueId = (base: string) => {
 };
 
 const sections: Array<{ id: string; label: string }> = [];
-const whatId = post.whatHappened ? uniqueId("what-happened") : null;
-if (whatId) sections.push({ id: whatId, label: "What happened" });
 
 const preparedBody = bodyBlocks.map((block) => {
 	// Normalize spans with array text → separate spans with string text
@@ -128,7 +126,7 @@ const takeawayId = post.takeaway ? uniqueId("practical-takeaway") : null;
 if (takeawayId) sections.push({ id: takeawayId, label: "Practical takeaway" });
 if (sections.length === 0) sections.push({ id: "article-start", label: "Article" });
 
-const fieldTexts = [post.whatHappened, post.whyItMatters, post.takeaway]
+const fieldTexts = [post.whyItMatters, post.takeaway]
 	.filter((value): value is string => Boolean(value && value.trim()))
 	.join(" ");
 const bodyTextForCount = bodyBlocks
@@ -156,7 +154,7 @@ const shorten = (text: string, max = 190) => {
 	return `${base.replace(/[,;:.\s]+$/, "")}…`;
 };
 
-const fieldTakeaways = [post.whatHappened, post.whyItMatters, post.takeaway]
+const fieldTakeaways = [post.whyItMatters, post.takeaway]
 	.filter((value): value is string => Boolean(value && value.trim()))
 	.map((value) => shorten(firstSentence(value)));
 
@@ -306,7 +304,7 @@ const pathwayImage = pathwayCourseResult
 	description={seo?.description ??
 		(post.standfirst.length >= 120
 			? post.standfirst
-			: `${post.standfirst} What happened, why it matters, and what to do next.`)}
+			: `${post.standfirst} Why it matters, and what to do next.`)}
 	image={seo?.ogImage ?? heroImage}
 	keywords={post.keywords}
 	canonical={seo?.canonical ??
@@ -483,23 +481,6 @@ const pathwayImage = pathwayCourseResult
 					}
 
 					<div class="article-copy" id="article-start">
-						{
-							post.whatHappened && whatId && (
-								<section class="article-field">
-									<h2 id={whatId} class="article-heading">
-										<a
-											class="heading-anchor"
-											href={`#${whatId}`}
-											aria-hidden="true"
-											tabindex="-1"
-										/>
-										What happened
-									</h2>
-									<p>{post.whatHappened}</p>
-								</section>
-							)
-						}
-
 						{
 							preparedBody.length > 0 && (
 								<div class="article-rich">

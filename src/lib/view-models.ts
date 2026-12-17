@@ -275,7 +275,6 @@ export function toNewsView(entry: EntryLike): NewsView {
 		readTime: asOptionalString(entry.data.read_time),
 		publishedAt: toIsoDate(entry.data.publishedAt),
 		body: asBlocks(entry.data.body),
-		whatHappened: asOptionalString(entry.data.what_happened),
 		whyItMatters: asOptionalString(entry.data.why_it_matters),
 		takeaway: asOptionalString(entry.data.practical_takeaway),
 		featured: entry.data.featured === true,

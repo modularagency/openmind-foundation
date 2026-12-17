@@ -156,7 +156,6 @@ describe("toNewsView", () => {
 		expect(view.topic).toBe("policy-society");
 		expect(view.body).toBeUndefined();
 		expect(view.publishedAt).toBeUndefined();
-		expect(view.whatHappened).toBeUndefined();
 		expect(view.whyItMatters).toBeUndefined();
 		expect(view.takeaway).toBeUndefined();
 	});

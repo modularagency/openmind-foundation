@@ -158,7 +158,6 @@ function seedColumns(entry) {
   }
   if (d.read_time !== undefined) cols.read_time = d.read_time;
   if (Array.isArray(d.body)) cols.body = JSON.stringify(d.body);
-  if (typeof d.what_happened === "string") cols.what_happened = d.what_happened;
   if (typeof d.why_it_matters === "string") cols.why_it_matters = d.why_it_matters;
   if (typeof d.practical_takeaway === "string") cols.practical_takeaway = d.practical_takeaway;
   if (d.featured !== undefined) cols.featured = d.featured ? 1 : 0;
@@ -334,7 +333,6 @@ async function main() {
               "keywords",
               "read_time",
               "body",
-              "what_happened",
               "why_it_matters",
               "practical_takeaway",
               "featured",
