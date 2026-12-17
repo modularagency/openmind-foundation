@@ -590,7 +590,17 @@ async function callOpenRouter({ apiKey, model, messages, fetchImpl = fetch, time
       error: error instanceof Error ? error.message : String(error),
     };
   }
-  const rawText = await response.text();
+  let rawText = "";
+  try {
+    rawText = await response.text();
+  } catch (error) {
+    return {
+      ok: false,
+      status: response.status,
+      retryable: true,
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
   let payload = null;
   try {
     payload = JSON.parse(rawText);
@@ -702,8 +712,8 @@ export async function generateWithFallback({
       try {
         const free = await fetchFreeModels(apiKey, fetchImpl);
         const extra = free
-          .filter((id) => !tried.has(id))
-          .slice(0, Math.max(0, maxModels - tried.size));
+          .filter((id) => id.endsWith(":free") && !tried.has(id))
+          .slice(0, 6);
         if (extra.length > 0) {
           log(`[generate] discovered ${extra.length} additional free fallback model(s)`);
           candidates.push(...extra);
