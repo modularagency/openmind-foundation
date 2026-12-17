@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "slug": "voice-cloning-scams",
+      "slot": "hero",
+      "series": "voice-cloning-scams",
+      "prompt": "Editorial photograph, over-the-shoulder medium shot. An older woman in a grey wool cardigan holds a dark landline receiver near her ear while reading an open address book on a wooden hall table. A cream card and ceramic mug sit beside it, with coat pegs and a dusk-blue window behind. Soft north-facing window light crosses the table, shadows gentle and short, dust motes in the beam. Muted cool grey, warm oak and cream palette. Wool, oak grain and paper textures. She sits left of centre, the right third plain painted wall.",
+      "promptPath": ".vettriano/prompts/voice-cloning-scams-hero.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 1361771543,
+      "seedInput": "20261217openmind-foundationvoice-cloning-scams-hero",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1200,
+        "height": 675
+      },
+      "generationDimensions": {
+        "width": 1024,
+        "height": 576
+      },
+      "attemptCount": 1,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "pass",
+          "note": "swap test passes; hand natural; blank pages; clean edges; right-third copy space intact"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "over-the-shoulder composition",
+            "grey wool cardigan",
+            "warm oak hall table",
+            "soft north-facing window light",
+            "right-third copy space"
+          ],
+          "change": "initial generation"
+        }
+      ],
+      "filePath": "public/media/news/voice-cloning-scams-hero.webp",
+      "alt": "An older woman in a grey cardigan holds a landline receiver while reading an address book at a hall table.",
+      "caption": "Illustration: created with AI"
+    },
+    {
+      "slug": "voice-cloning-scams",
+      "slot": "inline-1",
+      "series": "voice-cloning-scams",
+      "prompt": "Editorial photograph, wide establishing shot from behind. An older woman in a sage wool cardigan sits at a wooden kitchen table, seen from behind, one hand resting on a lined notebook beside a dark landline phone and a cup of tea. A pale envelope and pen lie in the mid-ground, with soft curtains and quiet garden behind. North-facing window light falls across the tabletop, shadows soft and short. Muted sage, oak and cream palette. Wool, oak grain, paper and ceramic textures. She sits right of centre, left third plain wall.",
+      "promptPath": ".vettriano/prompts/voice-cloning-scams-inline-1.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 357871555,
+      "seedInput": "20261217openmind-foundationvoice-cloning-scams-inline-1",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "generationDimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "attemptCount": 2,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "fail",
+          "note": "photoreal face too portrait-like and phone clipped at frame edge"
+        },
+        {
+          "attempt": 2,
+          "verdict": "pass",
+          "note": "seen from behind; clean text-free notebook; full phone; soft light; sage/oak palette match"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "soft north-facing window light",
+            "sage wool cardigan",
+            "oak kitchen table",
+            "notebook and cup of tea"
+          ],
+          "change": "initial generation"
+        },
+        {
+          "attempt": 2,
+          "keep": [
+            "soft north-facing window light",
+            "sage wool cardigan",
+            "oak kitchen table",
+            "notebook and cup of tea"
+          ],
+          "change": "rewrote composition to a seen-from-behind wide shot with the phone fully inside the frame"
+        }
+      ],
+      "filePath": "public/media/news/voice-cloning-scams-kitchen-table.webp",
+      "alt": "An older woman in a sage cardigan sits at a kitchen table with a notebook, landline phone and cup of tea.",
+      "caption": "Illustration: created with AI"
+    },
+    {
+      "slug": "voice-cloning-scams",
+      "slot": "inline-2",
+      "series": "voice-cloning-scams",
+      "prompt": "Editorial photograph, close detail shot. A dark landline receiver rests in its cradle on a wooden hall table, beside a plain open notebook, pen and reading glasses. A ceramic bowl rim crosses the foreground; house keys and a blue-grey coat lie slightly behind and right. Late-afternoon low sun casts long shadows while rain streaks the window behind, amber light on oak. Muted warm oak, charcoal and cream palette. Wood grain, paper, ceramic and damp glass textures. The phone sits on the left third, the right third shadowed wall.",
+      "promptPath": ".vettriano/prompts/voice-cloning-scams-inline-2.txt",
+      "modelProfile": "qwen-image-2.1-turbo",
+      "seed": 1487985837,
+      "seedInput": "20261217openmind-foundationvoice-cloning-scams-inline-2",
+      "steps": 8,
+      "cfg": 1,
+      "dimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "generationDimensions": {
+        "width": 1152,
+        "height": 768
+      },
+      "attemptCount": 1,
+      "pass_type": "generate",
+      "qcVerdicts": [
+        {
+          "attempt": 1,
+          "verdict": "pass",
+          "note": "empty-scene evidence; blank notebook; no pseudo-text; rain-window amber light; clean edges"
+        }
+      ],
+      "iteration_notes": [
+        {
+          "attempt": 1,
+          "keep": [
+            "warm oak hall table",
+            "landline receiver on cradle",
+            "rain-streaked window",
+            "late-afternoon amber light",
+            "empty scene with evidence"
+          ],
+          "change": "initial generation"
+        }
+      ],
+      "filePath": "public/media/news/voice-cloning-scams-hall-table.webp",
+      "alt": "A landline phone on a wooden hall table beside a notebook, reading glasses, keys and a blue coat.",
+      "caption": "Illustration: created with AI"
+    }
+  ]
+}

@@ -7913,6 +7913,521 @@
           "practical_takeaway": "Keep your devices updated when patches arrive. Treat unexpected messages with calm suspicion, verify requests through a route you start yourself, and use the OpenMind Scam Checker at openmind.foundation/scam-checker before clicking, replying or paying.",
           "featured": false
         }
+      },
+      {
+        "id": "voice-cloning-scams",
+        "slug": "voice-cloning-scams",
+        "status": "published",
+        "data": {
+          "title": "Voice cloning scams vs real calls: how to check",
+          "standfirst": "Voice cloning scams can make a familiar voice sound real. Learn the call-back checks that protect your family and your money.",
+          "topic": "safety-scams",
+          "keywords": "voice cloning scams, AI voice scams, cloned voice call, scam call check, UK scam advice, Report Fraud, 7726",
+          "read_time": "5 min read",
+          "why_it_matters": "A cloned voice can turn a family emergency into a convincing request for money. A short pause and a call-back give you time to check before anything is sent.",
+          "practical_takeaway": "Hang up, then call the person on a number you already trust. If they cannot be reached, check with another family member before sending money or sharing details.",
+          "featured": false,
+          "body": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The phone rings and a voice you know sounds frightened, saying there has been an accident and asking for money. It begs you to keep quiet. The words feel urgent because they sound like someone you love.",
+                  "_key": "b1s1"
+                }
+              ],
+              "_key": "b1"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That is exactly what voice cloning scams are built for. The caller may be a complete stranger who has generated a convincing voice from short recordings online. The story is designed to make you act before you check.",
+                  "_key": "b2s1"
+                }
+              ],
+              "_key": "b2"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What voice cloning scams actually are",
+                  "_key": "b3s1"
+                }
+              ],
+              "_key": "b3"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Voice cloning scams use AI to make a copy of someone\u2019s voice and use it to impersonate them. The aim is usually money or personal information. Because the voice sounds familiar, the request can feel more believable than a text or email.",
+                  "_key": "b4s1"
+                }
+              ],
+              "_key": "b4"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The pattern is not only the panicked family call. In February 2026, the ",
+                  "_key": "b5s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Royal Borough of Greenwich reported new National Trading Standards evidence",
+                  "marks": [
+                    "b5l1"
+                  ],
+                  "_key": "b5s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " that criminals were using AI voice clones to set up unauthorised direct debits over the phone. The process began with a so-called lifestyle survey call designed to gather personal, health and financial information.",
+                  "_key": "b5s3"
+                }
+              ],
+              "_key": "b5",
+              "markDefs": [
+                {
+                  "_key": "b5l1",
+                  "_type": "link",
+                  "href": "https://royalgreenwich.gov.uk/news/2026/phone-scam-uses-ai-clone-victims-voices",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The criminals then used that data to develop AI-generated voice clones that simulated consent for direct debits, deceiving legitimate businesses and banks. The council said victims often did not realise payments were being taken.",
+                  "_key": "b6s1"
+                }
+              ],
+              "_key": "b6"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That detail matters. A cloned voice is not only a trick on a worried relative; it can also be used to get past a business or bank process. The ",
+                  "_key": "b7s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "OpenMind Scam Checker",
+                  "marks": [
+                    "b7l1"
+                  ],
+                  "_key": "b7s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " can help you think through a suspicious call or message before you respond.",
+                  "_key": "b7s3"
+                }
+              ],
+              "_key": "b7",
+              "markDefs": [
+                {
+                  "_key": "b7l1",
+                  "_type": "link",
+                  "href": "/scam-checker"
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "img1",
+              "src": "/media/news/voice-cloning-scams-kitchen-table.webp",
+              "alt": "An older woman in a sage cardigan sits at a kitchen table with a notebook, landline phone and cup of tea.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Why a familiar voice is not proof",
+                  "_key": "b8s1"
+                }
+              ],
+              "_key": "b8"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A familiar voice feels like proof, but it is only one clue. Scammers can spoof caller ID so a call appears to come from a bank, HMRC, a delivery company, a government body or Ofcom. Some calls from abroad can falsely display a UK landline number, even though phone companies are required to block them.",
+                  "_key": "b9s1"
+                }
+              ],
+              "_key": "b9"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The ",
+                  "_key": "b10s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "US Federal Trade Commission warned in November 2026",
+                  "marks": [
+                    "b10l1"
+                  ],
+                  "_key": "b10s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " about the same pattern in family emergency scams. Scammers may clone a loved one\u2019s voice or create a fake video, claim they need money for bail or car repairs, use details from social media and tell you to keep the request secret. They may push wire transfers, cryptocurrency, payment apps or gift cards.",
+                  "_key": "b10s3"
+                }
+              ],
+              "_key": "b10",
+              "markDefs": [
+                {
+                  "_key": "b10l1",
+                  "_type": "link",
+                  "href": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pressure is the tell. Ofcom lists urgency, secrecy, unexpected contact and requests for personal or financial details as warning signs. Genuine callers will not rush you or insist that you cannot speak to anyone else.",
+                  "_key": "b11s1"
+                }
+              ],
+              "_key": "b11"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The call-back rule that stops most attempts",
+                  "_key": "b12s1"
+                }
+              ],
+              "_key": "b12"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Start with one simple habit that protects almost every call: hang up, then call back on a number you already have. Do not use the number from the call or message. ",
+                  "_key": "b13s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Police Scotland advises",
+                  "marks": [
+                    "b13l1"
+                  ],
+                  "_key": "b13s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " calling the person on their usual number to check it is really them.",
+                  "_key": "b13s3"
+                }
+              ],
+              "_key": "b13",
+              "markDefs": [
+                {
+                  "_key": "b13l1",
+                  "_type": "link",
+                  "href": "https://scotland.police.uk/advice/scams-and-frauds/voice-cloning-scams",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If the caller claims to be from your bank or another organisation, use a number from their official website or your account statement. ",
+                  "_key": "b14s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Ofcom\u2019s advice on scam calls",
+                  "marks": [
+                    "b14l1"
+                  ],
+                  "_key": "b14s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " says to pause and think before calling back, and never use a number supplied by the caller. Calling 159 can connect you safely to your bank where that service is supported.",
+                  "_key": "b14s3"
+                }
+              ],
+              "_key": "b14",
+              "markDefs": [
+                {
+                  "_key": "b14l1",
+                  "_type": "link",
+                  "href": "https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "A code word or safe phrase helps too. Police Scotland suggests agreeing code words with loved ones for a real emergency, and keeping those words out of texts and social media. It also recommends keeping your social media accounts private and avoiding public videos or audio clips.",
+                  "_key": "b15s1"
+                }
+              ],
+              "_key": "b15"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "If the call does not feel right, hang up at once. You are allowed to be rude to a scammer, and a genuine caller will understand why you need to check.",
+                  "_key": "b16s1"
+                }
+              ],
+              "_key": "b16"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What to do if money has already moved",
+                  "_key": "b17s1"
+                }
+              ],
+              "_key": "b17"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Act quickly, and do not blame yourself. Scammers design these calls to catch people when they are worried or rushed, so speed matters more than pride.",
+                  "_key": "b18s1"
+                }
+              ],
+              "_key": "b18"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Contact your bank immediately using the number on your card, their website or their app. If your bank supports it, call 159 and you will be connected safely.",
+                  "_key": "b19s1"
+                }
+              ],
+              "_key": "b19"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Report the scam to Report Fraud online or by calling 0300 123 2040 as soon as you have hung up. In Scotland, the number is Police Scotland on 101. If you clicked a link or installed software, contact your mobile provider and avoid banking apps until you are sure the device is safe.",
+                  "_key": "b20s1"
+                }
+              ],
+              "_key": "b20"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Do not be embarrassed, and tell someone you trust. Keep any messages, numbers and payment details together so you can give a clear report.",
+                  "_key": "b21s1"
+                }
+              ],
+              "_key": "b21"
+            },
+            {
+              "_type": "image",
+              "_key": "img2",
+              "src": "/media/news/voice-cloning-scams-hall-table.webp",
+              "alt": "A landline phone on a wooden hall table beside a notebook, reading glasses, keys and a blue coat.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "How to protect your voice and your household",
+                  "_key": "b22s1"
+                }
+              ],
+              "_key": "b22"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Next, make your voice harder to copy and your household harder to trick. Police Scotland suggests avoiding calls from unknown numbers and asking your phone provider to block incoming or anonymous calls. Check your phone\u2019s call-blocking settings, and remember that caller ID can be spoofed.",
+                  "_key": "b23s1"
+                }
+              ],
+              "_key": "b23"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Be careful about what you post. Videos and audio clips can give a scammer the material they need to build a clone. Keep social media accounts private and think twice before sharing a voice clip publicly.",
+                  "_key": "b24s1"
+                }
+              ],
+              "_key": "b24"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Be wary of friendly survey calls too. A caller who asks about your health, finances or household may be collecting details rather than taking a poll. If you did not expect the call, hang up and ring the organisation using a number you found yourself.",
+                  "_key": "b25s1"
+                }
+              ],
+              "_key": "b25"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Check your credit report for accounts you do not recognise. ",
+                  "_key": "b26s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Age UK suggests",
+                  "marks": [
+                    "b26l1"
+                  ],
+                  "_key": "b26s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " asking about Cifas Protective Registration, which puts a warning flag on your name, and asking your bank whether voice ID can be switched off.",
+                  "_key": "b26s3"
+                }
+              ],
+              "_key": "b26",
+              "markDefs": [
+                {
+                  "_key": "b26l1",
+                  "_type": "link",
+                  "href": "https://www.ageuk.org.uk/information-advice/money-legal/scams-fraud/ai-scams/",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Talk with your family about a simple plan before you need it. Agree a code word that only you share, and decide that nobody will send money after one urgent call. A second call to a known number takes a minute and can stop a scam cold.",
+                  "_key": "b27s1"
+                }
+              ],
+              "_key": "b27"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Voice cloning will keep improving, and cheap tools will make it easier to produce. The technology may change, but the habits do not.",
+                  "_key": "b28s1"
+                }
+              ],
+              "_key": "b28"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Pause, hang up and check through a route you chose yourself, not one supplied by a caller. A calm minute is still the best defence.",
+                  "_key": "b29s1"
+                }
+              ],
+              "_key": "b29"
+            }
+          ],
+          "featured_image": {
+            "src": "/media/news/voice-cloning-scams-hero.webp",
+            "alt": "An older woman in a grey cardigan holds a landline receiver while reading an address book at a hall table.",
+            "caption": "Illustration: created with AI",
+            "width": 1200,
+            "height": 675
+          }
+        }
       }
     ],
     "ai_tools": [

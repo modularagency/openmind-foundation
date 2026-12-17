@@ -1,7 +1,7 @@
 {
   "version": 1,
   "description": "Tracks covered OpenMind news slugs, titles, topics and angles so the daily OpenRouter article generator always picks a fresh angle.",
-  "updatedAt": "2026-12-17T11:56:08.208Z",
+  "updatedAt": "2026-12-17T13:40:00.000Z",
   "articles": [
     {
       "slug": "what-ai-labels-mean",
@@ -137,6 +137,14 @@
       "topic": "safety-scams",
       "angle": null,
       "date": null,
+      "source": "seed"
+    },
+    {
+      "slug": "voice-cloning-scams",
+      "title": "Voice cloning scams vs real calls: how to check",
+      "topic": "safety-scams",
+      "angle": "A calm beginner-to-advanced ladder: verify the voice by hanging up and calling back, then harden the household and your own voice",
+      "date": "2026-12-17",
       "source": "seed"
     }
   ]

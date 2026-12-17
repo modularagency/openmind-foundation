@@ -1,0 +1,34 @@
+{
+  "project": "OpenMind Foundation",
+  "domain": "openmind.foundation",
+  "articles": [
+    {
+      "slug": "voice-cloning-scams",
+      "date": "2026-12-17",
+      "seed_id": "20261217openmind-foundationvoice-cloning-scams",
+      "seed_hash": "bab87d2fb8dbfa995553902d6cd7f060cfcfb0337dd6a84b3291e7f384fc5704",
+      "opening_move": "cold-open scene",
+      "archetype": "beginner-to-advanced ladder",
+      "rhythm_dial": "standard",
+      "evidence_texture": "process-led",
+      "closing_move": "forward look",
+      "headline_pattern": "Versus",
+      "list_usage": "lists-minimal",
+      "subhead_voice": "plain descriptive",
+      "person": "second person",
+      "metaphor_budget": 2,
+      "fieldnotes_used": [],
+      "title": "Voice cloning scams vs real calls: how to check",
+      "keyword": "voice cloning scams",
+      "status": "published",
+      "live_url": "https://openmind.foundation/news/voice-cloning-scams",
+      "drafting_model": "google/gemma-4-e4b (Mac mini LM Studio)",
+      "images": [
+        "hero",
+        "inline-1",
+        "inline-2"
+      ],
+      "vettriano_series": "voice-cloning-scams"
+    }
+  ]
+}
