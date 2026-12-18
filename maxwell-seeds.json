@@ -57,6 +57,35 @@
         "inline-2"
       ],
       "vettriano_series": "ai-accessibility-tools"
+    },
+    {
+      "slug": "ai-lip-reading",
+      "date": "2026-12-18",
+      "seed_id": "20261218openmind-foundationai-lip-reading",
+      "seed_hash": "91615d0de90ac474f167ab070febe71e0696cb154c8231144775b5e48d3cc498",
+      "opening_move": "striking statistic",
+      "archetype": "explainer",
+      "rhythm_dial": "punchy",
+      "evidence_texture": "example-led",
+      "closing_move": "conversational question",
+      "headline_pattern": "Versus",
+      "list_usage": "lists-minimal",
+      "subhead_voice": "plain descriptive",
+      "person": "second person",
+      "metaphor_budget": 2,
+      "fieldnotes_used": [],
+      "title": "AI lip-reading: real help versus viral claims",
+      "keyword": "AI lip-reading",
+      "status": "published",
+      "live_url": "https://openmind.foundation/news/ai-lip-reading",
+      "drafting_model": "direct editorial draft (deepseek-flash; no local LM Studio)",
+      "images": [
+        "hero",
+        "inline-1",
+        "inline-2"
+      ],
+      "vettriano_series": "ai-lip-reading",
+      "visual_profile": "openmind-glossy-art-magazine-editorial"
     }
   ]
 }

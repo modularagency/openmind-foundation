@@ -154,6 +154,14 @@
       "angle": "A myth-busting guide to using AI accessibility tools for reading, writing, speech and images safely, verifying answers and protecting privacy",
       "date": "2026-12-17",
       "source": "seed"
+    },
+    {
+      "slug": "ai-lip-reading",
+      "title": "AI lip-reading: real help versus viral claims",
+      "topic": "everyday-tools",
+      "angle": "A calm explainer on AI lip-reading and visual speech recognition: real accessibility upside first, then clear limits, UK privacy rules and low-friction habits",
+      "date": "2026-12-18",
+      "source": "seed"
     }
   ]
 }

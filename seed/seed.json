@@ -8421,8 +8421,8 @@
             }
           ],
           "featured_image": {
-            "src": "/media/news/voice-cloning-scams-hero-landline.webp",
-            "alt": "An older hand lifts a dark landline receiver from its cradle on an oak sideboard beside an envelope and teapot.",
+            "src": "/media/news/voice-cloning-scams-hero-soundwave-handset.webp",
+            "alt": "A glossy chrome telephone handset unspools into a soundwave ribbon around a glass prism with stacked lime and silver spheres.",
             "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675
@@ -9026,8 +9026,706 @@
             }
           ],
           "featured_image": {
-            "src": "/media/news/ai-accessibility-tools-hero-shared-tablet.webp",
-            "alt": "A woman in a sage shirt and an older man share a tablet with a waveform on a cream sofa in daylight.",
+            "src": "/media/news/ai-accessibility-tools-hero-tactile-tablet.webp",
+            "alt": "A blank glossy tablet with three subtle caption bars stands among clear glass arches on a pale plinth against magenta.",
+            "caption": "Illustration: created with AI",
+            "width": 1200,
+            "height": 675
+          }
+        }
+      },
+      {
+        "id": "ai-lip-reading",
+        "slug": "ai-lip-reading",
+        "status": "published",
+        "data": {
+          "title": "AI lip-reading: real help versus viral claims",
+          "standfirst": "AI lip-reading can help people follow conversations and control devices. Here is what it can do, where it fails, and how to protect your privacy.",
+          "topic": "everyday-tools",
+          "keywords": "AI lip-reading, visual speech recognition, lip-reading AI, AI privacy, deaf accessibility, CCTV data protection",
+          "read_time": "5 min read",
+          "why_it_matters": "AI lip-reading could make everyday communication easier for people who are deaf or have hearing loss, and for anyone in a noisy place. It also raises quiet questions about what a camera can capture, so knowing its limits matters.",
+          "practical_takeaway": "Angle away before saying PINs or codes, watch reflections during sensitive calls, check camera and microphone permissions, and treat silent viral clips with healthy scepticism.",
+          "featured": false,
+          "body": [
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "More than 18 million adults in the UK are deaf or have hearing loss, according to RNID. Many follow a conversation by watching faces, lips and expression. AI lip-reading promises to turn that visual skill into something a camera or phone can do too.",
+                  "_key": "b1s1"
+                }
+              ],
+              "_key": "b1"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The technology is usually called visual speech recognition. It looks at the movement of a speaker\u2019s mouth and face, then predicts words from what it sees. It is making headlines because recent lab work has improved accuracy, and because viral clips claim chatbots can now read lips in silent videos.",
+                  "_key": "b2s1"
+                }
+              ],
+              "_key": "b2"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Those headlines often start in the wrong place. The strongest reason to care about AI lip-reading is access, not surveillance. Clear captions, better meetings, noisy workplaces and voice-free controls could make everyday communication easier for people who cannot rely on sound alone.",
+                  "_key": "b3s1"
+                }
+              ],
+              "_key": "b3"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What AI lip-reading can actually do",
+                  "_key": "b4s1"
+                }
+              ],
+              "_key": "b4"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "AI lip-reading sits alongside the speech-to-text tools many people already use. RNID has been developing an Accessibility Assistant that analyses a video meeting and gently prompts participants to speak one at a time, keep their cameras on for lipreading and improve poor lighting.",
+                  "_key": "b5s1"
+                }
+              ],
+              "_key": "b5"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "RNID\u2019s deaf-awareness guidance",
+                  "marks": [
+                    "b6l1"
+                  ],
+                  "_key": "b6s1"
+                },
+                {
+                  "_type": "span",
+                  "text": " makes the same point from the other side. People who lipread need to see faces clearly, and automated captions are not 100 per cent accurate. Hearing colleagues can help by turning captions on too, so errors get noticed and corrected.",
+                  "_key": "b6s2"
+                }
+              ],
+              "_key": "b6",
+              "markDefs": [
+                {
+                  "_key": "b6l1",
+                  "_type": "link",
+                  "href": "https://rnid.org.uk/employers-and-professionals/accessible-meetings",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The same visual cues can help where sound struggles. A ",
+                  "_key": "b7s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "2026 KAIST project on visual speech recognition",
+                  "marks": [
+                    "b7l1"
+                  ],
+                  "_key": "b7s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " points to noisy industrial sites and communication support for deaf and hard-of-hearing people. Its longer-term aim is voice-free control that works on smaller devices without an internet connection.",
+                  "_key": "b7s3"
+                }
+              ],
+              "_key": "b7",
+              "markDefs": [
+                {
+                  "_key": "b7l1",
+                  "_type": "link",
+                  "href": "https://news.kaist.ac.kr/site/newsen/html/news?skey=prof&sval=Yong+Man+Ro",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Most consumer speech-to-text apps are designed for personal use and are unregulated. For formal meetings, healthcare appointments or work conversations, RNID recommends professional communication support such as speech-to-text reporters or Relay UK. AI lip-reading is likely to sit in that wider toolkit, not replace it.",
+                  "_key": "b8s1"
+                }
+              ],
+              "_key": "b8"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For the wider picture, OpenMind\u2019s guide to ",
+                  "_key": "b9s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "AI accessibility tools",
+                  "marks": [
+                    "b9l1"
+                  ],
+                  "_key": "b9s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " covers help with reading, writing, speech and images.",
+                  "_key": "b9s3"
+                }
+              ],
+              "_key": "b9",
+              "markDefs": [
+                {
+                  "_key": "b9l1",
+                  "_type": "link",
+                  "href": "/news/ai-accessibility-tools"
+                }
+              ]
+            },
+            {
+              "_type": "image",
+              "_key": "img1",
+              "src": "/media/news/ai-lip-reading-inline-1-acoustic-lens.webp",
+              "alt": "A rippled glass acoustic lens and microphone grille sit inside interlocking tangerine rings on a white plaster plinth.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Why a lab result is not a street camera",
+                  "_key": "b10s1"
+                }
+              ],
+              "_key": "b10"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Lab results show why the hype needs context. In November 2026, a KAIST team reported that its model reached a 19.4 per cent word error rate on a 433-hour lip-reading dataset, the best result so far for models trained only on that data. That is about one word in five wrong, missing or added, even with clean footage.",
+                  "_key": "b11s1"
+                }
+              ],
+              "_key": "b11"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Some sounds look almost identical on the lips. In English, /p/, /b/ and /m/ can be nearly impossible to tell apart from sight alone, KAIST notes, so a model must guess from context. A wrong guess early in a sentence can pull the rest of the transcript off course.",
+                  "_key": "b12s1"
+                }
+              ],
+              "_key": "b12"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Real life adds rougher conditions. A face turned to the side, a hand or cup in front of the mouth, a dark doorway, a distant camera or a low frame rate can strip away the cues a model needs.",
+                  "_key": "b13s1"
+                }
+              ],
+              "_key": "b13"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Accents and local speech rhythms add another layer. A system trained on clear, standard speech may stumble on a Scottish, Welsh, Northern Irish or regional English accent, because the same sound can be shaped differently from one place to the next.",
+                  "_key": "b14s1"
+                }
+              ],
+              "_key": "b14"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That is why the idea of every high-street camera reading lips deserves a shrug. A shop or station camera that is far away, angled high and fitted for security is not automatically transcribing private chats. A model needs a clear, close view of the mouth and a reason to run.",
+                  "_key": "b15s1"
+                }
+              ],
+              "_key": "b15"
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Where the privacy worries are real",
+                  "_key": "b16s1"
+                }
+              ],
+              "_key": "b16"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Privacy concerns still deserve attention. In December 2026, ",
+                  "_key": "b17s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "The Verge tested viral claims",
+                  "marks": [
+                    "b17l1"
+                  ],
+                  "_key": "b17s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " that a mainstream chatbot could read lips from silent video. Many clips had unclear origins, transcripts were hard to verify, and some were removed.",
+                  "_key": "b17s3"
+                }
+              ],
+              "_key": "b17",
+              "markDefs": [
+                {
+                  "_key": "b17l1",
+                  "_type": "link",
+                  "href": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The reporter\u2019s own test was humbling. He recorded himself reading lines from television shows, stripped the audio and asked the model what he had said. It guessed pasta or a project benchmark with \u201cvery low\u201d confidence.",
+                  "_key": "b18s1"
+                }
+              ],
+              "_key": "b18"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The clips were also dressed for drama. Lip-tracking graphics sometimes covered the very mouths they claimed to read, and some transcripts may have leaned on public interviews or other context rather than lip movement alone. A confident caption is not proof of what someone said.",
+                  "_key": "b19s1"
+                }
+              ],
+              "_key": "b19"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "That pattern is familiar from chatbots: fluent output can sound certain and still be wrong. OpenMind\u2019s explainer on ",
+                  "_key": "b20s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "why AI makes things up",
+                  "marks": [
+                    "b20l1"
+                  ],
+                  "_key": "b20s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " covers the same trap.",
+                  "_key": "b20s3"
+                }
+              ],
+              "_key": "b20",
+              "markDefs": [
+                {
+                  "_key": "b20l1",
+                  "_type": "link",
+                  "href": "/news/why-ai-makes-things-up"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The practical risk is quieter and more local. Short, predictable phrases are easiest to reconstruct, so a PIN whispered at a till, a passcode read aloud at a bank counter or a date of birth given in a glass-fronted reception deserve more care than a wide-angle camera three metres away.",
+                  "_key": "b21s1"
+                }
+              ],
+              "_key": "b21"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Context matters because a lip-reading model needs clues. A crowded caf\u00e9 or train carriage gives it many faces, poor angles and constant movement. A clear line of sight through glass or across a quiet room is easier to work with.",
+                  "_key": "b22s1"
+                }
+              ],
+              "_key": "b22"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Silent clips can also be used as pressure. A transcript flashed over a video can make a rumour look like evidence, and a scammer may use that certainty to push for money or details. OpenMind\u2019s ",
+                  "_key": "b23s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Scam Checker",
+                  "marks": [
+                    "b23l1"
+                  ],
+                  "_key": "b23s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " is a calm place to test a suspicious request before you respond.",
+                  "_key": "b23s3"
+                }
+              ],
+              "_key": "b23",
+              "markDefs": [
+                {
+                  "_key": "b23l1",
+                  "_type": "link",
+                  "href": "/scam-checker"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "What UK rules expect from cameras",
+                  "_key": "b24s1"
+                }
+              ],
+              "_key": "b24"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Scotland is part of the same UK data-protection regime as the rest of the country. The UK GDPR and the Data Protection Act 2018 apply to councils, banks, train operators and businesses, and the Information Commissioner\u2019s Office regulates them across the UK.",
+                  "_key": "b25s1"
+                }
+              ],
+              "_key": "b25"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The rules start with purpose. An organisation using CCTV must have a lawful basis for processing the footage, be clear about why it is collecting it and tell people through signs or privacy notices. Under UK GDPR, people are entitled to know the purposes and legal basis for processing their personal data.",
+                  "_key": "b26s1"
+                }
+              ],
+              "_key": "b26"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "For local authority cameras in England and Wales, the ",
+                  "_key": "b27s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Surveillance Camera Code of Practice guide",
+                  "marks": [
+                    "b27l1"
+                  ],
+                  "_key": "b27s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " sets out twelve principles: a defined purpose, privacy impact assessment, transparency, good governance, data minimisation, secure storage and regular review. Switching on a recognition technology without an operational requirement or data protection impact assessment is listed as a misuse.",
+                  "_key": "b27s3"
+                }
+              ],
+              "_key": "b27",
+              "markDefs": [
+                {
+                  "_key": "b27l1",
+                  "_type": "link",
+                  "href": "https://www.gov.uk/government/publications/surveillance-camera-code-of-practice-guidance-for-local-authorities/surveillance-camera-code-of-practice-a-guide-for-local-authorities-accessible",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Consent is one lawful basis, but it is not the only one. Public bodies often rely on public task, while shops and banks may point to legitimate interests. If a system processes biometric data to identify someone uniquely, ",
+                  "_key": "b28s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "Article 9 of the UK GDPR",
+                  "marks": [
+                    "b28l1"
+                  ],
+                  "_key": "b28s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " adds a stricter bar: that use is forbidden unless a specific condition applies.",
+                  "_key": "b28s3"
+                }
+              ],
+              "_key": "b28",
+              "markDefs": [
+                {
+                  "_key": "b28l1",
+                  "_type": "link",
+                  "href": "https://www.legislation.gov.uk/eur/2016/679/article/9",
+                  "blank": true
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Transcribing speech is not automatically the same as identifying a person. Even so, any camera that analyses faces or voices to work out who someone is moves into much stricter territory. Purpose is the dividing line.",
+                  "_key": "b29s1"
+                }
+              ],
+              "_key": "b29"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Scotland has its own Scottish Biometrics Commissioner for policing and criminal justice, but public-space CCTV sits outside that office\u2019s remit. Questions about a camera in a Scottish council building or on a train still go to the organisation running it, and to the ICO.",
+                  "_key": "b30s1"
+                }
+              ],
+              "_key": "b30"
+            },
+            {
+              "_type": "image",
+              "_key": "img2",
+              "src": "/media/news/ai-lip-reading-inline-2-soundwave-stack.webp",
+              "alt": "Stacked coral-pink soundwave arcs rest beside a clear glass acoustic lens and silver microphone capsule under glass arches.",
+              "caption": "Illustration: created with AI",
+              "width": 1152,
+              "height": 768
+            },
+            {
+              "_type": "block",
+              "style": "h2",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Low-friction habits that protect your privacy",
+                  "_key": "b31s1"
+                }
+              ],
+              "_key": "b31"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "You do not need to cover every camera or whisper into your collar. A few small habits lower the odds of a clear lip-reading opportunity without turning daily life into a security drill. Keep them light and repeatable, then share them with anyone who helps you.",
+                  "_key": "b32s1"
+                }
+              ],
+              "_key": "b32"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Device settings are worth a look too. Apps on phones and tablets often ask for camera and microphone access; if a captioning or meeting tool can analyse video, check its privacy settings and turn off what you do not need. OpenMind\u2019s printable ",
+                  "_key": "b33s1"
+                },
+                {
+                  "_type": "span",
+                  "text": "cheat sheets",
+                  "marks": [
+                    "b33l1"
+                  ],
+                  "_key": "b33s2"
+                },
+                {
+                  "_type": "span",
+                  "text": " can sit beside the laptop for reminders.",
+                  "_key": "b33s3"
+                }
+              ],
+              "_key": "b33",
+              "markDefs": [
+                {
+                  "_key": "b33l1",
+                  "_type": "link",
+                  "href": "/cheat-sheets"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "The aim is simple: make sensitive words harder to catch. Four habits cover most situations:",
+                  "_key": "b34s1"
+                }
+              ],
+              "_key": "b34"
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Turn slightly away from the camera or window before saying a PIN, passcode or payment detail aloud.",
+                  "_key": "b35s1"
+                }
+              ],
+              "_key": "b35",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Mind reflections during sensitive calls: a shop window, mirror or glossy door can show your mouth as clearly as a face-to-face view.",
+                  "_key": "b36s1"
+                }
+              ],
+              "_key": "b36",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Check camera and microphone permissions on your phone, tablet and laptop, and review which apps and meeting tools can record or analyse video.",
+                  "_key": "b37s1"
+                }
+              ],
+              "_key": "b37",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Treat silent viral clips with healthy scepticism: look for the original footage, pause before sharing, and ask whether the captions are verified or invented.",
+                  "_key": "b38s1"
+                }
+              ],
+              "_key": "b38",
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "None of this asks you to trust cameras less or technology more. It asks you to notice when a clear view of your mouth is worth giving away, while keeping the useful side of AI lip-reading in view: better access for people who rely on captions, faces and visual clues every day. Which habit could become a quiet part of your routine this week?",
+                  "_key": "b39s1"
+                }
+              ],
+              "_key": "b39"
+            }
+          ],
+          "featured_image": {
+            "src": "/media/news/ai-lip-reading-hero-soundwave.webp",
+            "alt": "Sculptural cobalt-blue acoustic soundwave coils stand on a matte clay base against a dark charcoal studio backdrop.",
             "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675

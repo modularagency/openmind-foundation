@@ -1,5 +1,11 @@
 # OpenMind Foundation — visual lookbook
 
+> **OpenMind visual profile update (18 December 2026):** new OpenMind Foundation heroes
+> and feature visuals use the Vettriano **Glossy Art-Magazine Editorial** profile
+> (`project: "openmind"`, SKILL.md §24), scoped strictly to OpenMind Foundation. This
+> lookbook's photographic anchors remain for retained legacy inline assets; the glossy
+> profile takes precedence for new OpenMind hero/feature images.
+
 Calm, protective, plain-spoken and practical. Images should feel like quiet documentary
 photography of everyday British homes and ordinary routines, not technology advertising.
 
@@ -50,11 +56,10 @@ photography of everyday British homes and ordinary routines, not technology adve
 - **Texture vocabulary:** warm oak grain, wool knit, cream paper and matte ceramic.
 - **Lens and colour feel:** 35mm editorial documentary perspective, restrained depth,
   cool-neutral daylight with warm oak/amber accents.
-- **Variation:** hero is a close detail of an older hand lifting a landline receiver on
-  an oak sideboard beside an envelope and teapot; inline-1 is a wide establishing shot
-  from behind of an older woman at a kitchen table; inline-2 is an empty hall-table scene
-  with evidence. Rotate subject, framing and props so no two heroes reuse the same
-  older-woman-at-table template.
+- **Variation:** hero (18 December glossy refresh) is a sculptural chrome vintage
+  telephone handset whose coiled cord becomes a soundwave ribbon around a clear glass
+  prism with stacked lime and silver spheres on an overhead flat-lay; inline-1 and
+  inline-2 retain the original photographic kitchen-table and hall-table scenes.
 
 ## Series anchor — `ai-accessibility-tools`
 
@@ -63,8 +68,24 @@ photography of everyday British homes and ordinary routines, not technology adve
 - **Texture vocabulary:** warm oak grain, cream paper, matte ceramic and soft wool knit.
 - **Lens and colour feel:** 35mm editorial documentary perspective, restrained depth,
   cool-neutral daylight with warm oak/amber accents.
-- **Variation:** hero is an over-the-shoulder medium shot from behind of two people
-  sharing a captioning tablet on a cream sofa in daylight; inline-1 is a close detail,
-  hands only, showing a phone camera describing the kitchen; inline-2 is a high-angle
-  workspace with an empty scene bearing evidence, for checking answers against the
-  original letter.
+- **Variation:** hero (18 December glossy refresh) is a sweeping low-angle sculptural
+  scene of a blank glossy tablet with subtle tactile caption bars among clear glass
+  arches on a pale plinth against magenta and near-black; inline-1 and inline-2 retain the
+  original photographic kitchen and workspace scenes.
+
+## Series anchor — `ai-lip-reading` (Glossy Art-Magazine Editorial)
+
+- **Profile:** Vettriano OpenMind Foundation Glossy Art-Magazine Editorial
+  (`projectVisualProfiles.openmind`), with 6-part recipe [A]–[F] logged per image in
+  `vettriano-log.json`.
+- **Colour and surface:** neutral dark charcoal and off-white grounds with cobalt blue,
+  electric tangerine and coral pink accents; glossy lacquered resin, blown glass,
+  iridescent acrylic and brushed silver contrasted with soft matte clay, architectural
+  plaster and velvety rubber.
+- **Subject:** literal acoustic and soundwave forms throughout — sculptural soundwave
+  coils and glass acoustic lenses (hero), rippled glass acoustic lens with microphone
+  grille and tangerine torus rings (inline-1), and iridescent coral soundwave arcs with
+  a silver microphone capsule and clear lens (inline-2).
+- **Variation:** tight macro detail → straight-on gallery elevation → dynamic
+  three-quarter isometric; charcoal near-black → off-white/tangerine sweep → coral-pink
+  gradient.

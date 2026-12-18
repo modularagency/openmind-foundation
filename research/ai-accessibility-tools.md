@@ -41,3 +41,7 @@
 ## External link checks (HTTP 200, 17 December 2026)
 
 All candidate URLs were fetched live on 17 December 2026. The published article will use AbilityNet (Nov 2025), AbilityNet (Oct 2026), AbilityNet factsheet, ICO/CMA Nov 2026, and Ofcom June 2025, with at most one external link per paragraph and no keyword stuffing.
+
+## Hero refresh (18 December 2026)
+
+The photographic hero `ai-accessibility-tools-hero.webp` and its successor `ai-accessibility-tools-hero-shared-tablet.webp` were superseded by `public/media/news/ai-accessibility-tools-hero-tactile-tablet.webp` (1200×675 WebP), generated under the scoped Vettriano Glossy Art-Magazine Editorial profile (`project: "openmind"`): Magenta / Rose + Pure Black / Deep Charcoal; folded origami-like slabs; glossy enamel + crisp uncoated card; sweeping low-angle hero; soft two-tone magenta-to-charcoal gradient. Full recipe [A]–[F], seed 779673214 and iteration notes are in `vettriano-log.json`. Both superseded hero files were removed.
