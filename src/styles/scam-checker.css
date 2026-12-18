@@ -134,7 +134,7 @@
 .scam-card {
 	padding: var(--space-6);
 	border: 1px solid var(--scam-border);
-	border-radius: 20px;
+	border-radius: var(--om-card-radius);
 	background: var(--scam-surface);
 }
 
@@ -1059,7 +1059,7 @@
 
 .scam-card {
 	padding: clamp(24px, 2.4vw, 32px);
-	border-radius: 24px;
+	border-radius: var(--om-card-radius);
 	background:
 		linear-gradient(180deg, rgb(255 255 255 / 0.022), transparent 45%),
 		var(--scam-surface);
@@ -1493,10 +1493,6 @@
 		}
 	}
 
-	.scam-page__hero .scam-eyebrow {
-		animation: scam-rise 380ms var(--md-sys-motion-easing-standard) both;
-	}
-
 	.scam-page__hero h1 {
 		animation: scam-rise 420ms var(--md-sys-motion-easing-standard) 50ms both;
 	}
@@ -1889,7 +1885,7 @@
 .scam-checker-home .scam-card {
 	padding: clamp(24px, 2.4vw, 34px);
 	border: 1px solid rgb(255 255 255 / 0.085);
-	border-radius: 22px;
+	border-radius: var(--om-card-radius);
 	background: var(--md-sys-color-surface-container-low);
 	box-shadow: none;
 }
@@ -2736,11 +2732,6 @@
 	justify-content: space-between;
 	gap: var(--space-4);
 	flex-wrap: wrap;
-}
-
-.scam-chat__head .scam-eyebrow {
-	margin: 0 0 var(--space-2);
-	font-weight: 500;
 }
 
 .scam-chat__head h2 {

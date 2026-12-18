@@ -1,5 +1,9 @@
 # Material Design 3 tokens
 
+> The canonical, non-negotiable repository-wide specification is
+> [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md). Where this reference differs, the
+> design system file wins.
+
 `src/styles/tokens.css` is the single source of truth for colour, type,
 spacing, shape, elevation, motion and state. It follows the Material 3 token
 naming used by
@@ -72,20 +76,24 @@ spacing:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--gutter-mobile` | 20px | page and header inset below 768px |
-| `--gutter-tablet` | 40px | page and header inset from 768px |
-| `--gutter-desktop` | 80px | page, header and mega-menu inset from 1024px |
-| `--content-max` | 1320px | widest content rail |
+| `--om-gutter-mobile` / `--gutter-mobile` | 24px | page and header inset below 768px |
+| `--om-gutter-tablet` / `--gutter-tablet` | 48px | page and header inset from 768px |
+| `--om-gutter-desktop` / `--gutter-desktop` | 80px | page, header and mega-menu inset from 1280px |
+| `--om-content-max` / `--content-max` | 1440px | widest editorial container |
+| `--om-heading-max` | 32px | sitewide H1/H2/display ceiling |
+| `--om-card-radius` / `--radius-card` | 18px | cards and panels (16–20px range) |
+| `--om-card-border-hover` | rgb(255 255 255 / 0.24) | unified card hover/focus outline |
+| `--om-chat-clearance-bottom` | calc(52px + var(--space-8)) | bottom clearance for Ask Andromeda |
+| `--om-chat-clearance-right` | 144px | right clearance for dense editorial grids |
 | `--rail-offset` | 0px | optional indent for the editorial text rail |
 | `--rail-text-max` | 62ch | heading and intro measure |
-| `--rail-gap` | 48px | gap between rail text and adjacent content |
-| `--section-gap-sm` | 64px | band padding on mobile |
-| `--section-gap-md` | 96px | band padding from 768px |
-| `--section-gap-lg` | 128px | band padding from 1024px |
-| `--card-pad-md` | 28px | standard card padding |
-| `--card-pad-lg` | 40px | lead and feature card padding |
+| `--rail-gap` | 56px | gap between rail text and adjacent content |
+| `--section-gap-sm` | 72px | band padding on mobile |
+| `--section-gap-md` | 112px | band padding from 768px |
+| `--section-gap-lg` | 144px | band padding from 1024px |
+| `--card-pad-md` | 28px | compact and masonry card padding |
+| `--card-pad-lg` | 40px | featured split card padding |
 | `--grid-gap` | 28px | card and track gaps |
-| `--radius-card` | 24px | cards and panels |
 | `--radius-pill` | 9999px | buttons, chips, actions |
 
 Utility classes in `global.css` expose the same geometry: `.container`,
@@ -96,37 +104,40 @@ Utility classes in `global.css` expose the same geometry: `.container`,
 Every navigational card follows the same pattern so the whole card is a link,
 without nesting interactive elements or losing native browser behaviour.
 
-- Use `.card-interactive` on the card container (`<article>`, `<li>` or `<a>`)
-  and `.card-link` on the single primary article anchor (usually the title or
-  the card's only link). `.card-interactive` makes the container relative,
-  gives it a neutral hairline border, `cursor: pointer` and a `200ms ease-out`
-  border transition.
-- `.card-link::after` stretches an invisible overlay over the whole card, so
+- Use `.om-card-interactive` on the card container (`<article>`, `<li>` or
+  `<a>`) and `.om-card-link` on the single primary article anchor (usually the
+  title or the card's only link). `.om-card-interactive` makes the container
+  relative, gives it a neutral hairline border, `cursor: pointer` and a
+  `200ms ease-out` border transition. `.card-interactive` and `.card-link`
+  remain compatibility aliases for existing markup.
+- `.om-card-link::after` stretches an invisible overlay over the whole card, so
   the image, title, summary and empty padding all navigate to the same
   destination. Because it is a real anchor, Cmd-click and middle-click keep
   working normally.
 - Do not wrap buttons, secondary links or multiple interactive elements inside
   the primary `<a>`. If a card needs a secondary action or external link, keep
-  it as a sibling control and give it `.card-secondary` (or any button/link
-  inside `.card-interactive` is automatically lifted). Secondary controls sit
-  at `position: relative; z-index: 2`, above the stretched overlay.
+  it as a sibling control and give it `.om-card-secondary` (or any button/link
+  inside `.om-card-interactive` is automatically lifted). Secondary controls
+  sit at `position: relative; z-index: 2`, above the stretched overlay.
 - If the whole card is already a single anchor (for example a recovery card),
-  put `.card-interactive` on that anchor and do not add an inner `.card-link`.
+  put `.om-card-interactive` on that anchor and do not add an inner
+  `.om-card-link`.
 - Hover and keyboard focus use the same feedback everywhere: the border moves
-  to `rgba(255, 255, 255, 0.24)`; keyboard `:focus-visible` adds a `2px`
-  primary outline with `3px` offset. No layout shifts, image zoom or glow
-  shadows. `prefers-reduced-motion` disables the border transition.
+  to `--om-card-border-hover` (`rgba(255, 255, 255, 0.24)`); keyboard
+  `:focus-visible` adds a `2px` primary outline with `3px` offset. No layout
+  shifts, image zoom or glow shadows. `prefers-reduced-motion` disables the
+  border transition.
 - Static informational panels, disclosure panels, filters and form controls
   are not navigational cards and do not use this utility.
 
 Example:
 
 ```html
-<article class="card card-interactive">
+<article class="card om-card-interactive">
   <img src="…" alt="" />
-  <h3><a class="card-link" href="/guide">Guide title</a></h3>
+  <h3><a class="om-card-link" href="/guide">Guide title</a></h3>
   <p>Summary…</p>
-  <a class="btn btn--tonal card-secondary" href="https://example.org" target="_blank">
+  <a class="btn btn--tonal om-card-secondary" href="https://example.org" target="_blank">
     Visit site
   </a>
 </article>

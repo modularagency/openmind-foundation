@@ -202,7 +202,6 @@ export default function ScamChatPanel({ turns, onRetry, onReset }: ScamChatPanel
 		<section className="scam-chat" aria-labelledby="scam-chat-title">
 			<div className="scam-chat__head">
 				<div>
-					<p className="scam-eyebrow">Grounded triage</p>
 					<h2 id="scam-chat-title">What we can check next</h2>
 				</div>
 				<button type="button" className="scam-chat__reset" onClick={onReset}>

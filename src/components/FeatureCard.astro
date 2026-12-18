@@ -22,10 +22,10 @@ const {
 const imageFirst = Boolean(image);
 ---
 
-<article class:list={["feature-card", "card-interactive", imageFirst && "feature-card--image-first"]}>
+<article class:list={["feature-card", "om-card-interactive", imageFirst && "feature-card--image-first"]}>
 	<div class="feature-card__head">
 		<h3>
-			<a class="card-link" href={href}>{title}</a>
+			<a class="om-card-link" href={href}>{title}</a>
 		</h3>
 		<p>{body}</p>
 	</div>
@@ -135,7 +135,7 @@ const imageFirst = Boolean(image);
 		height: 100%;
 		padding: var(--card-padding);
 		background: var(--md-sys-color-surface-container-low);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--om-card-radius);
 	}
 
 	.feature-card:nth-child(even) {
@@ -177,14 +177,14 @@ const imageFirst = Boolean(image);
 		min-height: 256px;
 		padding: var(--space-6);
 		background: var(--md-sys-color-surface-container-lowest);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--om-card-radius);
 	}
 
 	.feature-card__visual--image {
 		padding: 0;
 		min-height: 0;
 		overflow: hidden;
-		border-radius: var(--radius-card);
+		border-radius: var(--om-card-radius);
 	}
 
 	.feature-card__image {
@@ -431,7 +431,7 @@ const imageFirst = Boolean(image);
 		.feature-card {
 			gap: var(--space-8);
 			padding: var(--card-padding-featured);
-			border-radius: var(--md-sys-shape-corner-xl);
+			border-radius: var(--om-card-radius);
 		}
 
 		.feature-card--image-first .feature-card__head,

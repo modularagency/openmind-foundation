@@ -1,5 +1,10 @@
 # Open Mind Foundation design system
 
+> **Canonical specification:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) is the
+> repository-wide source of truth for editorial voice, typography, spatial
+> rhythm, cards, motion and grid patterns. Where this older lookbook conflicts
+> with it, `DESIGN_SYSTEM.md` wins.
+
 The editorial look is token-driven. Change `src/styles/tokens.css`, not a page.
 `src/styles/global.css` holds the primitives that consume those tokens.
 
@@ -21,23 +26,23 @@ hue accents in the interface; primary is white ink.
 | outline | #8e918f |
 | outline-variant | #2a2a2c |
 
-Cards and bands separate by tone and whitespace only. Borders are reserved for
-text inputs and keyboard focus rings.
+Cards and bands separate by tone and whitespace. Navigational cards follow the
+canonical stretched-link and subtle neutral hover/focus outline rule in
+`DESIGN_SYSTEM.md`; static surface borders remain restrained.
 
 ## Layout
 
 | Token | Value |
 | --- | --- |
-| --gutter-mobile | 20px |
-| --gutter-tablet | 40px |
-| --gutter-desktop | 80px |
-| --content-max | 1320px |
+| --om-gutter-mobile / tablet / desktop | 24 / 48 / 80px |
+| --om-content-max | 1440px |
 | --rail-text-max | 62ch |
 | --section-gap-sm / md / lg | 72 / 112 / 144px |
-| --card-pad-md / lg | 32 / 48px |
-| --grid-gap / --grid-gap-loose | 32 / 48px |
+| --card-pad-md / lg | 28 / 40px |
+| --grid-gap / --grid-gap-loose | 28 / 48px |
 | --rail-gap | 56px |
-| --radius-card / --radius-pill | 24px / 9999px |
+| --om-card-radius / --radius-card | 18px |
+| --radius-pill | 9999px |
 
 `.container` applies the gutters and content max. `.rail` limits headings and
 intro copy to the text measure. `.edge-bleed` lets a row span the viewport
@@ -53,10 +58,9 @@ body copy uses a 1.7 line-height and a 62–65ch measure.
 
 | Role | Token | Size |
 | --- | --- | --- |
-| Display | --text-display-lg | 56px |
-| H1 | --text-h1 | 44px |
-| H2 | --text-h2 | 36px |
+| Display / H1 / H2 ceiling | --om-heading-max | 32px |
 | H3 | --text-h3 | 24px |
+| H4 | --text-h4 | 20px |
 | Body | --text-body | 17px |
 | Lead | --text-lead | 19px |
 | UI | --text-ui | 15px |
@@ -70,9 +74,10 @@ heading, never a small uppercase label above it.
 ## Cards and actions
 
 Cards use `--card-pad-md` (or `--card-pad-lg` for lead and feature cards),
-`--radius-card` corners, no border and no shadow. They lift one surface tier on
-hover and one tier again inside tinted bands; the only hover change is colour.
-Actions sit at the bottom of the card as borderless pills on
+`--radius-card` corners and no resting shadow. Navigational cards use the
+canonical `.om-card-interactive` / `.om-card-link` stretched-link rule and
+subtle neutral hover/focus outline in `DESIGN_SYSTEM.md`; static cards separate
+by tone. Actions sit at the bottom of the card as borderless pills on
 `surface-container-highest`, with white labels and nothing beneath them.
 
 Tool cards lead with a 48px icon badge at 14px radius and 8px inner padding on
@@ -91,9 +96,11 @@ slugs and falls back to the course pathway so CMS courses never render empty.
 ## Rules
 
 - No green or blue accents, gradients or fallbacks.
-- No decorative borders, shadows on cards, or coloured focus tints.
+- No decorative borders, card shadows or coloured focus tints; only the
+  canonical navigational card hairline and focus outline in `DESIGN_SYSTEM.md`.
 - Spacing, padding, gaps, radii and sizes are multiples of 4px.
 - Read content through the shared components; do not re-tune sections per page.
+- `DESIGN_SYSTEM.md` is canonical wherever this lookbook differs.
 
 ## Glass menus
 

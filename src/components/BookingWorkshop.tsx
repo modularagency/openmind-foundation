@@ -322,7 +322,6 @@ export default function BookingWorkshop({
 			data-booking-widget
 		>
 			<header className="bw-head">
-				<p className="bw-eyebrow">Paid workshops</p>
 				<h2 id="bw-title">Book a place</h2>
 				<p className="bw-intro">
 					Choose a city and a date, then add your details. The price includes
@@ -472,7 +471,6 @@ export default function BookingWorkshop({
 					tabIndex={-1}
 					role="status"
 				>
-					<p className="bw-eyebrow">Place held</p>
 					<h3>We have your details, {confirmation.name.split(" ")[0]}.</h3>
 					<p>
 						Your place on the {confirmation.location.city} workshop is

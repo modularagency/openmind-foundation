@@ -4,6 +4,22 @@
 :root {
 	color-scheme: dark;
 
+	/* ------------------------------------------- OpenMind design system */
+	/* Canonical sitewide ceiling for all H1/H2 and display headings. Anchored
+	   to the computed 32px font-size of the homepage reference heading
+	   "What's happening, without the waffle" (.section-heading h2 via --text-h2). */
+	--om-heading-max: 32px;
+	--om-gutter-mobile: 24px;
+	--om-gutter-tablet: 48px;
+	--om-gutter-desktop: 80px;
+	--om-content-max: 1440px;
+	--om-card-radius: 18px;
+	--om-card-border: rgb(255 255 255 / 0.08);
+	--om-card-border-hover: rgb(255 255 255 / 0.24);
+	/* Floating Ask Andromeda clearance. */
+	--om-chat-clearance-bottom: calc(52px + var(--space-8));
+	--om-chat-clearance-right: 144px;
+
 	/* ---------------------------------------------------------------- Color */
 	/* Editorial dark neutral: charcoal canvas, white ink, no hue accents. */
 	--md-sys-color-background: #131314;
@@ -120,7 +136,7 @@
 	--md-sys-shape-corner-full: 9999px;
 
 	/* Editorial aliases */
-	--radius-card: 24px;
+	--radius-card: var(--om-card-radius);
 	--radius-hero: 32px;
 	--radius-pill: 9999px;
 
@@ -188,10 +204,10 @@
 
 	/* ------------------------------------------------------------ Layout */
 	/* Page geometry. Everything below is derived from these, not per page. */
-	--gutter-mobile: 20px;
-	--gutter-tablet: 40px;
-	--gutter-desktop: 80px;
-	--content-max: 1320px;
+	--gutter-mobile: var(--om-gutter-mobile);
+	--gutter-tablet: var(--om-gutter-tablet);
+	--gutter-desktop: var(--om-gutter-desktop);
+	--content-max: var(--om-content-max);
 	--container-reading: 760px;
 	--rail-offset: 0px;
 	--rail-text-max: 62ch;
@@ -211,11 +227,11 @@
 	--section-space: var(--section-gap-lg);
 
 	/* Card and track geometry */
-	--card-pad-md: 32px;
-	--card-pad-lg: 48px;
+	--card-pad-md: 28px;
+	--card-pad-lg: 40px;
 	--card-padding: var(--card-pad-md);
 	--card-padding-featured: var(--card-pad-lg);
-	--grid-gap: 32px;
+	--grid-gap: 28px;
 	--grid-gap-loose: 48px;
 
 	/* ------------------------------------------------------------- Type */
@@ -223,9 +239,6 @@
 		BlinkMacSystemFont, "Segoe UI", sans-serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
 		monospace;
-
-	/* Canonical sitewide ceiling for all H1/H2 and section titles. */
-	--om-heading-max: 32px;
 
 	/* Display / hero — tight tracking, calm weights */
 	--text-display-lg: var(--om-heading-max);
@@ -239,7 +252,7 @@
 	--text-h2: var(--om-heading-max);
 	--text-h3: 24px;
 	--text-h4: 20px;
-	--leading-heading: 1.28;
+	--leading-heading: 1.22;
 	--tracking-heading: -0.02em;
 	/* Card titles wrap on dark surfaces, often to two lines, so they get
 	   more air than page headings without reading loose. */

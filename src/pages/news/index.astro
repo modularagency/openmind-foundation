@@ -78,28 +78,28 @@ const items = posts.map((post) => {
 	.news-page {
 		--container-max: none;
 		width: 100%;
-		max-width: 1440px;
+		max-width: var(--om-content-max);
 		margin-inline: auto;
 		/* Reserve bottom clearance for the floating Ask Andromeda control. */
-		padding-bottom: calc(52px + var(--space-20));
-		scroll-padding-bottom: calc(52px + var(--space-20));
+		padding-bottom: calc(var(--om-chat-clearance-bottom) + var(--space-10));
+		scroll-padding-bottom: calc(var(--om-chat-clearance-bottom) + var(--space-10));
 	}
 
 	/* Responsive news shell: 24px mobile, 48px tablet/laptop, 80px desktop. */
 	.news-page :global(.container) {
 		max-width: none;
-		padding-inline: 24px;
+		padding-inline: var(--om-gutter-mobile);
 	}
 
 	@media (min-width: 768px) {
 		.news-page :global(.container) {
-			padding-inline: 48px;
+			padding-inline: var(--om-gutter-tablet);
 		}
 	}
 
 	@media (min-width: 1280px) {
 		.news-page :global(.container) {
-			padding-inline: 80px;
+			padding-inline: var(--om-gutter-desktop);
 		}
 	}
 

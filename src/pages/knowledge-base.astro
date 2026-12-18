@@ -135,7 +135,7 @@ const guides = [
 			<ul class="kb-grid">
 				{
 					guides.map((guide) => (
-						<li class="kb-card card-interactive">
+						<li class="kb-card om-card-interactive">
 							<figure class="kb-card__media">
 								<img
 									src={guide.image.src}
@@ -148,11 +148,11 @@ const guides = [
 							</figure>
 							<div class="kb-card__body">
 								<h3>
-									<a class="card-link" href={guide.href}>{guide.title}</a>
+									<a class="om-card-link" href={guide.href}>{guide.title}</a>
 								</h3>
 								<p>{guide.summary}</p>
 							</div>
-							<a class="btn btn--tonal kb-card__action card-secondary" href={guide.href}>
+							<a class="btn btn--tonal kb-card__action om-card-secondary" href={guide.href}>
 								{guide.label}
 								<Icon name="arrow_forward" size={16} />
 							</a>

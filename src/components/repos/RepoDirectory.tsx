@@ -86,14 +86,14 @@ export default function RepoDirectory({ repos }: Props) {
 				<ul className="repo-grid">
 					{results.map((repo) => (
 						<li key={repo.slug}>
-							<article className="repo-card card-interactive">
+							<article className="repo-card om-card-interactive">
 								<span className="repo-card__tag">
 									{repoCategoryLabels[repo.category]}
 								</span>
 								<h3>{repo.name}</h3>
 								<p>{repo.description}</p>
 								<a
-									className="btn btn--tonal repo-card__action card-link"
+									className="btn btn--tonal repo-card__action om-card-link"
 									href={repo.url}
 									target="_blank"
 									rel="noopener noreferrer"

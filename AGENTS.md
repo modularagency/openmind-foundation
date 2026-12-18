@@ -3,6 +3,13 @@
 Astro 7 + EmDash 1.7 CMS on Cloudflare Workers (D1 `DB`, R2 `MEDIA`).
 Public site for openmind.foundation: beginner AI literacy and digital safety.
 
+**Mandatory design system:** read [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) before
+creating or editing any page, component, stylesheet, card, copy block or
+metadata field. It is the canonical, non-negotiable repository-wide design
+specification; do not improvise tokens, type scales, gutters, card patterns,
+motion or layouts. Use `src/styles/tokens.css` and `src/styles/global.css`
+utilities first.
+
 ## Commands
 
 ```bash
@@ -24,13 +31,14 @@ npx wrangler deploy --dry-run
 
 | Path | Purpose |
 | --- | --- |
+| `DESIGN_SYSTEM.md` | Canonical repository-wide design system specification |
 | `seed/seed.json` | Content model + starter entries (courses, ai_tools, news_posts) |
 | `src/lib/types.ts` | View-model types and label maps |
 | `src/lib/content.ts` | EmDash queries with starter-content fallback |
 | `src/data/starter-content.ts` | Typed fallback data (mirrors the seed) |
 | `src/lib/view-models.ts` | Entry → view mapping |
-| `src/styles/tokens.css` | Light M3 tokens, 4px grid, type scale (the only colour source) |
-| `src/styles/global.css` | Primitives: `.btn`, `.chip`, `.badge`, `.card` |
+| `src/styles/tokens.css` | Canonical `--om-*` design tokens, 4px grid, type scale (the only colour source) |
+| `src/styles/global.css` | Primitives: `.btn`, `.chip`, `.badge`, `.card`, `.om-card-link` |
 | `src/components/` | Header, footer, cards, ToolDirectory.tsx, ScamChecker.tsx |
 | `src/pages/` | All routes, server-rendered |
 | `docs/CONTENT-GUIDE.md` | Editor handover guide |
@@ -39,11 +47,16 @@ npx wrangler deploy --dry-run
 
 - Content pages are server-rendered (`output: "server"`). No `getStaticPaths()`
   for CMS content.
+- Follow `DESIGN_SYSTEM.md` exactly in every edit: literal page titles, zero
+  bold formatting, no eyebrow labels, `--om-heading-max` ceiling, 1440px
+  editorial container with 24/48/80px gutters, `.om-card-interactive` +
+  `.om-card-link` stretched cards, stable two-column layouts, reduced-motion
+  scroll choreography and the approved news/masonry pattern.
 - Page H1s and browser titles are plain, literal, factual page names with no
   taglines, puns or questions (for example "AI Glossary", "Scam Checker",
   "Courses", "OpenMind™ News", "About OpenMind Foundation"). The `<title>` and
   OpenGraph title mirror the H1; the meta description is a factual summary.
-  See `docs/CONTENT-GUIDE.md`.
+  See `DESIGN_SYSTEM.md` and `docs/CONTENT-GUIDE.md`.
 - Read content through `src/lib/content.ts`, never `getEmDashCollection`
   directly in a page, so empty-database fallback keeps working.
 - Keep view-model mapping in `view-models.ts`; components take `CourseView`,

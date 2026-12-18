@@ -28,7 +28,7 @@ const gridItems = items.slice(2);
 		leadItems.length > 0 && (
 			<div class="news-lead" aria-label="Featured articles">
 				{leadItems.map((item, index) => (
-					<article class="lead-card card-interactive" data-news-reveal>
+					<article class="lead-card om-card-interactive" data-news-reveal>
 						{item.image && (
 							<div class="lead-card__media">
 								<img
@@ -50,7 +50,7 @@ const gridItems = items.slice(2);
 								)}
 							</p>
 							<h2>
-								<a class="lead-card-link card-link" href={item.href}>{item.title}</a>
+								<a class="lead-card-link om-card-link" href={item.href}>{item.title}</a>
 							</h2>
 							{item.summary && <p class="lead-card__summary">{item.summary}</p>}
 						</div>
@@ -72,7 +72,7 @@ const gridItems = items.slice(2);
 	<div class="feed__masonry">
 		{
 			gridItems.map((item) => (
-				<article class="feed__card card-interactive" data-news-reveal>
+				<article class="feed__card om-card-interactive" data-news-reveal>
 					{item.image && (
 						<div class="feed__media">
 							<img
@@ -94,7 +94,7 @@ const gridItems = items.slice(2);
 							)}
 						</p>
 						<h3>
-							<a class="feed__card-link card-link" href={item.href}>{item.title}</a>
+							<a class="feed__card-link om-card-link" href={item.href}>{item.title}</a>
 						</h3>
 						{item.summary && <p class="feed__summary">{item.summary}</p>}
 						<span class="feed__link" aria-hidden="true">
@@ -150,19 +150,18 @@ const gridItems = items.slice(2);
 
 	.lead-card {
 		--card-border: transparent;
-		--card-border-hover: rgb(255 255 255 / 0.14);
 		display: grid;
 		gap: var(--space-5);
 		align-content: start;
 		min-width: 0;
-		border-radius: var(--md-sys-shape-corner-md);
+		border-radius: var(--om-card-radius);
 	}
 
 	.lead-card__media {
 		display: block;
 		overflow: hidden;
 		aspect-ratio: 16 / 10;
-		border-radius: var(--md-sys-shape-corner-md);
+		border-radius: var(--om-card-radius);
 		background: var(--md-sys-color-surface-container-high);
 	}
 
@@ -219,7 +218,7 @@ const gridItems = items.slice(2);
 
 	.feed__head h2 {
 		margin: 0;
-		font-size: var(--text-h2);
+		font-size: var(--text-h3);
 		font-weight: 500;
 		line-height: var(--leading-heading);
 		letter-spacing: var(--tracking-heading);
@@ -249,7 +248,7 @@ const gridItems = items.slice(2);
 		break-inside: avoid;
 		-webkit-column-break-inside: avoid;
 		page-break-inside: avoid;
-		border-radius: var(--md-sys-shape-corner-md);
+		border-radius: var(--om-card-radius);
 		background:
 			linear-gradient(
 				155deg,
@@ -414,7 +413,7 @@ const gridItems = items.slice(2);
 		}
 
 		.news-feed {
-			padding-right: 144px;
+			padding-right: var(--om-chat-clearance-right);
 		}
 	}
 

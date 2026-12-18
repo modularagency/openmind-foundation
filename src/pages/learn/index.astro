@@ -220,7 +220,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	<section class="learn-hero">
 		<div class="container learn-hero__grid">
 			<div class="learn-hero__copy">
-				<p class="learn-hero__eyebrow">Learning hub</p>
 				<h1>Learning Hub</h1>
 				<p class="learn-hero__lead">
 					Plain-English lessons, guides and step-by-step modules for everyday
@@ -332,7 +331,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="concept-grid">
 				{
 					concepts.map((concept) => (
-						<li class="concept-card card-interactive">
+						<li class="concept-card om-card-interactive">
 							<figure class="concept-card__media">
 								<img
 									src={concept.image.src}
@@ -345,7 +344,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 							</figure>
 							<p class="concept-card__meta">{concept.meta}</p>
 							<h3>
-								<a class="card-link" href={concept.href}>{concept.title}</a>
+								<a class="om-card-link" href={concept.href}>{concept.title}</a>
 							</h3>
 							<p class="concept-card__summary">{concept.summary}</p>
 						</li>
@@ -368,7 +367,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="module-list">
 				{
 					modules.map((module) => (
-						<li class="module-row card-interactive">
+						<li class="module-row om-card-interactive">
 							<figure class="module-row__thumb">
 								<img
 									src={module.image.src}
@@ -382,7 +381,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 							<div class="module-row__body">
 								<p class="module-row__meta">{module.meta}</p>
 								<h3>
-									<a class="card-link" href={module.href}>{module.title}</a>
+									<a class="om-card-link" href={module.href}>{module.title}</a>
 								</h3>
 								<p class="module-row__summary">{module.summary}</p>
 							</div>
@@ -405,10 +404,10 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="guide-grid">
 				{
 					guides.map((guide) => (
-						<li class="guide-card card-interactive">
+						<li class="guide-card om-card-interactive">
 							<p class="guide-card__kind">{guide.kind}</p>
 							<h3>
-								<a class="card-link" href={guide.href}>{guide.title}</a>
+								<a class="om-card-link" href={guide.href}>{guide.title}</a>
 							</h3>
 							<p class="guide-card__summary">{guide.summary}</p>
 							<span class="guide-card__more" aria-hidden="true">
@@ -425,7 +424,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	<section class="section section--tint" id="start">
 		<div class="container spotlight">
 			<div class="spotlight__copy">
-				<p class="spotlight__eyebrow">Featured course</p>
 				<h2>Your first hour, step by step</h2>
 				<p class="spotlight__lead">
 					A short, friendly course for anyone who has ever felt this was not meant
@@ -502,14 +500,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 		display: grid;
 		align-content: center;
 		justify-items: start;
-	}
-
-	.learn-hero__eyebrow,
-	.spotlight__eyebrow {
-		color: var(--md-sys-color-outline);
-		font-size: var(--text-caption);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.learn-hero h1 {
@@ -718,7 +708,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 		align-content: start;
 		gap: var(--space-3);
 		padding: var(--space-4) var(--space-4) var(--space-6);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--om-card-radius);
 		background: var(--md-sys-color-surface-container-low);
 	}
 
@@ -781,7 +771,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 		align-items: center;
 		gap: var(--space-4);
 		padding: var(--space-3);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--om-card-radius);
 		background: var(--md-sys-color-surface-container-high);
 	}
 
@@ -850,7 +840,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 		align-content: start;
 		gap: var(--space-3);
 		padding: var(--space-6);
-		border-radius: var(--md-sys-shape-corner-lg);
+		border-radius: var(--om-card-radius);
 		background: var(--md-sys-color-surface-container);
 	}
 

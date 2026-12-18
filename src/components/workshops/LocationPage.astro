@@ -26,7 +26,6 @@ const bookingHref = `/book?location=${location.id}`;
 	<section class="city-hero">
 		<div class="container city-hero__grid">
 			<div class="city-hero__copy">
-				<p class="city-eyebrow">Paid workshop · {location.region}</p>
 				<h1>{location.seoTitle}</h1>
 				<p class="lead">{location.blurb}</p>
 				<div class="city-actions">
@@ -188,13 +187,6 @@ const bookingHref = `/book?location=${location.id}`;
 		display: grid;
 		gap: var(--space-10);
 		align-items: start;
-	}
-
-	.city-eyebrow {
-		color: var(--md-sys-color-outline);
-		font-size: var(--text-caption);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 	}
 
 	.city-hero h1 {

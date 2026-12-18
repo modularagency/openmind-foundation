@@ -105,7 +105,8 @@ Every new route defaults to a literal title with no tagline in the H1.
 The page's `<title>` and OpenGraph title must mirror its literal H1, and the meta
 description should be a factual one-sentence summary of what the page contains.
 Keep copy in UK English and do not add bold styling to headings, labels or UI
-strings.
+strings. The full canonical rules for editors and developers are in
+[DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md).
 
 Every page passes its title and description to the shared layout, which appends
 `— OpenMind™ Foundation`, keeps descriptions under 160 characters and keeps the
