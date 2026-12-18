@@ -257,7 +257,7 @@ h2 + .lead,
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: var(--space-2);
+	gap: var(--pill-gap);
 	min-height: var(--control-height);
 	padding: 0 var(--space-6);
 	border: var(--hairline) solid transparent;
@@ -359,9 +359,9 @@ h2 + .lead,
 .chip {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--space-2);
-	min-height: var(--control-height-compact);
-	padding: var(--space-2) var(--space-4);
+	gap: var(--pill-gap);
+	min-height: var(--pill-min-height);
+	padding: var(--pill-padding-block) var(--pill-padding-inline);
 	border: 0;
 	border-radius: var(--radius-pill);
 	background: var(--md-sys-color-surface-container-high);

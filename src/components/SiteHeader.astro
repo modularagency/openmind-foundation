@@ -483,8 +483,9 @@ const compactLinks = [
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: var(--control-height-compact);
-		padding: 0 var(--space-4);
+		gap: var(--pill-gap);
+		min-height: var(--pill-min-height);
+		padding: 0 var(--pill-padding-inline);
 		border: 0;
 		border-radius: var(--radius-pill);
 		background: transparent;
@@ -601,8 +602,8 @@ const compactLinks = [
 	}
 
 	.mega__cta {
-		min-height: var(--control-height-compact);
-		padding-inline: var(--space-5);
+		min-height: var(--pill-min-height);
+		padding-inline: var(--pill-padding-inline);
 		flex: none;
 		background: var(--mega-action-surface);
 		border-color: var(--mega-item-border);
@@ -690,7 +691,8 @@ const compactLinks = [
 	}
 
 	.btn--header {
-		padding-inline: var(--space-5);
+		gap: var(--pill-gap);
+		padding-inline: var(--pill-padding-inline);
 		background: var(--md-sys-color-surface-container-high);
 		color: var(--md-sys-color-on-surface);
 		box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
@@ -706,8 +708,9 @@ const compactLinks = [
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		min-height: var(--control-height-compact);
-		padding: 0 var(--space-4);
+		gap: var(--pill-gap);
+		min-height: var(--pill-min-height);
+		padding: 0 var(--pill-padding-inline);
 		border-radius: var(--radius-pill);
 		box-shadow: inset 0 0 0 1px transparent;
 		color: var(--md-sys-color-on-surface-variant);

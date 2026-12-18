@@ -172,6 +172,11 @@
 	--anchor-offset: 160px;
 	--control-height: 44px;
 	--control-height-compact: 40px;
+	/* Shared pill metrics for quick prompts, header links and utility pills. */
+	--pill-padding-inline: var(--space-4);
+	--pill-padding-block: var(--space-2);
+	--pill-gap: var(--space-2);
+	--pill-min-height: var(--control-height-compact);
 	/* Roomier control used by the chat composer, where 16px text sets the
 	   optical size and the send pill has to match it exactly. */
 	--control-height-lg: 48px;

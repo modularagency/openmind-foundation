@@ -171,13 +171,14 @@ interface SituationCard {
 	mode: Mode;
 }
 
+// Tech pop-up and remote-access guidance stays available in the guided check,
+// triage chat, scam library and recovery guides. The hero row keeps only the
+// four recurring quick prompts plus the live-contact shortcut.
 const SITUATION_CARDS: SituationCard[] = [
 	{ id: "bank-text", title: "Bank text", icon: "bank", mode: "triage" },
 	{ id: "delivery-fee", title: "Delivery fee", icon: "parcel", mode: "triage" },
 	{ id: "hmrc-call", title: "HMRC call", icon: "phone", mode: "triage" },
 	{ id: "strange-link", title: "Strange link", icon: "link", mode: "triage" },
-	{ id: "tech-popup", title: "Tech pop-up", icon: "popup", mode: "triage" },
-	{ id: "remote-access", title: "Remote access", icon: "remote", mode: "triage" },
 ];
 
 const SITUATION_LABELS: Record<SituationId, string> = {
