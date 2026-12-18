@@ -50,9 +50,11 @@ photography of everyday British homes and ordinary routines, not technology adve
 - **Texture vocabulary:** warm oak grain, wool knit, cream paper and matte ceramic.
 - **Lens and colour feel:** 35mm editorial documentary perspective, restrained depth,
   cool-neutral daylight with warm oak/amber accents.
-- **Variation:** rotate shot type, POV, composition and human presence across hero,
-  inline-1 and inline-2 so each frame depicts a distinct moment while staying clearly
-  part of one household series.
+- **Variation:** hero is a close detail of an older hand lifting a landline receiver on
+  an oak sideboard beside an envelope and teapot; inline-1 is a wide establishing shot
+  from behind of an older woman at a kitchen table; inline-2 is an empty hall-table scene
+  with evidence. Rotate subject, framing and props so no two heroes reuse the same
+  older-woman-at-table template.
 
 ## Series anchor — `ai-accessibility-tools`
 
@@ -61,7 +63,8 @@ photography of everyday British homes and ordinary routines, not technology adve
 - **Texture vocabulary:** warm oak grain, cream paper, matte ceramic and soft wool knit.
 - **Lens and colour feel:** 35mm editorial documentary perspective, restrained depth,
   cool-neutral daylight with warm oak/amber accents.
-- **Variation:** hero is a wide establishing shot from behind with the reader at the
-  table; inline-1 is a close detail, hands only, showing a phone camera describing the
-  kitchen; inline-2 is a high-angle workspace with an empty scene bearing evidence, for
-  checking answers against the original letter.
+- **Variation:** hero is an over-the-shoulder medium shot from behind of two people
+  sharing a captioning tablet on a cream sofa in daylight; inline-1 is a close detail,
+  hands only, showing a phone camera describing the kitchen; inline-2 is a high-angle
+  workspace with an empty scene bearing evidence, for checking answers against the
+  original letter.

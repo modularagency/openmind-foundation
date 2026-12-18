@@ -1,5 +1,25 @@
 # Editorial visual assets
 
+## News article heroes — distinctness rule
+
+Every news article's `featured_image` must be a unique file generated from a
+topic-specific scene brief, not a reused kitchen-table template. Vettriano seeds are
+derived per `<date><project><slug>-<slot>`; never reuse an older-woman/older-man
+wardrobe, prop, room or copy-space arrangement from an adjacent article just because it
+matches the lookbook palette. Keep the calm OpenMind palette, but rotate subject,
+framing, props and lighting direction so each hero is recognisable on its own.
+
+Before publishing, run:
+
+```bash
+npm run qa:images
+```
+
+This checks that every published article image exists, that no two articles share a
+`src` or byte-identical hash, and that recent Vettriano hero prompts do not repeat the
+same subject/wardrobe/prop/composition template. Record `seedAxes` on each Vettriano
+hero entry in `vettriano-log.json` so future collision audits have the data.
+
 A cohesive library of punchy, text-free visuals for the course, workshop and
 community pages. Everything lives in `public/images/editorial/` and is exposed
 through `src/data/editorial-visuals.ts`.

@@ -21,6 +21,7 @@
 		"sync:tools": "node scripts/sync-tools-seed.mjs",
 		"seo:audit": "node scripts/seo-audit.mjs",
 		"qa:scam-links": "node scripts/check-scam-links.mjs",
+		"qa:images": "node scripts/check-featured-images.mjs",
 		"lint:articles": "node scripts/audit-articles.mjs seed/seed.json",
 		"publish:article": "node scripts/publish-article.mjs",
 		"article:generate": "node scripts/generate-article.mjs"
