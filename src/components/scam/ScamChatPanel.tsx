@@ -78,11 +78,11 @@ function EscalationCard({
 							: "Because you may feel pressured or unsafe, start with these steps."}
 				</p>
 			)}
-			<ul>
+			<div className="scam-chat__escalation-body">
 				{steps.map((step) => (
-					<li key={step}>{step}</li>
+					<p key={step}>{step}</p>
 				))}
-			</ul>
+			</div>
 		</aside>
 	);
 }
@@ -130,8 +130,10 @@ function ResponseView({ response }: { response: ScamChatResponse }) {
 				)}
 			</div>
 
-			<h3 className="scam-chat__topic">{guidance.topic}</h3>
-			<p className="scam-chat__summary">{guidance.summary}</p>
+			<div className="scam-chat__intro">
+				<h3 className="scam-chat__topic">{guidance.topic}</h3>
+				<p className="scam-chat__summary">{guidance.summary}</p>
+			</div>
 
 			{guidance.escalation_active && (
 				<EscalationCard
@@ -146,7 +148,9 @@ function ResponseView({ response }: { response: ScamChatResponse }) {
 				<h4>{fallback ? "Safe general steps" : "Do this first"}</h4>
 				<ol>
 					{guidance.action_steps.map((step) => (
-						<li key={step}>{step}</li>
+						<li key={step}>
+							<span>{step}</span>
+						</li>
 					))}
 				</ol>
 			</section>
@@ -247,7 +251,7 @@ export default function ScamChatPanel({ turns, onRetry, onReset }: ScamChatPanel
 							{turn.status === "error" && (
 								<div className="scam-chat__error" role="alert">
 									<p>
-										<strong>We could not fetch guidance just now.</strong>{" "}
+										We could not fetch guidance just now.{" "}
 										{turn.error ?? "Check your connection and try again."}
 									</p>
 									<div className="scam-chat__actions">
