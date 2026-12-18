@@ -68,6 +68,9 @@ const items = posts.map((post) => {
 
 <style>
 	.news-page {
+		/* Fluid desktop width: the shared 80px page gutter is the outer margin,
+		   so the news wrapper, intro, feed band and grid all line up at ~80px. */
+		--container-max: none;
 		/* Leave a clear bottom margin so the floating Ask Andromeda control
 		   never sits over the last row of article cards or their links. */
 		padding-bottom: calc(52px + var(--space-20));
@@ -95,14 +98,6 @@ const items = posts.map((post) => {
 
 	.feed-section {
 		padding-top: var(--space-16);
-	}
-
-	/* Keep the article grid's right edge clear of the fixed Ask Andromeda
-	   control on desktop and landscape tablets. */
-	@media (min-width: 1024px) {
-		.feed-section .container {
-			padding-right: 220px;
-		}
 	}
 
 	@media (max-width: 960px) {
