@@ -22,6 +22,8 @@ const items = posts.map((post) => {
 		href: `/news/${post.slug}`,
 		image: visual.src,
 		imageAlt: visual.alt,
+		imageWidth: visual.width,
+		imageHeight: visual.height,
 	};
 });
 ---
@@ -30,41 +32,50 @@ const items = posts.map((post) => {
 	title="AI news, without the waffle"
 	description="Plain-English AI news, guides and explainers: what happened, why it matters, and what to do about it in ordinary life. No hype, no waffle."
 >
-	<section class="blog-hero">
-		<div class="container blog-hero__copy">
-			<h1>AI news and guides, without the hype</h1>
-			<p class="lead">
-				Short explainers on the stories that affect ordinary life, written for
-				people who were never taught any of this. No jargon, no doom, and no
-				account needed to read.
-			</p>
-		</div>
-	</section>
+	<div class="news-page">
+		<section class="blog-hero">
+			<div class="container blog-hero__copy">
+				<h1>AI news and guides, without the hype</h1>
+				<p class="lead">
+					Short explainers on the stories that affect ordinary life, written for
+					people who were never taught any of this. No jargon, no doom, and no
+					account needed to read.
+				</p>
+			</div>
+		</section>
 
-	<section class="section feed-section">
-		<div class="container">
-			<IndexFeed
-				heading="Our latest guides and updates"
-				intro="Newest first. Every entry says what happened, why it matters in plain English, and what you can do about it."
-				items={items}
-			/>
-		</div>
-	</section>
+		<section class="section feed-section">
+			<div class="container">
+				<IndexFeed
+					heading="Our latest guides and updates"
+					intro="Newest first. Every entry says what happened, why it matters in plain English, and what you can do about it."
+					items={items}
+				/>
+			</div>
+		</section>
 
-	<DiscoveryBand
-		title="See more from OpenMind™ Foundation"
-		body="The journal is one part of the work. Start with a short course, check a tool before you use it, or ask a beginner question in the forum."
-		links={[
-			{ label: "Browse courses", href: "/courses" },
-			{ label: "AI tool directory", href: "/tools" },
-			{ label: "Community forum", href: "/forum" },
-		]}
-	/>
+		<DiscoveryBand
+			title="See more from OpenMind™ Foundation"
+			body="The journal is one part of the work. Start with a short course, check a tool before you use it, or ask a beginner question in the forum."
+			links={[
+				{ label: "Browse courses", href: "/courses" },
+				{ label: "AI tool directory", href: "/tools" },
+				{ label: "Community forum", href: "/forum" },
+			]}
+		/>
+	</div>
 </Base>
 
 <style>
+	.news-page {
+		/* Leave a clear bottom margin so the floating Ask Andromeda control
+		   never sits over the last row of article cards or their links. */
+		padding-bottom: calc(52px + var(--space-20));
+		scroll-padding-bottom: calc(52px + var(--space-20));
+	}
+
 	.blog-hero {
-		padding-block: var(--space-16) var(--space-12);
+		padding-block: var(--space-20) var(--space-16);
 	}
 
 	.blog-hero__copy {
@@ -83,12 +94,24 @@ const items = posts.map((post) => {
 	}
 
 	.feed-section {
-		padding-top: 0;
+		padding-top: var(--space-16);
+	}
+
+	/* Keep the article grid's right edge clear of the fixed Ask Andromeda
+	   control on desktop and landscape tablets. */
+	@media (min-width: 1024px) {
+		.feed-section .container {
+			padding-right: 220px;
+		}
 	}
 
 	@media (max-width: 960px) {
 		.blog-hero {
-			padding-block: var(--space-10) var(--space-10);
+			padding-block: var(--space-12) var(--space-10);
+		}
+
+		.feed-section {
+			padding-top: var(--space-12);
 		}
 	}
 </style>
