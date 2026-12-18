@@ -214,7 +214,7 @@ const homeChecks = [
 	["top repos nav", 'href="/repos"'],
 	["top repos demo lab", "Google Gemini DemoLab"],
 	["top repos craft anything", "Craft Anything"],
-	["community story", "Built with communities, not just for them"],
+	["community story", "Everyday AI, shaped by everyday people"],
 	["news card image", 'class="news-card__media"'],
 	["news card action", 'class="btn btn--tonal news-card__action"'],
 	["sole-trader disclosure", "John Douglas MacKay trading as Open Mind Foundation"],
