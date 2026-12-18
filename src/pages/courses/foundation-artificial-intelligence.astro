@@ -288,16 +288,15 @@ const firstPreview = outline.modules
 	}
 
 	.paid-hero h1 {
-		font-size: min(clamp(40px, 5vw + 10px, 72px), var(--om-heading-max));
-		line-height: 1.03;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 15ch;
 	}
 
 	.paid-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		max-width: 48ch;
 	}
 
@@ -346,16 +345,15 @@ const firstPreview = outline.modules
 	.outcomes__head h2,
 	.syllabus__aside h2,
 	.enrol__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.outcomes__head p,
 	.syllabus__aside > p,
 	.enrol__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.outcomes__grid {
@@ -397,13 +395,13 @@ const firstPreview = outline.modules
 
 	.outcome h3 {
 		font-size: var(--text-h3);
-		line-height: 1.2;
+		line-height: var(--leading-card-title);
 	}
 
 	.outcome p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		max-width: 52ch;
 	}
 
@@ -460,13 +458,13 @@ const firstPreview = outline.modules
 
 	.syllabus__module-head h3 {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.syllabus__module-head p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		margin-top: var(--space-1);
 	}
 
@@ -528,9 +526,9 @@ const firstPreview = outline.modules
 	}
 
 	.enrol__amount {
-		font-size: clamp(40px, 4vw + 8px, 64px);
+		font-size: clamp(calc(var(--u) * 5), 4vw + calc(var(--u) * 1), calc(var(--u) * 8));
 		font-weight: 500;
-		line-height: 1;
+		line-height: var(--leading-none);
 		letter-spacing: var(--tracking-display);
 	}
 

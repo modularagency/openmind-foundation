@@ -332,16 +332,15 @@ const buttonLabel =
 	}
 
 	.session-hero h1 {
-		font-size: min(clamp(36px, 4vw + 8px, 60px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.5), 4vw + calc(var(--u) * 1), calc(var(--u) * 7.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 17ch;
 	}
 
 	.session-hero__summary {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.session-hero__meta {
@@ -383,7 +382,7 @@ const buttonLabel =
 
 	.fact__value {
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.session-body__grid {
@@ -399,14 +398,13 @@ const buttonLabel =
 
 	.session-body__copy h2,
 	.session-book__intro h2 {
-		font-size: min(clamp(28px, 2.8vw + 8px, 42px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.25)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.session-body__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.aside-card {
@@ -426,7 +424,7 @@ const buttonLabel =
 	.aside-card p:not(.aside-card__title) {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.session-book__grid {
@@ -443,7 +441,7 @@ const buttonLabel =
 
 	.session-book__intro p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.booking-panel {
@@ -459,7 +457,7 @@ const buttonLabel =
 		border-radius: var(--md-sys-shape-corner-md);
 		background: var(--md-sys-color-surface-container-high);
 		font-size: var(--text-ui);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.booking-panel form {
@@ -517,7 +515,7 @@ const buttonLabel =
 		display: flex;
 		align-items: baseline;
 		gap: var(--space-3);
-		font-size: 28px;
+		font-size: calc(var(--u) * 3.5);
 		font-weight: 500;
 		letter-spacing: var(--tracking-display);
 	}
@@ -525,7 +523,7 @@ const buttonLabel =
 	.booking-panel__price-note {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.booking-panel__sold {
@@ -536,7 +534,7 @@ const buttonLabel =
 
 	.booking-panel__sold p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	@media (min-width: 768px) {

@@ -192,9 +192,8 @@ const bookingHref = `/book?location=${location.id}`;
 	.city-hero h1 {
 		margin-top: var(--space-4);
 		max-width: 18ch;
-		font-size: min(clamp(38px, 3.6vw + 12px, 60px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.75), 3.6vw + calc(var(--u) * 1.5), calc(var(--u) * 7.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.city-hero .lead {
@@ -224,6 +223,7 @@ const bookingHref = `/book?location=${location.id}`;
 		border-radius: var(--radius-pill);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
+		white-space: nowrap;
 	}
 
 	.city-book {
@@ -238,7 +238,7 @@ const bookingHref = `/book?location=${location.id}`;
 	.city-book__label {
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
-		letter-spacing: 0.08em;
+		letter-spacing: var(--tracking-label);
 		text-transform: uppercase;
 	}
 
@@ -289,8 +289,8 @@ const bookingHref = `/book?location=${location.id}`;
 
 	.city-preview {
 		color: var(--md-sys-color-outline);
-		font-size: 11px;
-		line-height: 1.5;
+		font-size: calc(var(--u) * 1.375);
+		line-height: var(--leading-body-compact);
 	}
 
 	.city-body {
@@ -314,15 +314,15 @@ const bookingHref = `/book?location=${location.id}`;
 	}
 
 	.city-section h2 {
-		font-size: min(clamp(26px, 1.6vw + 14px, 34px), var(--om-heading-max));
-		line-height: 1.15;
-		letter-spacing: -0.01em;
+		font-size: min(clamp(calc(var(--u) * 3.25), 1.6vw + calc(var(--u) * 1.75), calc(var(--u) * 4.25)), var(--om-heading-max));
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.city-overview {
 		max-width: 62ch;
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.city-highlights,
@@ -339,7 +339,7 @@ const bookingHref = `/book?location=${location.id}`;
 		padding-left: var(--space-4);
 		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.city-dates {
@@ -417,7 +417,7 @@ const bookingHref = `/book?location=${location.id}`;
 		padding: 0 var(--space-5) var(--space-4);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.city-side {
@@ -436,7 +436,7 @@ const bookingHref = `/book?location=${location.id}`;
 	.city-card h2 {
 		font-size: var(--text-label);
 		font-weight: 500;
-		letter-spacing: 0.06em;
+		letter-spacing: var(--tracking-label);
 		text-transform: uppercase;
 		color: var(--md-sys-color-outline);
 	}
@@ -450,7 +450,7 @@ const bookingHref = `/book?location=${location.id}`;
 	.city-card__note {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.city-card__note {
@@ -458,9 +458,9 @@ const bookingHref = `/book?location=${location.id}`;
 	}
 
 	.city-card__price {
-		font-size: 28px;
+		font-size: calc(var(--u) * 3.5);
 		font-weight: 500;
-		letter-spacing: -0.02em;
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.city-card__price span {

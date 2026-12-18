@@ -329,16 +329,15 @@ const faqs = [
 	}
 
 	.courses-hero h1 {
-		font-size: min(clamp(40px, 5.4vw + 8px, 76px), var(--om-heading-max));
-		line-height: 1.03;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5), 5.4vw + calc(var(--u) * 1), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 18ch;
 	}
 
 	.courses-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		max-width: 54ch;
 	}
 
@@ -426,15 +425,14 @@ const faqs = [
 	}
 
 	.course-spotlight__copy h2 {
-		font-size: min(clamp(28px, 3vw + 6px, 46px), var(--om-heading-max));
-		line-height: 1.08;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.5), 3vw + calc(var(--u) * 0.75), calc(var(--u) * 5.75)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 20ch;
 	}
 
 	.course-spotlight__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 46ch;
 	}
 
@@ -447,14 +445,13 @@ const faqs = [
 	}
 
 	.paid-band__head h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.paid-band__head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.paid-band__list {
@@ -494,7 +491,7 @@ const faqs = [
 
 	.paid-card__copy h3 {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.paid-card__copy a {
@@ -510,7 +507,7 @@ const faqs = [
 	.paid-card__copy p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.paid-card__buy {
@@ -547,14 +544,13 @@ const faqs = [
 	}
 
 	.takeaways__head h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.takeaways__head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.takeaways__grid {
@@ -578,15 +574,15 @@ const faqs = [
 		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-h3);
 		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.01em;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 		max-width: 22ch;
 	}
 
 	.takeaway__support {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	@media (min-width: 768px) {

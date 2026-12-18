@@ -226,6 +226,25 @@ function stripAstroBlocks(source) {
 		.replace(/<!--[\s\S]*?-->/g, "");
 }
 
+function styleSource(file) {
+	const raw = readFileSync(file, "utf8");
+	if (!file.endsWith(".astro")) return raw;
+	return [...raw.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
+		.map((match) => match[1])
+		.join("\n");
+}
+
+function cssRuleBlocks(css) {
+	const blocks = [];
+	for (const match of stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+		const selector = match[1].replace(/\s+/g, " ").trim();
+		if (!selector || selector.startsWith("@")) continue;
+		if (/^(?:from|to|\d+(?:\.\d+)?%)$/.test(selector)) continue;
+		blocks.push({ selector, body: match[2] });
+	}
+	return blocks;
+}
+
 export function validateDesignSystem(root = SCRIPT_ROOT) {
 	const errors = [];
 	const fail = (message) => errors.push(message);
@@ -431,14 +450,184 @@ export function validateDesignSystem(root = SCRIPT_ROOT) {
 		}
 	}
 
-	// 7. Documentation and agent wiring.
+	// 7. Visual hierarchy, page balance and typographic discipline.
+	const leadingDisplay = numeric("leading-display");
+	const leadingHeading = numeric("leading-heading");
+	const leadingBody = numeric("leading-body");
+	const leadingBodyCompact = numeric("leading-body-compact");
+	if (!leadingDisplay || leadingDisplay.value < 1.14) {
+		fail("--leading-display must resolve to at least 1.14");
+	}
+	if (!leadingHeading || leadingHeading.value < 1.2) {
+		fail("--leading-heading must resolve to at least 1.2");
+	}
+	if (
+		!leadingBody ||
+		leadingBody.value < 1.55 ||
+		!leadingBodyCompact ||
+		leadingBodyCompact.value < 1.55
+	) {
+		fail("Body leading tokens must resolve to at least 1.55");
+	}
+	for (const token of ["text-body", "text-body-lg", "text-lead", "text-ui", "text-small", "text-label", "text-caption", "text-chat", "text-chat-ui"]) {
+		if (!tokens.get(`--${token}`)?.includes("var(--u)")) {
+			fail(`--${token} must derive from --u`);
+		}
+	}
+	for (const token of ["tracking-display", "tracking-heading"]) {
+		if (!/var\(--om-tracking-/.test(tokens.get(`--${token}`) ?? "")) {
+			fail(`--${token} must derive from the shared tracking token`);
+		}
+	}
+	for (const token of [
+		"om-pill-padding-inline",
+		"om-pill-padding-inline-lg",
+		"om-pill-padding-block",
+		"om-pill-padding-block-sm",
+		"om-pill-gap",
+	]) {
+		if (!tokens.get(`--${token}`)?.includes("var(--u)")) {
+			fail(`--${token} must derive from --u`);
+		}
+	}
+	if (!/\.om-pill\s*\{[^}]*white-space:\s*nowrap/s.test(globalCss)) {
+		fail("global.css must define .om-pill with white-space: nowrap");
+	}
+
+	const cssFiles = walkFiles(join(root, "src"), [".css", ".astro"]);
+	const headingSelectorPattern = /(^|[\s,>+~:(])h[1-6](?![-\w])/;
+	const h1SelectorPattern = /(^|[\s,>+~:(])h1(?![-\w])|\.(?:display|headline)(?![-\w])/;
+	const headingClassPattern = /\.(?:pm-section__title|scam-result__heading|article-footer__title)(?![-\w])/;
+	const paragraphSelectorPattern = /(^|[\s,>+~:(])p(?![-\w])/;
+	const resolveLineHeight = (value) => {
+		const clean = value.replace(/!important/g, "").trim();
+		const varMatch = clean.match(/^var\((--[a-z0-9-]+)\)$/i);
+		if (varMatch) {
+			const resolved = resolveToken(varMatch[1], tokens);
+			return resolved?.value ?? null;
+		}
+		const numericMatch = clean.match(/^(\d+(?:\.\d+)?)$/);
+		return numericMatch ? Number.parseFloat(numericMatch[1]) : null;
+	};
+	for (const file of cssFiles) {
+		const rel = relative(root, file);
+		if (rel === "src/styles/tokens.css") continue;
+		for (const rule of cssRuleBlocks(styleSource(file))) {
+			const { selector, body } = rule;
+			const isHeading = headingSelectorPattern.test(selector) || headingClassPattern.test(selector);
+			if (isHeading) {
+				const fontSize = body.match(/font-size\s*:\s*([^;]+);/)?.[1]?.replace(/!important/g, "").trim();
+				if (fontSize) {
+					const pxValues = [...fontSize.matchAll(/(\d+(?:\.\d+)?)px/g)].map((match) => Number.parseFloat(match[1]));
+					const calcUnitValues = [...fontSize.matchAll(/calc\(var\(--u\)\s*\*\s*(\d+(?:\.\d+)?)\)/g)].map(
+						(match) => Number.parseFloat(match[1]) * 8,
+					);
+					const maxPx = Math.max(0, ...pxValues, ...calcUnitValues);
+					const capped =
+						fontSize.includes("var(--om-heading-max)") ||
+						fontSize.includes("var(--text-h") ||
+						fontSize.includes("var(--text-display");
+					if (!capped && maxPx > 32) {
+						fail(`${rel} | ${selector}: heading font-size exceeds --om-heading-max`);
+					}
+					if (/^\d+(?:\.\d+)?px/.test(fontSize) && !fontSize.includes("var(")) {
+						fail(`${rel} | ${selector}: font-size must use shared tokens, not literal px`);
+					}
+				}
+				for (const match of body.matchAll(/line-height\s*:\s*([^;]+);/g)) {
+					const rawValue = match[1].replace(/!important/g, "").trim();
+					if (!rawValue.startsWith("var(--leading-")) {
+						fail(`${rel} | ${selector}: heading line-height must use a shared leading token`);
+						continue;
+					}
+					const value = resolveLineHeight(rawValue);
+					if (value === null) continue;
+					const threshold = h1SelectorPattern.test(selector) ? 1.14 : 1.2;
+					if (value < threshold - 0.001) {
+						fail(`${rel} | ${selector}: heading line-height ${value} is below ${threshold}`);
+					}
+				}
+				for (const match of body.matchAll(/letter-spacing\s*:\s*([^;]+);/g)) {
+					const rawValue = match[1].replace(/!important/g, "").trim();
+					if (!rawValue.startsWith("var(--tracking-") && !["inherit", "normal", "0"].includes(rawValue)) {
+						fail(`${rel} | ${selector}: heading tracking must use a shared tracking token`);
+					}
+				}
+			} else {
+				if (paragraphSelectorPattern.test(selector)) {
+					for (const match of body.matchAll(/line-height\s*:\s*([^;]+);/g)) {
+						const rawValue = match[1].replace(/!important/g, "").trim();
+						if (!rawValue.startsWith("var(--leading-")) {
+							fail(`${rel} | ${selector}: body line-height must use a shared leading token`);
+							continue;
+						}
+						const value = resolveLineHeight(rawValue);
+						if (value !== null && value < 1.55 - 0.001) {
+							fail(`${rel} | ${selector}: body line-height ${value} is below 1.55`);
+						}
+					}
+				}
+			}
+
+			// Remove literal type overrides outside tokens.css.
+			for (const match of body.matchAll(/line-height\s*:\s*([^;]+);/g)) {
+				const value = match[1].replace(/!important/g, "").trim();
+				if (!value.startsWith("var(--leading-") && !["inherit", "normal"].includes(value)) {
+					fail(`${rel} | ${selector}: line-height must use a shared leading token`);
+				}
+			}
+			for (const match of body.matchAll(/letter-spacing\s*:\s*([^;]+);/g)) {
+				const value = match[1].replace(/!important/g, "").trim();
+				if (!value.startsWith("var(--tracking-") && !["inherit", "normal", "0"].includes(value)) {
+					fail(`${rel} | ${selector}: tracking must use a shared tracking token`);
+				}
+			}
+			for (const match of body.matchAll(/font-size\s*:\s*([^;]+);/g)) {
+				const value = match[1].replace(/!important/g, "").trim();
+				if (
+					!/var\(|calc\(|clamp\(|min\(|max\(/.test(value) &&
+					!["inherit", "normal", "initial", "unset"].includes(value) &&
+					!value.endsWith("em") &&
+					!value.endsWith("%") &&
+					!value.endsWith("pt")
+				) {
+					fail(`${rel} | ${selector}: font-size must derive from --u tokens`);
+				}
+			}
+
+			// Action pills and chip-like labels must never wrap their label.
+			const isPillRadius =
+				/border(?:-[a-z]+)?-radius\s*:\s*(?:var\(--(?:radius-pill|md-sys-shape-corner-full)\)|9999px)/.test(body);
+			if (isPillRadius) {
+				const nonActionPill =
+					/::before|::after|icon|mark|dot|spinner|track|meter|progress|stepper|search|field|input|toggle|close|summary|num|pill-bar|pm-tabs\b|scam-steps|chat__steps|syllabus__index|section-bar__track|scam-finder__(?:clear|arrow)/.test(
+						selector,
+					);
+				if (!nonActionPill && !/white-space\s*:\s*nowrap/.test(body)) {
+					fail(`${rel} | ${selector}: action pill must declare white-space: nowrap`);
+				}
+				for (const match of body.matchAll(/padding(?:-[a-z]+)?\s*:\s*([^;]+);/g)) {
+					const padding = match[1];
+					if (/\d+(?:\.\d+)?(?:px|rem)/.test(padding)) {
+						fail(`${rel} | ${selector}: pill padding must derive from --u tokens`);
+					}
+				}
+			}
+		}
+	}
+
+	// 8. Documentation and agent wiring.
 	for (const phrase of [
+		"Visual Hierarchy, Page Balance & Typographic Discipline",
 		"Coupled rhythm and proportion contract",
 		"--u: 8px",
 		"calc(var(--u) * 10)",
 		"60ch–65ch",
 		"--om-type-ratio",
 		"1.25",
+		"1.14",
+		"1.55",
+		"white-space: nowrap",
 		"On in Edinburgh",
 		".om-split",
 		".om-sticky-rail",
@@ -449,6 +638,9 @@ export function validateDesignSystem(root = SCRIPT_ROOT) {
 	}
 	if (!agents.includes("[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)")) {
 		fail("AGENTS.md must link DESIGN_SYSTEM.md");
+	}
+	if (!agents.includes("Visual Hierarchy, Page Balance & Typographic Discipline")) {
+		fail("AGENTS.md must link the Visual Hierarchy, Page Balance & Typographic Discipline principle");
 	}
 
 	return { ok: errors.length === 0, errors };

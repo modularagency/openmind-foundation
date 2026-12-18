@@ -199,15 +199,14 @@ const stateCopy = {
 	}
 
 	.confirm h1 {
-		font-size: min(clamp(38px, 4.4vw + 10px, 66px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.75), 4.4vw + calc(var(--u) * 1.25), calc(var(--u) * 8.25)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.confirm__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.confirm__actions {
@@ -227,13 +226,13 @@ const stateCopy = {
 
 	.confirm__session {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.confirm__venue {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.confirm__facts {

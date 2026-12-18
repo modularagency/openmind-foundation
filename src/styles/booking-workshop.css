@@ -16,14 +16,14 @@
 }
 
 .bw-head h2 {
-	font-size: clamp(26px, 1.4vw + 16px, 32px);
-	line-height: 1.15;
+	font-size: clamp(calc(var(--u) * 3.25), 1.4vw + calc(var(--u) * 2), calc(var(--u) * 4));
+	line-height: var(--leading-heading);
 }
 
 .bw-intro {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-ui);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 /* ------------------------------------------------------------- City tabs */
@@ -99,7 +99,7 @@
 .bw-location__venue {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 }
 
 .bw-location__link {
@@ -146,8 +146,9 @@
 	border-radius: var(--md-sys-shape-corner-full);
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	cursor: pointer;
+	white-space: nowrap;
 }
 
 .bw-month:hover:not(:disabled) {
@@ -170,7 +171,7 @@
 .bw-weekdays {
 	padding-block: var(--space-1);
 	color: var(--md-sys-color-outline);
-	font-size: 11px;
+	font-size: calc(var(--u) * 1.375);
 	text-align: center;
 }
 
@@ -186,7 +187,7 @@
 	font-family: var(--font-sans);
 	font-size: var(--text-small);
 	font-variant-numeric: tabular-nums;
-	line-height: 1;
+	line-height: var(--leading-none);
 }
 
 .bw-day--available {
@@ -263,7 +264,7 @@
 }
 
 .bw-time__spots {
-	font-size: 11px;
+	font-size: calc(var(--u) * 1.375);
 	opacity: 0.7;
 }
 
@@ -306,7 +307,7 @@
 	border: 0;
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
-	font-size: 18px;
+	font-size: calc(var(--u) * 2.25);
 	cursor: pointer;
 }
 
@@ -396,7 +397,7 @@
 .bw-summary dt {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 }
 
 .bw-summary dd {
@@ -419,9 +420,9 @@
 }
 
 .bw-summary__total dd {
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	letter-spacing: -0.01em;
+	letter-spacing: var(--tracking-heading);
 }
 
 .bw-error {
@@ -445,6 +446,7 @@
 	font-family: var(--font-sans);
 	font-size: var(--text-ui);
 	font-weight: 500;
+	white-space: nowrap;
 	cursor: pointer;
 	transition: background-color 140ms var(--md-sys-motion-easing-standard);
 }
@@ -472,15 +474,15 @@
 .bw-note {
 	color: var(--md-sys-color-outline);
 	font-size: var(--text-caption);
-	line-height: 1.55;
+	line-height: var(--leading-body-compact);
 }
 
 .bw-preview {
 	padding-top: var(--space-3);
 	border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
 	color: var(--md-sys-color-outline);
-	font-size: 11px;
-	line-height: 1.5;
+	font-size: calc(var(--u) * 1.375);
+	line-height: var(--leading-body-compact);
 }
 
 /* ---------------------------------------------------------- Confirmation */
@@ -500,13 +502,13 @@
 
 .bw-confirmation h3 {
 	font-size: var(--text-h4);
-	line-height: 1.25;
+	line-height: var(--leading-card-title);
 }
 
 .bw-confirmation p {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 .bw-confirmation strong {
@@ -525,6 +527,7 @@
 	font-family: var(--font-sans);
 	font-size: var(--text-small);
 	cursor: pointer;
+	white-space: nowrap;
 }
 
 .bw-secondary:hover {
@@ -561,6 +564,7 @@
 		flex-wrap: wrap;
 		gap: var(--space-1);
 		padding-block: var(--space-3);
+		white-space: nowrap;
 	}
 }
 

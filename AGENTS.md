@@ -7,8 +7,13 @@ Public site for openmind.foundation: beginner AI literacy and digital safety.
 creating or editing any page, component, stylesheet, card, copy block or
 metadata field. It is the canonical, non-negotiable repository-wide design
 specification; do not improvise tokens, type scales, gutters, card patterns,
-motion or layouts. Use `src/styles/tokens.css` and `src/styles/global.css`
-utilities first.
+motion or layouts. The governing principle is
+[Visual Hierarchy, Page Balance & Typographic Discipline](DESIGN_SYSTEM.md#visual-hierarchy-page-balance--typographic-discipline):
+one alignment axis per band, literal single H1 capped at `--om-heading-max`,
+clear heading step-down, zero bold, no eyebrows, unit-derived type/leading/
+tracking/measures/pill padding, single-line action pills, compact padding below
+dense-grid gutters, stretched-link cards and reduced-motion-safe choreography.
+Use `src/styles/tokens.css` and `src/styles/global.css` utilities first.
 
 ## Commands
 

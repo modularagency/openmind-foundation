@@ -356,8 +356,8 @@ const railLinkRule =
 	hoverCss.match(/\.course-rail__links\[[^\]]*\] a\[[^\]]*\]\{[^}]*\}/)?.[0] ?? "";
 const railActiveRule =
 	hoverCss.match(/\.course-rail__links\[[^\]]*\] a\[[^\]]*\]\[aria-current=location\]\{[^}]*\}/)?.[0] ?? "";
-railTitleRule.includes("font-size:16px") &&
-	railTitleRule.includes("font-weight:600") &&
+/font-size:(?:16px|calc\(var\(--u\)\s*\*\s*2\))/.test(railTitleRule) &&
+	railTitleRule.includes("font-weight:500") &&
 	railLinkRule.includes("padding:var(--space-2) 0") &&
 	!railLinkRule.includes("background") &&
 	railActiveRule.includes("color:var(--md-sys-color-on-surface)") &&
@@ -385,7 +385,7 @@ footerSubtitleRule.includes("max-width:208px") &&
 	: fail("footer: column descriptor measure missing");
 
 const footerHeadingRule =
-	hoverCss.match(/\.footer-nav[^{]*h2[^{]*\{[^}]*font-size:18px[^}]*\}/)?.[0] ?? "";
+	hoverCss.match(/\.footer-nav[^{]*h2[^{]*\{[^}]*font-size:(?:18px|calc\(var\(--u\)\s*\*\s*2\.25\))[^}]*\}/)?.[0] ?? "";
 footerHeadingRule.includes("font-weight:500") &&
 	footerHeadingRule.includes("margin-bottom:var(--space-2)")
 	? pass("footer: column headings use the 18px scale")

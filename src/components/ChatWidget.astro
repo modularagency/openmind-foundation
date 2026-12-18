@@ -443,13 +443,13 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 
 	.chat-head h2 {
 		font-size: var(--text-h4);
-		line-height: 1.25;
+		line-height: var(--leading-heading);
 		margin-bottom: var(--space-1);
 	}
 
 	.chat-head p {
 		font-size: var(--text-small);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 		color: var(--md-sys-color-on-surface-variant);
 	}
 
@@ -493,7 +493,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		padding: var(--space-3) 18px;
 		border-radius: var(--md-sys-shape-corner-md);
 		font-size: var(--text-chat);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		overflow-wrap: anywhere;
 		white-space: pre-wrap;
 	}
@@ -532,7 +532,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		   centring keeps a single line level inside the same 48px pill. */
 		padding: var(--space-2) var(--space-5);
 		font-size: var(--text-chat-ui);
-		line-height: 1.45;
+		line-height: var(--leading-body-compact);
 		white-space: normal;
 		text-align: left;
 	}
@@ -568,7 +568,7 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		font-family: var(--font-sans);
 		/* 16px also stops iOS zooming the field on focus. */
 		font-size: var(--text-chat);
-		line-height: 1.4;
+		line-height: var(--leading-body-compact);
 	}
 
 	.chat-form input:focus-visible {
@@ -581,14 +581,14 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 		min-height: var(--control-height-lg);
 		padding-inline: var(--space-6);
 		font-size: var(--text-chat-ui);
-		line-height: 1;
+		line-height: var(--leading-none);
 	}
 
 	.chat-fallback {
 		padding: 0 var(--space-5) var(--space-4);
 		background: var(--md-sys-color-surface-container);
 		font-size: var(--text-small);
-		line-height: 1.55;
+		line-height: var(--leading-body-compact);
 		color: var(--md-sys-color-on-surface-variant);
 	}
 

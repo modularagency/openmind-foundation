@@ -18,6 +18,59 @@ formatting, no eyebrow labels, 80px desktop gutters, stretched-link cards or
 Cloudflare routing. Discard conflicting tokens or copy and do not persist
 generated `design-system/` master files in this repository.
 
+## Visual Hierarchy, Page Balance & Typographic Discipline
+
+This is the governing principle for every page, layout, card, modal and shared
+component. The four invariants below are enforced by
+`scripts/validate-design-system.mjs` and `tests/design-system.test.ts`.
+
+### 1. Page balance
+
+- Use one alignment axis per viewport band. Do not mix centred and
+  left-aligned content in the same band.
+- Keep ~80px desktop outer gutters (`10u` / `--om-gutter-desktop`) using the
+  shared `.container` geometry.
+- On asymmetric two-column sections, use top-aligned sticky left rails
+  (`.om-split` + `.om-sticky-rail`; mobile rails stack in source order).
+- Reserve balanced vertical centring for static hero splits only (`.hero`),
+  never for dynamic-height two-column sections.
+
+### 2. Visual hierarchy
+
+- One literal, non-marketing H1 per page, capped at `--om-heading-max`.
+- Step sizes down clearly from H1 → section heading → card title using
+  `--om-heading-step-1/2/3` and the paired leading tokens.
+- Keep zero bold formatting in copy, labels, cards and metadata unless a future
+  request explicitly asks for it (medium 500 is the ceiling).
+- No eyebrow or kicker labels above H1s, section titles or card titles outside
+  scientific layouts (`data-scientific-context`).
+
+### 3. Typographic discipline
+
+- Font sizes, line-heights, tracking, measures and pill paddings derive from
+  the `--u: 8px` base scale and the shared `--text-*`, `--leading-*`,
+  `--tracking-*` (`--tracking-display`, `--tracking-heading`, `--tracking-label`,
+  `--tracking-caps`), `--measure*`, `--pill-*` tokens. Do not hardcode
+  page-local type sizes, leading values, tracking or pill padding overrides.
+- Keep editorial measures clamped to `60ch–65ch` (`--om-measure-min` /
+  `--om-measure-max`) with `--measure` and `--measure-wide`.
+- Minimum line-heights: display and H1 ≥ `1.14` (`--leading-display` 1.18),
+  section headings ≥ `1.2` (`--leading-heading` 1.22), body copy ≥ `1.55`
+  (`--leading-body-compact` 1.6 / `--leading-body` 1.7).
+- Every action pill, button, chip, badge and tab uses `white-space: nowrap` so
+  labels stay on one line; long labels wrap in surrounding copy, not in pills.
+
+### 4. Negative space and interaction calm
+
+- Keep card inner padding strictly smaller than inter-card gutters on dense
+  grids (`--om-card-padding-compact` 3u < `--om-grid-gap` 4u).
+- Navigational cards use the full-card `.om-card-interactive` +
+  `.om-card-link` stretched-link target with a subtle border-colour hover and
+  `:focus-visible` outline — no zooms, layout shifts or glow shadows.
+- Reveals and parallax are GPU-composited (`transform` / `opacity` only),
+  bounded by `--om-parallax-range*`, and always honour
+  `prefers-reduced-motion: reduce` with immediate static visibility.
+
 ## Coupled rhythm and proportion contract
 
 Every new section on OpenMind Foundation — and On in Edinburgh where the shared
@@ -231,6 +284,8 @@ Defined in `src/styles/global.css`:
   overlay at `z-index: 1` while keeping native link behaviour.
 - `.om-card-secondary` — sibling secondary action lifted to
   `position: relative; z-index: 2`.
+- `.om-pill` — single-line action/label guard (`white-space: nowrap`);
+  `.btn`, `.chip` and `.badge` apply the same guard directly.
 - `.container`, `.section`, `.rail`, `.edge-bleed`, `.card-rail` — shared
   editorial geometry.
 - `.om-split` — top-aligned asymmetric two-column grid; pair with

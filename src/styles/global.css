@@ -90,30 +90,28 @@ h4 {
 	font-family: var(--font-sans);
 	font-weight: 500;
 	line-height: var(--leading-heading);
-	letter-spacing: var(--tracking-heading);
 	text-wrap: balance;
 }
 
 h1 {
 	font-size: var(--text-h1);
-	line-height: 1.1;
-	letter-spacing: var(--tracking-display);
+	line-height: var(--leading-display);
 	font-weight: 500;
 }
 
 h2 {
 	font-size: var(--text-h2);
-	line-height: 1.2;
+	line-height: var(--leading-heading);
 }
 
 h3 {
 	font-size: var(--text-h3);
-	line-height: 1.3;
+	line-height: var(--leading-card-title);
 }
 
 h4 {
 	font-size: var(--text-h4);
-	line-height: 1.35;
+	line-height: var(--leading-card-title);
 }
 
 p {
@@ -270,7 +268,7 @@ h2 + .lead,
 	font-size: var(--icon-size);
 	font-weight: 400;
 	font-style: normal;
-	line-height: 1;
+	line-height: var(--leading-none);
 	letter-spacing: normal;
 	text-transform: none;
 	white-space: nowrap;
@@ -293,7 +291,7 @@ h2 + .lead,
 	justify-content: center;
 	gap: var(--pill-gap);
 	min-height: var(--control-height);
-	padding: 0 var(--space-6);
+	padding: 0 var(--pill-padding-inline-lg);
 	border: var(--hairline) solid transparent;
 	border-radius: var(--radius-pill);
 	background: transparent;
@@ -441,6 +439,12 @@ h2 + .lead,
 	display: inline-flex;
 }
 
+/* Shared single-line guard for action pills and compact labels. */
+.om-pill {
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
 /* Badges */
 /* Cards are flex columns, so a badge would otherwise stretch to full width. */
 .card > .badge {
@@ -450,15 +454,16 @@ h2 + .lead,
 .badge {
 	display: inline-flex;
 	align-items: center;
-	gap: var(--space-1);
-	padding: var(--space-1) var(--space-3);
+	gap: var(--pill-gap);
+	padding: var(--pill-padding-block-sm) calc(var(--u) * 1.5);
 	border-radius: var(--md-sys-shape-corner-full);
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface);
 	font-size: var(--text-caption);
 	font-weight: 500;
 	line-height: var(--leading-ui);
-	letter-spacing: 0.01em;
+	letter-spacing: var(--tracking-tight);
+	white-space: nowrap;
 }
 
 .badge--secondary {
@@ -520,7 +525,7 @@ a.card:hover {
 .card p {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-ui);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 /* OpenMind card interaction rule.
@@ -921,10 +926,10 @@ a.card:hover {
 .tool-logo__monogram {
 	grid-area: 1 / 1;
 	color: #ffffff;
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	letter-spacing: 0.02em;
-	line-height: 1;
+	letter-spacing: var(--tracking-tight);
+	line-height: var(--leading-none);
 	transition: opacity var(--md-sys-motion-duration-150)
 		var(--md-sys-motion-easing-standard);
 }
@@ -955,13 +960,13 @@ a.card:hover {
 }
 
 .tool-card__price {
-	padding: 4px 12px;
+	padding: var(--pill-padding-block-sm) calc(var(--u) * 1.5);
 	border: 1px solid rgb(255 255 255 / 0.14);
 	border-radius: var(--radius-pill);
 	background: rgb(0 0 0 / 0.22);
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: 14px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	white-space: nowrap;
 }
 
@@ -979,7 +984,7 @@ a.card:hover {
 .tool-card .tool-card__summary {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-ui);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 	display: -webkit-box;
 	-webkit-line-clamp: 3;
 	-webkit-box-orient: vertical;
@@ -989,7 +994,7 @@ a.card:hover {
 .tool-card .tool-card__best {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.55;
+	line-height: var(--leading-body-compact);
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
@@ -1002,18 +1007,19 @@ a.card:hover {
 
 .tool-card .tool-card__privacy {
 	align-self: flex-start;
-	padding: 4px 12px;
+	padding: var(--pill-padding-block-sm) calc(var(--u) * 1.5);
 	border: var(--hairline) solid var(--md-sys-color-outline-variant);
 	border-radius: var(--radius-pill);
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: 12px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 1.5);
+	line-height: var(--leading-body-compact);
+	white-space: nowrap;
 }
 
 .tool-card .tool-card__safety {
 	color: var(--md-sys-color-outline);
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
@@ -1103,7 +1109,7 @@ a.card:hover {
 	font-size: var(--text-label);
 	font-weight: 500;
 	color: var(--md-sys-color-on-surface-variant);
-	letter-spacing: 0.03em;
+	letter-spacing: var(--tracking-wide);
 }
 
 .scam__phone {
@@ -1234,6 +1240,7 @@ a.card:hover {
 	color: var(--md-sys-color-on-primary);
 	border-radius: var(--md-sys-shape-corner-full);
 	font-weight: 500;
+	white-space: nowrap;
 	text-decoration: none;
 	transition: top var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
 }
@@ -1435,6 +1442,7 @@ a.card:hover {
 	border-radius: var(--radius-pill);
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
+	white-space: nowrap;
 	cursor: pointer;
 	transition: background-color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard),
@@ -1499,9 +1507,9 @@ a.card:hover {
 	background: var(--md-sys-color-surface-container);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	line-height: 1.5;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 	resize: vertical;
@@ -1512,7 +1520,7 @@ a.card:hover {
 	color: var(--md-sys-color-outline);
 	opacity: 1;
 	font-family: inherit;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	letter-spacing: inherit;
 	font-kerning: inherit;
 	text-rendering: inherit;
@@ -1526,7 +1534,7 @@ a.card:hover {
 
 .scam-text__idle {
 	color: var(--md-sys-color-on-surface-variant);
-	line-height: 1.7;
+	line-height: var(--leading-body);
 	max-width: 60ch;
 }
 
@@ -1535,7 +1543,7 @@ a.card:hover {
 	border-radius: var(--md-sys-shape-corner-md);
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-text__cols {
@@ -1567,7 +1575,7 @@ a.card:hover {
 .scam-text__none {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.65;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-text__flag {
@@ -1583,7 +1591,7 @@ a.card:hover {
 .scam-text__flag span {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.55;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-text__clear {

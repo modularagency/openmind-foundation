@@ -245,13 +245,13 @@ const {
 	}
 
 	.scrub__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 12px, 44px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1.5), calc(var(--u) * 5.5)), var(--om-heading-max));
 		max-width: 22ch;
 	}
 
 	.scrub__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 52ch;
 	}
 

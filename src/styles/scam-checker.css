@@ -19,8 +19,8 @@
 .scam-page p,
 .scam-page li,
 .scam-page dd {
-	font-size: 18px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 2.25);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -49,22 +49,22 @@
 	color: var(--md-sys-color-outline);
 	font-size: var(--text-caption);
 	font-weight: 500;
-	line-height: 1.4;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-page__hero h1 {
 	max-width: 22ch;
 	margin: 0 0 var(--space-4);
-	font-size: min(clamp(38px, 3.4vw + 12px, 58px), var(--om-heading-max));
-	line-height: 1.08;
-	letter-spacing: -0.03em;
+	font-size: min(clamp(calc(var(--u) * 4.75), 3.4vw + calc(var(--u) * 1.5), calc(var(--u) * 7.25)), var(--om-heading-max));
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-page__lead {
 	max-width: 68ch;
 	margin: 0;
-	font-size: clamp(18px, 0.5vw + 15px, 21px) !important;
-	line-height: 1.6 !important;
+	font-size: clamp(calc(var(--u) * 2.25), 0.5vw + calc(var(--u) * 1.875), calc(var(--u) * 2.625)) !important;
+	line-height: var(--leading-body-compact) !important;
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -84,12 +84,13 @@
 	border: 1px solid rgb(255 255 255 / 0.12);
 	border-radius: 9999px;
 	color: var(--md-sys-color-on-surface-variant) !important;
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1.2;
+	line-height: var(--leading-heading);
 	text-decoration: none !important;
 	position: relative;
 	z-index: 2;
+	white-space: nowrap;
 }
 
 .scam-subnav__link:hover {
@@ -123,9 +124,9 @@
 
 .scam-section__head h2 {
 	margin: 0 0 var(--space-3);
-	font-size: min(clamp(28px, 2vw + 12px, 38px), var(--om-heading-max));
-	line-height: 1.15;
-	letter-spacing: -0.02em;
+	font-size: min(clamp(calc(var(--u) * 3.5), 2vw + calc(var(--u) * 1.5), calc(var(--u) * 4.75)), var(--om-heading-max));
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-section__head p {
@@ -141,7 +142,7 @@
 
 .scam-card h3 {
 	margin: 0 0 var(--space-2);
-	font-size: 22px;
+	font-size: calc(var(--u) * 2.75);
 	line-height: var(--leading-card-title);
 }
 
@@ -191,15 +192,15 @@
 }
 
 .scam-mode-button strong {
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	line-height: 1.35;
+	line-height: var(--leading-card-title);
 }
 
 .scam-mode-button span {
 	color: var(--text-surface-variant);
-	font-size: 16px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 }
 
 /* Grid gap between the four mode cards */
@@ -230,10 +231,10 @@
 
 .scam-tool__head h2 {
 	margin: 0;
-	font-size: clamp(22px, 1vw + 12px, 26px);
+	font-size: clamp(calc(var(--u) * 2.75), 1vw + calc(var(--u) * 1.5), calc(var(--u) * 3.25));
 	font-weight: 500;
-	line-height: 1.24;
-	letter-spacing: -0.015em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-tool__note {
@@ -242,7 +243,7 @@
 	border-left: 2px solid rgb(255 255 255 / 0.35);
 	border-radius: 0 12px 12px 0;
 	background: rgb(255 255 255 / 0.03);
-	font-size: 16px !important;
+	font-size: calc(var(--u) * 2) !important;
 }
 
 .scam-btn-row {
@@ -264,10 +265,11 @@
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	font-weight: 500;
-	line-height: 1.2;
+	line-height: var(--leading-heading);
 	cursor: pointer;
+	white-space: nowrap;
 }
 
 .scam-btn:hover {
@@ -300,20 +302,20 @@
 	justify-content: space-between;
 	gap: var(--space-2);
 	color: var(--md-sys-color-outline);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
 }
 
 .scam-wizard__question {
 	margin: 0;
-	font-size: clamp(22px, 1.2vw + 14px, 28px);
+	font-size: clamp(calc(var(--u) * 2.75), 1.2vw + calc(var(--u) * 1.75), calc(var(--u) * 3.5));
 	font-weight: 500;
-	line-height: 1.25;
+	line-height: var(--leading-card-title);
 }
 
 .scam-wizard__help {
 	margin: 0;
-	font-size: 16px !important;
+	font-size: calc(var(--u) * 2) !important;
 }
 
 .scam-options {
@@ -333,8 +335,8 @@
 	background: var(--md-sys-color-surface-container);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 16px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 	text-align: left;
 	cursor: pointer;
 }
@@ -360,7 +362,7 @@
 	margin-top: 1px;
 	border: 1px solid rgb(255 255 255 / 0.4);
 	border-radius: 9999px;
-	font-size: 12px;
+	font-size: calc(var(--u) * 1.5);
 }
 
 .scam-option[aria-pressed="true"] .scam-option__mark,
@@ -376,7 +378,7 @@
 
 .scam-text-field label,
 .scam-text-field span {
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -389,9 +391,9 @@
 	background: var(--md-sys-color-surface-container);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	line-height: 1.5;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 	resize: vertical;
@@ -401,7 +403,7 @@
 	color: var(--md-sys-color-outline);
 	opacity: 1;
 	font-family: inherit;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	letter-spacing: inherit;
 	font-kerning: inherit;
 	text-rendering: inherit;
@@ -419,7 +421,7 @@
 	border-radius: 12px;
 	background: var(--accent-amber-soft);
 	color: var(--md-sys-color-on-surface);
-	font-size: 16px !important;
+	font-size: calc(var(--u) * 2) !important;
 }
 
 .scam-details {
@@ -431,7 +433,7 @@
 
 .scam-details summary {
 	cursor: pointer;
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	font-weight: 500;
 	color: var(--md-sys-color-on-surface);
 }
@@ -442,8 +444,8 @@
 
 .scam-privacy {
 	margin: 0;
-	font-size: 15px !important;
-	line-height: 1.55 !important;
+	font-size: calc(var(--u) * 1.875) !important;
+	line-height: var(--leading-body-compact) !important;
 	color: var(--md-sys-color-outline) !important;
 }
 
@@ -458,8 +460,9 @@
 	padding: var(--space-2) var(--space-4);
 	border-radius: 9999px;
 	background: var(--md-sys-color-surface-container-high);
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 	font-weight: 500;
+	white-space: nowrap;
 }
 
 .scam-result__now {
@@ -481,14 +484,14 @@
 	border-radius: 9999px;
 	background: var(--md-sys-color-primary);
 	color: var(--md-sys-color-on-primary);
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	font-weight: 500;
 }
 
 .scam-result__now h3 {
 	margin: 0 0 var(--space-1);
-	font-size: 15px;
-	letter-spacing: 0.06em;
+	font-size: calc(var(--u) * 1.875);
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--md-sys-color-outline);
 }
@@ -496,9 +499,9 @@
 .scam-result__now p {
 	margin: 0;
 	color: var(--md-sys-color-on-surface);
-	font-size: 19px;
+	font-size: calc(var(--u) * 2.375);
 	font-weight: 500;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-result__block {
@@ -508,7 +511,7 @@
 
 .scam-result__block h3 {
 	margin: 0;
-	font-size: 21px;
+	font-size: calc(var(--u) * 2.625);
 }
 
 .scam-result__block p {
@@ -532,9 +535,9 @@
 	border-left: 2px solid rgb(255 255 255 / 0.35);
 	border-radius: 0 12px 12px 0;
 	background: rgb(255 255 255 / 0.03);
-	font-size: 18px;
+	font-size: calc(var(--u) * 2.25);
 	font-style: normal;
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-contact-list {
@@ -556,7 +559,7 @@
 
 .scam-contact__label {
 	color: var(--md-sys-color-on-surface);
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	font-weight: 500;
 }
 
@@ -564,18 +567,18 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: var(--space-2) var(--space-5);
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
 .scam-contact__lines a {
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 }
 
 .scam-contact p {
 	margin: 2px 0 0;
-	font-size: 15px !important;
-	line-height: 1.55 !important;
+	font-size: calc(var(--u) * 1.875) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-support {
@@ -589,7 +592,7 @@
 }
 
 .scam-support p {
-	font-size: 16px !important;
+	font-size: calc(var(--u) * 2) !important;
 }
 
 .scam-glossary-inline {
@@ -601,8 +604,8 @@
 }
 
 .scam-glossary-inline li {
-	font-size: 16px !important;
-	line-height: 1.55 !important;
+	font-size: calc(var(--u) * 2) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .glossary-inline {
@@ -625,9 +628,9 @@
 	background: rgb(28 28 31 / 0.98);
 	box-shadow: var(--md-sys-elevation-floating);
 	color: var(--md-sys-color-on-surface);
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 	font-weight: 400;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	white-space: normal;
 }
 
@@ -668,8 +671,9 @@
 	background: transparent;
 	color: var(--md-sys-color-on-surface-variant);
 	font-family: var(--font-sans);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	cursor: pointer;
+	white-space: nowrap;
 }
 
 .scam-filter-chip:hover {
@@ -692,9 +696,9 @@
 	background: var(--md-sys-color-surface-container);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 1rem;
-	line-height: 1.5;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 }
@@ -703,7 +707,7 @@
 	color: var(--md-sys-color-outline);
 	opacity: 1;
 	font-family: inherit;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	letter-spacing: inherit;
 	font-kerning: inherit;
 	text-rendering: inherit;
@@ -741,14 +745,14 @@
 
 .scam-record__title {
 	margin: 0;
-	font-size: 21px;
+	font-size: calc(var(--u) * 2.625);
 	font-weight: 500;
 	line-height: var(--leading-card-title);
 }
 
 .scam-record__summary {
 	margin: 0;
-	font-size: 17px !important;
+	font-size: calc(var(--u) * 2.125) !important;
 }
 
 .scam-record__body {
@@ -760,16 +764,16 @@
 .scam-record__body h4 {
 	margin: 0 0 var(--space-1);
 	color: var(--md-sys-color-outline);
-	font-size: 12px;
+	font-size: calc(var(--u) * 1.5);
 	font-weight: 500;
-	letter-spacing: 0.1em;
+	letter-spacing: var(--tracking-caps);
 	text-transform: uppercase;
 }
 
 .scam-record__body p,
 .scam-record__body li {
-	font-size: 16px !important;
-	line-height: 1.6 !important;
+	font-size: calc(var(--u) * 2) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-record__cols {
@@ -790,8 +794,8 @@
 	border-left: 2px solid rgb(255 255 255 / 0.35);
 	border-radius: 0 10px 10px 0;
 	background: rgb(255 255 255 / 0.03);
-	font-size: 16px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 }
 
 .scam-pill {
@@ -802,13 +806,14 @@
 	border-radius: 9999px;
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: 12px;
+	font-size: calc(var(--u) * 1.5);
 	font-weight: 500;
+	white-space: nowrap;
 }
 
 .scam-footnote {
 	margin-top: var(--space-8);
-	font-size: 15px !important;
+	font-size: calc(var(--u) * 1.875) !important;
 	color: var(--md-sys-color-outline) !important;
 }
 
@@ -827,7 +832,7 @@
 
 .scam-recovery-flow h2 {
 	margin: 0;
-	font-size: min(clamp(26px, 1.8vw + 12px, 34px), var(--om-heading-max));
+	font-size: min(clamp(calc(var(--u) * 3.25), 1.8vw + calc(var(--u) * 1.5), calc(var(--u) * 4.25)), var(--om-heading-max));
 }
 
 .scam-recovery-flow__grid {
@@ -863,7 +868,7 @@
 	border-radius: 9999px;
 	background: var(--md-sys-color-surface-container-highest);
 	color: var(--md-sys-color-on-surface);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
 }
 
@@ -885,8 +890,8 @@
 .scam-disclaimer p {
 	max-width: 90ch;
 	margin: 0 0 var(--space-2);
-	font-size: 15px !important;
-	line-height: 1.6 !important;
+	font-size: calc(var(--u) * 1.875) !important;
+	line-height: var(--leading-body-compact) !important;
 	color: var(--md-sys-color-outline) !important;
 }
 
@@ -908,7 +913,7 @@
 	.scam-page p,
 	.scam-page li,
 	.scam-page dd {
-		font-size: 17px;
+		font-size: calc(var(--u) * 2.125);
 	}
 
 	.scam-subnav {
@@ -917,6 +922,7 @@
 
 	.scam-subnav__link {
 		min-height: 44px;
+		white-space: nowrap;
 	}
 
 	.scam-tool {
@@ -971,8 +977,8 @@
 .scam-page p,
 .scam-page li,
 .scam-page dd {
-	font-size: 18px;
-	line-height: 1.7;
+	font-size: calc(var(--u) * 2.25);
+	line-height: var(--leading-body);
 }
 
 .scam-page__hero {
@@ -985,14 +991,14 @@
 .scam-page__hero h1 {
 	max-width: 19ch;
 	margin-bottom: var(--space-5);
-	font-size: min(clamp(42px, 3.8vw + 12px, 64px), var(--om-heading-max));
-	line-height: 1.04;
+	font-size: min(clamp(calc(var(--u) * 5.25), 3.8vw + calc(var(--u) * 1.5), calc(var(--u) * 8)), var(--om-heading-max));
+	line-height: var(--leading-display);
 }
 
 .scam-page__lead {
 	max-width: 60ch;
-	font-size: clamp(18px, 0.45vw + 15px, 21px) !important;
-	line-height: 1.65 !important;
+	font-size: clamp(calc(var(--u) * 2.25), 0.45vw + calc(var(--u) * 1.875), calc(var(--u) * 2.625)) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-subnav {
@@ -1007,11 +1013,12 @@
 	border-color: rgb(255 255 255 / 0.14);
 	background: rgb(255 255 255 / 0.02);
 	color: var(--md-sys-color-on-surface-variant) !important;
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	transition:
 		background-color 160ms var(--md-sys-motion-easing-standard),
 		border-color 160ms var(--md-sys-motion-easing-standard),
 		color 160ms var(--md-sys-motion-easing-standard);
+	white-space: nowrap;
 }
 
 .scam-subnav__link:hover {
@@ -1044,12 +1051,12 @@
 
 .scam-section__head h2 {
 	margin-bottom: var(--space-3);
-	font-size: min(clamp(30px, 2.1vw + 12px, 40px), var(--om-heading-max));
-	line-height: 1.12;
+	font-size: min(clamp(calc(var(--u) * 3.75), 2.1vw + calc(var(--u) * 1.5), calc(var(--u) * 5)), var(--om-heading-max));
+	line-height: var(--leading-heading);
 }
 
 .scam-section__head p {
-	line-height: 1.7;
+	line-height: var(--leading-body);
 }
 
 .scam-card {
@@ -1074,14 +1081,14 @@
 
 .scam-card h3 {
 	margin-bottom: var(--space-3);
-	font-size: 22px;
+	font-size: calc(var(--u) * 2.75);
 	line-height: var(--leading-card-title);
-	letter-spacing: -0.01em;
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-card p {
 	max-width: 62ch;
-	line-height: 1.7;
+	line-height: var(--leading-body);
 }
 
 .scam-grid {
@@ -1122,9 +1129,9 @@
 	margin-top: auto;
 	padding-top: var(--space-3);
 	color: var(--md-sys-color-outline);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1.2;
+	line-height: var(--leading-heading);
 }
 
 .scam-card__arrow {
@@ -1181,15 +1188,15 @@
 }
 
 .scam-mode-button strong {
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	line-height: 1.35;
+	line-height: var(--leading-card-title);
 }
 
 .scam-mode-button span {
 	color: var(--text-surface-variant);
-	font-size: 16px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 }
 
 /* Per‑card accent colours (matched to the quick‑start tile palette) */
@@ -1213,14 +1220,14 @@
 
 .scam-finder__head h2 {
 	margin: 0;
-	font-size: min(clamp(28px, 2vw + 12px, 38px), var(--om-heading-max));
-	line-height: 1.14;
-	letter-spacing: -0.02em;
+	font-size: min(clamp(calc(var(--u) * 3.5), 2vw + calc(var(--u) * 1.5), calc(var(--u) * 4.75)), var(--om-heading-max));
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-finder__head p {
 	margin: 0;
-	line-height: 1.65;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-finder__input-wrap {
@@ -1257,9 +1264,9 @@
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 1.0625rem;
-	line-height: 1.5;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 	appearance: none;
@@ -1270,7 +1277,7 @@
 	color: var(--md-sys-color-outline);
 	opacity: 1;
 	font-family: inherit;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	letter-spacing: inherit;
 	font-kerning: inherit;
 	text-rendering: inherit;
@@ -1300,7 +1307,7 @@
 	gap: var(--space-3);
 	padding-inline: var(--space-2);
 	color: var(--md-sys-color-outline);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 }
 
 .scam-text-link {
@@ -1312,8 +1319,8 @@
 	background: transparent;
 	color: var(--md-sys-color-on-surface-variant);
 	font-family: var(--font-sans);
-	font-size: 14px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	text-decoration: underline;
 	text-decoration-color: rgb(255 255 255 / 0.28);
 	text-underline-offset: 3px;
@@ -1332,8 +1339,8 @@
 	border-radius: 12px;
 	background: rgb(255 255 255 / 0.04);
 	color: var(--md-sys-color-on-surface);
-	font-size: 15px !important;
-	line-height: 1.55 !important;
+	font-size: calc(var(--u) * 1.875) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-quick-grid {
@@ -1400,15 +1407,15 @@
 }
 
 .scam-quick-card__copy strong {
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 	font-weight: 500;
-	line-height: 1.35;
+	line-height: var(--leading-card-title);
 }
 
 .scam-quick-card__copy span {
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: 14px;
-	line-height: 1.45;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 }
 
 .scam-option {
@@ -1424,6 +1431,7 @@
 		background-color 160ms var(--md-sys-motion-easing-standard),
 		border-color 160ms var(--md-sys-motion-easing-standard),
 		color 160ms var(--md-sys-motion-easing-standard);
+	white-space: nowrap;
 }
 
 .scam-details {
@@ -1544,7 +1552,7 @@
 	}
 
 	.scam-page__hero h1 {
-		font-size: min(clamp(36px, 9vw, 46px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 4.5), 9vw, calc(var(--u) * 5.75)), var(--om-heading-max));
 	}
 
 	.scam-grid--2,
@@ -1601,15 +1609,15 @@
 .scam-page__hero h1 {
 	max-width: 17ch;
 	margin-bottom: var(--space-5);
-	font-size: min(clamp(48px, 4.6vw + 10px, 76px), var(--om-heading-max));
-	line-height: 0.98;
-	letter-spacing: -0.04em;
+	font-size: min(clamp(calc(var(--u) * 6), 4.6vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-page__lead {
 	max-width: 54ch;
-	font-size: clamp(19px, 0.5vw + 15px, 22px) !important;
-	line-height: 1.6 !important;
+	font-size: clamp(calc(var(--u) * 2.375), 0.5vw + calc(var(--u) * 1.875), calc(var(--u) * 2.75)) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 
@@ -1635,20 +1643,20 @@
 }
 
 .scam-finder__head h2 {
-	font-size: min(clamp(26px, 1.9vw + 12px, 36px), var(--om-heading-max));
-	line-height: 1.15;
-	letter-spacing: -0.025em;
+	font-size: min(clamp(calc(var(--u) * 3.25), 1.9vw + calc(var(--u) * 1.5), calc(var(--u) * 4.5)), var(--om-heading-max));
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-finder__head p {
-	font-size: 17px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body-compact);
 	max-width: 58ch;
 }
 
 .scam-finder__input-wrap {
 	min-height: 68px;
-	padding: 8px 8px 8px 22px;
+	padding: var(--pill-padding-block) var(--pill-padding-block) var(--pill-padding-block) calc(var(--u) * 2.75);
 	border: 1px solid rgb(255 255 255 / 0.15);
 	border-radius: 9999px;
 	background: var(--md-sys-color-surface-container-low);
@@ -1663,7 +1671,7 @@
 
 .scam-finder__input {
 	min-height: 50px;
-	font-size: 18px;
+	font-size: calc(var(--u) * 2.25);
 }
 
 .scam-finder__submit {
@@ -1708,13 +1716,13 @@
 }
 
 .scam-quick-card__copy strong {
-	font-size: 15.5px;
-	line-height: 1.35;
+	font-size: calc(var(--u) * 1.9375);
+	line-height: var(--leading-card-title);
 }
 
 .scam-quick-card__copy span {
-	font-size: 13.5px;
-	line-height: 1.45;
+	font-size: calc(var(--u) * 1.6875);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-outline);
 }
 
@@ -1744,8 +1752,8 @@
 }
 
 .scam-experience .scam-section__head h2 {
-	font-size: min(clamp(28px, 2vw + 10px, 38px), var(--om-heading-max));
-	line-height: 1.12;
+	font-size: min(clamp(calc(var(--u) * 3.5), 2vw + calc(var(--u) * 1.25), calc(var(--u) * 4.75)), var(--om-heading-max));
+	line-height: var(--leading-heading);
 }
 
 .scam-tool__stage {
@@ -1797,13 +1805,13 @@
 }
 
 .scam-mode-button strong {
-	font-size: 16px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 }
 
 .scam-mode-button span {
-	font-size: 14px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -1834,10 +1842,10 @@
 }
 
 .scam-stage__panel .scam-tool__head h2 {
-	font-size: clamp(22px, 1vw + 12px, 26px);
+	font-size: clamp(calc(var(--u) * 2.75), 1vw + calc(var(--u) * 1.5), calc(var(--u) * 3.25));
 	font-weight: 500;
-	line-height: 1.24;
-	letter-spacing: -0.015em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 /* Static sections and cards: airy, disciplined scale */
@@ -1857,15 +1865,15 @@
 
 .scam-checker-home .scam-section__head h2 {
 	margin: 0 0 var(--space-3);
-	font-size: min(clamp(28px, 2vw + 10px, 38px), var(--om-heading-max));
+	font-size: min(clamp(calc(var(--u) * 3.5), 2vw + calc(var(--u) * 1.25), calc(var(--u) * 4.75)), var(--om-heading-max));
 	font-weight: 500;
-	line-height: 1.15;
-	letter-spacing: -0.025em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-checker-home .scam-section__head p {
-	font-size: 17px;
-	line-height: 1.7;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -1888,28 +1896,28 @@
 
 .scam-checker-home .scam-card h3 {
 	margin: 0 0 var(--space-2);
-	font-size: 18px;
+	font-size: calc(var(--u) * 2.25);
 	font-weight: 500;
 	line-height: var(--leading-card-title);
-	letter-spacing: -0.01em;
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-checker-home .scam-card p {
 	margin: 0;
 	max-width: 46ch;
-	font-size: 16px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-outline);
 }
 
 .scam-checker-home .scam-card__more {
 	padding-top: var(--space-4);
-	font-size: 13.5px;
+	font-size: calc(var(--u) * 1.6875);
 	color: var(--md-sys-color-outline);
 }
 
 .scam-checker-home .scam-card__arrow {
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 }
 
 .scam-checker-home > .scam-section:last-of-type .scam-section__head {
@@ -1931,7 +1939,7 @@
 	}
 
 	.scam-page__hero h1 {
-		font-size: min(clamp(38px, 10vw, 50px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 4.75), 10vw, calc(var(--u) * 6.25)), var(--om-heading-max));
 	}
 
 	.scam-checker-home .scam-finder {
@@ -1939,7 +1947,7 @@
 	}
 
 	.scam-finder__head p {
-		font-size: 16px;
+		font-size: calc(var(--u) * 2);
 	}
 
 	.scam-quick-card {
@@ -1994,10 +2002,10 @@
 .scam-finder__title {
 	margin: 0 0 var(--space-6);
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(16px, 1.7vw + 5px, 26px);
+	font-size: clamp(calc(var(--u) * 2), 1.7vw + calc(var(--u) * 0.625), calc(var(--u) * 3.25));
 	font-weight: 500;
-	line-height: 1.08;
-	letter-spacing: -0.035em;
+	line-height: var(--leading-display);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-finder__form--prompt {
@@ -2012,7 +2020,7 @@
 	align-items: center;
 	gap: var(--space-3);
 	min-height: 72px;
-	padding: 8px var(--space-3) 8px 28px;
+	padding: var(--pill-padding-block) var(--space-3) var(--pill-padding-block) calc(var(--u) * 3.5);
 	border: 1px solid rgb(255 255 255 / 0.13);
 	border-radius: 9999px;
 	background:
@@ -2042,9 +2050,9 @@
 .scam-finder__input-wrap--prompt .scam-finder__input {
 	min-height: 54px;
 	padding: 0;
-	font-size: 1.0625rem;
-	line-height: 1.5;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 }
@@ -2149,14 +2157,15 @@
 	-webkit-backdrop-filter: blur(12px);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1.4;
+	line-height: var(--leading-body-compact);
 	cursor: pointer;
 	transition:
 		background-color 180ms var(--md-sys-motion-easing-standard),
 		border-color 180ms var(--md-sys-motion-easing-standard),
 		color 180ms var(--md-sys-motion-easing-standard);
+	white-space: nowrap;
 }
 
 .scam-scroll-button:hover {
@@ -2183,10 +2192,10 @@
 	background: rgb(255 255 255 / 0.022);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 0.8125rem;
+	font-size: calc(var(--u) * 1.625);
 	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: 0.01em;
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-tight);
 	font-kerning: normal;
 	text-rendering: optimizeLegibility;
 	text-align: left;
@@ -2273,12 +2282,12 @@
 	}
 
 	.scam-finder__title {
-		font-size: clamp(14px, 4vw, 18px);
+		font-size: clamp(calc(var(--u) * 1.75), 4vw, calc(var(--u) * 2.25));
 	}
 
 	.scam-finder__input-wrap--prompt {
 		min-height: 64px;
-		padding: 6px 8px 6px 20px;
+		padding: calc(var(--u) * 0.75) var(--pill-padding-block) calc(var(--u) * 0.75) var(--space-5);
 		border-radius: 9999px;
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: var(--space-2);
@@ -2290,9 +2299,9 @@
 
 	.scam-finder__input-wrap--prompt .scam-finder__input {
 		min-height: 48px;
-		font-size: 1rem;
-		line-height: 1.5;
-		letter-spacing: 0.01em;
+		font-size: calc(var(--u) * 2);
+		line-height: var(--leading-body-compact);
+		letter-spacing: var(--tracking-tight);
 	}
 
 	.scam-finder__arrow {
@@ -2352,33 +2361,33 @@
 
 .scam-result--panel p {
 	margin: 0 0 var(--space-3);
-	font-size: 19px;
-	line-height: 1.78;
+	font-size: calc(var(--u) * 2.375);
+	line-height: var(--leading-body);
 }
 
 .scam-result--panel li,
 .scam-result--panel dd {
-	font-size: 18.5px;
-	line-height: 1.78;
+	font-size: calc(var(--u) * 2.3125);
+	line-height: var(--leading-body);
 	margin-bottom: var(--space-1);
 }
 
 .scam-result--panel .scam-result__heading {
 	margin: var(--space-8) 0 var(--space-4);
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(24px, 1.8vw + 12px, 32px);
+	font-size: clamp(calc(var(--u) * 3), 1.8vw + calc(var(--u) * 1.5), calc(var(--u) * 4));
 	font-weight: 500;
-	line-height: 1.18;
-	letter-spacing: -0.025em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-display);
 }
 
 .scam-result--panel .scam-result__subheading {
 	margin: var(--space-6) 0 var(--space-2);
 	color: var(--md-sys-color-on-surface);
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	line-height: 1.35;
-	letter-spacing: -0.01em;
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-result--panel .scam-result__subblock {
@@ -2431,10 +2440,10 @@
 	border-radius: 0;
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(24px, 2vw + 12px, 34px);
+	font-size: clamp(calc(var(--u) * 3), 2vw + calc(var(--u) * 1.5), calc(var(--u) * 4.25));
 	font-weight: 500;
-	line-height: 1.25;
-	letter-spacing: -0.02em;
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-heading);
 	text-wrap: balance;
 }
 
@@ -2451,22 +2460,22 @@
 .scam-result--panel .scam-result__now-num {
 	width: 40px;
 	height: 40px;
-	font-size: 17px;
+	font-size: calc(var(--u) * 2.125);
 }
 
 .scam-result--panel .scam-result__now-title {
 	margin: 0 0 var(--space-2);
 	color: var(--md-sys-color-on-surface);
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	line-height: 1.3;
+	line-height: var(--leading-card-title);
 }
 
 .scam-result--panel .scam-result__now p {
 	color: var(--md-sys-color-on-surface);
-	font-size: 20px;
+	font-size: calc(var(--u) * 2.5);
 	font-weight: 500;
-	line-height: 1.55;
+	line-height: var(--leading-body-compact);
 }
 
 /* Immediate safe steps */
@@ -2502,7 +2511,7 @@
 	border-radius: 9999px;
 	background: var(--md-sys-color-surface-container-highest);
 	color: var(--md-sys-color-on-surface);
-	font-size: 13px;
+	font-size: calc(var(--u) * 1.625);
 	font-weight: 500;
 }
 
@@ -2531,8 +2540,8 @@
 	border-left: 2px solid rgb(255 255 255 / 0.35);
 	border-radius: 0 18px 18px 0;
 	background: rgb(255 255 255 / 0.035);
-	font-size: 19px;
-	line-height: 1.72;
+	font-size: calc(var(--u) * 2.375);
+	line-height: var(--leading-body);
 }
 
 .scam-script__copy {
@@ -2546,14 +2555,15 @@
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1.2;
+	line-height: var(--leading-heading);
 	cursor: pointer;
 	transition:
 		background-color 160ms var(--md-sys-motion-easing-standard),
 		border-color 160ms var(--md-sys-motion-easing-standard),
 		color 160ms var(--md-sys-motion-easing-standard);
+	white-space: nowrap;
 }
 
 .scam-script__copy:hover {
@@ -2563,8 +2573,8 @@
 
 /* Privacy + contacts */
 .scam-result--panel .scam-privacy {
-	font-size: 16px !important;
-	line-height: 1.65 !important;
+	font-size: calc(var(--u) * 2) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-result--panel .scam-contact-list {
@@ -2580,23 +2590,23 @@
 }
 
 .scam-result--panel .scam-contact__label {
-	font-size: 17px;
+	font-size: calc(var(--u) * 2.125);
 	font-weight: 500;
 }
 
 .scam-result--panel .scam-contact__lines {
 	gap: var(--space-2) var(--space-5);
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 }
 
 .scam-result--panel .scam-contact__lines a {
-	font-size: 16px;
+	font-size: calc(var(--u) * 2);
 }
 
 .scam-result--panel .scam-contact p {
 	margin-top: var(--space-1) !important;
-	font-size: 16.5px !important;
-	line-height: 1.65 !important;
+	font-size: calc(var(--u) * 2.0625) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 /* Recovery action */
@@ -2620,16 +2630,16 @@
 }
 
 .scam-result--panel .scam-result__action-title {
-	font-size: 18px;
+	font-size: calc(var(--u) * 2.25);
 	font-weight: 500;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 }
 
 .scam-result--panel .scam-result__action-arrow {
 	flex: none;
 	color: var(--md-sys-color-outline);
-	font-size: 20px;
-	line-height: 1;
+	font-size: calc(var(--u) * 2.5);
+	line-height: var(--leading-none);
 	transition: transform 160ms var(--md-sys-motion-easing-standard);
 }
 
@@ -2650,8 +2660,8 @@
 	margin: 0;
 	padding: var(--space-5) var(--space-6);
 	border-radius: 16px;
-	font-size: 17px !important;
-	line-height: 1.65 !important;
+	font-size: calc(var(--u) * 2.125) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 @media (max-width: 700px) {
@@ -2670,12 +2680,12 @@
 	}
 
 	.scam-result--panel p {
-		font-size: 18px;
+		font-size: calc(var(--u) * 2.25);
 	}
 
 	.scam-result--panel li,
 	.scam-result--panel dd {
-		font-size: 17.5px;
+		font-size: calc(var(--u) * 2.1875);
 	}
 
 	.scam-result--panel .scam-result__steps li {
@@ -2728,10 +2738,10 @@
 .scam-chat__head h2 {
 	margin: 0;
 	font-family: var(--font-sans);
-	font-size: clamp(24px, 1.6vw + 12px, 32px);
+	font-size: clamp(calc(var(--u) * 3), 1.6vw + calc(var(--u) * 1.5), calc(var(--u) * 4));
 	font-weight: 500;
-	line-height: 1.18;
-	letter-spacing: -0.02em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-chat__reset {
@@ -2745,14 +2755,15 @@
 	background: rgb(255 255 255 / 0.04);
 	color: var(--md-sys-color-on-surface);
 	font-family: var(--font-sans);
-	font-size: 13.5px;
+	font-size: calc(var(--u) * 1.6875);
 	font-weight: 500;
-	line-height: 1.3;
-	letter-spacing: 0.01em;
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-tight);
 	cursor: pointer;
 	transition:
 		background-color 160ms var(--md-sys-motion-easing-standard),
 		border-color 160ms var(--md-sys-motion-easing-standard);
+	white-space: nowrap;
 }
 
 .scam-chat__reset:hover {
@@ -2792,18 +2803,18 @@
 }
 
 .scam-chat__label {
-	font-size: 12px;
+	font-size: calc(var(--u) * 1.5);
 	font-weight: 500;
-	line-height: 1.4;
-	letter-spacing: 0.09em;
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-caps);
 	text-transform: uppercase;
 	color: var(--md-sys-color-outline);
 }
 
 .scam-chat__user p {
 	margin: 0;
-	font-size: 1rem;
-	line-height: 1.6;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface);
 	overflow-wrap: anywhere;
 }
@@ -2812,8 +2823,8 @@
 	padding: var(--space-2) var(--space-3);
 	border-radius: 10px;
 	background: var(--accent-amber-soft);
-	font-size: 14px !important;
-	line-height: 1.5 !important;
+	font-size: calc(var(--u) * 1.75) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-chat__assistant {
@@ -2830,8 +2841,8 @@
 	border-radius: 12px;
 	background: rgb(255 255 255 / 0.035);
 	color: var(--md-sys-color-outline);
-	font-size: 14px !important;
-	line-height: 1.5 !important;
+	font-size: calc(var(--u) * 1.75) !important;
+	line-height: var(--leading-body-compact) !important;
 }
 
 .scam-chat__privacy svg {
@@ -2853,9 +2864,9 @@
 	align-items: center;
 	gap: var(--space-3);
 	margin: 0;
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 	font-weight: 500;
-	line-height: 1.5;
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface);
 }
 
@@ -2887,8 +2898,8 @@
 	display: flex;
 	align-items: center;
 	gap: var(--space-2);
-	font-size: 14px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-outline);
 }
 
@@ -2908,7 +2919,7 @@
 	height: 18px;
 	border: 1px solid rgb(255 255 255 / 0.16);
 	border-radius: 9999px;
-	font-size: 11px;
+	font-size: calc(var(--u) * 1.375);
 }
 
 .scam-chat__stage--done .scam-chat__stage-mark {
@@ -2952,11 +2963,12 @@
 	border: 1px solid rgb(255 255 255 / 0.1);
 	border-radius: 9999px;
 	background: rgb(255 255 255 / 0.05);
-	font-size: 12.5px;
+	font-size: calc(var(--u) * 1.5625);
 	font-weight: 500;
-	line-height: 1.4;
-	letter-spacing: 0.01em;
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	color: var(--md-sys-color-on-surface-variant);
+	white-space: nowrap;
 }
 
 .scam-chat__badge--fallback {
@@ -2966,8 +2978,8 @@
 }
 
 .scam-chat__reviewed {
-	font-size: 13px;
-	line-height: 1.4;
+	font-size: calc(var(--u) * 1.625);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-outline);
 }
 
@@ -2979,17 +2991,17 @@
 .scam-chat__topic {
 	margin: 0;
 	font-family: var(--font-sans);
-	font-size: clamp(24px, 1.3vw + 15px, 32px);
+	font-size: clamp(calc(var(--u) * 3), 1.3vw + calc(var(--u) * 1.875), calc(var(--u) * 4));
 	font-weight: 500;
-	line-height: 1.22;
-	letter-spacing: -0.02em;
+	line-height: var(--leading-heading);
+	letter-spacing: var(--tracking-heading);
 }
 
 .scam-chat .scam-chat__summary {
 	margin: 0;
 	max-width: 68ch;
-	font-size: 1.0625rem;
-	line-height: 1.7;
+	font-size: calc(var(--u) * 2.125);
+	line-height: var(--leading-body);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -3003,10 +3015,10 @@
 .scam-chat__sources h4,
 .scam-chat__escalation h4 {
 	margin: 0;
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1.4;
-	letter-spacing: 0.06em;
+	line-height: var(--leading-card-title);
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--md-sys-color-outline);
 }
@@ -3029,8 +3041,8 @@
 	border: 1px solid rgb(255 255 255 / 0.08);
 	border-radius: 14px;
 	background: rgb(255 255 255 / 0.022);
-	font-size: 1rem;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 2);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface);
 	counter-increment: scam-chat-step;
 }
@@ -3044,9 +3056,9 @@
 	border: 1px solid rgb(255 255 255 / 0.12);
 	border-radius: 9999px;
 	background: rgb(255 255 255 / 0.06);
-	font-size: 14px;
+	font-size: calc(var(--u) * 1.75);
 	font-weight: 500;
-	line-height: 1;
+	line-height: var(--leading-none);
 }
 
 .scam-chat__steps li > span {
@@ -3081,8 +3093,8 @@
 .scam-chat .scam-chat__escalation-reason {
 	margin: 0;
 	max-width: 68ch;
-	font-size: 14px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -3094,8 +3106,8 @@
 .scam-chat .scam-chat__escalation-body p {
 	margin: 0;
 	max-width: 68ch;
-	font-size: 0.96875rem;
-	line-height: 1.68;
+	font-size: calc(var(--u) * 1.9375);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface);
 	overflow-wrap: anywhere;
 }
@@ -3122,9 +3134,9 @@
 	max-width: 100%;
 	overflow-wrap: anywhere;
 	color: var(--md-sys-color-on-surface);
-	font-size: 15px;
+	font-size: calc(var(--u) * 1.875);
 	font-weight: 500;
-	line-height: 1.4;
+	line-height: var(--leading-body-compact);
 	text-decoration: underline;
 	text-decoration-color: rgb(255 255 255 / 0.28);
 	text-underline-offset: 3px;
@@ -3143,30 +3155,30 @@
 
 .scam-chat .scam-chat__source-topic {
 	margin: 0;
-	font-size: 14px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 1.75);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
 .scam-chat .scam-chat__source-dates {
 	margin: 0;
-	font-size: 13px;
-	line-height: 1.55;
+	font-size: calc(var(--u) * 1.625);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-outline);
 }
 
 .scam-chat .scam-chat__meta {
 	margin: 0;
-	font-size: 12.5px;
-	line-height: 1.55;
-	letter-spacing: 0.01em;
+	font-size: calc(var(--u) * 1.5625);
+	line-height: var(--leading-body-compact);
+	letter-spacing: var(--tracking-tight);
 	color: var(--md-sys-color-outline);
 }
 
 .scam-chat .scam-chat__fallback-note {
 	margin: 0;
-	font-size: 15px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 1.875);
+	line-height: var(--leading-body-compact);
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -3188,8 +3200,8 @@
 .scam-chat__error p {
 	margin: 0;
 	max-width: 68ch;
-	font-size: 15px;
-	line-height: 1.65;
+	font-size: calc(var(--u) * 1.875);
+	line-height: var(--leading-body-compact);
 }
 
 .scam-chat__actions {
@@ -3240,7 +3252,7 @@
 	.scam-chat__steps li::before {
 		width: 32px;
 		height: 32px;
-		font-size: 13px;
+		font-size: calc(var(--u) * 1.625);
 	}
 
 	.scam-chat__escalation {
@@ -3341,7 +3353,7 @@
 
 	.print-only p {
 		font-size: 11pt !important;
-		line-height: 1.45 !important;
+		line-height: var(--leading-body-compact) !important;
 	}
 
 	[data-print-full] {

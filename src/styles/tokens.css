@@ -16,9 +16,27 @@
 	--om-heading-step-1: var(--om-heading-max);
 	--om-heading-step-2: calc(var(--om-heading-step-1) / var(--om-type-ratio));
 	--om-heading-step-3: calc(var(--om-heading-step-2) / var(--om-type-ratio));
-	--om-leading-step-1: 1.18;
-	--om-leading-step-2: 1.22;
-	--om-leading-step-3: 1.35;
+	--om-leading-step-1: 1.18; /* display >= 1.14 */
+	--om-leading-step-2: 1.22; /* section >= 1.2 */
+	--om-leading-step-3: 1.35; /* card titles 1.25–1.35 */
+	--om-leading-body: 1.7; /* body >= 1.55 */
+	--om-leading-body-compact: 1.6;
+	--om-leading-ui: 1.35;
+	--om-tracking-unit: -0.01em;
+	--om-tracking-display: calc(var(--om-tracking-unit) * 3);
+	--om-tracking-heading: calc(var(--om-tracking-unit) * 2);
+	--om-tracking-tight: calc(var(--om-tracking-unit) * -1);
+	--om-tracking-wide: calc(var(--om-tracking-unit) * -4);
+	--om-tracking-label: calc(var(--om-tracking-unit) * -6);
+	--om-tracking-caps: calc(var(--om-tracking-unit) * -10);
+	--om-leading-none: 1;
+
+	/* Pill paddings and gaps are unit-derived (0.5u, 1u, 2u, 3u). */
+	--om-pill-padding-inline: calc(var(--u) * 2);
+	--om-pill-padding-inline-lg: calc(var(--u) * 3);
+	--om-pill-padding-block: calc(var(--u) * 1);
+	--om-pill-padding-block-sm: calc(var(--u) * 0.5);
+	--om-pill-gap: calc(var(--u) * 1);
 
 	/* Unit equations: gutters, card padding, gaps and parallax caps. */
 	--om-gutter-mobile: calc(var(--u) * 3); /* 24px */
@@ -186,24 +204,24 @@
 	--md-sys-elevation-floating: 0 8px 32px rgb(0 0 0 / 0.65);
 	--md-sys-elevation-menu: 0 24px 64px rgb(0 0 0 / 0.75);
 
-	/* -------------------------------------------------- 4px spatial grid */
+	/* ------------------------------------- 4px grid derived from --u (8px) */
 	--space-0: 0px;
-	--space-1: 4px;
-	--space-2: 8px;
-	--space-3: 12px;
-	--space-4: 16px;
-	--space-5: 20px;
-	--space-6: 24px;
-	--space-8: 32px;
-	--space-10: 40px;
-	--space-12: 48px;
-	--space-14: 56px;
-	--space-16: 64px;
-	--space-20: 80px;
-	--space-24: 96px;
-	--space-28: 112px;
-	--space-30: 120px;
-	--space-40: 160px;
+	--space-1: calc(var(--u) * 0.5); /* 4px */
+	--space-2: calc(var(--u) * 1); /* 8px */
+	--space-3: calc(var(--u) * 1.5); /* 12px */
+	--space-4: calc(var(--u) * 2); /* 16px */
+	--space-5: calc(var(--u) * 2.5); /* 20px */
+	--space-6: calc(var(--u) * 3); /* 24px */
+	--space-8: calc(var(--u) * 4); /* 32px */
+	--space-10: calc(var(--u) * 5); /* 40px */
+	--space-12: calc(var(--u) * 6); /* 48px */
+	--space-14: calc(var(--u) * 7); /* 56px */
+	--space-16: calc(var(--u) * 8); /* 64px */
+	--space-20: calc(var(--u) * 10); /* 80px */
+	--space-24: calc(var(--u) * 12); /* 96px */
+	--space-28: calc(var(--u) * 14); /* 112px */
+	--space-30: calc(var(--u) * 15); /* 120px */
+	--space-40: calc(var(--u) * 20); /* 160px */
 
 	/* Hairline only: borders and dividers, never layout spacing */
 	--hairline: 1px;
@@ -216,9 +234,11 @@
 	--control-height: 44px;
 	--control-height-compact: 40px;
 	/* Shared pill metrics for quick prompts, header links and utility pills. */
-	--pill-padding-inline: var(--space-4);
-	--pill-padding-block: var(--space-2);
-	--pill-gap: var(--space-2);
+	--pill-padding-inline: var(--om-pill-padding-inline);
+	--pill-padding-inline-lg: var(--om-pill-padding-inline-lg);
+	--pill-padding-block: var(--om-pill-padding-block);
+	--pill-padding-block-sm: var(--om-pill-padding-block-sm);
+	--pill-gap: var(--om-pill-gap);
 	--pill-min-height: var(--control-height-compact);
 	/* Roomier control used by the chat composer, where 16px text sets the
 	   optical size and the send pill has to match it exactly. */
@@ -272,7 +292,7 @@
 	--text-display: var(--om-heading-step-1);
 	--text-display-sm: var(--om-heading-step-1);
 	--leading-display: var(--om-leading-step-1);
-	--tracking-display: -0.03em;
+	--tracking-display: var(--om-tracking-display);
 
 	/* Section and card headings — restrained 1.25x steps, paired leading */
 	--text-h1: var(--om-heading-step-1);
@@ -280,28 +300,34 @@
 	--text-h3: var(--om-heading-step-2);
 	--text-h4: var(--om-heading-step-3);
 	--leading-heading: var(--om-leading-step-2);
-	--tracking-heading: -0.02em;
+	--tracking-heading: var(--om-tracking-heading);
+	--tracking-tight: var(--om-tracking-tight);
+	--tracking-wide: var(--om-tracking-wide);
+	--tracking-label: var(--om-tracking-label);
+	--tracking-caps: var(--om-tracking-caps);
+	--leading-none: var(--om-leading-none);
 	/* Card titles wrap on dark surfaces, often to two lines, so they get
 	   more air than page headings without reading loose. */
 	--leading-card-title: var(--om-leading-step-3);
 
-	/* Body and learning content — generous line-height, 60–65ch measure */
-	--text-body: 17px;
-	--text-body-lg: 18px;
-	--text-lead: 19px;
-	--leading-body: 1.7;
+	/* Body and learning content — unit-derived sizes, 60–65ch measure */
+	--text-body: calc(var(--u) * 2.125); /* 17px */
+	--text-body-lg: calc(var(--u) * 2.25); /* 18px */
+	--text-lead: calc(var(--u) * 2.375); /* 19px */
+	--leading-body: var(--om-leading-body);
+	--leading-body-compact: var(--om-leading-body-compact);
 	--measure: clamp(var(--om-measure-min), 62ch, var(--om-measure-max));
 	--measure-wide: clamp(var(--om-measure-min), 65ch, var(--om-measure-max));
 
-	/* UI controls, pills, badges, labels — 13–15px */
-	--text-ui: 15px;
-	--text-small: 14px;
-	--text-label: 14px;
-	--text-caption: 13px;
-	--leading-ui: 1.35;
+	/* UI controls, pills, badges, labels — unit-derived 13–15px */
+	--text-ui: calc(var(--u) * 1.875); /* 15px */
+	--text-small: calc(var(--u) * 1.75); /* 14px */
+	--text-label: calc(var(--u) * 1.75); /* 14px */
+	--text-caption: calc(var(--u) * 1.625); /* 13px */
+	--leading-ui: var(--om-leading-ui);
 	/* Chat reads at conversation size, one step up from UI chrome. */
-	--text-chat: 16px;
-	--text-chat-ui: 15px;
+	--text-chat: calc(var(--u) * 2); /* 16px */
+	--text-chat-ui: calc(var(--u) * 1.875); /* 15px */
 
 	/* ----------------------------------------------------------- Motion */
 	--md-sys-motion-duration-50: 50ms;

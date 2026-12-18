@@ -415,16 +415,15 @@ const resources = [
 	}
 
 	.fe-hero h1 {
-		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5.5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 18ch;
 	}
 
 	.fe-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 62ch;
 	}
 
@@ -448,16 +447,15 @@ const resources = [
 	}
 
 	.fe-pillar__head h2 {
-		font-size: min(clamp(34px, 3.4vw + 8px, 56px), var(--om-heading-max));
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.25), 3.4vw + calc(var(--u) * 1), calc(var(--u) * 7)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 16ch;
 	}
 
 	.fe-pillar__head p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 54ch;
 	}
 
@@ -486,13 +484,12 @@ const resources = [
 	.fe-caption h3 {
 		font-size: var(--text-h3);
 		line-height: var(--leading-heading);
-		letter-spacing: var(--tracking-display);
 		max-width: 22ch;
 	}
 
 	.fe-caption p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.fe-cards {
@@ -552,7 +549,7 @@ const resources = [
 	.fe-card__body p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
@@ -610,15 +607,14 @@ const resources = [
 	}
 
 	.fe-split__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 20ch;
 	}
 
 	.fe-split__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.fe-quote {
@@ -635,9 +631,9 @@ const resources = [
 	}
 
 	.fe-quote blockquote {
-		font-size: clamp(28px, 2.8vw + 10px, 44px);
-		line-height: 1.25;
-		letter-spacing: -0.02em;
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.8vw + calc(var(--u) * 1.25), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
 		color: var(--md-sys-color-on-surface);
 	}
 
@@ -663,14 +659,13 @@ const resources = [
 	}
 
 	.fe-close__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.fe-close__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.fe-close__action {
@@ -682,7 +677,7 @@ const resources = [
 
 	.fe-close__note {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		max-width: 42ch;
 	}
 

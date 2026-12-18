@@ -73,15 +73,14 @@ const course = db
 	}
 
 	.cancelled h1 {
-		font-size: min(clamp(38px, 4.2vw + 10px, 64px), var(--om-heading-max));
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.75), 4.2vw + calc(var(--u) * 1.25), calc(var(--u) * 8)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.cancelled__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.cancelled__panel {
@@ -95,20 +94,20 @@ const course = db
 
 	.cancelled__course {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.cancelled__price {
-		font-size: clamp(32px, 3vw + 8px, 44px);
+		font-size: clamp(calc(var(--u) * 4), 3vw + calc(var(--u) * 1), calc(var(--u) * 5.5));
 		font-weight: 500;
-		line-height: 1;
+		line-height: var(--leading-none);
 		letter-spacing: var(--tracking-display);
 	}
 
 	.cancelled__note {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	@media (min-width: 1024px) {

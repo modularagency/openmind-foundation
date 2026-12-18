@@ -455,9 +455,8 @@ const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].to
 	}
 
 	.learn__head h1 {
-		font-size: min(clamp(32px, 3.4vw + 10px, 52px), var(--om-heading-max));
-		line-height: 1.08;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4), 3.4vw + calc(var(--u) * 1.25), calc(var(--u) * 6.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.learn__done {
@@ -475,7 +474,7 @@ const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].to
 
 	.learn__body {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.learn__body :global(h2) {
@@ -542,7 +541,7 @@ const meta = `Module ${moduleIndex}, ${LESSON_TYPE_LABELS[lesson.lesson_type].to
 	.learn__gate {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		max-width: 52ch;
 	}
 

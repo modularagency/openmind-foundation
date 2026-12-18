@@ -168,10 +168,10 @@ const columns = [
 
 	.footer-lede__statement {
 		color: var(--md-sys-color-on-surface);
-		font-size: clamp(24px, 2vw, 28px);
+		font-size: clamp(calc(var(--u) * 3), 2vw, calc(var(--u) * 3.5));
 		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 		text-wrap: pretty;
 	}
 
@@ -203,10 +203,10 @@ const columns = [
 	.footer-nav h2 {
 		margin-bottom: var(--space-2);
 		color: var(--md-sys-color-on-surface);
-		font-size: 18px;
+		font-size: calc(var(--u) * 2.25);
 		font-weight: 500;
-		line-height: 1.25;
-		letter-spacing: -0.01em;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.footer-nav__subtitle {
@@ -214,8 +214,8 @@ const columns = [
 		max-width: 208px;
 		margin-bottom: var(--space-5);
 		color: var(--footer-muted);
-		font-size: 13px;
-		line-height: 1.45;
+		font-size: calc(var(--u) * 1.625);
+		line-height: var(--leading-body-compact);
 		text-wrap: balance;
 	}
 
@@ -233,8 +233,8 @@ const columns = [
 		min-height: 24px;
 		padding-block: 1px;
 		color: var(--footer-link);
-		font-size: 13px;
-		line-height: 1.45;
+		font-size: calc(var(--u) * 1.625);
+		line-height: var(--leading-body-compact);
 		text-decoration: none;
 		border-radius: 4px;
 		transition: color 160ms var(--md-sys-motion-easing-standard);
@@ -249,9 +249,9 @@ const columns = [
 	.footer-nav__primary {
 		margin-top: var(--space-6);
 		color: var(--md-sys-color-on-surface);
-		font-size: 13px;
+		font-size: calc(var(--u) * 1.625);
 		font-weight: 500;
-		line-height: 1.45;
+		line-height: var(--leading-body-compact);
 		text-decoration: none;
 		border-radius: 4px;
 		transition: color 160ms var(--md-sys-motion-easing-standard);
@@ -297,9 +297,9 @@ const columns = [
 		display: inline-flex;
 		align-items: baseline;
 		gap: calc(var(--space-2) * 0.8);
-		font-size: 16px;
-		line-height: 1;
-		letter-spacing: -0.02em;
+		font-size: calc(var(--u) * 2);
+		line-height: var(--leading-none);
+		letter-spacing: var(--tracking-heading);
 		white-space: nowrap;
 	}
 
@@ -312,9 +312,9 @@ const columns = [
 
 	.footer-brand__tm {
 		margin-left: 1.6px;
-		font-size: 8px;
+		font-size: calc(var(--u) * 1);
 		font-weight: 400;
-		line-height: 1;
+		line-height: var(--leading-none);
 		transform: translateY(0.8px);
 	}
 
@@ -331,8 +331,8 @@ const columns = [
 		gap: var(--space-3) var(--space-8);
 		width: 100%;
 		color: var(--footer-muted);
-		font-size: 13px;
-		line-height: 1.45;
+		font-size: calc(var(--u) * 1.625);
+		line-height: var(--leading-body-compact);
 	}
 
 	.footer-legal {

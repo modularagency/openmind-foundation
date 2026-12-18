@@ -670,16 +670,15 @@ const railItems = [
 	}
 
 	.course-hero h1 {
-		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5.5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 15ch;
 	}
 
 	.course-hero__summary {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		max-width: 52ch;
 	}
 
@@ -737,9 +736,9 @@ const railItems = [
 	}
 
 	.course-hero__start h2 {
-		font-size: clamp(24px, 1.6vw + 12px, 32px);
-		line-height: 1.2;
-		letter-spacing: -0.02em;
+		font-size: clamp(calc(var(--u) * 3), 1.6vw + calc(var(--u) * 1.5), calc(var(--u) * 4));
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.course-hero__start p {
@@ -765,14 +764,14 @@ const railItems = [
 	}
 
 	.course-lessons__copy h2 {
-		font-size: clamp(28px, 1.6vw + 8px, 32px);
-		line-height: 1.15;
-		letter-spacing: -0.02em;
+		font-size: clamp(calc(var(--u) * 3.5), 1.6vw + calc(var(--u) * 1), calc(var(--u) * 4));
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.course-lessons__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.course-lessons__aside {
@@ -848,7 +847,7 @@ const railItems = [
 	.lesson-card__body p:last-child {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
@@ -889,28 +888,28 @@ const railItems = [
 	}
 
 	.course-section h2 {
-		font-size: clamp(28px, 1.6vw + 8px, 32px);
-		line-height: 1.15;
-		letter-spacing: -0.02em;
+		font-size: clamp(calc(var(--u) * 3.5), 1.6vw + calc(var(--u) * 1), calc(var(--u) * 4));
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 		max-width: 22ch;
 	}
 
 	.course-section__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	/* Body subheads sit below the section titles so the hierarchy reads. */
 	.course-stream .prose {
 		max-width: 64ch;
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.course-stream .prose :global(h2) {
 		font-size: var(--text-h3);
-		line-height: 1.25;
-		letter-spacing: -0.01em;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 		margin-top: var(--space-8);
 	}
 
@@ -932,7 +931,7 @@ const railItems = [
 		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-small);
 		font-weight: 500;
-		line-height: 1.3;
+		line-height: var(--leading-card-title);
 	}
 
 	.course-glance dl {
@@ -981,13 +980,13 @@ const railItems = [
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
 		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.04em;
+		letter-spacing: var(--tracking-wide);
 	}
 
 	.course-outcomes__grid p {
 		color: var(--md-sys-color-on-surface);
 		font-size: var(--text-ui);
-		line-height: 1.55;
+		line-height: var(--leading-body-compact);
 	}
 
 	.course-who__grid {
@@ -1010,16 +1009,16 @@ const railItems = [
 	}
 
 	.course-who__card h3 {
-		font-size: 18px;
+		font-size: calc(var(--u) * 2.25);
 		font-weight: 500;
 		line-height: var(--leading-card-title);
-		letter-spacing: -0.01em;
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.course-who__card p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.course-who__card ul {
@@ -1034,7 +1033,7 @@ const railItems = [
 		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.course-who__card li:first-child {
@@ -1059,12 +1058,12 @@ const railItems = [
 
 	.course-start__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.course-start__price {
 		color: var(--md-sys-color-on-surface) !important;
-		font-size: 20px;
+		font-size: calc(var(--u) * 2.5);
 		font-weight: 500;
 	}
 
@@ -1101,10 +1100,10 @@ const railItems = [
 	.course-rail__title {
 		margin: 0 0 var(--space-2);
 		color: var(--md-sys-color-on-surface);
-		font-size: 16px;
+		font-size: calc(var(--u) * 2);
 		font-weight: 500;
-		line-height: 1.25;
-		letter-spacing: -0.01em;
+		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.course-rail__links {
@@ -1121,7 +1120,7 @@ const railItems = [
 		padding: var(--space-2) 0;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.45;
+		line-height: var(--leading-body-compact);
 		text-decoration: none;
 		transition: color 150ms var(--md-sys-motion-easing-standard);
 	}
@@ -1168,14 +1167,13 @@ const railItems = [
 	}
 
 	.next-course h2 {
-		font-size: min(clamp(28px, 2.6vw + 8px, 42px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.6vw + calc(var(--u) * 1), calc(var(--u) * 5.25)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.next-course p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.next-course .btn {

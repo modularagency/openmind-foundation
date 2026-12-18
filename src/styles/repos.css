@@ -98,9 +98,10 @@
 	border-radius: var(--radius-pill);
 	background: var(--md-sys-color-surface-container-high);
 	color: var(--md-sys-color-on-surface-variant);
-	font-size: 12px;
+	font-size: calc(var(--u) * 1.5);
 	font-weight: 500;
-	line-height: 1;
+	line-height: var(--leading-none);
+	white-space: nowrap;
 }
 
 .repo-card h3 {
@@ -109,14 +110,13 @@
 	font-size: var(--text-h3);
 	font-weight: 500;
 	line-height: var(--leading-card-title);
-	letter-spacing: var(--tracking-heading);
 	text-wrap: pretty;
 }
 
 .repo-card p {
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--text-small);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 	text-wrap: pretty;
 }
 
@@ -140,7 +140,7 @@
 
 .repo-empty p {
 	color: var(--md-sys-color-on-surface-variant);
-	line-height: 1.6;
+	line-height: var(--leading-body-compact);
 }
 
 .repo-empty .btn {

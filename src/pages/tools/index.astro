@@ -69,9 +69,8 @@ const tools = await loadTools();
 	}
 
 	.tools-advice h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 20ch;
 	}
 
@@ -83,7 +82,7 @@ const tools = await loadTools();
 
 	.tools-advice__body p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.tools-advice__body a {

@@ -184,9 +184,8 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 
 	.book-intro h1 {
 		max-width: 18ch;
-		font-size: min(clamp(36px, 3.6vw + 10px, 56px), var(--om-heading-max));
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.5), 3.6vw + calc(var(--u) * 1.25), calc(var(--u) * 7)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.book-intro .lead {
@@ -209,9 +208,9 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 	}
 
 	.book-section > h2 {
-		font-size: clamp(24px, 1.2vw + 16px, 30px);
-		line-height: 1.15;
-		letter-spacing: -0.01em;
+		font-size: clamp(calc(var(--u) * 3), 1.2vw + calc(var(--u) * 2), calc(var(--u) * 3.75));
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.options {
@@ -266,6 +265,7 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 			background-color 140ms var(--md-sys-motion-easing-standard),
 			border-color 140ms var(--md-sys-motion-easing-standard),
 			color 140ms var(--md-sys-motion-easing-standard);
+		white-space: nowrap;
 	}
 
 	.city-link:hover {
@@ -306,7 +306,7 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 	}
 
 	.steps p {
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.book-notes {
@@ -333,12 +333,12 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 	.book-notes p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.book-contact {
 		max-width: 58ch;
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	@media (min-width: 1024px) {

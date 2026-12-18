@@ -50,13 +50,13 @@ const { title, body, links, tint = true, sectionId } = Astro.props;
 	}
 
 	.discovery h2 {
-		font-size: min(clamp(26px, 1.8vw + 10px, 36px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 3.25), 1.8vw + calc(var(--u) * 1.25), calc(var(--u) * 4.5)), var(--om-heading-max));
 		max-width: 24ch;
 	}
 
 	.discovery p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.discovery__links {

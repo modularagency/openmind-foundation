@@ -353,16 +353,15 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-hero h1 {
-		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5.5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 18ch;
 	}
 
 	.gl-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 60ch;
 		margin-top: var(--space-5);
 	}
@@ -382,14 +381,13 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-featured__copy h2 {
-		font-size: min(clamp(40px, 4vw + 10px, 64px), var(--om-heading-max));
-		line-height: 1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5), 4vw + calc(var(--u) * 1.25), calc(var(--u) * 8)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.gl-featured__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.gl-featured__action {
@@ -422,14 +420,13 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-track__head h2 {
-		font-size: min(clamp(28px, 2.6vw + 8px, 40px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.6vw + calc(var(--u) * 1), calc(var(--u) * 5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.gl-track__head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.gl-track__row {
@@ -505,14 +502,13 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-spotlight__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.gl-spotlight__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.gl-diagram {
@@ -541,7 +537,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	.gl-diagram__box p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.gl-diagram__link {
@@ -576,14 +572,13 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-entries__intro h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.gl-entries__intro p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.gl-entries__tools {
@@ -691,7 +686,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	.gl-card p:last-child {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.gl-empty {
@@ -710,7 +705,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 
 	.gl-empty p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	@media (min-width: 768px) {

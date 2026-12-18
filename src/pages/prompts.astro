@@ -921,10 +921,10 @@ const safetyRules = [
 
 	.pm-hero__panel--copy h1 {
 		max-width: 9ch;
-		font-size: min(clamp(56px, 6.4vw, 88px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 7), 6.4vw, calc(var(--u) * 11)), var(--om-heading-max));
 		font-weight: 500;
-		line-height: 0.96;
-		letter-spacing: -0.045em;
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
 	}
 
 	.pm-hero__panel--copy p {
@@ -932,7 +932,7 @@ const safetyRules = [
 		margin-top: var(--space-6);
 		color: var(--text-excerpt);
 		font-size: var(--text-lead);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-hero__panel--art {
@@ -978,12 +978,13 @@ const safetyRules = [
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
 		font-weight: 500;
-		line-height: 1.2;
+		line-height: var(--leading-heading);
 		text-align: center;
 		transition: background-color var(--md-sys-motion-duration-200)
 				var(--md-sys-motion-easing-standard),
 			color var(--md-sys-motion-duration-200)
 				var(--md-sys-motion-easing-standard);
+		white-space: nowrap;
 	}
 
 	.pm-tab:hover {
@@ -1005,7 +1006,7 @@ const safetyRules = [
 
 	.pm-tabbar.is-compact .pm-tab {
 		min-height: 40px;
-		font-size: 13px;
+		font-size: calc(var(--u) * 1.625);
 	}
 
 	.pm-doc {
@@ -1028,9 +1029,8 @@ const safetyRules = [
 
 	.pm-section__title {
 		max-width: 18ch;
-		font-size: min(clamp(32px, 2.4vw + 10px, 46px), var(--om-heading-max));
-		line-height: 1.06;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4), 2.4vw + calc(var(--u) * 1.25), calc(var(--u) * 5.75)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		text-wrap: pretty;
 	}
 
@@ -1039,14 +1039,14 @@ const safetyRules = [
 		margin-top: var(--space-4);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.pm-num {
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
 		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.04em;
+		letter-spacing: var(--tracking-wide);
 	}
 
 	.pm-takeaways {
@@ -1072,7 +1072,7 @@ const safetyRules = [
 	.pm-takeaways h3 {
 		font-size: var(--text-body);
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-takeaways p {
@@ -1080,7 +1080,7 @@ const safetyRules = [
 		margin-top: var(--space-1);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-explain-grid {
@@ -1099,13 +1099,13 @@ const safetyRules = [
 
 	.pm-explain h3 {
 		font-size: var(--text-h4);
-		line-height: 1.3;
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-explain p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-table {
@@ -1140,7 +1140,7 @@ const safetyRules = [
 
 	.pm-table__group-head h3 {
 		font-size: var(--text-h4);
-		line-height: 1.3;
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-row {
@@ -1167,13 +1167,13 @@ const safetyRules = [
 	.pm-row h4 {
 		font-size: var(--text-small);
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-row__use {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-copy {
@@ -1192,6 +1192,7 @@ const safetyRules = [
 		cursor: pointer;
 		transition: background-color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard);
+		white-space: nowrap;
 	}
 
 	.pm-copy:hover {
@@ -1215,7 +1216,7 @@ const safetyRules = [
 		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-compare__notes p:last-child {
@@ -1250,14 +1251,13 @@ const safetyRules = [
 
 	.pm-deep__copy h3 {
 		font-size: var(--text-h3);
-		line-height: 1.2;
-		letter-spacing: var(--tracking-heading);
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-deep__copy > p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-deep__list {
@@ -1285,7 +1285,7 @@ const safetyRules = [
 		margin-top: 2px;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.55;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-deep__visual {
@@ -1296,7 +1296,7 @@ const safetyRules = [
 		margin-top: var(--space-3);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-caption);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-safety-panel {
@@ -1318,14 +1318,14 @@ const safetyRules = [
 
 	.pm-safety__copy h3 {
 		font-size: var(--text-h3);
-		line-height: 1.2;
+		line-height: var(--leading-card-title);
 	}
 
 	.pm-safety__copy > p {
 		max-width: 52ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-rules {
@@ -1354,7 +1354,7 @@ const safetyRules = [
 	.pm-rule p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-caption);
-		line-height: 1.55;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-safety__art {
@@ -1399,7 +1399,7 @@ const safetyRules = [
 		max-width: 36ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-pager__arrow {
@@ -1425,14 +1425,13 @@ const safetyRules = [
 		margin: 0;
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
-		line-height: 1.4;
+		line-height: var(--leading-body-compact);
 	}
 
 	.pm-rail h2 {
 		margin: 0 0 var(--space-2);
 		font-size: var(--text-h3);
-		line-height: 1.2;
-		letter-spacing: var(--tracking-heading);
+		line-height: var(--leading-heading);
 	}
 
 	.pm-rail nav {
@@ -1446,7 +1445,7 @@ const safetyRules = [
 		padding-block: var(--space-3);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.45;
+		line-height: var(--leading-body-compact);
 		transition: color var(--md-sys-motion-duration-150)
 			var(--md-sys-motion-easing-standard);
 	}
@@ -1551,7 +1550,7 @@ const safetyRules = [
 			flex: 1 0 max-content;
 			min-height: 44px;
 			padding-inline: var(--space-4);
-			font-size: 13px;
+			font-size: calc(var(--u) * 1.625);
 			white-space: nowrap;
 		}
 

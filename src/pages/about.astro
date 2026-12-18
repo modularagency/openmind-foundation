@@ -416,7 +416,7 @@ const slides = [
 	}
 
 	.about-hero h1 {
-		font-size: min(clamp(40px, 3.2vw + 14px, 56px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 5), 3.2vw + calc(var(--u) * 1.75), calc(var(--u) * 7)), var(--om-heading-max));
 		margin-bottom: var(--space-8);
 	}
 
@@ -428,7 +428,7 @@ const slides = [
 
 	.about-hero__intro p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.media {
@@ -457,7 +457,7 @@ const slides = [
 	.media figcaption {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		max-width: 68ch;
 	}
 
@@ -483,8 +483,8 @@ const slides = [
 	}
 
 	.band__grid h2 {
-		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
-		line-height: 1.2;
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.4vw + calc(var(--u) * 1.5), calc(var(--u) * 5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 24ch;
 	}
 
@@ -497,7 +497,7 @@ const slides = [
 
 	.band__body p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.band__body .btn {
@@ -514,7 +514,7 @@ const slides = [
 	}
 
 	.carousel__head h2 {
-		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.4vw + calc(var(--u) * 1.5), calc(var(--u) * 5)), var(--om-heading-max));
 		max-width: 24ch;
 	}
 
@@ -570,12 +570,12 @@ const slides = [
 	}
 
 	.carousel__body h3 {
-		font-size: clamp(24px, 2vw + 10px, 32px);
+		font-size: clamp(calc(var(--u) * 3), 2vw + calc(var(--u) * 1.25), calc(var(--u) * 4));
 	}
 
 	.carousel__body p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 44ch;
 	}
 
@@ -586,9 +586,9 @@ const slides = [
 	}
 
 	.quote blockquote {
-		font-size: clamp(28px, 3vw + 10px, 44px);
-		line-height: 1.25;
-		letter-spacing: -0.02em;
+		font-size: min(clamp(calc(var(--u) * 3.5), 3vw + calc(var(--u) * 1.25), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
 		font-weight: 500;
 		margin: 0;
 		max-width: 26ch;
@@ -620,7 +620,7 @@ const slides = [
 	}
 
 	.video__copy h2 {
-		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.4vw + calc(var(--u) * 1.5), calc(var(--u) * 5)), var(--om-heading-max));
 	}
 
 	.video__copy .lead {
@@ -648,7 +648,7 @@ const slides = [
 	.video__examples p {
 		font-size: var(--text-small);
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.video {
@@ -704,12 +704,13 @@ const slides = [
 		background: rgb(0 0 0 / 0.6);
 		color: #ffffff;
 		font-size: var(--text-caption);
+		white-space: nowrap;
 	}
 
 	.video figcaption {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.5;
+		line-height: var(--leading-body-compact);
 	}
 
 	.legal-note {
@@ -719,7 +720,7 @@ const slides = [
 	.legal-note p {
 		max-width: 70ch;
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	@media (max-width: 960px) {

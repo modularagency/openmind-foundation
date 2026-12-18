@@ -206,9 +206,8 @@ const dateParts = (value: string) => {
 	}
 
 	.workshops-hero h1 {
-		font-size: min(clamp(40px, 5vw + 10px, 72px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 20ch;
 		margin-inline: auto;
 	}
@@ -216,7 +215,7 @@ const dateParts = (value: string) => {
 	.workshops-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		max-width: 56ch;
 		margin-inline: auto;
 	}
@@ -250,6 +249,7 @@ const dateParts = (value: string) => {
 			background-color 140ms var(--md-sys-motion-easing-standard),
 			border-color 140ms var(--md-sys-motion-easing-standard),
 			color 140ms var(--md-sys-motion-easing-standard);
+		white-space: nowrap;
 	}
 
 	.workshops-cities a:hover {
@@ -282,16 +282,15 @@ const dateParts = (value: string) => {
 	}
 
 	.workshop-feature h2 {
-		font-size: min(clamp(30px, 3vw + 8px, 48px), var(--om-heading-max));
-		line-height: 1.08;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 3vw + calc(var(--u) * 1), calc(var(--u) * 6)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 20ch;
 	}
 
 	.workshop-feature__summary,
 	.workshop-feature__meta {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.workshop-feature__meta {
@@ -319,14 +318,13 @@ const dateParts = (value: string) => {
 	}
 
 	.workshops-list__head h2 {
-		font-size: min(clamp(28px, 2.6vw + 8px, 40px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.5), 2.6vw + calc(var(--u) * 1), calc(var(--u) * 5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.workshops-list__head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.session-list {
@@ -353,9 +351,9 @@ const dateParts = (value: string) => {
 	}
 
 	.session__day {
-		font-size: 32px;
+		font-size: calc(var(--u) * 4);
 		font-weight: 500;
-		line-height: 1;
+		line-height: var(--leading-none);
 		letter-spacing: var(--tracking-display);
 	}
 
@@ -372,7 +370,7 @@ const dateParts = (value: string) => {
 
 	.session__copy h3 {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.session__copy a {
@@ -387,7 +385,7 @@ const dateParts = (value: string) => {
 	.session__copy p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.session__venue {
@@ -427,7 +425,7 @@ const dateParts = (value: string) => {
 
 	.workshops-empty p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	@media (min-width: 768px) {

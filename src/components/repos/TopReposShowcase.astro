@@ -152,9 +152,8 @@ const previews = previewSlugs
 
 	.repos-showcase h2 {
 		max-width: 18ch;
-		font-size: min(clamp(30px, 2vw + 12px, 42px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2vw + calc(var(--u) * 1.5), calc(var(--u) * 5.25)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		text-wrap: pretty;
 	}
 
@@ -162,7 +161,7 @@ const previews = previewSlugs
 		max-width: 54ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		text-wrap: pretty;
 	}
 

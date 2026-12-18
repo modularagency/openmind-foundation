@@ -212,16 +212,15 @@ const guides = [
 	}
 
 	.kb-hero h1 {
-		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5.5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 		max-width: 18ch;
 	}
 
 	.kb-hero__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		max-width: 60ch;
 	}
 
@@ -259,15 +258,14 @@ const guides = [
 	}
 
 	.kb-split__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		max-width: 20ch;
 	}
 
 	.kb-split__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.75;
+		line-height: var(--leading-body);
 	}
 
 	.kb-grid__head {
@@ -278,14 +276,13 @@ const guides = [
 	}
 
 	.kb-grid__head h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.kb-grid__head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.kb-grid {
@@ -331,7 +328,7 @@ const guides = [
 	.kb-card__body p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
@@ -356,14 +353,13 @@ const guides = [
 	}
 
 	.kb-close__copy h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.kb-close__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.kb-close__action {
@@ -375,7 +371,7 @@ const guides = [
 
 	.kb-close__note {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 		max-width: 42ch;
 	}
 

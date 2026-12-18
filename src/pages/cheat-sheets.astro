@@ -306,9 +306,9 @@ const withLayout = sheets.map((sheet, index) => ({
 	}
 
 	.cheat-hero h1 {
-		font-size: min(clamp(52px, 6vw + 10px, 88px), var(--om-heading-max));
-		line-height: 0.96;
-		letter-spacing: -0.045em;
+		font-size: min(clamp(calc(var(--u) * 6.5), 6vw + calc(var(--u) * 1.25), calc(var(--u) * 11)), var(--om-heading-max));
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
 		font-weight: 500;
 	}
 
@@ -317,7 +317,7 @@ const withLayout = sheets.map((sheet, index) => ({
 		margin-inline: auto;
 		color: var(--text-excerpt);
 		font-size: var(--text-lead);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.cheat-hero__actions {
@@ -369,14 +369,13 @@ const withLayout = sheets.map((sheet, index) => ({
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
 		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--tracking-label);
 	}
 
 	.cheat-copy h2 {
 		max-width: 18ch;
-		font-size: min(clamp(34px, 3vw + 10px, 52px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4.25), 3vw + calc(var(--u) * 1.25), calc(var(--u) * 6.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		text-wrap: pretty;
 	}
 
@@ -384,7 +383,7 @@ const withLayout = sheets.map((sheet, index) => ({
 		max-width: 54ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.cheat-steps {
@@ -417,14 +416,14 @@ const withLayout = sheets.map((sheet, index) => ({
 	.cheat-steps h3 {
 		font-size: var(--text-body);
 		font-weight: 500;
-		line-height: 1.4;
+		line-height: var(--leading-card-title);
 	}
 
 	.cheat-steps p {
 		margin-top: var(--space-1);
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-small);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.cheat-example {
@@ -437,8 +436,8 @@ const withLayout = sheets.map((sheet, index) => ({
 		background: var(--md-sys-color-surface-container-lowest);
 		color: var(--md-sys-color-on-surface);
 		font-family: var(--font-sans);
-		font-size: 14px;
-		line-height: 1.6;
+		font-size: calc(var(--u) * 1.75);
+		line-height: var(--leading-body-compact);
 	}
 
 	.cheat-actions {
@@ -476,15 +475,14 @@ const withLayout = sheets.map((sheet, index) => ({
 	}
 
 	.cheat-close h2 {
-		font-size: min(clamp(32px, 3vw + 8px, 48px), var(--om-heading-max));
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4), 3vw + calc(var(--u) * 1), calc(var(--u) * 6)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.cheat-close p {
 		max-width: 52ch;
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	@media (min-width: 1024px) {
@@ -533,7 +531,7 @@ const withLayout = sheets.map((sheet, index) => ({
 		}
 
 		.cheat-copy h2 {
-			font-size: min(clamp(30px, 8vw, 40px), var(--om-heading-max));
+			font-size: min(clamp(calc(var(--u) * 3.75), 8vw, calc(var(--u) * 5)), var(--om-heading-max));
 		}
 	}
 

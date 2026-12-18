@@ -45,16 +45,16 @@ import "../styles/repos.css";
 
 	.repos-hero h1 {
 		max-width: 14ch;
-		font-size: min(clamp(48px, 5vw + 12px, 76px), var(--om-heading-max));
-		line-height: 0.98;
-		letter-spacing: -0.04em;
+		font-size: min(clamp(calc(var(--u) * 6), 5vw + calc(var(--u) * 1.5), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
 	}
 
 	.repos-hero .lead {
 		max-width: 54ch;
 		margin-top: var(--space-5);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 		color: var(--md-sys-color-on-surface-variant);
 	}
 

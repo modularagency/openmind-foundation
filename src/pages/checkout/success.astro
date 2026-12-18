@@ -232,15 +232,14 @@ if (email && env.LEARNING_SESSION_SECRET) {
 	}
 
 	.receipt h1 {
-		font-size: min(clamp(40px, 4.4vw + 10px, 68px), var(--om-heading-max));
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5), 4.4vw + calc(var(--u) * 1.25), calc(var(--u) * 8.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.receipt__lead {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 	}
 
 	.receipt__panel {
@@ -254,7 +253,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 
 	.receipt__course {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 	}
 
 	.receipt__facts {

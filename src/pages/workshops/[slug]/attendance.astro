@@ -188,14 +188,13 @@ const saved = Astro.url.searchParams.get("saved") === "1";
 	}
 
 	.attendance h1 {
-		font-size: min(clamp(32px, 3.4vw + 8px, 52px), var(--om-heading-max));
-		line-height: 1.08;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 4), 3.4vw + calc(var(--u) * 1), calc(var(--u) * 6.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.attendance__venue {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.attendance__stats {
@@ -215,9 +214,9 @@ const saved = Astro.url.searchParams.get("saved") === "1";
 	}
 
 	.attendance__value {
-		font-size: clamp(26px, 2.4vw + 8px, 38px);
+		font-size: clamp(calc(var(--u) * 3.25), 2.4vw + calc(var(--u) * 1), calc(var(--u) * 4.75));
 		font-weight: 500;
-		line-height: 1.1;
+		line-height: var(--leading-display);
 		letter-spacing: var(--tracking-display);
 	}
 

@@ -276,16 +276,15 @@ const examples = [
 	}
 
 	.examples-hero h1 {
-		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
-		line-height: 1.02;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 5.5), 5vw + calc(var(--u) * 1.25), calc(var(--u) * 9.5)), var(--om-heading-max));
+		line-height: var(--leading-display);
 	}
 
 	.examples-hero__lead {
 		max-width: 62ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body-lg);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.examples-feature {
@@ -324,9 +323,8 @@ const examples = [
 	.examples-story h2,
 	.examples-limits h2,
 	.examples-cta h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 		text-wrap: pretty;
 	}
 
@@ -335,7 +333,7 @@ const examples = [
 	.examples-limits__copy p,
 	.examples-cta__copy p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.examples-feature__takeaway,
@@ -354,14 +352,13 @@ const examples = [
 	}
 
 	.examples-section-head h2 {
-		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
-		line-height: 1.1;
-		letter-spacing: var(--tracking-display);
+		font-size: min(clamp(calc(var(--u) * 3.75), 2.8vw + calc(var(--u) * 1), calc(var(--u) * 5.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
 	}
 
 	.examples-section-head p {
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.7;
+		line-height: var(--leading-body);
 	}
 
 	.examples-grid {
@@ -386,7 +383,7 @@ const examples = [
 		color: var(--md-sys-color-outline);
 		font-size: var(--text-caption);
 		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.08em;
+		letter-spacing: var(--tracking-label);
 	}
 
 	.example-card h3 {
@@ -398,7 +395,7 @@ const examples = [
 	.example-card p {
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-ui);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.example-card .example-card__takeaway {
@@ -437,8 +434,8 @@ const examples = [
 		padding-left: var(--space-5);
 		border-left: var(--hairline) solid var(--md-sys-color-outline-variant);
 		color: var(--md-sys-color-on-surface);
-		font-size: clamp(22px, 1.6vw + 14px, 32px);
-		line-height: 1.35;
+		font-size: clamp(calc(var(--u) * 2.75), 1.6vw + calc(var(--u) * 1.75), calc(var(--u) * 4));
+		line-height: var(--leading-card-title);
 		text-wrap: pretty;
 	}
 
@@ -505,7 +502,7 @@ const examples = [
 
 	.examples-limits__ledger h3 {
 		font-size: var(--text-h3);
-		line-height: 1.25;
+		line-height: var(--leading-card-title);
 		margin-bottom: var(--space-3);
 	}
 
@@ -520,7 +517,7 @@ const examples = [
 		padding-block: var(--space-4);
 		border-top: var(--hairline) solid var(--md-sys-color-outline-variant);
 		color: var(--md-sys-color-on-surface-variant);
-		line-height: 1.6;
+		line-height: var(--leading-body-compact);
 	}
 
 	.examples-cta {

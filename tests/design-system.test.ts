@@ -70,6 +70,7 @@ describe("design system contract", () => {
 
 	it("documents every non-negotiable design-system section", () => {
 		for (const heading of [
+			"## Visual Hierarchy, Page Balance & Typographic Discipline",
 			"## Coupled rhythm and proportion contract",
 			"## A. Editorial voice and titling",
 			"## B. Typography scale and hierarchy",
@@ -89,10 +90,15 @@ describe("design system contract", () => {
 			"--om-gutter-desktop",
 			"--om-card-radius",
 			"--om-card-border-hover",
+			"--leading-display",
+			"--leading-body-compact",
+			"--tracking-display",
 			".om-card-link",
+			".om-pill",
 			".om-split",
 			".om-sticky-rail",
 			"prefers-reduced-motion: reduce",
+			"white-space: nowrap",
 			"OpenMind™ News",
 			"On in Edinburgh",
 		]) {

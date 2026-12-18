@@ -108,10 +108,10 @@ const panels = [
 	.spotlight__panel h2 {
 		max-width: 18ch;
 		color: var(--md-sys-color-on-surface);
-		font-size: clamp(24px, 1.4vw + 15px, 28px);
+		font-size: clamp(calc(var(--u) * 3), 1.4vw + calc(var(--u) * 1.875), calc(var(--u) * 3.5));
 		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 		text-wrap: pretty;
 	}
 
@@ -119,7 +119,7 @@ const panels = [
 		max-width: 42ch;
 		color: var(--md-sys-color-on-surface-variant);
 		font-size: var(--text-body);
-		line-height: 1.65;
+		line-height: var(--leading-body-compact);
 		text-wrap: pretty;
 	}
 
