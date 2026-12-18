@@ -184,6 +184,40 @@ a:hover {
 	}
 }
 
+/* Stable asymmetric two-column pattern: top-align both rails and keep the
+   left rail sticky on desktop so dynamic right-hand panels never shift it. */
+.om-split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: var(--grid-gap-loose);
+}
+
+.om-split > * {
+	min-width: 0;
+	align-self: start;
+}
+
+@media (min-width: 1024px) {
+	.om-split {
+		grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+		gap: var(--space-20);
+	}
+}
+
+.om-sticky-rail {
+	position: sticky;
+	top: calc(var(--header-height) + var(--space-8));
+	align-self: start;
+}
+
+@media (max-width: 1023px) {
+	.om-sticky-rail {
+		position: static;
+		top: auto;
+	}
+}
+
 section[id] {
 	scroll-margin-top: var(--anchor-offset);
 }

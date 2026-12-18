@@ -10,6 +10,49 @@ Tokens live in `src/styles/tokens.css`; shared primitives and utilities live in
 `src/styles/global.css`. Do not invent parallel tokens, one-off scales, card
 overlays or motion recipes in a page or component.
 
+## Coupled rhythm and proportion contract
+
+Every new section on OpenMind Foundation — and On in Edinburgh where the shared
+contract is adopted — derives its spacing and hierarchy from one base unit,
+defined as `--u: 8px`:
+
+| Token | Equation | Value |
+| --- | --- | --- |
+| `--u` | `8px` | Base unit |
+| `--om-gutter-mobile` | `calc(var(--u) * 3)` | `24px` (3u) |
+| `--om-gutter-tablet` | `calc(var(--u) * 6)` | `48px` (6u) |
+| `--om-gutter-desktop` | `calc(var(--u) * 10)` | `80px` (10u) |
+| `--om-content-max` | `calc(var(--u) * 180)` | `1440px` |
+| `--om-card-padding-compact` / `--card-pad-md` | `calc(var(--u) * 3)` | `24px` (3u) |
+| `--om-card-padding-featured` / `--card-pad-lg` | `calc(var(--u) * 5)` | `40px` (5u) |
+| `--om-grid-gap` / `--grid-gap` | `calc(var(--u) * 4)` | `32px` (4u) |
+| `--om-section-gap-sm` / `md` / `lg` | `calc(var(--u) * 9 / 14 / 18)` | `72px` / `112px` / `144px` |
+| `--om-parallax-range-sm` / `--om-parallax-range-lg` | `calc(var(--u) * 2)` / `calc(var(--u) * 3)` | `16px` / `24px` |
+| `--om-measure-min` / `--om-measure-max` | `60ch` / `65ch` | Editorial body measure clamp |
+| `--om-reference-heading-size` | `calc(var(--u) * 4)` | `32px` reference heading |
+| `--om-heading-max` | `var(--om-reference-heading-size)` | `32px` sitewide ceiling |
+| `--om-type-ratio` | `1.25` | Restrained 1.2–1.25x scale ratio |
+| `--om-heading-step-1 / 2 / 3` | max, ÷1.25, ÷1.25 | `32px` / `25.6px` / `20.48px` |
+| `--om-leading-step-1 / 2 / 3` | `1.18` / `1.22` / `1.35` | Paired proportional leading |
+
+Rules enforced by `tests/design-system.test.ts` and
+`scripts/validate-design-system.mjs`:
+
+- Gutters, compact/featured card padding, section gaps and parallax travel
+  caps are integer multiples of `--u`; outer desktop gutters stay at `10u` /
+  `80px`.
+- On dense card grids, compact card padding (`3u`) must remain smaller than the
+  inter-card grid gutter (`4u`). The news masonry uses `--grid-gap`.
+- Editorial body copy uses the `60ch–65ch` clamp (`--measure` /
+  `--measure-wide`, with `--rail-text-max` aliased to `--measure`).
+- `--om-heading-max` resolves from `--om-reference-heading-size`; secondary
+  heading steps derive at `1.25x` intervals with paired leading.
+- Eyebrow/kicker markup is disallowed above H1s, section titles or card titles
+  outside explicit scientific contexts (`data-scientific-context`).
+- Asymmetric two-column sections use top-aligned rails and sticky desktop
+  positioning (`.om-split` + `.om-sticky-rail`), and every transform-based
+  choreography has a `prefers-reduced-motion: reduce` fallback.
+
 ## A. Editorial voice and titling
 
 - Page H1s and browser titles are literal, honest page names that state what
@@ -22,6 +65,9 @@ overlays or motion recipes in a page or component.
   400. `<strong>` keeps its semantics but renders at 500.
 - Avoid eyebrow text labels above H1s, section titles or article cards. A
   single quiet date/topic metadata line is allowed where it adds real clarity.
+  Eyebrow/kicker markup is disallowed outside scientific contexts; validation
+  flags any `eyebrow` or `kicker` class unless it carries
+  `data-scientific-context`.
 - Keep body copy comfortable to scan: a 60ch–65ch maximum measure (`--measure`
   / `--measure-wide`), plain English, short paragraphs and UK spelling.
 - Sync each page's `<title>`, meta description and OpenGraph title with the
@@ -30,11 +76,18 @@ overlays or motion recipes in a page or component.
 
 ## B. Typography scale and hierarchy
 
-- `--om-heading-max` is the sitewide ceiling. It is anchored to the computed
-  32px font-size of the homepage reference heading "What's happening, without
-  the waffle" (`.section-heading h2`, which consumes `--text-h2`). Any
-  responsive clamp on an H1, H2 or display heading must end with
+- `--om-heading-max` is the sitewide ceiling. It resolves from
+  `--om-reference-heading-size: calc(var(--u) * 4)` (32px), the computed
+  font-size of the homepage reference heading "What's happening, without the
+  waffle" (`.section-heading h2`, which consumes `--text-h2`). Any responsive
+  clamp on an H1, H2 or display heading must end with
   `min(clamp(...), var(--om-heading-max))`.
+- Secondary heading steps are derived with `--om-type-ratio: 1.25`:
+  `--om-heading-step-1: var(--om-heading-max)`,
+  `--om-heading-step-2: calc(var(--om-heading-step-1) / var(--om-type-ratio))`,
+  `--om-heading-step-3: calc(var(--om-heading-step-2) / var(--om-type-ratio))`.
+  Each step pairs with `--om-leading-step-1: 1.18`,
+  `--om-leading-step-2: 1.22` and `--om-leading-step-3: 1.35`.
 - No H1 or display heading anywhere on the site may exceed `--om-heading-max`
   (currently `32px`).
 - Secondary section headings ("Our latest guides and updates") and editorial
@@ -56,10 +109,10 @@ overlays or motion recipes in a page or component.
 - Give generous vertical breathing room between hero blocks, section headers
   (48px–64px top margin, 24px–32px bottom margin) and card grids. Use the
   `--space-*` 4px scale and `--section-gap-*` tokens rather than ad-hoc rems.
-- Inner card padding stays generous: `24px–28px` in compact and masonry cards
-  (`--card-pad-md` is 28px), `36px–48px` in featured split cards
-  (`--card-pad-lg` is 40px). Reserve clear padding from decorative watermark
-  numerals.
+- Inner card padding stays generous and proportional: compact and masonry
+  cards use `3u` / `24px` (`--card-pad-md`), featured split cards use `5u` /
+  `40px` (`--card-pad-lg`), and both stay within the `24px–28px` / `36px–48px`
+  ranges. Reserve clear padding from decorative watermark numerals.
 - Reserve bottom and right clearance on scrollable pages so the floating Ask
   Andromeda control never overlaps the last row of content or cards. Shared
   tokens: `--om-chat-clearance-bottom` and `--om-chat-clearance-right`; the
@@ -95,7 +148,9 @@ overlays or motion recipes in a page or component.
 - Two-column sections with dynamic height changes on the right (such as "Your
   First Hour with AI" lessons 01–05) use top alignment (`align-items: start`;
   `align-self: start`) and sticky positioning on desktop for the left rail so
-  the left heading, blurb and CTA never jump vertically.
+  the left heading, blurb and CTA never jump vertically. Use `.om-split` plus
+  `.om-sticky-rail` on new asymmetric two-column sections; validation rejects
+  sticky rails that are not paired with top alignment.
 - Give dynamic lesson/detail cards a consistent desktop minimum height sized to
   the tallest state (for example the 216px syllabus panel) and reserve clear
   padding away from any decorative watermark numerals.
@@ -107,9 +162,10 @@ overlays or motion recipes in a page or component.
   `opacity` (0 → 1) and `transform: translateY(14px)` → `translateY(0)` over
   450ms–550ms ease-out.
 - Subtle parallax (such as "Open the door to AI learning") is strictly
-  GPU-composited (`transform: translate3d(...)` only), bounded to 16px–24px
-  travel (the door cutout uses 20px total), with static overscan protection
-  (scale/inset guard) so edges never tear.
+  GPU-composited (`transform: translate3d(...)` only), bounded to the `--u`
+  travel caps: `16px` (`2u`, `--om-parallax-range`) for the door cutout and at
+  most `24px` (`3u`, `--om-parallax-range-lg`) for scrub and hero layers, with
+  static overscan protection (scale/inset guard) so edges never tear.
 - Horizontal scrolling card tracks reuse the site's
   `mask-image` / `-webkit-mask-image` fade technique:
   `linear-gradient(to right, transparent 0%, black 48px–80px, black 100%)`.
@@ -135,11 +191,17 @@ Defined in `src/styles/tokens.css`:
 
 | Token | Value | Purpose |
 | --- | --- | --- |
-| `--om-heading-max` | `32px` | Sitewide H1/H2/display ceiling; matches the reference homepage heading |
-| `--om-gutter-mobile` | `24px` | Editorial shell mobile gutter |
-| `--om-gutter-tablet` | `48px` | Editorial shell tablet gutter from 768px |
-| `--om-gutter-desktop` | `80px` | Editorial shell desktop gutter from 1280px |
+| `--u` | `8px` | Coupled rhythm base unit |
+| `--om-heading-max` | `32px` (`4u`) | Sitewide H1/H2/display ceiling; resolves from `--om-reference-heading-size` |
+| `--om-heading-step-2 / 3` | `25.6px` / `20.48px` | Secondary heading steps derived at `1.25x` |
+| `--om-gutter-mobile` | `24px` (`3u`) | Editorial shell mobile gutter |
+| `--om-gutter-tablet` | `48px` (`6u`) | Editorial shell tablet gutter from 768px |
+| `--om-gutter-desktop` | `80px` (`10u`) | Editorial shell desktop gutter from 1280px |
 | `--om-content-max` | `1440px` | Wide editorial container maximum |
+| `--om-card-padding-compact` | `24px` (`3u`) | Compact/masonry card padding; below grid gutter |
+| `--om-grid-gap` | `32px` (`4u`) | Inter-card gutter on dense grids |
+| `--om-parallax-range` | `16px` (`2u`) | Default parallax travel cap |
+| `--om-measure-min / max` | `60ch` / `65ch` | Clamped editorial body measure |
 | `--om-card-radius` | `18px` | Card and panel corner radius (16px–20px range) |
 | `--om-card-border-hover` | `rgb(255 255 255 / 0.24)` | Unified subtle hover/focus outline |
 | `--om-chat-clearance-bottom` | `calc(52px + var(--space-8))` | Bottom clearance for Ask Andromeda |
@@ -147,7 +209,8 @@ Defined in `src/styles/tokens.css`:
 
 The legacy aliases `--gutter-*`, `--content-max`, `--radius-card`,
 `--card-pad-*`, `--grid-gap`, `--measure*`, `--leading-*` and `--text-*` all
-resolve from these canonical values.
+resolve from these canonical values. The same `--u` equations are the shared
+rhythm contract for On in Edinburgh sections.
 
 ## Canonical utilities
 
@@ -162,6 +225,9 @@ Defined in `src/styles/global.css`:
   `position: relative; z-index: 2`.
 - `.container`, `.section`, `.rail`, `.edge-bleed`, `.card-rail` — shared
   editorial geometry.
+- `.om-split` — top-aligned asymmetric two-column grid; pair with
+  `.om-sticky-rail` for a desktop sticky left rail that becomes static below
+  1024px.
 
 Example:
 
@@ -188,6 +254,8 @@ Before considering any UI change complete:
 4. Confirm every navigational card has one stretched primary link and no
    secondary control trapped under the overlay.
 5. Confirm reduced-motion behaviour leaves content immediately visible.
-6. Run `npm run check`, `npm test` and `npm run build`. `tests/design-system.test.ts`
-   guards the token names, card utilities and this file's link from
-   `AGENTS.md`.
+6. Run `npm run check`, `npm run cms:validate`, `npm test`, `npm run design:validate`
+   and `npm run build`. `tests/design-system.test.ts` and
+   `scripts/validate-design-system.mjs` guard the coupled unit equations,
+   measure clamp, heading ratios, eyebrow ban, sticky rails, reduced-motion
+   fallbacks, card utilities and this file's link from `AGENTS.md`.

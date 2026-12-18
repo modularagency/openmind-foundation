@@ -18,6 +18,8 @@ npm run build          # production build
 npm test               # Vitest unit tests (pure logic only)
 npm run check          # astro check (expect 0 errors)
 npm run seed:validate  # validate seed/seed.json
+npm run cms:validate   # alias for seed validation (same EmDash check)
+npm run design:validate # coupled rhythm, ratio, sticky rail, eyebrow and reduced-motion checks
 npm run lint:articles  # audit article prose (bullets, paragraph ceiling, rhythm, slop, meta, UK English)
 npm run seed           # apply seed to the local EmDash database (skips existing slugs)
 npm run seed:update    # upsert seed/seed.json locally, overwriting existing slugs
@@ -52,6 +54,12 @@ npx wrangler deploy --dry-run
   editorial container with 24/48/80px gutters, `.om-card-interactive` +
   `.om-card-link` stretched cards, stable two-column layouts, reduced-motion
   scroll choreography and the approved news/masonry pattern.
+- Use the coupled `--u: 8px` rhythm contract: gutters, card padding, section
+  gaps and parallax caps are multiples of `--u`; compact card padding stays
+  below dense-grid gutters; editorial measure clamps to 60ch–65ch; secondary
+  headings derive at `1.25x` from `--om-reference-heading-size`. New
+  asymmetric two-column sections use `.om-split` + `.om-sticky-rail`. Run
+  `npm run design:validate` after layout or motion changes.
 - Page H1s and browser titles are plain, literal, factual page names with no
   taglines, puns or questions (for example "AI Glossary", "Scam Checker",
   "Courses", "OpenMind™ News", "About OpenMind Foundation"). The `<title>` and

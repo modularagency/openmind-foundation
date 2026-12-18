@@ -35,14 +35,20 @@ function initMotion() {
 	const heroLayer = heroFrame?.querySelector<HTMLElement>("[data-hero-parallax]");
 
 	if (heroFrame && heroLayer) {
+		const parallaxCap =
+			Number.parseFloat(
+				getComputedStyle(document.documentElement).getPropertyValue(
+					"--om-parallax-range-lg",
+				),
+			) || 24;
 		ScrollTrigger.create({
 			trigger: heroFrame,
 			start: "top bottom",
 			end: "bottom top",
 			scrub: 0.6,
 			onUpdate: (self) => {
-				// The backdrop and cut-out move together at a gentle half-speed.
-				const shift = (0.5 - self.progress) * heroFrame.offsetHeight * 0.08;
+				// Bounded to the shared --u parallax cap.
+				const shift = (0.5 - self.progress) * parallaxCap;
 				gsap.set(heroLayer, { y: shift });
 			},
 		});

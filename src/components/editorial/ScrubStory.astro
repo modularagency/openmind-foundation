@@ -95,11 +95,16 @@ const {
 	) {
 		let active = false;
 		let ticking = false;
+		const depth =
+			Number.parseFloat(
+				getComputedStyle(document.documentElement).getPropertyValue(
+					"--om-parallax-range-lg",
+				),
+			) || 24;
 
 		const update = () => {
 			const rect = cutoutStory.getBoundingClientRect();
 			const viewport = window.innerHeight;
-			const depth = window.innerWidth < 960 ? 24 : 70;
 			const progress = Math.min(
 				1,
 				Math.max(0, (viewport - rect.top) / (viewport + rect.height)),

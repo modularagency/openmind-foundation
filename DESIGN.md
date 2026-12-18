@@ -38,8 +38,8 @@ canonical stretched-link and subtle neutral hover/focus outline rule in
 | --om-content-max | 1440px |
 | --rail-text-max | 62ch |
 | --section-gap-sm / md / lg | 72 / 112 / 144px |
-| --card-pad-md / lg | 28 / 40px |
-| --grid-gap / --grid-gap-loose | 28 / 48px |
+| --card-pad-md / lg | 24 / 40px |
+| --grid-gap / --grid-gap-loose | 32 / 48px |
 | --rail-gap | 56px |
 | --om-card-radius / --radius-card | 18px |
 | --radius-pill | 9999px |
@@ -59,8 +59,8 @@ body copy uses a 1.7 line-height and a 62–65ch measure.
 | Role | Token | Size |
 | --- | --- | --- |
 | Display / H1 / H2 ceiling | --om-heading-max | 32px |
-| H3 | --text-h3 | 24px |
-| H4 | --text-h4 | 20px |
+| H3 | --text-h3 | 25.6px (32 / 1.25) |
+| H4 | --text-h4 | 20.48px (25.6 / 1.25) |
 | Body | --text-body | 17px |
 | Lead | --text-lead | 19px |
 | UI | --text-ui | 15px |

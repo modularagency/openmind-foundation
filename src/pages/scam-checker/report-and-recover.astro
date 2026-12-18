@@ -44,7 +44,7 @@ const emergencyTel = emergency999.phone?.replace(/[^\d+]/g, "");
 			<section class="scam-section" id={flow.key} aria-labelledby={`${flow.key}-title`}>
 				<article class="scam-recovery-flow">
 					<div>
-						<p class="scam-eyebrow">{flow.shortWhen}</p>
+						<p class="scam-context-line">{flow.shortWhen}</p>
 						<h2 id={`${flow.key}-title`}>{flow.title}</h2>
 						<p>{flow.plainSummary}</p>
 					</div>

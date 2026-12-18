@@ -197,7 +197,7 @@ export default function ScamLibrary() {
 					/>
 				</div>
 				<div>
-					<p className="scam-eyebrow">Category</p>
+					<p className="scam-filter-label">Category</p>
 					<div className="scam-filter-row" role="group" aria-label="Filter by category">
 						<button type="button" className="scam-filter-chip" aria-pressed={category === "all"} onClick={() => setCategory("all")}>All ({SCAM_RECORDS.length})</button>
 						{SCAM_CATEGORIES.map((cat) => (
@@ -214,7 +214,7 @@ export default function ScamLibrary() {
 					</div>
 				</div>
 				<div>
-					<p className="scam-eyebrow">Channel</p>
+					<p className="scam-filter-label">Channel</p>
 					<div className="scam-filter-row" role="group" aria-label="Filter by channel">
 						{CHANNELS.map(([value, label]) => (
 							<button

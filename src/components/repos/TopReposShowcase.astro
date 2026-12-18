@@ -61,6 +61,12 @@ const previews = previewSlugs
 		const motions = Array.from(
 			showcase.querySelectorAll<HTMLElement>("[data-repo-motion]"),
 		);
+		const parallaxCap =
+			Number.parseFloat(
+				getComputedStyle(document.documentElement).getPropertyValue(
+					"--om-parallax-range-lg",
+				),
+			) || 24;
 		let active = false;
 		let ticking = false;
 
@@ -73,8 +79,8 @@ const previews = previewSlugs
 			);
 
 			motions.forEach((motion, index) => {
-				const depth = 14 + index * 8;
-				const y = (0.5 - progress) * depth * 2;
+				const depth = Math.min(14 + index * 8, parallaxCap);
+				const y = (0.5 - progress) * depth;
 				motion.style.transform = `translate3d(0, ${y}px, 0)`;
 			});
 		};

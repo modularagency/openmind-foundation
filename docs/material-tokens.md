@@ -76,24 +76,27 @@ spacing:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--om-gutter-mobile` / `--gutter-mobile` | 24px | page and header inset below 768px |
-| `--om-gutter-tablet` / `--gutter-tablet` | 48px | page and header inset from 768px |
-| `--om-gutter-desktop` / `--gutter-desktop` | 80px | page, header and mega-menu inset from 1280px |
-| `--om-content-max` / `--content-max` | 1440px | widest editorial container |
-| `--om-heading-max` | 32px | sitewide H1/H2/display ceiling |
+| `--u` | `8px` | coupled rhythm base unit |
+| `--om-gutter-mobile` / `--gutter-mobile` | `calc(var(--u) * 3)` = 24px | page and header inset below 768px |
+| `--om-gutter-tablet` / `--gutter-tablet` | `calc(var(--u) * 6)` = 48px | page and header inset from 768px |
+| `--om-gutter-desktop` / `--gutter-desktop` | `calc(var(--u) * 10)` = 80px | page, header and mega-menu inset from 1280px |
+| `--om-content-max` / `--content-max` | `calc(var(--u) * 180)` = 1440px | widest editorial container |
+| `--om-reference-heading-size` | `calc(var(--u) * 4)` = 32px | homepage reference heading size |
+| `--om-heading-max` | `var(--om-reference-heading-size)` = 32px | sitewide H1/H2/display ceiling |
+| `--om-heading-step-2` / `3` | 25.6px / 20.48px | secondary heading steps at 1.25x |
 | `--om-card-radius` / `--radius-card` | 18px | cards and panels (16–20px range) |
 | `--om-card-border-hover` | rgb(255 255 255 / 0.24) | unified card hover/focus outline |
 | `--om-chat-clearance-bottom` | calc(52px + var(--space-8)) | bottom clearance for Ask Andromeda |
 | `--om-chat-clearance-right` | 144px | right clearance for dense editorial grids |
 | `--rail-offset` | 0px | optional indent for the editorial text rail |
-| `--rail-text-max` | 62ch | heading and intro measure |
+| `--rail-text-max` | `var(--measure)` | heading and intro measure |
 | `--rail-gap` | 56px | gap between rail text and adjacent content |
-| `--section-gap-sm` | 72px | band padding on mobile |
-| `--section-gap-md` | 112px | band padding from 768px |
-| `--section-gap-lg` | 144px | band padding from 1024px |
-| `--card-pad-md` | 28px | compact and masonry card padding |
-| `--card-pad-lg` | 40px | featured split card padding |
-| `--grid-gap` | 28px | card and track gaps |
+| `--om-section-gap-sm` / `md` / `lg` | `calc(var(--u) * 9 / 14 / 18)` = 72 / 112 / 144px | band vertical rhythm |
+| `--om-card-padding-compact` / `--card-pad-md` | `calc(var(--u) * 3)` = 24px | compact and masonry card padding |
+| `--om-card-padding-featured` / `--card-pad-lg` | `calc(var(--u) * 5)` = 40px | featured split card padding |
+| `--om-grid-gap` / `--grid-gap` | `calc(var(--u) * 4)` = 32px | dense-grid card gutters (greater than compact padding) |
+| `--om-parallax-range-sm` / `lg` | `calc(var(--u) * 2 / 3)` = 16 / 24px | parallax travel caps |
+| `--om-measure-min` / `max` | 60ch / 65ch | editorial body measure clamp |
 | `--radius-pill` | 9999px | buttons, chips, actions |
 
 Utility classes in `global.css` expose the same geometry: `.container`,

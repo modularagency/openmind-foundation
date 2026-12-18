@@ -1,5 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import {
+	parseTokens,
+	resolveToken,
+	validateDesignSystem,
+} from "../scripts/validate-design-system.mjs";
 
 const read = (path: string) =>
 	readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -10,16 +15,35 @@ const designSystem = read("DESIGN_SYSTEM.md");
 const agents = read("AGENTS.md");
 
 describe("design system contract", () => {
-	it("defines the canonical OpenMind tokens with exact values", () => {
-		expect(tokens).toMatch(/--om-heading-max:\s*32px;/);
-		expect(tokens).toMatch(/--om-gutter-mobile:\s*24px;/);
-		expect(tokens).toMatch(/--om-gutter-tablet:\s*48px;/);
-		expect(tokens).toMatch(/--om-gutter-desktop:\s*80px;/);
-		expect(tokens).toMatch(/--om-content-max:\s*1440px;/);
+	it("defines the coupled --u rhythm equations with exact values", () => {
+		expect(tokens).toMatch(/--u:\s*8px;/);
+		expect(tokens).toMatch(
+			/--om-reference-heading-size:\s*calc\(var\(--u\) \* 4\);/,
+		);
+		expect(tokens).toMatch(
+			/--om-heading-max:\s*var\(--om-reference-heading-size\);/,
+		);
+		expect(tokens).toMatch(/--om-gutter-mobile:\s*calc\(var\(--u\) \* 3\);/);
+		expect(tokens).toMatch(/--om-gutter-tablet:\s*calc\(var\(--u\) \* 6\);/);
+		expect(tokens).toMatch(/--om-gutter-desktop:\s*calc\(var\(--u\) \* 10\);/);
+		expect(tokens).toMatch(/--om-content-max:\s*calc\(var\(--u\) \* 180\);/);
+		expect(tokens).toMatch(
+			/--om-card-padding-compact:\s*calc\(var\(--u\) \* 3\);/,
+		);
+		expect(tokens).toMatch(/--om-grid-gap:\s*calc\(var\(--u\) \* 4\);/);
 		expect(tokens).toMatch(/--om-card-radius:\s*18px;/);
 		expect(tokens).toMatch(
 			/--om-card-border-hover:\s*rgb\(255 255 255 \/ 0\.24\);/,
 		);
+	});
+
+	it("derives the restrained heading scale and paired leading", () => {
+		const map = parseTokens(tokens);
+		expect(resolveToken("--om-heading-max", map)?.value).toBe(32);
+		expect(resolveToken("--om-heading-step-2", map)?.value).toBeCloseTo(25.6);
+		expect(resolveToken("--om-heading-step-3", map)?.value).toBeCloseTo(20.48);
+		expect(resolveToken("--measure", map)?.value).toBe(62);
+		expect(resolveToken("--measure-wide", map)?.value).toBe(65);
 	});
 
 	it("wires legacy layout aliases to the OpenMind tokens", () => {
@@ -46,6 +70,7 @@ describe("design system contract", () => {
 
 	it("documents every non-negotiable design-system section", () => {
 		for (const heading of [
+			"## Coupled rhythm and proportion contract",
 			"## A. Editorial voice and titling",
 			"## B. Typography scale and hierarchy",
 			"## C. Spatial rhythm, containers and margins",
@@ -58,17 +83,26 @@ describe("design system contract", () => {
 		}
 
 		for (const rule of [
+			"--u: 8px",
 			"--om-heading-max",
+			"--om-type-ratio",
 			"--om-gutter-desktop",
 			"--om-card-radius",
 			"--om-card-border-hover",
 			".om-card-link",
+			".om-split",
+			".om-sticky-rail",
 			"prefers-reduced-motion: reduce",
 			"OpenMind™ News",
+			"On in Edinburgh",
 		]) {
 			expect(designSystem).toContain(rule);
 		}
 		expect(designSystem).toMatch(/threshold of about\s+`0\.12`/);
+	});
+
+	it("passes the coupled rhythm and structural validation", () => {
+		expect(validateDesignSystem().errors).toEqual([]);
 	});
 
 	it("links the canonical specification from AGENTS.md", () => {

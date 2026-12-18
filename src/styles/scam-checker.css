@@ -42,13 +42,14 @@
 	max-width: var(--content-max);
 }
 
-.scam-eyebrow {
-	margin: 0 0 var(--space-3);
+/* Quiet metadata lines and filter labels — never eyebrow labels above H1s. */
+.scam-context-line,
+.scam-filter-label {
+	margin: 0 0 var(--space-2);
 	color: var(--md-sys-color-outline);
-	font-size: 12px !important;
+	font-size: var(--text-caption);
 	font-weight: 500;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	line-height: 1.4;
 }
 
 .scam-page__hero h1 {
@@ -994,12 +995,6 @@
 	line-height: 1.65 !important;
 }
 
-.scam-eyebrow {
-	margin-bottom: var(--space-3);
-	font-size: 11px !important;
-	letter-spacing: 0.14em;
-}
-
 .scam-subnav {
 	gap: var(--space-2);
 	margin-top: var(--space-8);
@@ -1637,10 +1632,6 @@
 .scam-finder__head {
 	max-width: 62ch;
 	gap: var(--space-2);
-}
-
-.scam-finder__head .scam-eyebrow {
-	margin-bottom: 0;
 }
 
 .scam-finder__head h2 {

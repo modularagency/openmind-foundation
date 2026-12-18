@@ -4,15 +4,42 @@
 :root {
 	color-scheme: dark;
 
+	/* ------------------------- Coupled rhythm & proportion contract */
+	/* One 8px base unit. New OpenMind and On in Edinburgh sections derive
+	   gutters, card padding, section gaps and parallax caps from --u. */
+	--u: 8px;
+
+	/* Reference heading anchor and restrained 1.25x secondary scale. */
+	--om-reference-heading-size: calc(var(--u) * 4); /* 32px */
+	--om-heading-max: var(--om-reference-heading-size);
+	--om-type-ratio: 1.25;
+	--om-heading-step-1: var(--om-heading-max);
+	--om-heading-step-2: calc(var(--om-heading-step-1) / var(--om-type-ratio));
+	--om-heading-step-3: calc(var(--om-heading-step-2) / var(--om-type-ratio));
+	--om-leading-step-1: 1.18;
+	--om-leading-step-2: 1.22;
+	--om-leading-step-3: 1.35;
+
+	/* Unit equations: gutters, card padding, gaps and parallax caps. */
+	--om-gutter-mobile: calc(var(--u) * 3); /* 24px */
+	--om-gutter-tablet: calc(var(--u) * 6); /* 48px */
+	--om-gutter-desktop: calc(var(--u) * 10); /* 80px */
+	--om-content-max: calc(var(--u) * 180); /* 1440px */
+	--om-card-padding-compact: calc(var(--u) * 3); /* 24px */
+	--om-card-padding-featured: calc(var(--u) * 5); /* 40px */
+	--om-grid-gap: calc(var(--u) * 4); /* 32px; must exceed compact card padding */
+	--om-section-gap-sm: calc(var(--u) * 9); /* 72px */
+	--om-section-gap-md: calc(var(--u) * 14); /* 112px */
+	--om-section-gap-lg: calc(var(--u) * 18); /* 144px */
+	--om-parallax-range-sm: calc(var(--u) * 2); /* 16px */
+	--om-parallax-range-lg: calc(var(--u) * 3); /* 24px */
+	--om-parallax-range: var(--om-parallax-range-sm);
+
+	/* Editorial body measure is clamped near 60ch–65ch. */
+	--om-measure-min: 60ch;
+	--om-measure-max: 65ch;
+
 	/* ------------------------------------------- OpenMind design system */
-	/* Canonical sitewide ceiling for all H1/H2 and display headings. Anchored
-	   to the computed 32px font-size of the homepage reference heading
-	   "What's happening, without the waffle" (.section-heading h2 via --text-h2). */
-	--om-heading-max: 32px;
-	--om-gutter-mobile: 24px;
-	--om-gutter-tablet: 48px;
-	--om-gutter-desktop: 80px;
-	--om-content-max: 1440px;
 	--om-card-radius: 18px;
 	--om-card-border: rgb(255 255 255 / 0.08);
 	--om-card-border-hover: rgb(255 255 255 / 0.24);
@@ -210,7 +237,7 @@
 	--content-max: var(--om-content-max);
 	--container-reading: 760px;
 	--rail-offset: 0px;
-	--rail-text-max: 62ch;
+	--rail-text-max: var(--measure);
 	--rail-gap: 56px;
 
 	/* Back-compat aliases used by the shared container */
@@ -220,19 +247,19 @@
 	--container-padding-desktop: var(--gutter-desktop);
 	--container-padding-wide: var(--gutter-desktop);
 
-	/* Vertical rhythm between bands */
-	--section-gap-sm: 72px;
-	--section-gap-md: 112px;
-	--section-gap-lg: 144px;
+	/* Vertical rhythm between bands — multiples of --u */
+	--section-gap-sm: var(--om-section-gap-sm);
+	--section-gap-md: var(--om-section-gap-md);
+	--section-gap-lg: var(--om-section-gap-lg);
 	--section-space: var(--section-gap-lg);
 
-	/* Card and track geometry */
-	--card-pad-md: 28px;
-	--card-pad-lg: 40px;
+	/* Card and track geometry — compact padding stays below --grid-gap */
+	--card-pad-md: var(--om-card-padding-compact);
+	--card-pad-lg: var(--om-card-padding-featured);
 	--card-padding: var(--card-pad-md);
 	--card-padding-featured: var(--card-pad-lg);
-	--grid-gap: 28px;
-	--grid-gap-loose: 48px;
+	--grid-gap: var(--om-grid-gap);
+	--grid-gap-loose: calc(var(--u) * 6);
 
 	/* ------------------------------------------------------------- Type */
 	--font-sans: "Plus Jakarta Sans", system-ui, -apple-system,
@@ -241,30 +268,30 @@
 		monospace;
 
 	/* Display / hero — tight tracking, calm weights */
-	--text-display-lg: var(--om-heading-max);
-	--text-display: var(--om-heading-max);
-	--text-display-sm: var(--om-heading-max);
-	--leading-display: 1.18;
+	--text-display-lg: var(--om-heading-step-1);
+	--text-display: var(--om-heading-step-1);
+	--text-display-sm: var(--om-heading-step-1);
+	--leading-display: var(--om-leading-step-1);
 	--tracking-display: -0.03em;
 
-	/* Section and card headings — medium weight, slightly more breathing room for multi-line titles */
-	--text-h1: var(--om-heading-max);
-	--text-h2: var(--om-heading-max);
-	--text-h3: 24px;
-	--text-h4: 20px;
-	--leading-heading: 1.22;
+	/* Section and card headings — restrained 1.25x steps, paired leading */
+	--text-h1: var(--om-heading-step-1);
+	--text-h2: var(--om-heading-step-1);
+	--text-h3: var(--om-heading-step-2);
+	--text-h4: var(--om-heading-step-3);
+	--leading-heading: var(--om-leading-step-2);
 	--tracking-heading: -0.02em;
 	/* Card titles wrap on dark surfaces, often to two lines, so they get
 	   more air than page headings without reading loose. */
-	--leading-card-title: 1.35;
+	--leading-card-title: var(--om-leading-step-3);
 
 	/* Body and learning content — generous line-height, 60–65ch measure */
 	--text-body: 17px;
 	--text-body-lg: 18px;
 	--text-lead: 19px;
 	--leading-body: 1.7;
-	--measure: 62ch;
-	--measure-wide: 65ch;
+	--measure: clamp(var(--om-measure-min), 62ch, var(--om-measure-max));
+	--measure-wide: clamp(var(--om-measure-min), 65ch, var(--om-measure-max));
 
 	/* UI controls, pills, badges, labels — 13–15px */
 	--text-ui: 15px;
