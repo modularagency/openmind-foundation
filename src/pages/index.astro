@@ -570,6 +570,7 @@ const starter = starterCourse?.view ?? null;
 		justify-items: start;
 		gap: var(--space-4);
 		max-width: 52ch;
+		padding-right: var(--space-10);
 	}
 
 	.scam-section__media {
@@ -582,18 +583,19 @@ const starter = starterCourse?.view ?? null;
 
 	.scam-section h2 {
 		margin: 0;
-		font-size: clamp(34px, 3vw + 8px, 44px);
-		line-height: 1.08;
-		letter-spacing: var(--tracking-display);
+		font-size: var(--text-h2);
+		line-height: 1.2;
+		letter-spacing: var(--tracking-heading);
 		max-width: 18ch;
 	}
 
 	.scam-section__copy p {
 		margin: 0;
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.scam-section__copy .btn {
-		margin-top: var(--space-2);
+		margin-top: var(--space-6);
 	}
 
 	.door {
@@ -748,6 +750,10 @@ const starter = starterCourse?.view ?? null;
 
 		.scam-section__media-wrap {
 			max-width: 620px;
+		}
+
+		.scam-section__copy {
+			padding-right: 0;
 		}
 	}
 
