@@ -355,7 +355,7 @@ function ResultView({ result, onRestart }: { result: TriageResult; onRestart: ()
 				{recovery && (
 					<section className="scam-result__card scam-result__recovery" aria-labelledby="result-recovery-title">
 						<h3 id="result-recovery-title" className="scam-result__heading">Recovery guide</h3>
-						<a className="scam-result__action-card" href={`/scam-checker/report-and-recover#${recovery.key}`}>
+						<a className="scam-result__action-card card-interactive" href={`/scam-checker/report-and-recover#${recovery.key}`}>
 							<span className="scam-result__action-title">Open the full recovery steps: {recovery.title}</span>
 							<span className="scam-result__action-arrow" aria-hidden="true">→</span>
 						</a>
@@ -838,19 +838,19 @@ export default function ScamTriage() {
 				</div>
 			<div className="scam-tool__stage" ref={stageRef} tabIndex={-1} id="scam-tool-stage">
 			<div className="scam-mode-grid" role="group" aria-label="Choose what is happening">
-				<button type="button" className="scam-mode-button" style={{ "--i": 0 } as CSSProperties} aria-pressed={mode === "triage"} onClick={() => chooseMode("triage")}>
+				<button type="button" className="scam-mode-button card-interactive" style={{ "--i": 0 } as CSSProperties} aria-pressed={mode === "triage"} onClick={() => chooseMode("triage")}>
 					<strong>Something just happened — is this a scam?</strong>
 					<span>Answer a few short questions about a message or call.</span>
 				</button>
-				<button type="button" className="scam-mode-button" style={{ "--i": 1 } as CSSProperties} aria-pressed={mode === "live"} onClick={() => chooseMode("live")}>
+				<button type="button" className="scam-mode-button card-interactive" style={{ "--i": 1 } as CSSProperties} aria-pressed={mode === "live"} onClick={() => chooseMode("live")}>
 					<strong>They're contacting me right now</strong>
 					<span>What to do while someone is on the phone or at the door.</span>
 				</button>
-				<button type="button" className="scam-mode-button" style={{ "--i": 2 } as CSSProperties} aria-pressed={mode === "recovery"} onClick={() => chooseMode("recovery")}>
+				<button type="button" className="scam-mode-button card-interactive" style={{ "--i": 2 } as CSSProperties} aria-pressed={mode === "recovery"} onClick={() => chooseMode("recovery")}>
 					<strong>I've already paid, clicked or shared details</strong>
 					<span>Clear recovery steps for banks, cards, passwords and more.</span>
 				</button>
-				<button type="button" className="scam-mode-button" style={{ "--i": 3 } as CSSProperties} aria-pressed={mode === "carer"} onClick={() => chooseMode("carer")}>
+				<button type="button" className="scam-mode-button card-interactive" style={{ "--i": 3 } as CSSProperties} aria-pressed={mode === "carer"} onClick={() => chooseMode("carer")}>
 					<strong>Help someone else</strong>
 					<span>Guidance and printable sheets for family and carers.</span>
 				</button>
@@ -878,19 +878,19 @@ export default function ScamTriage() {
 						Choose the closest match. You do not have to read everything at once. Each guide starts with one clear step.
 					</p>
 					<div className="scam-grid scam-grid--2">
-						<a className="scam-card" href="/scam-checker/report-and-recover#app-fraud">
+						<a className="scam-card card-interactive" href="/scam-checker/report-and-recover#app-fraud">
 							<h3>Paid by bank transfer</h3>
 							<p>Call your bank on {stop159.phone} or the number on your card. Ask about APP fraud reimbursement.</p>
 						</a>
-						<a className="scam-card" href="/scam-checker/report-and-recover#card-payment">
+						<a className="scam-card card-interactive" href="/scam-checker/report-and-recover#card-payment">
 							<h3>Paid by card</h3>
 							<p>Chargeback and Section 75 explained, and how to contact your bank.</p>
 						</a>
-						<a className="scam-card" href="/scam-checker/report-and-recover#shared-login">
+						<a className="scam-card card-interactive" href="/scam-checker/report-and-recover#shared-login">
 							<h3>Shared a password or code</h3>
 							<p>Change your email password first, then other accounts, and turn on two-step verification or passkeys.</p>
 						</a>
-						<a className="scam-card" href="/scam-checker/report-and-recover">
+						<a className="scam-card card-interactive" href="/scam-checker/report-and-recover">
 							<h3>See all recovery guides</h3>
 							<p>Crypto, card details, remote access, identity data and sextortion.</p>
 						</a>

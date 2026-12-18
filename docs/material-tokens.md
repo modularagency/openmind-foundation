@@ -43,9 +43,11 @@ that were missing from ours.
 - **Dark only.** The repository ships light and dark themes. This site is
   dark-only by design: `color-scheme: dark`, no second scheme, and no light
   fallbacks. A light theme would be a design decision, not a token import.
-- **Borderless surfaces.** Cards, sections, hero panels and callouts separate
-  by surface tone and spacing rather than borders. Hairlines remain only on
-  text inputs and keyboard focus, where they carry accessibility meaning.
+- **Borderless surfaces at rest.** Cards, sections, hero panels and callouts
+  separate by surface tone and spacing rather than resting borders. Navigational
+  cards reveal a subtle neutral outline on hover/focus (see the card interaction
+  rule below). Hairlines remain only on text inputs and keyboard focus, where
+  they carry accessibility meaning.
 - **Utilities not copied.** The repository defines helper classes
   (`.primary`, `.label-large`, `.elevation-2`). This project styles components
   with scoped CSS and the primitives in `global.css` instead.
@@ -88,3 +90,44 @@ spacing:
 
 Utility classes in `global.css` expose the same geometry: `.container`,
 `.rail`, `.edge-bleed` and `.card-rail`.
+
+## Card interaction rule
+
+Every navigational card follows the same pattern so the whole card is a link,
+without nesting interactive elements or losing native browser behaviour.
+
+- Use `.card-interactive` on the card container (`<article>`, `<li>` or `<a>`)
+  and `.card-link` on the single primary article anchor (usually the title or
+  the card's only link). `.card-interactive` makes the container relative,
+  gives it a neutral hairline border, `cursor: pointer` and a `200ms ease-out`
+  border transition.
+- `.card-link::after` stretches an invisible overlay over the whole card, so
+  the image, title, summary and empty padding all navigate to the same
+  destination. Because it is a real anchor, Cmd-click and middle-click keep
+  working normally.
+- Do not wrap buttons, secondary links or multiple interactive elements inside
+  the primary `<a>`. If a card needs a secondary action or external link, keep
+  it as a sibling control and give it `.card-secondary` (or any button/link
+  inside `.card-interactive` is automatically lifted). Secondary controls sit
+  at `position: relative; z-index: 2`, above the stretched overlay.
+- If the whole card is already a single anchor (for example a recovery card),
+  put `.card-interactive` on that anchor and do not add an inner `.card-link`.
+- Hover and keyboard focus use the same feedback everywhere: the border moves
+  to `rgba(255, 255, 255, 0.24)`; keyboard `:focus-visible` adds a `2px`
+  primary outline with `3px` offset. No layout shifts, image zoom or glow
+  shadows. `prefers-reduced-motion` disables the border transition.
+- Static informational panels, disclosure panels, filters and form controls
+  are not navigational cards and do not use this utility.
+
+Example:
+
+```html
+<article class="card card-interactive">
+  <img src="…" alt="" />
+  <h3><a class="card-link" href="/guide">Guide title</a></h3>
+  <p>Summary…</p>
+  <a class="btn btn--tonal card-secondary" href="https://example.org" target="_blank">
+    Visit site
+  </a>
+</article>
+```

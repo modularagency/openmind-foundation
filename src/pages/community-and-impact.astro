@@ -270,7 +270,7 @@ const pillars = [
 
 					<ul class="ci-cards">
 						{pillar.cards.map((card) => (
-							<li class="ci-card">
+							<li class="ci-card card-interactive">
 								<figure class="ci-card__media">
 									<img
 										src={card.image.src}
@@ -282,10 +282,12 @@ const pillars = [
 									/>
 								</figure>
 								<div class="ci-card__body">
-									<h3>{card.title}</h3>
+									<h3>
+										<a class="card-link" href={card.href}>{card.title}</a>
+									</h3>
 									<p>{card.body}</p>
 								</div>
-								<a class="ci-card__link" href={card.href}>
+								<a class="ci-card__link card-secondary" href={card.href}>
 									{card.label}
 									<span aria-hidden="true">→</span>
 								</a>

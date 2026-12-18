@@ -262,7 +262,7 @@ const faqs = [
 
 					<ul class="paid-band__list">
 						{paidCourses.map((paid) => (
-							<li class="paid-card">
+							<li class="paid-card card-interactive">
 								<figure class="paid-card__media">
 									<img
 										src="/images/home/building-for-everyone.avif"
@@ -275,7 +275,7 @@ const faqs = [
 								</figure>
 								<div class="paid-card__copy">
 									<h3>
-										<a href={`/courses/${paid.slug}`}>{paid.title}</a>
+										<a class="card-link" href={`/courses/${paid.slug}`}>{paid.title}</a>
 									</h3>
 									{paid.subtitle && <p>{paid.subtitle}</p>}
 								</div>
@@ -283,7 +283,7 @@ const faqs = [
 									<span class="paid-card__price">
 										{formatPrice(paid.price_gbp, paid.currency)}
 									</span>
-									<a class="btn btn--tonal" href={`/courses/${paid.slug}`}>
+									<a class="btn btn--tonal card-secondary" href={`/courses/${paid.slug}`}>
 										See the course
 									</a>
 								</div>

@@ -28,7 +28,7 @@ const gridItems = items.slice(2);
 		leadItems.length > 0 && (
 			<div class="news-lead" aria-label="Featured articles">
 				{leadItems.map((item, index) => (
-					<article class="lead-card" data-news-reveal>
+					<article class="lead-card card-interactive" data-news-reveal>
 						{item.image && (
 							<div class="lead-card__media">
 								<img
@@ -50,7 +50,7 @@ const gridItems = items.slice(2);
 								)}
 							</p>
 							<h2>
-								<a class="lead-card-link" href={item.href}>{item.title}</a>
+								<a class="lead-card-link card-link" href={item.href}>{item.title}</a>
 							</h2>
 							{item.summary && <p class="lead-card__summary">{item.summary}</p>}
 						</div>
@@ -72,7 +72,7 @@ const gridItems = items.slice(2);
 	<div class="feed__masonry">
 		{
 			gridItems.map((item) => (
-				<article class="feed__card" data-news-reveal>
+				<article class="feed__card card-interactive" data-news-reveal>
 					{item.image && (
 						<div class="feed__media">
 							<img
@@ -94,7 +94,7 @@ const gridItems = items.slice(2);
 							)}
 						</p>
 						<h3>
-							<a class="feed__card-link" href={item.href}>{item.title}</a>
+							<a class="feed__card-link card-link" href={item.href}>{item.title}</a>
 						</h3>
 						{item.summary && <p class="feed__summary">{item.summary}</p>}
 						<span class="feed__link" aria-hidden="true">
@@ -149,25 +149,13 @@ const gridItems = items.slice(2);
 	}
 
 	.lead-card {
-		position: relative;
+		--card-border: transparent;
+		--card-border-hover: rgb(255 255 255 / 0.14);
 		display: grid;
 		gap: var(--space-5);
 		align-content: start;
 		min-width: 0;
-		cursor: pointer;
 		border-radius: var(--md-sys-shape-corner-md);
-		outline: 1px solid transparent;
-		outline-offset: 3px;
-		transition: outline-color var(--md-sys-motion-duration-200) ease-out;
-	}
-
-	.lead-card:hover {
-		outline-color: rgb(255 255 255 / 0.14);
-	}
-
-	.lead-card:has(.lead-card-link:focus-visible) {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 3px;
 	}
 
 	.lead-card__media {
@@ -208,19 +196,6 @@ const gridItems = items.slice(2);
 		text-underline-offset: 4px;
 		text-decoration-thickness: 1px;
 		text-decoration-color: var(--md-sys-color-outline);
-	}
-
-	.lead-card-link::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		border-radius: inherit;
-		cursor: pointer;
-	}
-
-	.lead-card-link:focus-visible {
-		outline: none;
 	}
 
 	.lead-card__summary {
@@ -266,7 +241,7 @@ const gridItems = items.slice(2);
 	}
 
 	.feed__card {
-		position: relative;
+		--card-border: rgb(255 255 255 / 0.095);
 		display: block;
 		width: 100%;
 		margin: 0 0 var(--space-6);
@@ -274,8 +249,6 @@ const gridItems = items.slice(2);
 		break-inside: avoid;
 		-webkit-column-break-inside: avoid;
 		page-break-inside: avoid;
-		cursor: pointer;
-		border: 1px solid rgb(255 255 255 / 0.095);
 		border-radius: var(--md-sys-shape-corner-md);
 		background:
 			linear-gradient(
@@ -290,17 +263,6 @@ const gridItems = items.slice(2);
 			inset 0 1px 0 rgb(255 255 255 / 0.06);
 		-webkit-backdrop-filter: blur(16px) saturate(115%);
 		backdrop-filter: blur(16px) saturate(115%);
-		transition: border-color var(--md-sys-motion-duration-200) ease-out;
-	}
-
-	.feed__card:hover,
-	.feed__card:has(.feed__card-link:focus-visible) {
-		border-color: rgb(255 255 255 / 0.24);
-	}
-
-	.feed__card:has(.feed__card-link:focus-visible) {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 3px;
 	}
 
 	.feed__media {
@@ -400,19 +362,6 @@ const gridItems = items.slice(2);
 		text-underline-offset: 4px;
 		text-decoration-thickness: 1px;
 		text-decoration-color: var(--md-sys-color-outline);
-	}
-
-	.feed__card-link::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		border-radius: inherit;
-		cursor: pointer;
-	}
-
-	.feed__card-link:focus-visible {
-		outline: none;
 	}
 
 	.feed__summary {

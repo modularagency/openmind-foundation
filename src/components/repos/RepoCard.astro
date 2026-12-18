@@ -9,12 +9,12 @@ interface Props {
 const { repo } = Astro.props;
 ---
 
-<article class="repo-card">
+<article class="repo-card card-interactive">
 	<span class="repo-card__tag">{repoCategoryLabels[repo.category]}</span>
 	<h3>{repo.name}</h3>
 	<p>{repo.description}</p>
 	<a
-		class="btn btn--tonal repo-card__action"
+		class="btn btn--tonal repo-card__action card-link"
 		href={repo.url}
 		target="_blank"
 		rel="noopener noreferrer"

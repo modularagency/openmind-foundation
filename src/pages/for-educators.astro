@@ -148,7 +148,7 @@ const resources = [
 			<ul class="fe-cards">
 				{
 					covers.map((item) => (
-						<li class="fe-card">
+						<li class="fe-card card-interactive">
 							<figure class="fe-card__media">
 								<img
 									src={item.image.src}
@@ -160,10 +160,12 @@ const resources = [
 								/>
 							</figure>
 							<div class="fe-card__body">
-								<h3>{item.title}</h3>
+								<h3>
+									<a class="card-link" href={item.href}>{item.title}</a>
+								</h3>
 								<p>{item.body}</p>
 							</div>
-							<a class="fe-card__link" href={item.href}>
+							<a class="fe-card__link card-secondary" href={item.href}>
 								{item.label}
 								<span aria-hidden="true">→</span>
 							</a>
@@ -266,7 +268,7 @@ const resources = [
 			<ul class="fe-cards">
 				{
 					formats.map((item) => (
-						<li class="fe-card">
+						<li class="fe-card card-interactive">
 							<figure class="fe-card__media">
 								<img
 									src={item.image.src}
@@ -278,10 +280,12 @@ const resources = [
 								/>
 							</figure>
 							<div class="fe-card__body">
-								<h3>{item.title}</h3>
+								<h3>
+									<a class="card-link" href={item.href}>{item.title}</a>
+								</h3>
 								<p>{item.body}</p>
 							</div>
-							<a class="fe-card__link" href={item.href}>
+							<a class="fe-card__link card-secondary" href={item.href}>
 								{item.label}
 								<span aria-hidden="true">→</span>
 							</a>
@@ -328,7 +332,7 @@ const resources = [
 			<ul class="fe-cards">
 				{
 					resources.map((item) => (
-						<li class="fe-card">
+						<li class="fe-card card-interactive">
 							<figure class="fe-card__media">
 								<img
 									src={item.image.src}
@@ -340,10 +344,12 @@ const resources = [
 								/>
 							</figure>
 							<div class="fe-card__body">
-								<h3>{item.title}</h3>
+								<h3>
+									<a class="card-link" href={item.href}>{item.title}</a>
+								</h3>
 								<p>{item.body}</p>
 							</div>
-							<a class="fe-card__link" href={item.href}>
+							<a class="fe-card__link card-secondary" href={item.href}>
 								{item.label}
 								<span aria-hidden="true">→</span>
 							</a>
@@ -504,10 +510,10 @@ const resources = [
 		padding: var(--space-5);
 		border-radius: var(--radius-card);
 		background: var(--md-sys-color-surface-container-low);
-		transition: transform var(--md-sys-motion-duration-200)
-				var(--md-sys-motion-easing-standard),
+		transition:
 			background-color var(--md-sys-motion-duration-200)
-				var(--md-sys-motion-easing-standard);
+				var(--md-sys-motion-easing-standard),
+			border-color var(--md-sys-motion-duration-200) ease-out;
 	}
 
 	.fe-card:hover {

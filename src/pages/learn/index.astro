@@ -332,7 +332,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="concept-grid">
 				{
 					concepts.map((concept) => (
-						<li class="concept-card">
+						<li class="concept-card card-interactive">
 							<figure class="concept-card__media">
 								<img
 									src={concept.image.src}
@@ -345,7 +345,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 							</figure>
 							<p class="concept-card__meta">{concept.meta}</p>
 							<h3>
-								<a href={concept.href}>{concept.title}</a>
+								<a class="card-link" href={concept.href}>{concept.title}</a>
 							</h3>
 							<p class="concept-card__summary">{concept.summary}</p>
 						</li>
@@ -368,7 +368,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="module-list">
 				{
 					modules.map((module) => (
-						<li class="module-row">
+						<li class="module-row card-interactive">
 							<figure class="module-row__thumb">
 								<img
 									src={module.image.src}
@@ -382,7 +382,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 							<div class="module-row__body">
 								<p class="module-row__meta">{module.meta}</p>
 								<h3>
-									<a href={module.href}>{module.title}</a>
+									<a class="card-link" href={module.href}>{module.title}</a>
 								</h3>
 								<p class="module-row__summary">{module.summary}</p>
 							</div>
@@ -405,10 +405,10 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 			<ul class="guide-grid">
 				{
 					guides.map((guide) => (
-						<li class="guide-card">
+						<li class="guide-card card-interactive">
 							<p class="guide-card__kind">{guide.kind}</p>
 							<h3>
-								<a href={guide.href}>{guide.title}</a>
+								<a class="card-link" href={guide.href}>{guide.title}</a>
 							</h3>
 							<p class="guide-card__summary">{guide.summary}</p>
 							<span class="guide-card__more" aria-hidden="true">
@@ -714,30 +714,16 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	}
 
 	.concept-card {
-		position: relative;
 		display: grid;
 		align-content: start;
 		gap: var(--space-3);
 		padding: var(--space-4) var(--space-4) var(--space-6);
-		border: var(--hairline) solid transparent;
 		border-radius: var(--md-sys-shape-corner-lg);
 		background: var(--md-sys-color-surface-container-low);
-		transition:
-			background-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			border-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
 	}
 
-	.concept-card:hover,
-	.concept-card:focus-within {
-		border-color: rgb(255 255 255 / 0.08);
+	.concept-card:hover {
 		background: var(--md-sys-color-surface-container);
-	}
-
-	.concept-card:focus-within {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 3px;
 	}
 
 	.concept-card__media {
@@ -770,14 +756,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 
 	.concept-card h3 a {
 		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
-	}
-
-	.concept-card h3 a::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
 	}
 
 	.concept-card__summary {
@@ -798,31 +776,17 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	}
 
 	.module-row {
-		position: relative;
 		display: grid;
 		grid-template-columns: 92px minmax(0, 1fr) auto;
 		align-items: center;
 		gap: var(--space-4);
 		padding: var(--space-3);
-		border: var(--hairline) solid transparent;
 		border-radius: var(--md-sys-shape-corner-lg);
 		background: var(--md-sys-color-surface-container-high);
-		transition:
-			background-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			border-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
 	}
 
-	.module-row:hover,
-	.module-row:focus-within {
-		border-color: rgb(255 255 255 / 0.08);
+	.module-row:hover {
 		background: var(--md-sys-color-surface-container-highest);
-	}
-
-	.module-row:focus-within {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 3px;
 	}
 
 	.module-row__thumb {
@@ -859,14 +823,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 
 	.module-row h3 a {
 		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
-	}
-
-	.module-row h3 a::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
 	}
 
 	.module-row__summary {
@@ -890,30 +846,16 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	}
 
 	.guide-card {
-		position: relative;
 		display: grid;
 		align-content: start;
 		gap: var(--space-3);
 		padding: var(--space-6);
-		border: var(--hairline) solid transparent;
 		border-radius: var(--md-sys-shape-corner-lg);
 		background: var(--md-sys-color-surface-container);
-		transition:
-			background-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard),
-			border-color var(--md-sys-motion-duration-150)
-				var(--md-sys-motion-easing-standard);
 	}
 
-	.guide-card:hover,
-	.guide-card:focus-within {
-		border-color: rgb(255 255 255 / 0.08);
+	.guide-card:hover {
 		background: var(--md-sys-color-surface-container-high);
-	}
-
-	.guide-card:focus-within {
-		outline: 2px solid var(--md-sys-color-primary);
-		outline-offset: 3px;
 	}
 
 	.guide-card__kind {
@@ -932,14 +874,6 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 
 	.guide-card h3 a {
 		color: var(--md-sys-color-on-surface);
-		text-decoration: none;
-	}
-
-	.guide-card h3 a::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
 	}
 
 	.guide-card__summary {

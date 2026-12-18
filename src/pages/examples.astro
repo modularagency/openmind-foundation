@@ -118,16 +118,18 @@ const examples = [
 				<ul class="examples-grid">
 					{
 						examples.map((example, index) => (
-							<li class="example-card">
+							<li class="example-card card-interactive">
 								<span class="example-card__num">
 									{String(index + 1).padStart(2, "0")}
 								</span>
-								<h3>{example.title}</h3>
+								<h3>
+									<a class="card-link" href={example.href}>{example.title}</a>
+								</h3>
 								<p>{example.body}</p>
 								<p class="example-card__takeaway">
 									The takeaway: {example.takeaway}
 								</p>
-								<a class="btn btn--tonal example-card__link" href={example.href}>
+								<a class="btn btn--tonal example-card__link card-secondary" href={example.href}>
 									{example.label}
 									<Icon name="arrow_forward" size={16} />
 								</a>

@@ -380,7 +380,7 @@ export default function ToolDirectory({
 									aria-hidden={peeking || undefined}
 								>
 									<article
-										className="card tool-card"
+										className="card card-interactive tool-card"
 										data-category={tool.category}
 									>
 										<div className="tool-card__top">
@@ -411,7 +411,7 @@ export default function ToolDirectory({
 
 										{tool.url && (
 											<a
-												className="btn btn--tonal tool-card__action"
+												className="btn btn--tonal tool-card__action card-link"
 												href={tool.url}
 												target="_blank"
 												rel="noopener noreferrer"

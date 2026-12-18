@@ -1064,9 +1064,9 @@
 		linear-gradient(180deg, rgb(255 255 255 / 0.022), transparent 45%),
 		var(--scam-surface);
 	transition:
-		background-color 180ms var(--md-sys-motion-easing-standard),
-		border-color 180ms var(--md-sys-motion-easing-standard),
-		color 180ms var(--md-sys-motion-easing-standard);
+		background-color 200ms ease-out,
+		border-color 200ms ease-out,
+		color 200ms ease-out;
 }
 
 .scam-card > :first-child {
@@ -1107,6 +1107,10 @@
 	align-items: flex-start;
 	gap: var(--space-3);
 	color: inherit;
+}
+
+.scam-page a.scam-card.card-interactive {
+	transition: border-color 200ms ease-out;
 }
 
 .scam-page a.scam-card:hover {
@@ -1779,9 +1783,9 @@
 		var(--md-sys-color-surface-container-low)
 	);
 	transition:
-		background-color 180ms var(--md-sys-motion-easing-standard),
-		border-color 180ms var(--md-sys-motion-easing-standard),
-		box-shadow 180ms var(--md-sys-motion-easing-standard);
+		background-color 200ms ease-out,
+		border-color 200ms ease-out,
+		box-shadow 200ms ease-out;
 }
 
 .scam-mode-button:hover {
@@ -1891,7 +1895,7 @@
 }
 
 .scam-checker-home a.scam-card:hover {
-	border-color: rgb(255 255 255 / 0.2);
+	border-color: rgb(255 255 255 / 0.24);
 	background: var(--md-sys-color-surface-container);
 }
 
@@ -2620,13 +2624,11 @@
 	background: rgb(255 255 255 / 0.028);
 	color: var(--md-sys-color-on-surface);
 	text-decoration: none;
-	transition:
-		background-color 160ms var(--md-sys-motion-easing-standard),
-		border-color 160ms var(--md-sys-motion-easing-standard);
+	transition: border-color 200ms ease-out;
 }
 
 .scam-result--panel .scam-result__action-card:hover {
-	border-color: rgb(255 255 255 / 0.26);
+	border-color: rgb(255 255 255 / 0.24);
 	background: var(--md-sys-color-surface-container-high);
 }
 

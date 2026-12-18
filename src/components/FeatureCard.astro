@@ -22,9 +22,11 @@ const {
 const imageFirst = Boolean(image);
 ---
 
-<article class:list={["feature-card", imageFirst && "feature-card--image-first"]}>
+<article class:list={["feature-card", "card-interactive", imageFirst && "feature-card--image-first"]}>
 	<div class="feature-card__head">
-		<h3>{title}</h3>
+		<h3>
+			<a class="card-link" href={href}>{title}</a>
+		</h3>
 		<p>{body}</p>
 	</div>
 
@@ -118,10 +120,10 @@ const imageFirst = Boolean(image);
 	</div>
 
 	<div class="feature-card__foot">
-		<a class="btn btn--outlined" href={href}>
+		<span class="btn btn--outlined feature-card__cta" aria-hidden="true">
 			{cta}
 			<span aria-hidden="true">→</span>
-		</a>
+		</span>
 	</div>
 </article>
 
@@ -148,6 +150,18 @@ const imageFirst = Boolean(image);
 	.feature-card__head h3 {
 		font-size: var(--text-h3);
 		line-height: var(--leading-card-title);
+	}
+
+	.feature-card__head h3 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.feature-card__head h3 a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--md-sys-color-outline);
 	}
 
 	.feature-card__head p {
@@ -209,6 +223,10 @@ const imageFirst = Boolean(image);
 	.feature-card__foot .btn {
 		min-height: var(--control-height-compact);
 		padding-inline: var(--space-5);
+	}
+
+	.feature-card__cta {
+		pointer-events: none;
 	}
 
 	/* ---------- Lessons visual ---------- */

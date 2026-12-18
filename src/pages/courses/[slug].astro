@@ -261,7 +261,7 @@ const railItems = [
 								? bundleCourseFor(module.title)
 								: null;
 							return (
-								<article class="lesson-card">
+								<article class:list={["lesson-card", Boolean(included) && "card-interactive"]}>
 									<figure class="lesson-card__media">
 										<img
 											src={included ? courseImage(included).src : visual.src}
@@ -284,7 +284,7 @@ const railItems = [
 									{course.bundle ? (
 										included ? (
 											<a
-												class="btn btn--tonal lesson-card__action"
+												class:list={["btn", "btn--tonal", "lesson-card__action", "card-link"]}
 												href={`/courses/${included.slug}`}
 											>
 												See course

@@ -85,18 +85,8 @@
 	gap: var(--space-3);
 	height: 100%;
 	padding: 32px;
-	border: var(--hairline) solid rgb(255 255 255 / 0.06);
 	border-radius: var(--radius-card);
 	background: var(--md-sys-color-surface-container-forum);
-	transition: border-color var(--md-sys-motion-duration-200)
-			var(--md-sys-motion-easing-standard),
-		background-color var(--md-sys-motion-duration-200)
-			var(--md-sys-motion-easing-standard);
-}
-
-.repo-card:hover {
-	border-color: rgb(255 255 255 / 0.14);
-	background: var(--md-sys-color-surface-container);
 }
 
 .repo-card__tag {
@@ -177,5 +167,4 @@
 	.repo-card {
 		transition: none;
 	}
-
 }

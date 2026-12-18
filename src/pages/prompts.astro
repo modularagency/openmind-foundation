@@ -566,13 +566,13 @@ const safetyRules = [
 				</section>
 
 				<nav class="pm-pager" aria-label="Previous and next pages">
-					<a class="pm-pager__card" href="/courses">
+					<a class="pm-pager__card card-interactive" href="/courses">
 						<span class="pm-pager__label">Previous</span>
 						<h3>Courses</h3>
 						<p>Short lessons you can finish over a cup of tea.</p>
 						<span class="pm-pager__arrow" aria-hidden="true">←</span>
 					</a>
-					<a class="pm-pager__card" href="/glossary">
+					<a class="pm-pager__card card-interactive" href="/glossary">
 						<span class="pm-pager__label">Next</span>
 						<h3>Glossary</h3>
 						<p>Every term, explained in one sentence.</p>
@@ -1372,19 +1372,17 @@ const safetyRules = [
 	}
 
 	.pm-pager__card {
-		position: relative;
 		display: grid;
 		gap: var(--space-2);
 		padding: var(--space-6);
-		border: var(--hairline) solid rgb(255 255 255 / 0.07);
+		border: var(--hairline) solid rgb(255 255 255 / 0.08);
 		border-radius: 24px;
 		background: var(--md-sys-color-surface-container-forum);
-		transition: border-color var(--md-sys-motion-duration-150)
-			var(--md-sys-motion-easing-standard);
+		transition: border-color var(--md-sys-motion-duration-200) ease-out;
 	}
 
 	.pm-pager__card:hover {
-		border-color: rgb(255 255 255 / 0.18);
+		border-color: rgb(255 255 255 / 0.24);
 	}
 
 	.pm-pager__label {

@@ -21,7 +21,7 @@ const image = courseImage(course);
 ---
 
 <article
-	class:list={["card", "course-card", size === "large" && "course-card--large"]}
+	class:list={["card", "card-interactive", "course-card", size === "large" && "course-card--large"]}
 >
 	<figure class="course-card__media">
 		<img
@@ -35,14 +35,14 @@ const image = courseImage(course);
 	</figure>
 
 	<h3>
-		<a class="course-card__title" href={`/courses/${course.slug}`}>
+		<a class="course-card__title card-link" href={`/courses/${course.slug}`}>
 			{course.title}
 		</a>
 	</h3>
 	<p>{course.summary}</p>
 
 	<a
-		class="btn btn--tonal course-card__action"
+		class="btn btn--tonal course-card__action card-secondary"
 		href={cta.href}
 		target={cta.href === bookHref && course.stripeLink ? "_blank" : undefined}
 		rel={cta.href === bookHref && course.stripeLink ? "noopener noreferrer" : undefined}

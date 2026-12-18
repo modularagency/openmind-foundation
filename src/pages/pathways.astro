@@ -234,7 +234,7 @@ const pathways = [
 
 					<ul class="pw-cards">
 						{pathway.cards.map((card) => (
-							<li class="pw-card">
+							<li class="pw-card card-interactive">
 								<figure class="pw-card__media">
 									<img
 										src={card.image.src}
@@ -246,10 +246,12 @@ const pathways = [
 									/>
 								</figure>
 								<div class="pw-card__body">
-									<h3>{card.title}</h3>
+									<h3>
+										<a class="card-link" href={card.href}>{card.title}</a>
+									</h3>
 									<p>{card.body}</p>
 								</div>
-								<a class="pw-card__link" href={card.href}>
+								<a class="pw-card__link card-secondary" href={card.href}>
 									{card.label}
 									<span aria-hidden="true">→</span>
 								</a>
