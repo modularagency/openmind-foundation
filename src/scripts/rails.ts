@@ -51,11 +51,12 @@ function initRail(rail: HTMLElement) {
 	};
 
 	const sync = () => {
-		if (prev) prev.disabled = rail.scrollLeft <= 4;
-		if (next) {
-			next.disabled =
-				rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
-		}
+		const atStart = rail.scrollLeft <= 4;
+		const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+		if (prev) prev.disabled = atStart;
+		if (next) next.disabled = atEnd;
+		rail.dataset.railStart = String(atStart);
+		rail.dataset.railEnd = String(atEnd);
 	};
 
 	prev?.addEventListener("click", () =>

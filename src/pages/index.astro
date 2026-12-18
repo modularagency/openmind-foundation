@@ -244,7 +244,13 @@ const starter = starterCourse?.view ?? null;
 				</div>
 			</SectionHeading>
 			<div class="news-rail">
-				<div class="card-rail edge-bleed" data-rail aria-label="Latest news">
+				<div
+					class="card-rail edge-bleed"
+					data-rail
+					data-rail-start="true"
+					data-rail-end="false"
+					aria-label="Latest news"
+				>
 					{news.map((post) => <NewsCard post={post} />)}
 				</div>
 			</div>
@@ -549,6 +555,61 @@ const starter = starterCourse?.view ?? null;
 	.news-rail {
 		display: grid;
 		gap: var(--space-3);
+	}
+
+	/* Horizontal fade mask on the news scroll viewport only. At rest the first
+	   card stays crisp; once scrolled, the left edge dissolves in and a softer
+	   right fade balances the trailing cards until the rail reaches the end. */
+	.news-rail .card-rail {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			#000 0%,
+			#000 calc(100% - 56px),
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			#000 0%,
+			#000 calc(100% - 56px),
+			transparent 100%
+		);
+	}
+
+	.news-rail .card-rail[data-rail-start="false"][data-rail-end="false"] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 64px,
+			#000 calc(100% - 56px),
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 64px,
+			#000 calc(100% - 56px),
+			transparent 100%
+		);
+	}
+
+	.news-rail .card-rail[data-rail-start="false"][data-rail-end="true"] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 64px,
+			#000 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 64px,
+			#000 100%
+		);
+	}
+
+	.news-rail .card-rail[data-rail-start="true"][data-rail-end="true"] {
+		-webkit-mask-image: none;
+		mask-image: none;
 	}
 
 	.scam-section {
