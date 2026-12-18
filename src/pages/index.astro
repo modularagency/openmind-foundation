@@ -280,20 +280,21 @@ const starter = starterCourse?.view ?? null;
 		).matches;
 
 		if (door && doorCutout && !reduceMotion) {
+			const PARALLAX_RANGE = 20; // total vertical travel in pixels
 			let inView = false;
 			let ticking = false;
 
 			const update = () => {
 				const rect = door.getBoundingClientRect();
 				const viewport = window.innerHeight;
-				const start = viewport + 80;
-				const end = viewport * 0.35;
+				const travel = viewport + rect.height;
 				const progress = Math.min(
 					1,
-					Math.max(0, (start - rect.top) / (start - end)),
+					Math.max(0, (viewport - rect.top) / travel),
 				);
-				const offset = (1 - progress) * 72;
-				doorCutout.style.transform = `translate3d(0, ${offset}px, 0)`;
+				// Centred, bounded shift: -10px to +10px across the viewport pass.
+				const offset = (progress - 0.5) * PARALLAX_RANGE;
+				doorCutout.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
 			};
 
 			const onScroll = () => {
@@ -663,6 +664,10 @@ const starter = starterCourse?.view ?? null;
 		width: 112%;
 		max-width: none;
 		height: auto;
+		/* Static overscan guard keeps the cutout edges covered during the
+		   small translate3d parallax shift. Motion stays GPU-composited. */
+		scale: 1.025;
+		transform-origin: 50% 55%;
 		will-change: transform;
 		filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.28));
 	}
@@ -697,6 +702,8 @@ const starter = starterCourse?.view ?? null;
 	@media (prefers-reduced-motion: reduce) {
 		.door__cutout {
 			transform: none !important;
+			scale: 1;
+			will-change: auto;
 		}
 	}
 
