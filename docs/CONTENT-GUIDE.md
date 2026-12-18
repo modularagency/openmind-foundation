@@ -95,6 +95,18 @@ their own page; they link out from the directory.
 
 ## Titles, descriptions and search
 
+Page headings and browser titles must be plain, literal nouns or short factual
+phrases that state what the page is — for example "AI Glossary", "Scam
+Checker", "Courses", "OpenMind™ News" or "About OpenMind Foundation". Do not
+use taglines, puns, questions, exclamation marks or one-line marketing copy in
+an H1. Carry any tagline in the lead paragraph or supporting body copy instead.
+Every new route defaults to a literal title with no tagline in the H1.
+
+The page's `<title>` and OpenGraph title must mirror its literal H1, and the meta
+description should be a factual one-sentence summary of what the page contains.
+Keep copy in UK English and do not add bold styling to headings, labels or UI
+strings.
+
 Every page passes its title and description to the shared layout, which appends
 `— OpenMind™ Foundation`, keeps descriptions under 160 characters and keeps the
 canonical and social tags in step. Course and news pages use the entry's title

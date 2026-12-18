@@ -114,18 +114,18 @@ learnPage.body.includes('name="robots" content="noindex, nofollow"') &&
 	: fail("seo: student pages or crawl rules are wrong");
 
 homeSeo.body.includes(
-	"<title>Free AI lessons for everyday life — OpenMind™ Foundation</title>",
+	"<title>AI Learning and Digital Safety — OpenMind™ Foundation</title>",
 ) &&
 	homeSeo.body.match(/<meta name="description" content="[^"]{100,159}"/) &&
 	homeSeo.body.includes('<link rel="canonical" href="https://openmind.foundation/"') &&
 	homeSeo.body.includes(
-		'<meta property="og:title" content="Free AI lessons for everyday life — OpenMind™ Foundation"',
+		'<meta property="og:title" content="AI Learning and Digital Safety — OpenMind™ Foundation"',
 	) &&
 	homeSeo.body.match(/<meta name="twitter:card" content="summary/)
 	? pass("seo: page title, description, canonical and social tags agree")
 	: fail("seo: head tags are missing or out of sync");
 learnPage.body.includes('class="learn-hero"') &&
-	learnPage.body.includes("Learn AI, one calm step at a time") &&
+	learnPage.body.includes("Learning Hub") &&
 	learnPage.body.includes('class="learn-hero__media"') &&
 	learnPage.body.includes("/images/editorial/course-hero.avif") &&
 	(learnPage.body.match(/course-hero\.avif/g)?.length ?? 0) === 1 &&
@@ -194,7 +194,7 @@ const homeChecks = [
 	["tablet nav", "nav-compact"],
 	["rail controls", "rail-button"],
 	["header brand foundation", "Foundation"],
-	["hero headline", "AI learning for everyone."],
+	["hero headline", "AI Learning and Digital Safety"],
 	["hero image", "/images/home/ai-learning-for-everyone.png"],
 	["hero cutout", "hero__cutout"],
 	["first steps image", "/images/studio/studio-31.avif"],
@@ -209,7 +209,7 @@ const homeChecks = [
 	["tool directory", "Tools worth knowing"],
 	["scam preview", "Would you spot it?"],
 	["news", "happening, without the waffle"],
-	["top repos section", "Top repos for building with AI"],
+	["top repos section", "AI Repositories for Building with AI"],
 	["top repos button", "Browse all repositories"],
 	["top repos nav", 'href="/repos"'],
 	["top repos demo lab", "Google Gemini DemoLab"],
@@ -486,7 +486,7 @@ for (const route of ["/courses/nope", "/news/nope"]) {
 }
 
 const about = await get("/about");
-about.body.includes("Working together to build AI for everyone") &&
+about.body.includes("About OpenMind Foundation") &&
 about.body.includes("Slide 1 of 3") &&
 about.body.includes("data-carousel-track") &&
 about.body.includes("data-video-toggle") &&
@@ -590,14 +590,14 @@ const bookingLocation = booking.headers.get("location") ?? "";
 if (booking.status === 303 && bookingLocation.includes("/booking/success?ref=OMF-")) {
 	pass("booking request endpoint: stored and redirected");
 	const success = await fetch(bookingLocation);
-	success.status === 200 && (await success.text()).includes("Your request is with us")
+	success.status === 200 && (await success.text()).includes("Booking Request Received")
 		? pass("booking request success page")
 		: fail("booking request success page missing confirmation");
 } else {
 	fail(`booking request endpoint: ${booking.status} ${bookingLocation}`);
 }
 
-promptsPage.body.includes("Prompts that work") &&
+promptsPage.body.includes("AI Prompt Guide") &&
 	promptsPage.body.includes("Prompt anatomy") &&
 	promptsPage.body.includes("Ready-to-use library") &&
 	promptsPage.body.includes("Vague prompts vs clear prompts") &&
@@ -665,7 +665,7 @@ cheatSheetsPage.body.includes("Print all sheets") &&
 
 const reposPage = await get("/repos");
 (reposPage.body.match(/class="repo-card"/g)?.length ?? 0) >= 21 &&
-reposPage.body.includes("Top repos") &&
+reposPage.body.includes("AI Repositories") &&
 reposPage.body.includes("Artex") &&
 reposPage.body.includes("OpenCode") &&
 reposPage.body.includes("Google Gemini DemoLab") &&
@@ -859,7 +859,7 @@ pathwaysPage.body.includes("Not sure which route?")
 	: fail("pathways: cards or closing band missing");
 
 const educatorsPage = await get("/for-educators");
-educatorsPage.body.includes("Sessions that work for real groups") &&
+educatorsPage.body.includes("For Educators and Community Groups") &&
 educatorsPage.body.includes("What a session covers") &&
 educatorsPage.body.includes("A format that fits the room") &&
 educatorsPage.body.includes("Bring your own questions") &&
@@ -875,7 +875,7 @@ educatorsPage.body.match(/fe-pillar__showcase/g)?.length >= 2
 	: fail("for educators: showcases or cards missing");
 
 const impactPage = await get("/community-and-impact");
-impactPage.body.includes("Community &amp; Impact") &&
+impactPage.body.includes("Community, Impact and Partners") &&
 impactPage.body.includes('href="#local-sessions"') &&
 impactPage.body.includes('href="#community-partners"') &&
 impactPage.body.includes('href="#real-stories"') &&
@@ -928,7 +928,7 @@ scamChangelogPage.body.includes("16 December 2026")
 	: fail("scam checker: subpage content missing");
 
 const glossaryPage = await get("/glossary");
-glossaryPage.body.includes("Every term, in one sentence") &&
+glossaryPage.body.includes("AI Glossary") &&
 glossaryPage.body.includes("Browse all 29 terms") &&
 glossaryPage.body.includes("Find a term") &&
 glossaryPage.body.includes("A model is not a chatbot") &&
@@ -943,7 +943,7 @@ glossaryPage.body.includes('data-letter-filter="P"')
 	: fail("glossary: term cards or filters missing");
 
 const knowledgePage = await get("/knowledge-base");
-knowledgePage.body.includes("The longer answers") &&
+knowledgePage.body.includes("AI Knowledge Base") &&
 knowledgePage.body.includes("kb-split") &&
 knowledgePage.body.includes("More answers, in plain English") &&
 knowledgePage.body.includes("kb-banner")
@@ -975,7 +975,7 @@ toolsPage.body.includes('decoding="async"')
 	: fail("tools: favicon markup missing");
 
 const contactPage = await get("/contact");
-contactPage.body.includes("Get in touch across our teaching locations") &&
+contactPage.body.includes("Contact and Teaching Locations") &&
 contactPage.body.includes("data-directory") &&
 contactPage.body.includes("Educator directory") &&
 contactPage.body.includes("Teaching locations") &&
@@ -1006,7 +1006,7 @@ contactPage.body.includes('name="subject"')
 	: fail("contact: enquiry form missing");
 
 const workshops = await get("/workshops");
-workshops.body.includes("Sessions you can walk into") &&
+workshops.body.includes("In-Person AI and Safety Sessions") &&
 workshops.body.includes("Foundation Artificial Intelligence: Hands-On Local Session") &&
 workshops.body.includes("Digital Safety for Families") &&
 workshops.body.includes("Pay what you can") &&

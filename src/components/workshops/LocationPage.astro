@@ -27,7 +27,7 @@ const bookingHref = `/book?location=${location.id}`;
 		<div class="container city-hero__grid">
 			<div class="city-hero__copy">
 				<p class="city-eyebrow">Paid workshop · {location.region}</p>
-				<h1>AI workshops in {location.city}</h1>
+				<h1>{location.seoTitle}</h1>
 				<p class="lead">{location.blurb}</p>
 				<div class="city-actions">
 					<a class="btn btn--filled" href={bookingHref}>

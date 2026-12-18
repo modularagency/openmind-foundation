@@ -734,7 +734,7 @@ export default function ScamTriage() {
 		<div className="scam-experience">
 			<section className="scam-finder scam-finder--prompt" aria-labelledby="scam-finder-title">
 				<div className="scam-finder__prompt">
-					<h1 id="scam-finder-title" className="scam-finder__title">What should we check?</h1>
+					<h1 id="scam-finder-title" className="scam-finder__title">Scam Checker</h1>
 					<form className="scam-finder__form scam-finder__form--prompt" onSubmit={handleSituationSearch} role="search">
 						<label className="visually-hidden" htmlFor="scam-situation-search">Describe what happened</label>
 						<div className={`scam-finder__input-wrap scam-finder__input-wrap--prompt${situationQuery ? " has-clear" : ""}`}>

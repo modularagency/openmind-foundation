@@ -10,19 +10,19 @@ const reference = requestRef ?? (sessionId ? sessionId.slice(-12) : null);
 
 <Base
 	noindex
-	title={isRequest ? "Booking request received" : "Booking confirmed"}
+	title={isRequest ? "Booking Request Received" : "Booking Confirmed"}
 	description={
 		isRequest
-			? "Your booking request is with us. We will confirm a date by email."
-			: "Your booking payment was received. Here is what happens next."
+			? "Your booking request has been received. We will confirm a date and format by email within two working days."
+			: "Your booking payment was received. We will contact you within two working days to agree a date and format."
 	}
 >
 	<section class="section">
 		<div class="container narrow">
 			<h1>
 				{isRequest
-					? "Your request is with us"
-					: "Thank you — your booking is in"}
+					? "Booking Request Received"
+					: "Booking Confirmed"}
 			</h1>
 			<p class="lead">
 				{isRequest

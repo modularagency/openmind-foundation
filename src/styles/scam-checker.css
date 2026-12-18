@@ -46,7 +46,7 @@
 	margin: 0 0 var(--space-3);
 	color: var(--md-sys-color-outline);
 	font-size: 12px !important;
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
 }
@@ -481,7 +481,7 @@
 	background: var(--md-sys-color-primary);
 	color: var(--md-sys-color-on-primary);
 	font-size: 16px;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .scam-result__now h3 {
@@ -863,7 +863,7 @@
 	background: var(--md-sys-color-surface-container-highest);
 	color: var(--md-sys-color-on-surface);
 	font-size: 14px;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .scam-print-button {
@@ -2445,7 +2445,7 @@
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
 	font-size: clamp(24px, 2vw + 12px, 34px);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.25;
 	letter-spacing: -0.02em;
 	text-wrap: balance;
@@ -2471,7 +2471,7 @@
 	margin: 0 0 var(--space-2);
 	color: var(--md-sys-color-on-surface);
 	font-size: 20px;
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.3;
 }
 
@@ -2516,7 +2516,7 @@
 	background: var(--md-sys-color-surface-container-highest);
 	color: var(--md-sys-color-on-surface);
 	font-size: 13px;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 /* Evidence and glossary rows */
@@ -2594,7 +2594,7 @@
 
 .scam-result--panel .scam-contact__label {
 	font-size: 17px;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .scam-result--panel .scam-contact__lines {

@@ -57,22 +57,22 @@ export interface ForumThread {
 export const forumCategories: ForumCategory[] = [
 	{
 		slug: "getting-started",
-		title: "Getting Started & Nervous Questions",
+		title: "Getting Started",
 		shortTitle: "Getting Started",
 		description:
-			"No such thing as a silly question here. Ask about your first step, or say hello.",
+			"Ask about your first step with AI and digital safety, or introduce yourself.",
 	},
 	{
 		slug: "local-sessions",
-		title: "Local Sessions & Venues",
+		title: "Local Sessions and Venues",
 		shortTitle: "Local Sessions",
 		description:
-			"Find a session near you, ask about a room, or arrange a meetup with other learners.",
+			"Find a session near you, ask about a venue, or arrange a meetup with other learners.",
 	},
 	{
 		slug: "scams-safety",
-		title: "Scam & Safety Spotting",
-		shortTitle: "Scams & Safety",
+		title: "Scams and Safety",
+		shortTitle: "Scams and Safety",
 		description:
 			"Share a suspicious message, check a link, or talk through what happened.",
 	},
@@ -85,8 +85,8 @@ export const forumCategories: ForumCategory[] = [
 	},
 	{
 		slug: "educators-hosts",
-		title: "Educators & Hosts",
-		shortTitle: "Educators & Hosts",
+		title: "Educators and Hosts",
+		shortTitle: "Educators and Hosts",
 		description:
 			"Questions and notes from people running sessions in libraries, classrooms and halls.",
 	},

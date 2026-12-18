@@ -89,7 +89,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 					"Email us as soon as you can. Places are transferable to another date in the same city.",
 			},
 		],
-		seoTitle: "AI workshops in Inverness",
+		seoTitle: "AI Workshops in Inverness",
 		seoDescription:
 			"Hands-on AI workshops in Inverness: a small-group, plain-English session with time for questions. See dates, venue details and prices, then book online.",
 	},
@@ -136,7 +136,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 					"Yes. Bring a task or a message you want to work through and we will make room for it.",
 			},
 		],
-		seoTitle: "AI workshops in Edinburgh",
+		seoTitle: "AI Workshops in Edinburgh",
 		seoDescription:
 			"Plain-English AI workshops in Edinburgh city centre. Small groups, guided practice and time for questions. See upcoming dates, venue details and prices.",
 	},
@@ -183,7 +183,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 					"Card payment is the default. If your organisation needs an invoice, email us before booking.",
 			},
 		],
-		seoTitle: "AI workshops in Manchester",
+		seoTitle: "AI Workshops in Manchester",
 		seoDescription:
 			"Hands-on AI workshops in Manchester for beginners, community groups and small teams. Small groups, practical exercises and clear answers. See dates and prices.",
 	},
@@ -230,7 +230,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 					"Yes, subject to space. Email us and we will move you to another London date.",
 			},
 		],
-		seoTitle: "AI workshops in London",
+		seoTitle: "AI Workshops in London",
 		seoDescription:
 			"Small-group AI workshops in London near Canada Water. Plain-English teaching, guided practice and time for questions. See dates, venue details and prices.",
 	},

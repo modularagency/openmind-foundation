@@ -31,8 +31,12 @@ export function composeTitle(
 ): string {
 	const clean = title.replace(/\s+/g, " ").trim();
 	const suffix = ` — ${siteTitle}`;
+	const plainSiteTitle = siteTitle.replace(/™/g, "");
 	if (
 		clean === siteTitle ||
+		clean === plainSiteTitle ||
+		clean.includes(siteTitle) ||
+		clean.includes(plainSiteTitle) ||
 		clean.endsWith(` — ${siteTitle}`) ||
 		clean.endsWith(` | ${siteTitle}`)
 	) {

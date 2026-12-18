@@ -45,7 +45,7 @@ const saved = Astro.url.searchParams.get("saved") === "1";
 				<p class="attendance__session">
 					{formatSession(workshop.starts_at, workshop.ends_at)}
 				</p>
-				<h1>{workshop.title}</h1>
+				<h1>Attendance — {workshop.title}</h1>
 				<p class="attendance__venue">
 					{workshop.venue_name}, {workshop.city}
 				</p>

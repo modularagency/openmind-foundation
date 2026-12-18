@@ -80,6 +80,29 @@ const outline =
 
 if (!sessionId && !email) state = "missing";
 
+const stateCopy = {
+	confirmed: {
+		title: "Enrolment Confirmed",
+		description:
+			"Your enrolment for Foundation Artificial Intelligence is confirmed. Open your lessons to continue or start the first lesson.",
+	},
+	refunded: {
+		title: "Enrolment Refunded",
+		description:
+			"This Foundation Artificial Intelligence enrolment was refunded and lesson access is closed. No further payment will be taken.",
+	},
+	processing: {
+		title: "Payment Confirmation Pending",
+		description:
+			"Your payment for Foundation Artificial Intelligence is being confirmed. This page updates when confirmation arrives.",
+	},
+	missing: {
+		title: "Purchase Not Found",
+		description:
+			"No matching purchase was found for this checkout link. Open the Stripe receipt link or return to the course page.",
+	},
+}[state];
+
 if (email && env.LEARNING_SESSION_SECRET) {
 	const token = await signLearnerSession(
 		email,
@@ -95,8 +118,8 @@ if (email && env.LEARNING_SESSION_SECRET) {
 
 <Base
 	noindex
-	title={state === "confirmed" ? "You are in" : "Finishing your enrolment"}
-	description="Your enrolment for Foundation Artificial Intelligence."
+	title={stateCopy.title}
+	description={stateCopy.description}
 >
 	<section class="section receipt">
 		<div class="container receipt__grid">
@@ -104,7 +127,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 				{
 					state === "confirmed" && course ? (
 						<>
-							<h1>You are in</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="receipt__lead">
 								{course.title} is open on your account. Lessons stay available,
 								and your progress is saved as you tick through them.
@@ -121,7 +144,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 						</>
 					) : state === "refunded" ? (
 						<>
-							<h1>Access closed</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="receipt__lead">
 								This enrolment was refunded, so the lessons are locked again.
 								Nothing further will be charged.
@@ -130,7 +153,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 						</>
 					) : state === "processing" ? (
 						<>
-							<h1>Payment is being confirmed</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="receipt__lead">
 								Stripe has taken the payment and is confirming it. This page
 								updates as soon as the confirmation lands, usually within a
@@ -145,7 +168,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 						</>
 					) : (
 						<>
-							<h1>We could not find that purchase</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="receipt__lead">
 								If you have just paid, open the link from the Stripe receipt.
 								Otherwise nothing has been charged twice, and the course page

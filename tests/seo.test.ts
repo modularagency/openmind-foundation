@@ -16,8 +16,14 @@ describe("composeTitle", () => {
 	});
 
 	it("does not double the brand on the homepage", () => {
-		expect(composeTitle("Free AI lessons for everyday life", BRAND)).toBe(
-			`Free AI lessons for everyday life — ${BRAND}`,
+		expect(composeTitle("AI Learning and Digital Safety", BRAND)).toBe(
+			`AI Learning and Digital Safety — ${BRAND}`,
+		);
+	});
+
+	it("keeps a literal page title that already names the foundation", () => {
+		expect(composeTitle("About OpenMind Foundation", BRAND)).toBe(
+			"About OpenMind Foundation",
 		);
 	});
 

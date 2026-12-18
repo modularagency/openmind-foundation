@@ -213,7 +213,7 @@
 .bw-day--selected {
 	background: var(--md-sys-color-on-surface);
 	color: var(--md-sys-color-surface);
-	font-weight: 600;
+	font-weight: 500;
 	cursor: pointer;
 }
 
@@ -427,7 +427,7 @@
 
 .bw-summary__total dd {
 	font-size: 20px;
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: -0.01em;
 }
 
@@ -451,7 +451,7 @@
 	color: #131314;
 	font-family: var(--font-sans);
 	font-size: var(--text-ui);
-	font-weight: 600;
+	font-weight: 500;
 	cursor: pointer;
 	transition: background-color 140ms var(--md-sys-motion-easing-standard);
 }

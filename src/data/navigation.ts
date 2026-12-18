@@ -31,7 +31,7 @@ export const megaMenus: MegaMenu[] = [
 				href: "/courses",
 			},
 			{
-				title: "Ideas in action",
+				title: "Everyday AI examples",
 				description: "Six grounded ways people use AI in ordinary life.",
 				href: "/examples",
 			},
@@ -41,7 +41,7 @@ export const megaMenus: MegaMenu[] = [
 				href: "/workshops",
 			},
 			{
-				title: "Pathways",
+				title: "Learning pathways",
 				description: "Three routes through the courses, by what you want to do.",
 				href: "/pathways",
 			},
@@ -51,8 +51,8 @@ export const megaMenus: MegaMenu[] = [
 				href: "/prompts",
 			},
 			{
-				title: "Glossary",
-				description: "Every term, explained in one sentence.",
+				title: "AI Glossary",
+				description: "Plain-English AI and online safety terms.",
 				href: "/glossary",
 			},
 		],
@@ -80,12 +80,12 @@ export const megaMenus: MegaMenu[] = [
 				href: "/cheat-sheets",
 			},
 			{
-				title: "Knowledge base",
-				description: "The longer answers, settings and how-tos.",
+				title: "AI Knowledge Base",
+				description: "Plain-English guides to privacy, work and how-tos.",
 				href: "/knowledge-base",
 			},
 			{
-				title: "Top Repos",
+				title: "AI Repositories",
 				description: "Curated repositories for agent workflows, design and local AI.",
 				href: "/repos",
 			},

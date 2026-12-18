@@ -65,12 +65,27 @@ const state: "confirmed" | "processing" | "closed" = confirmed
 		? "processing"
 		: "closed";
 const seats = record.seats_booked;
+const venue = workshop.venue_name ?? workshop.city ?? "the venue";
+const stateCopy = {
+	confirmed: {
+		title: "Workshop Seat Reserved",
+		description: `${workshop.title} at ${venue}. Your seat is reserved.`,
+	},
+	processing: {
+		title: "Confirming Payment",
+		description: `${workshop.title} at ${venue}. Your payment is being confirmed.`,
+	},
+	closed: {
+		title: "Booking Closed",
+		description: `${workshop.title} at ${venue}. This booking is closed and no further payment will be taken.`,
+	},
+}[state];
 ---
 
 <Base
 	noindex
-	title={confirmed ? "Seat reserved" : "Workshop booking"}
-	description={`${workshop.title} at ${workshop.venue_name ?? workshop.city ?? "the venue"}.`}
+	title={stateCopy.title}
+	description={stateCopy.description}
 >
 	<section class="section confirm">
 		<div class="container confirm__grid">
@@ -78,7 +93,7 @@ const seats = record.seats_booked;
 				{
 					state === "confirmed" ? (
 						<>
-							<h1>Your seat is reserved</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="confirm__lead">
 								{seats} {seats === 1 ? "seat" : "seats"} at {workshop.title}.
 								We have emailed nothing yet, so keep this page or add the date to
@@ -99,7 +114,7 @@ const seats = record.seats_booked;
 						</>
 					) : state === "processing" ? (
 						<>
-							<h1>Confirming your payment</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="confirm__lead">
 								Stripe has the payment and the seats are held for you. This page
 								confirms as soon as the payment lands, usually within a minute.
@@ -110,7 +125,7 @@ const seats = record.seats_booked;
 						</>
 					) : (
 						<>
-							<h1>This booking is closed</h1>
+							<h1>{stateCopy.title}</h1>
 							<p class="confirm__lead">
 								The seats were released, so they are back in the room. Nothing
 								further will be charged.

@@ -39,6 +39,11 @@ npx wrangler deploy --dry-run
 
 - Content pages are server-rendered (`output: "server"`). No `getStaticPaths()`
   for CMS content.
+- Page H1s and browser titles are plain, literal, factual page names with no
+  taglines, puns or questions (for example "AI Glossary", "Scam Checker",
+  "Courses", "OpenMind™ News", "About OpenMind Foundation"). The `<title>` and
+  OpenGraph title mirror the H1; the meta description is a factual summary.
+  See `docs/CONTENT-GUIDE.md`.
 - Read content through `src/lib/content.ts`, never `getEmDashCollection`
   directly in a page, so empty-database fallback keeps working.
 - Keep view-model mapping in `view-models.ts`; components take `CourseView`,
