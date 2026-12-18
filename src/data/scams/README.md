@@ -16,6 +16,7 @@ is compiled into the Worker bundle.
 - `group-f-authority.ts` — government/utility and fake AI tool scams.
 - `contacts.ts` — every phone number, email and support URL, with `tier` and `lastVerified`.
 - `sources.ts` — source registry; records mint `SourceRef` objects via `sourceRefs(ids, date)`.
+- `knowledge-base.ts` — versioned, source-grounded advisory entries for the triage chat (`src/lib/scam-chat.ts` retrieves them; no live scraping).
 - `recovery.ts` — full recovery flows keyed by `RecoveryKey`.
 - `glossary.ts` — plain-English glossary terms.
 - `related.ts` — maps each category to relevant OpenMind articles and guides.

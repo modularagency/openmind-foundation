@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
 	detectSensitive,
 	evaluateTriage,
+	redactSensitive,
 	TRIAGE_STEPS,
 	type AlreadyDone,
 	type ClaimedIdentity,
@@ -13,11 +14,25 @@ import {
 	type TriageAnswers,
 	type TriageResult,
 } from "../../lib/scam-triage";
+import type { ScamChatResponse } from "../../lib/scam-chat";
+import ScamChatPanel, { SCAM_CHAT_STAGES, type ScamChatTurn } from "./ScamChatPanel";
 import { getContact, type ContactEntry } from "../../data/scams/contacts";
 import { getRecoveryFlow } from "../../data/scams/recovery";
 import { getGlossaryTerm } from "../../data/scams/glossary";
 
 type Mode = "triage" | "live" | "recovery" | "carer";
+
+class ScamChatRequestError extends Error {}
+
+const QUICK_PROMPT_MESSAGES: Partial<Record<SituationId, string>> = {
+	"live-now": "They're contacting me right now and I'm not sure if it is genuine.",
+	"bank-text": "I received a bank text asking me to confirm something.",
+	"delivery-fee": "I received a delivery fee text with a link.",
+	"hmrc-call": "I had an HMRC call about tax or a refund.",
+	"strange-link": "I received a strange link in a message.",
+	"tech-popup": "A tech support pop-up appeared on my computer.",
+	"remote-access": "Someone asked me to install remote access software.",
+};
 
 interface Option<T extends string> {
 	value: T;
@@ -165,22 +180,6 @@ const SITUATION_CARDS: SituationCard[] = [
 	{ id: "remote-access", title: "Remote access", icon: "remote", mode: "triage" },
 ];
 
-const SITUATION_PRESETS: Partial<Record<SituationId, TriageAnswers>> = {
-	"bank-text": { ...INITIAL, contact: "text", claimed: "bank", pressures: ["act-today", "dont-call-bank"], request: "bank-login", initiation: "unexpected", context: ["none"] },
-	"delivery-fee": { ...INITIAL, contact: "text", claimed: "company-unknown", pressures: ["deadline"], request: "card-details", initiation: "unexpected", context: ["none"] },
-	"hmrc-call": { ...INITIAL, contact: "phone", claimed: "police-hmrc-council", pressures: ["act-today"], request: "money-transfer", initiation: "unexpected", context: ["none"] },
-	"strange-link": { ...INITIAL, contact: "text", claimed: "company-unknown", pressures: ["act-today"], request: "bank-login", initiation: "unexpected", context: ["none"] },
-	"tech-popup": { ...INITIAL, contact: "website-app", claimed: "company-unknown", pressures: ["act-today"], request: "remote-access", initiation: "unexpected", context: ["none"] },
-	"remote-access": { ...INITIAL, contact: "phone", claimed: "company-unknown", pressures: ["act-today"], request: "remote-access", initiation: "unexpected", already: "installed", context: ["none"] },
-	"bank-call": { ...INITIAL, contact: "phone", claimed: "bank", pressures: ["act-today", "dont-call-bank"], request: "money-transfer", initiation: "unexpected", context: ["none"] },
-	"text-link": { ...INITIAL, contact: "text", claimed: "company-unknown", pressures: ["deadline"], request: "card-details", initiation: "unexpected", context: ["none"] },
-	"family-money": { ...INITIAL, contact: "phone", claimed: "family-friend", pressures: ["dont-tell-family"], request: "money-transfer", initiation: "unexpected", context: ["none"] },
-	"investment-romance": { ...INITIAL, contact: "social", claimed: "romantic", pressures: ["special-opportunity"], request: "investment", initiation: "unexpected", context: ["romance-weeks", "investment-mention"] },
-	"job-task": { ...INITIAL, contact: "whatsapp", claimed: "employer-job", pressures: ["special-opportunity"], request: "simple-tasks", initiation: "unexpected", context: ["easy-tasks"] },
-	"code-request": { ...INITIAL, contact: "whatsapp", claimed: "family-friend", pressures: ["act-today"], request: "code", initiation: "unexpected", context: ["none"] },
-	sextortion: { ...INITIAL, contact: "email", claimed: "no-one", pressures: ["deadline"], request: "intimate-images", initiation: "unexpected", already: "intimate-threat", context: ["intimate-threat"] },
-};
-
 const SITUATION_LABELS: Record<SituationId, string> = {
 	"bank-text": "Bank text",
 	"delivery-fee": "Delivery fee",
@@ -199,21 +198,6 @@ const SITUATION_LABELS: Record<SituationId, string> = {
 	"code-request": "A request for a code",
 	sextortion: "Threats to share intimate images",
 };
-
-function matchSituation(input: string): SituationId | null {
-	const text = input.toLowerCase();
-	if (/right now|on the phone|still calling|at my door|currently|on the line|live/.test(text)) return "live-now";
-	if (/already|paid|sent money|bank transfer|shared|clicked|installed|remote access|gift card|crypto|password/.test(text)) return "already-done";
-	if (/help (someone|my|a)|carer|supporting|neighbour|neighbor|someone else/.test(text)) return "help-someone";
-	if (/whatsapp|verification code|6-digit|one-time code|share(d)? (a )?code|send me the code/.test(text)) return "code-request";
-	if (/intimate|blackmail|sextort|webcam|nude|images/.test(text)) return "sextortion";
-	if (/job|task|liking|liking videos|money mule|mule|forward parcel|recruit/.test(text)) return "job-task";
-	if (/mum|dad|nan|grand|family|relative|voice note|new number|son|daughter/.test(text)) return "family-money";
-	if (/bank|police|safe account|courier|fraud team|investigat/.test(text)) return "bank-call";
-	if (/investment|trading|crypto|bitcoin|romance|dating|online partner/.test(text)) return "investment-romance";
-	if (/text|email|sms|link|parcel|delivery|hmrc|tax|refund|council|qr|parking|tv|energy|pop-up|popup|website|app/.test(text)) return "text-link";
-	return null;
-}
 
 function SituationIcon({ icon }: { icon: SituationIcon }) {
 	const common = {
@@ -438,11 +422,23 @@ export default function ScamTriage() {
 	const [result, setResult] = useState<TriageResult | null>(null);
 	const [messageText, setMessageText] = useState("");
 	const [situationQuery, setSituationQuery] = useState("");
-	const [activeSituation, setActiveSituation] = useState<SituationId | null>(null);
 	const [finderNote, setFinderNote] = useState("");
+	const [chatTurns, setChatTurns] = useState<ScamChatTurn[]>([]);
 	const stepHeadingRef = useRef<HTMLHeadingElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
 	const situationInputRef = useRef<HTMLInputElement>(null);
+	const chatPanelRef = useRef<HTMLDivElement>(null);
+	const chatSeq = useRef(0);
+	const chatTimers = useRef<number[]>([]);
+	const chatControllers = useRef<Map<number, AbortController>>(new Map());
+
+	useEffect(
+		() => () => {
+			for (const timer of chatTimers.current) window.clearTimeout(timer);
+			for (const controller of chatControllers.current.values()) controller.abort();
+		},
+		[],
+	);
 
 	const stepId = step >= 0 ? TRIAGE_STEPS[step] : null;
 	const sensitiveInPaste = useMemo(() => (messageText.trim().length > 10 ? detectSensitive(messageText) : []), [messageText]);
@@ -470,9 +466,23 @@ export default function ScamTriage() {
 		});
 	};
 
-	const scrollToStage = () => {
+	const chooseMode = (nextMode: Mode) => {
+		setMode(nextMode);
+		setFinderNote("");
+		setResult(null);
+		setStep(-1);
+		setAnswers(INITIAL);
+	};
+
+	const clearSituationQuery = () => {
+		setSituationQuery("");
+		setFinderNote("");
+		situationInputRef.current?.focus();
+	};
+
+	const scrollToChat = () => {
 		window.requestAnimationFrame(() => {
-			const target = stageRef.current;
+			const target = chatPanelRef.current;
 			if (!target) return;
 			const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 			target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -480,40 +490,169 @@ export default function ScamTriage() {
 		});
 	};
 
-	const chooseMode = (nextMode: Mode) => {
-		setMode(nextMode);
-		setActiveSituation(null);
-		setFinderNote("");
-		setResult(null);
-		setStep(-1);
-		setAnswers(INITIAL);
+	const updateChatTurn = (id: number, patch: Partial<ScamChatTurn>) => {
+		setChatTurns((prev) =>
+			prev.map((turn) => (turn.id === id ? { ...turn, ...patch } : turn)),
+		);
 	};
 
-	const applySituation = (id: SituationId) => {
-		const card = SITUATION_CARDS.find((item) => item.id === id);
-		const preset = SITUATION_PRESETS[id];
-		const nextMode: Mode = id === "already-done" ? "recovery" : id === "help-someone" ? "carer" : id === "live-now" ? "live" : "triage";
-		setActiveSituation(id);
-		setFinderNote(`Showing help for: ${SITUATION_LABELS[id]}`);
-		setMessageText("");
-		setMode(nextMode);
-		if (nextMode === "triage" && preset) {
-			setAnswers(preset);
-			setResult(evaluateTriage(preset));
-			setStep(-1);
+	const runScamChat = async (rawMessage: string, retryId?: number) => {
+		const trimmed = rawMessage.trim();
+		if (!trimmed) return;
+		const id = retryId ?? ++chatSeq.current;
+		const sensitive = detectSensitive(trimmed).length > 0;
+		const redacted = redactSensitive(trimmed);
+
+		if (retryId === undefined) {
+			setChatTurns((prev) => [
+				...prev.slice(-4),
+				{
+					id,
+					message: redacted,
+					status: "loading",
+					stage: 0,
+					sensitiveRedacted: sensitive,
+				},
+			]);
 		} else {
-			setAnswers(INITIAL);
-			setResult(null);
-			setStep(-1);
+			setChatTurns((prev) =>
+				prev.map((turn) =>
+					turn.id === id
+						? {
+								...turn,
+								message: redacted,
+								status: "loading",
+								stage: 0,
+								sensitiveRedacted: turn.sensitiveRedacted || sensitive,
+								response: undefined,
+								error: undefined,
+							}
+						: turn,
+				),
+			);
 		}
-		if (!card && id !== "live-now") setFinderNote("");
-		scrollToStage();
+
+		setFinderNote("");
+		scrollToChat();
+
+		const turnTimers: number[] = [];
+		const scheduleStage = (stage: number, delay: number) => {
+			const timer = window.setTimeout(() => {
+				setChatTurns((prev) =>
+					prev.map((turn) =>
+						turn.id === id && turn.status === "loading" && turn.stage < stage
+							? { ...turn, stage }
+							: turn,
+					),
+				);
+			}, delay);
+			turnTimers.push(timer);
+			chatTimers.current.push(timer);
+		};
+		scheduleStage(1, 250);
+		scheduleStage(2, 500);
+
+		const controller = new AbortController();
+		chatControllers.current.set(id, controller);
+		const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
+		const startedAt = Date.now();
+
+		try {
+			const res = await fetch("/api/scam-chat", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ message: redacted }),
+				signal: controller.signal,
+			});
+
+			let data: unknown = null;
+			try {
+				data = await res.json();
+			} catch {
+				data = null;
+			}
+
+			if (!res.ok) {
+				const code = (data as { error?: string } | null)?.error;
+				if (code === "message-too-long") {
+					throw new ScamChatRequestError(
+						"That message is a little long. Try the key details in under 1,200 characters.",
+					);
+				}
+				if (code === "missing-message") {
+					throw new ScamChatRequestError(
+						"Add a few words about what happened and try again.",
+					);
+				}
+				throw new ScamChatRequestError(
+					"The guidance service returned an error. Please try again in a moment.",
+				);
+			}
+
+			const response = data as ScamChatResponse | null;
+			if (
+				!response ||
+				!response.guidance ||
+				!Array.isArray(response.guidance.action_steps)
+			) {
+				throw new ScamChatRequestError(
+					"The guidance service sent an unexpected response. Please try again.",
+				);
+			}
+
+			// Keep the calm staged feedback visible long enough to read, even
+			// when the local Worker answers almost instantly.
+			const elapsed = Date.now() - startedAt;
+			if (elapsed < 750) {
+				await new Promise((resolve) => window.setTimeout(resolve, 750 - elapsed));
+			}
+			if (controller.signal.aborted) {
+				throw new DOMException("Aborted", "AbortError");
+			}
+
+			setChatTurns((prev) =>
+				prev.map((turn) =>
+					turn.id === id
+						? {
+								...turn,
+								status: "ready",
+								stage: SCAM_CHAT_STAGES.length,
+								response: {
+									...response,
+									sensitive_redacted:
+										response.sensitive_redacted || sensitive,
+								},
+								error: undefined,
+							}
+						: turn,
+				),
+			);
+		} catch (error) {
+			const aborted = error instanceof DOMException && error.name === "AbortError";
+			const message = aborted
+				? "The check took too long to respond. Check your connection and try again."
+				: error instanceof ScamChatRequestError
+					? error.message
+					: "Check your connection and try again.";
+			updateChatTurn(id, { status: "error", error: message });
+		} finally {
+			window.clearTimeout(timeoutId);
+			for (const timer of turnTimers) {
+				window.clearTimeout(timer);
+				chatTimers.current = chatTimers.current.filter((item) => item !== timer);
+			}
+			chatControllers.current.delete(id);
+		}
 	};
 
-	const clearSituationQuery = () => {
+	const resetChat = () => {
+		for (const controller of chatControllers.current.values()) controller.abort();
+		chatControllers.current.clear();
+		for (const timer of chatTimers.current) window.clearTimeout(timer);
+		chatTimers.current = [];
+		setChatTurns([]);
 		setSituationQuery("");
 		setFinderNote("");
-		setActiveSituation(null);
 		situationInputRef.current?.focus();
 	};
 
@@ -522,26 +661,22 @@ export default function ScamTriage() {
 		const query = situationQuery.trim();
 		if (!query) {
 			setFinderNote("Type a few words, or pick a card below.");
+			situationInputRef.current?.focus();
 			return;
 		}
-		const match = matchSituation(query);
-		if (!match) {
-			setFinderNote("We could not match that to a specific pattern yet. Start the guided check, or browse the scam library.");
-			setMode("triage");
-			setResult(null);
-			setStep(-1);
-			setActiveSituation(null);
-			scrollToStage();
-			return;
-		}
-		applySituation(match);
+		setSituationQuery("");
+		void runScamChat(query);
+	};
+
+	const submitQuickPrompt = (id: SituationId) => {
+		const message = QUICK_PROMPT_MESSAGES[id] ?? SITUATION_LABELS[id];
+		void runScamChat(message);
 	};
 
 	const start = () => {
 		setResult(null);
 		setAnswers({ ...INITIAL, messageText: messageText.trim() || undefined });
 		setStep(0);
-		setActiveSituation(null);
 		setFinderNote("");
 	};
 
@@ -633,8 +768,8 @@ export default function ScamTriage() {
 					<button
 						type="button"
 						className="scam-quick-card"
-						aria-pressed={activeSituation === "live-now"}
-						onClick={() => applySituation("live-now")}
+						aria-pressed={false}
+						onClick={() => submitQuickPrompt("live-now")}
 					>
 						<span className="scam-quick-card__icon">
 							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -650,8 +785,8 @@ export default function ScamTriage() {
 							type="button"
 							className="scam-quick-card"
 							style={{ "--i": index } as CSSProperties}
-							aria-pressed={activeSituation === card.id}
-							onClick={() => applySituation(card.id)}
+							aria-pressed={false}
+							onClick={() => submitQuickPrompt(card.id)}
 						>
 							<span className="scam-quick-card__icon"><SituationIcon icon={card.icon} /></span>
 							<span className="scam-quick-card__title">{card.title}</span>
@@ -659,6 +794,21 @@ export default function ScamTriage() {
 					))}
 				</div>
 			</section>
+
+			{chatTurns.length > 0 && (
+				<div
+					ref={chatPanelRef}
+					tabIndex={-1}
+					id="scam-chat"
+					className="scam-chat-anchor"
+				>
+					<ScamChatPanel
+						turns={chatTurns}
+						onRetry={(turn) => void runScamChat(turn.message, turn.id)}
+						onReset={resetChat}
+					/>
+				</div>
+			)}
 
 			<div className="scam-scroll-button-row">
 				<button
@@ -683,7 +833,7 @@ export default function ScamTriage() {
 			<section className="scam-section scam-stage-section" aria-labelledby="tool-title">
 				<div className="scam-section__head">
 					<h2 id="tool-title">What is happening right now?</h2>
-					<p>Choose the closest match. Nothing you type is saved or sent anywhere.</p>
+					<p>Choose the closest match for a guided check that runs only in your browser.</p>
 				</div>
 			<div className="scam-tool__stage" ref={stageRef} tabIndex={-1} id="scam-tool-stage">
 			<p className="scam-eyebrow scam-tool__modes-label">Or choose a mode</p>
