@@ -442,6 +442,7 @@ export default function ScamTriage() {
 	const [finderNote, setFinderNote] = useState("");
 	const stepHeadingRef = useRef<HTMLHeadingElement>(null);
 	const stageRef = useRef<HTMLDivElement>(null);
+	const situationInputRef = useRef<HTMLInputElement>(null);
 
 	const stepId = step >= 0 ? TRIAGE_STEPS[step] : null;
 	const sensitiveInPaste = useMemo(() => (messageText.trim().length > 10 ? detectSensitive(messageText) : []), [messageText]);
@@ -507,6 +508,13 @@ export default function ScamTriage() {
 		}
 		if (!card && id !== "live-now") setFinderNote("");
 		scrollToStage();
+	};
+
+	const clearSituationQuery = () => {
+		setSituationQuery("");
+		setFinderNote("");
+		setActiveSituation(null);
+		situationInputRef.current?.focus();
 	};
 
 	const handleSituationSearch = (event: { preventDefault: () => void }) => {
@@ -593,8 +601,9 @@ export default function ScamTriage() {
 					<h1 id="scam-finder-title" className="scam-finder__title">What should we check?</h1>
 					<form className="scam-finder__form scam-finder__form--prompt" onSubmit={handleSituationSearch} role="search">
 						<label className="visually-hidden" htmlFor="scam-situation-search">Describe what happened</label>
-						<div className="scam-finder__input-wrap scam-finder__input-wrap--prompt">
+						<div className={`scam-finder__input-wrap scam-finder__input-wrap--prompt${situationQuery ? " has-clear" : ""}`}>
 							<input
+								ref={situationInputRef}
 								id="scam-situation-search"
 								className="scam-finder__input"
 								type="search"
@@ -603,6 +612,16 @@ export default function ScamTriage() {
 								placeholder="Paste a suspicious text, email, link, or describe what happened"
 								autoComplete="off"
 							/>
+							{situationQuery && (
+								<button
+									type="button"
+									className="scam-finder__clear"
+									aria-label="Clear question"
+									onClick={clearSituationQuery}
+								>
+									<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+								</button>
+							)}
 							<button type="submit" className="scam-finder__arrow" aria-label="Check this">
 								<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
 							</button>
