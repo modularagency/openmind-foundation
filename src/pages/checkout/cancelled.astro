@@ -73,7 +73,7 @@ const course = db
 	}
 
 	.cancelled h1 {
-		font-size: clamp(38px, 4.2vw + 10px, 64px);
+		font-size: min(clamp(38px, 4.2vw + 10px, 64px), var(--om-heading-max));
 		line-height: 1.05;
 		letter-spacing: var(--tracking-display);
 	}

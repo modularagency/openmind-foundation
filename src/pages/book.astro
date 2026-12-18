@@ -192,7 +192,7 @@ const lowestPrice = Math.min(...WORKSHOP_LOCATIONS.map((item) => item.price));
 
 	.book-intro h1 {
 		max-width: 18ch;
-		font-size: clamp(36px, 3.6vw + 10px, 56px);
+		font-size: min(clamp(36px, 3.6vw + 10px, 56px), var(--om-heading-max));
 		line-height: 1.05;
 		letter-spacing: var(--tracking-display);
 	}

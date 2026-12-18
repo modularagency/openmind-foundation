@@ -515,7 +515,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	.learn-hero h1 {
 		margin-top: var(--space-4);
 		max-width: 20ch;
-		font-size: clamp(34px, 3.2vw + 10px, 52px);
+		font-size: min(clamp(34px, 3.2vw + 10px, 52px), var(--om-heading-max));
 		font-weight: 500;
 		line-height: 1.06;
 		letter-spacing: var(--tracking-display);
@@ -909,7 +909,7 @@ const courseHref = (slug: string) => `/courses/${slug}`;
 	.spotlight h2 {
 		margin-top: var(--space-4);
 		max-width: 20ch;
-		font-size: clamp(28px, 2vw + 12px, 40px);
+		font-size: min(clamp(28px, 2vw + 12px, 40px), var(--om-heading-max));
 		font-weight: 500;
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);

@@ -206,7 +206,7 @@ const dateParts = (value: string) => {
 	}
 
 	.workshops-hero h1 {
-		font-size: clamp(40px, 5vw + 10px, 72px);
+		font-size: min(clamp(40px, 5vw + 10px, 72px), var(--om-heading-max));
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 		max-width: 20ch;
@@ -282,7 +282,7 @@ const dateParts = (value: string) => {
 	}
 
 	.workshop-feature h2 {
-		font-size: clamp(30px, 3vw + 8px, 48px);
+		font-size: min(clamp(30px, 3vw + 8px, 48px), var(--om-heading-max));
 		line-height: 1.08;
 		letter-spacing: var(--tracking-display);
 		max-width: 20ch;
@@ -319,7 +319,7 @@ const dateParts = (value: string) => {
 	}
 
 	.workshops-list__head h2 {
-		font-size: clamp(28px, 2.6vw + 8px, 40px);
+		font-size: min(clamp(28px, 2.6vw + 8px, 40px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}

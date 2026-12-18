@@ -209,7 +209,7 @@ if (email && env.LEARNING_SESSION_SECRET) {
 	}
 
 	.receipt h1 {
-		font-size: clamp(40px, 4.4vw + 10px, 68px);
+		font-size: min(clamp(40px, 4.4vw + 10px, 68px), var(--om-heading-max));
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 	}

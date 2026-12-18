@@ -353,7 +353,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-hero h1 {
-		font-size: clamp(44px, 5vw + 10px, 76px);
+		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
 		line-height: 1.02;
 		letter-spacing: var(--tracking-display);
 		max-width: 18ch;
@@ -382,7 +382,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-featured__copy h2 {
-		font-size: clamp(40px, 4vw + 10px, 64px);
+		font-size: min(clamp(40px, 4vw + 10px, 64px), var(--om-heading-max));
 		line-height: 1;
 		letter-spacing: var(--tracking-display);
 	}
@@ -422,7 +422,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-track__head h2 {
-		font-size: clamp(28px, 2.6vw + 8px, 40px);
+		font-size: min(clamp(28px, 2.6vw + 8px, 40px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}
@@ -505,7 +505,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-spotlight__copy h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}
@@ -576,7 +576,7 @@ const searchKey = (item: (typeof terms)[number]) =>
 	}
 
 	.gl-entries__intro h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}

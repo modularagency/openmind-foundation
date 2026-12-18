@@ -54,7 +54,7 @@
 .scam-page__hero h1 {
 	max-width: 22ch;
 	margin: 0 0 var(--space-4);
-	font-size: clamp(38px, 3.4vw + 12px, 58px);
+	font-size: min(clamp(38px, 3.4vw + 12px, 58px), var(--om-heading-max));
 	line-height: 1.08;
 	letter-spacing: -0.03em;
 }
@@ -122,7 +122,7 @@
 
 .scam-section__head h2 {
 	margin: 0 0 var(--space-3);
-	font-size: clamp(28px, 2vw + 12px, 38px);
+	font-size: min(clamp(28px, 2vw + 12px, 38px), var(--om-heading-max));
 	line-height: 1.15;
 	letter-spacing: -0.02em;
 }
@@ -760,7 +760,7 @@
 	margin: 0 0 var(--space-1);
 	color: var(--md-sys-color-outline);
 	font-size: 12px;
-	font-weight: 600;
+	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
@@ -826,7 +826,7 @@
 
 .scam-recovery-flow h2 {
 	margin: 0;
-	font-size: clamp(26px, 1.8vw + 12px, 34px);
+	font-size: min(clamp(26px, 1.8vw + 12px, 34px), var(--om-heading-max));
 }
 
 .scam-recovery-flow__grid {
@@ -984,7 +984,7 @@
 .scam-page__hero h1 {
 	max-width: 19ch;
 	margin-bottom: var(--space-5);
-	font-size: clamp(42px, 3.8vw + 12px, 64px);
+	font-size: min(clamp(42px, 3.8vw + 12px, 64px), var(--om-heading-max));
 	line-height: 1.04;
 }
 
@@ -1049,7 +1049,7 @@
 
 .scam-section__head h2 {
 	margin-bottom: var(--space-3);
-	font-size: clamp(30px, 2.1vw + 12px, 40px);
+	font-size: min(clamp(30px, 2.1vw + 12px, 40px), var(--om-heading-max));
 	line-height: 1.12;
 }
 
@@ -1218,7 +1218,7 @@
 
 .scam-finder__head h2 {
 	margin: 0;
-	font-size: clamp(28px, 2vw + 12px, 38px);
+	font-size: min(clamp(28px, 2vw + 12px, 38px), var(--om-heading-max));
 	line-height: 1.14;
 	letter-spacing: -0.02em;
 }
@@ -1553,7 +1553,7 @@
 	}
 
 	.scam-page__hero h1 {
-		font-size: clamp(36px, 9vw, 46px);
+		font-size: min(clamp(36px, 9vw, 46px), var(--om-heading-max));
 	}
 
 	.scam-grid--2,
@@ -1610,7 +1610,7 @@
 .scam-page__hero h1 {
 	max-width: 17ch;
 	margin-bottom: var(--space-5);
-	font-size: clamp(48px, 4.6vw + 10px, 76px);
+	font-size: min(clamp(48px, 4.6vw + 10px, 76px), var(--om-heading-max));
 	line-height: 0.98;
 	letter-spacing: -0.04em;
 }
@@ -1648,7 +1648,7 @@
 }
 
 .scam-finder__head h2 {
-	font-size: clamp(26px, 1.9vw + 12px, 36px);
+	font-size: min(clamp(26px, 1.9vw + 12px, 36px), var(--om-heading-max));
 	line-height: 1.15;
 	letter-spacing: -0.025em;
 }
@@ -1757,7 +1757,7 @@
 }
 
 .scam-experience .scam-section__head h2 {
-	font-size: clamp(28px, 2vw + 10px, 38px);
+	font-size: min(clamp(28px, 2vw + 10px, 38px), var(--om-heading-max));
 	line-height: 1.12;
 }
 
@@ -1870,7 +1870,7 @@
 
 .scam-checker-home .scam-section__head h2 {
 	margin: 0 0 var(--space-3);
-	font-size: clamp(28px, 2vw + 10px, 38px);
+	font-size: min(clamp(28px, 2vw + 10px, 38px), var(--om-heading-max));
 	font-weight: 500;
 	line-height: 1.15;
 	letter-spacing: -0.025em;
@@ -1944,7 +1944,7 @@
 	}
 
 	.scam-page__hero h1 {
-		font-size: clamp(38px, 10vw, 50px);
+		font-size: min(clamp(38px, 10vw, 50px), var(--om-heading-max));
 	}
 
 	.scam-checker-home .scam-finder {
@@ -2380,7 +2380,7 @@
 	margin: var(--space-8) 0 var(--space-4);
 	color: var(--md-sys-color-on-surface);
 	font-size: clamp(24px, 1.8vw + 12px, 32px);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.18;
 	letter-spacing: -0.025em;
 }
@@ -2389,7 +2389,7 @@
 	margin: var(--space-6) 0 var(--space-2);
 	color: var(--md-sys-color-on-surface);
 	font-size: 20px;
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.35;
 	letter-spacing: -0.01em;
 }

@@ -207,21 +207,22 @@ const timeFor = (lesson: CourseLesson, index: number) =>
 <style>
 	.course-preview__grid {
 		display: grid;
-		align-items: center;
+		align-items: start;
 		gap: var(--space-8);
 	}
 
 	.course-preview__copy {
 		display: grid;
 		align-content: start;
+		align-self: start;
 		justify-items: start;
 		gap: var(--space-6);
 	}
 
 	.course-preview__copy h2 {
-		font-size: clamp(30px, 2vw + 12px, 44px);
-		line-height: 1.04;
-		letter-spacing: var(--tracking-display);
+		font-size: var(--om-heading-max);
+		line-height: 1.2;
+		letter-spacing: var(--tracking-heading);
 		max-width: 16ch;
 	}
 
@@ -237,6 +238,7 @@ const timeFor = (lesson: CourseLesson, index: number) =>
 	}
 
 	.course-preview__card {
+		align-self: start;
 		/* Scoped pure-neutral surfaces: zero blue-grey or purple undertone. */
 		--cp-bg: #101010;
 		--cp-surface: #151515;
@@ -524,10 +526,18 @@ const timeFor = (lesson: CourseLesson, index: number) =>
 		.course-preview__grid {
 			grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
 			gap: var(--space-20);
-			align-items: center;
+			align-items: start;
+		}
+
+		/* Lock the editorial copy while the lesson panel changes height. */
+		.course-preview__copy {
+			position: sticky;
+			top: calc(var(--header-height) + var(--space-8));
+			align-self: start;
 		}
 
 		.course-preview__card {
+			align-self: start;
 			padding: var(--space-8);
 		}
 

@@ -184,7 +184,7 @@ const seats = record.seats_booked;
 	}
 
 	.confirm h1 {
-		font-size: clamp(38px, 4.4vw + 10px, 66px);
+		font-size: min(clamp(38px, 4.4vw + 10px, 66px), var(--om-heading-max));
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 	}

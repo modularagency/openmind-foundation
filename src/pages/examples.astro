@@ -276,7 +276,7 @@ const examples = [
 	}
 
 	.examples-hero h1 {
-		font-size: clamp(44px, 5vw + 10px, 76px);
+		font-size: min(clamp(44px, 5vw + 10px, 76px), var(--om-heading-max));
 		line-height: 1.02;
 		letter-spacing: var(--tracking-display);
 	}
@@ -324,7 +324,7 @@ const examples = [
 	.examples-story h2,
 	.examples-limits h2,
 	.examples-cta h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 		text-wrap: pretty;
@@ -354,7 +354,7 @@ const examples = [
 	}
 
 	.examples-section-head h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}

@@ -50,7 +50,7 @@ const { title, body, links, tint = true, sectionId } = Astro.props;
 	}
 
 	.discovery h2 {
-		font-size: clamp(26px, 1.8vw + 10px, 36px);
+		font-size: min(clamp(26px, 1.8vw + 10px, 36px), var(--om-heading-max));
 		max-width: 24ch;
 	}
 

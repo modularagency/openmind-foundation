@@ -332,7 +332,7 @@ const buttonLabel =
 	}
 
 	.session-hero h1 {
-		font-size: clamp(36px, 4vw + 8px, 60px);
+		font-size: min(clamp(36px, 4vw + 8px, 60px), var(--om-heading-max));
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 		max-width: 17ch;
@@ -399,7 +399,7 @@ const buttonLabel =
 
 	.session-body__copy h2,
 	.session-book__intro h2 {
-		font-size: clamp(28px, 2.8vw + 8px, 42px);
+		font-size: min(clamp(28px, 2.8vw + 8px, 42px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 	}

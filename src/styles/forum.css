@@ -14,7 +14,7 @@
 }
 
 .forum-hero h1 {
-	font-size: clamp(40px, 4vw + 8px, 64px);
+	font-size: min(clamp(40px, 4vw + 8px, 64px), var(--om-heading-max));
 	line-height: 1.02;
 	letter-spacing: -0.03em;
 	font-weight: 500;
@@ -54,7 +54,7 @@
 }
 
 .forum-featured__head h2 {
-	font-size: clamp(26px, 1.2vw + 12px, 36px);
+	font-size: min(clamp(26px, 1.2vw + 12px, 36px), var(--om-heading-max));
 	line-height: 1.1;
 	letter-spacing: -0.02em;
 }
@@ -186,7 +186,7 @@
 }
 
 .forum-areas__head h2 {
-	font-size: clamp(32px, 3vw + 6px, 52px);
+	font-size: min(clamp(32px, 3vw + 6px, 52px), var(--om-heading-max));
 	line-height: 1.02;
 	letter-spacing: var(--tracking-display);
 }
@@ -315,7 +315,7 @@
 }
 
 .forum-stream__head h2 {
-	font-size: clamp(28px, 2.6vw + 6px, 40px);
+	font-size: min(clamp(28px, 2.6vw + 6px, 40px), var(--om-heading-max));
 	line-height: 1.05;
 	letter-spacing: var(--tracking-display);
 }
@@ -760,7 +760,7 @@
 }
 
 .forum-drawer__head h2 {
-	font-size: clamp(28px, 2.4vw + 6px, 36px);
+	font-size: min(clamp(28px, 2.4vw + 6px, 36px), var(--om-heading-max));
 	line-height: 1.1;
 	letter-spacing: var(--tracking-heading);
 }
@@ -924,8 +924,9 @@
 }
 
 .forum-thread-view__title {
-	font-size: clamp(30px, 3vw + 6px, 48px);
-	line-height: 1.08;
+	font-size: min(clamp(30px, 3vw + 6px, 48px), var(--om-heading-max));
+	font-weight: 500;
+	line-height: 1.1;
 	letter-spacing: var(--tracking-display);
 	max-width: 24ch;
 }
@@ -1145,7 +1146,7 @@
 }
 
 .forum-house h2 {
-	font-size: clamp(26px, 1.4vw + 10px, 36px);
+	font-size: min(clamp(26px, 1.4vw + 10px, 36px), var(--om-heading-max));
 	line-height: 1.1;
 	letter-spacing: -0.02em;
 }
@@ -1213,7 +1214,7 @@
 }
 
 .forum-category-hero h1 {
-	font-size: clamp(40px, 5vw + 8px, 76px);
+	font-size: min(clamp(40px, 5vw + 8px, 76px), var(--om-heading-max));
 	line-height: 0.98;
 	letter-spacing: -0.04em;
 	max-width: 16ch;

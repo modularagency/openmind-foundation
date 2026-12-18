@@ -57,7 +57,7 @@
 	max-width: 20ch;
 	margin: 0;
 	color: var(--md-sys-color-on-surface);
-	font-size: clamp(34px, 3.4vw + 10px, 54px);
+	font-size: min(clamp(34px, 3.4vw + 10px, 54px), var(--om-heading-max));
 	font-weight: 500;
 	line-height: var(--leading-display);
 	letter-spacing: -0.03em;
@@ -811,7 +811,7 @@
 	margin: 0;
 	color: var(--md-sys-color-on-surface);
 	font-size: clamp(1.75rem, 1.2vw + 1.45rem, 2rem);
-	font-weight: 600;
+	font-weight: 500;
 	line-height: 1.15;
 	letter-spacing: -0.025em;
 }

@@ -69,7 +69,7 @@ const tools = await loadTools();
 	}
 
 	.tools-advice h2 {
-		font-size: clamp(30px, 2.8vw + 8px, 44px);
+		font-size: min(clamp(30px, 2.8vw + 8px, 44px), var(--om-heading-max));
 		line-height: 1.1;
 		letter-spacing: var(--tracking-display);
 		max-width: 20ch;

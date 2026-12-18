@@ -146,7 +146,7 @@ const previews = previewSlugs
 
 	.repos-showcase h2 {
 		max-width: 18ch;
-		font-size: clamp(30px, 2vw + 12px, 42px);
+		font-size: min(clamp(30px, 2vw + 12px, 42px), var(--om-heading-max));
 		line-height: 1.04;
 		letter-spacing: var(--tracking-display);
 		text-wrap: pretty;

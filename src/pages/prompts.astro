@@ -921,7 +921,7 @@ const safetyRules = [
 
 	.pm-hero__panel--copy h1 {
 		max-width: 9ch;
-		font-size: clamp(56px, 6.4vw, 88px);
+		font-size: min(clamp(56px, 6.4vw, 88px), var(--om-heading-max));
 		font-weight: 500;
 		line-height: 0.96;
 		letter-spacing: -0.045em;
@@ -1028,7 +1028,7 @@ const safetyRules = [
 
 	.pm-section__title {
 		max-width: 18ch;
-		font-size: clamp(32px, 2.4vw + 10px, 46px);
+		font-size: min(clamp(32px, 2.4vw + 10px, 46px), var(--om-heading-max));
 		line-height: 1.06;
 		letter-spacing: var(--tracking-display);
 		text-wrap: pretty;

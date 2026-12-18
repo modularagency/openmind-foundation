@@ -188,7 +188,7 @@ const saved = Astro.url.searchParams.get("saved") === "1";
 	}
 
 	.attendance h1 {
-		font-size: clamp(32px, 3.4vw + 8px, 52px);
+		font-size: min(clamp(32px, 3.4vw + 8px, 52px), var(--om-heading-max));
 		line-height: 1.08;
 		letter-spacing: var(--tracking-display);
 	}

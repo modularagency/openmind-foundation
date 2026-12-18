@@ -416,7 +416,7 @@ const slides = [
 	}
 
 	.about-hero h1 {
-		font-size: clamp(40px, 3.2vw + 14px, 56px);
+		font-size: min(clamp(40px, 3.2vw + 14px, 56px), var(--om-heading-max));
 		margin-bottom: var(--space-8);
 	}
 
@@ -483,7 +483,7 @@ const slides = [
 	}
 
 	.band__grid h2 {
-		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
 		line-height: 1.2;
 		max-width: 24ch;
 	}
@@ -514,7 +514,7 @@ const slides = [
 	}
 
 	.carousel__head h2 {
-		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
 		max-width: 24ch;
 	}
 
@@ -620,7 +620,7 @@ const slides = [
 	}
 
 	.video__copy h2 {
-		font-size: clamp(28px, 2.4vw + 12px, 40px);
+		font-size: min(clamp(28px, 2.4vw + 12px, 40px), var(--om-heading-max));
 	}
 
 	.video__copy .lead {
