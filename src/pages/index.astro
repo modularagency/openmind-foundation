@@ -339,6 +339,7 @@ const starter = starterCourse?.view ?? null;
 	}
 
 	.hero {
+		--hero-control-clearance: calc(var(--om-chat-clearance-bottom) + var(--space-2));
 		overflow-x: clip;
 		padding-block: var(--space-24) var(--space-28);
 	}
@@ -483,12 +484,51 @@ const starter = starterCourse?.view ?? null;
 		}
 	}
 
-	@media (min-width: 1024px) {
+	/* Desktop hero framing: the band fills the viewport below the sticky
+	   header, both columns share the same horizontal midpoint, and the
+	   artwork stays clear of the floating Ask Andromeda control. */
+	@media (min-width: 960px) {
 		.hero {
-			padding-block: calc(var(--space-30) + var(--space-6))
-				calc(var(--space-30) + var(--space-10));
+			display: flex;
+			align-items: center;
+			min-height: calc(100vh - var(--header-height));
+			min-height: calc(100dvh - var(--header-height));
+			padding-block: var(--space-8);
 		}
 
+		.hero__shell {
+			width: 100%;
+			align-items: center;
+		}
+
+		.hero__copy {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-self: stretch;
+			padding: var(--space-8) var(--space-12) var(--space-8) 0;
+		}
+
+		.hero__visual {
+			align-self: center;
+			height: min(
+				clamp(380px, 62vh, 680px),
+				calc(
+					100vh - var(--header-height) - 2 *
+						var(--hero-control-clearance)
+				)
+			);
+			height: min(
+				clamp(380px, 62vh, 680px),
+				calc(
+					100dvh - var(--header-height) - 2 *
+						var(--hero-control-clearance)
+				)
+			);
+		}
+	}
+
+	@media (min-width: 1024px) {
 		.hero__shell {
 			gap: var(--space-24);
 			padding-left: calc(
@@ -497,21 +537,17 @@ const starter = starterCourse?.view ?? null;
 		}
 
 		.hero__copy {
-			padding: var(--space-16) var(--space-12) var(--space-16) 0;
+			padding: var(--space-10) var(--space-12) var(--space-10) 0;
 		}
 	}
 
 	@media (min-width: 1280px) {
-		.hero {
-			padding-block: calc(var(--space-30) + var(--space-10));
-		}
-
 		.hero__shell {
 			gap: var(--space-30);
 		}
 
 		.hero__copy {
-			padding: var(--space-20) var(--space-12) var(--space-20) 0;
+			padding: var(--space-12) var(--space-12) var(--space-12) 0;
 		}
 	}
 
@@ -541,12 +577,6 @@ const starter = starterCourse?.view ?? null;
 	@media (max-width: 959px) and (min-width: 768px) {
 		.hero__visual {
 			margin-inline: var(--gutter-tablet);
-		}
-	}
-
-	@media (min-width: 960px) and (max-width: 1279px) {
-		.hero__visual {
-			height: clamp(400px, 54vh, 560px);
 		}
 	}
 

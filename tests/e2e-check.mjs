@@ -440,9 +440,11 @@ const heroShellRule =
 heroShellRule.includes("var(--gutter-desktop)") &&
 	heroShellRule.includes("var(--content-max)") &&
 	heroShellRule.includes("100%") &&
-	hoverCss.includes("padding:var(--space-20) var(--space-12) var(--space-20) 0")
-	? pass("home: hero copy aligns to the content container")
-	: fail("home: hero copy container alignment missing");
+	hoverCss.includes("padding:var(--space-12) var(--space-12) var(--space-12) 0") &&
+	hoverCss.includes("min-height:calc(100dvh - var(--header-height))") &&
+	hoverCss.includes("align-self:center")
+	? pass("home: hero copy aligns to the content container and viewport midpoint")
+	: fail("home: hero copy container or viewport alignment missing");
 
 home.body.includes("news-card__topic")
 	? fail("home: news cards still show topic eyebrows")
