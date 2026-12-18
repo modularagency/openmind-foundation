@@ -837,7 +837,6 @@ export default function ScamTriage() {
 					<p>Choose the closest match for a guided check that runs only in your browser.</p>
 				</div>
 			<div className="scam-tool__stage" ref={stageRef} tabIndex={-1} id="scam-tool-stage">
-			<p className="scam-eyebrow scam-tool__modes-label">Or choose a mode</p>
 			<div className="scam-mode-grid" role="group" aria-label="Choose what is happening">
 				<button type="button" className="scam-mode-button" style={{ "--i": 0 } as CSSProperties} aria-pressed={mode === "triage"} onClick={() => chooseMode("triage")}>
 					<strong>Something just happened — is this a scam?</strong>

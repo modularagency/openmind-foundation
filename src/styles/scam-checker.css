@@ -167,10 +167,10 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: calc(var(--space-2) + var(--space-8)); /* more breathing room between the four cards */
+	gap: var(--space-3);
 	min-height: 120px;
 	padding: var(--space-6);
-	border: 1px solid var(--scam-border);
+	border: 1px solid var(--accent);
 	border-radius: 18px;
 	background: var(--scam-surface);
 	color: var(--md-sys-color-on-surface);
@@ -185,7 +185,7 @@
 }
 
 .scam-mode-button[aria-pressed="true"] {
-	border-color: rgba(255 255 255 / 0.42);
+	border-color: var(--accent);
 	background: var(--md-sys-color-surface-container-high);
 }
 
@@ -204,20 +204,6 @@
 /* Grid gap between the four mode cards */
 .scam-tool__stage {
 	gap: var(--space-8);
-}
-
-/* Accent-coloured indicator circle at the top of each mode card */
-.scam-mode-button {
-	position: relative;
-}
-.scam-mode-button::before {
-	content: "";
-	display: block;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: var(--accent);
-	margin-bottom: var(--space-4);
 }
 
 /* Per‑card accent colours (matched to the quick‑start tile palette) */
@@ -243,8 +229,10 @@
 
 .scam-tool__head h2 {
 	margin: 0;
-	font-size: clamp(26px, 1.8vw + 12px, 34px);
-	line-height: 1.18;
+	font-size: clamp(22px, 1vw + 12px, 26px);
+	font-weight: 500;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
 }
 
 .scam-tool__note {
@@ -1172,10 +1160,6 @@
 	outline: none;
 }
 
-.scam-tool__modes-label {
-	margin: 0;
-}
-
 .scam-mode-grid {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: var(--space-4);
@@ -1207,17 +1191,6 @@
 	color: var(--text-surface-variant);
 	font-size: 16px;
 	line-height: 1.55;
-}
-
-/* Accent-coloured indicator circle at the top of each mode card */
-.scam-mode-button::before {
-	content: "";
-	display: block;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: var(--accent);
-	margin-bottom: var(--space-4);
 }
 
 /* Per‑card accent colours (matched to the quick‑start tile palette) */
@@ -1785,57 +1758,80 @@
 }
 
 .scam-tool__stage {
-	gap: var(--space-5);
-}
-
-.scam-tool__modes-label {
-	margin: 0 0 -4px;
-	color: var(--md-sys-color-outline);
-	font-size: 11px !important;
-	letter-spacing: 0.1em;
+	gap: 0;
 }
 
 .scam-mode-grid {
 	gap: var(--space-4);
+	margin-bottom: 60px;
 }
 
 .scam-mode-button {
-	min-height: 108px;
-	padding: var(--space-5);
-	border: 1px solid rgb(255 255 255 / 0.09);
-	border-radius: 16px;
+	min-height: 128px;
+	padding: var(--space-6);
+	gap: var(--space-3);
+	border: 1px solid var(--accent);
+	border-radius: 18px;
 	background: rgb(255 255 255 / 0.018);
-	gap: var(--space-2);
+	background: color-mix(
+		in srgb,
+		var(--accent) 7%,
+		var(--md-sys-color-surface-container-low)
+	);
+	transition:
+		background-color 180ms var(--md-sys-motion-easing-standard),
+		border-color 180ms var(--md-sys-motion-easing-standard),
+		box-shadow 180ms var(--md-sys-motion-easing-standard);
 }
 
 .scam-mode-button:hover {
-	border-color: rgb(255 255 255 / 0.2);
-	background: var(--md-sys-color-surface-container);
+	border-color: var(--accent);
+	background: rgb(255 255 255 / 0.03);
+	background: color-mix(
+		in srgb,
+		var(--accent) 11%,
+		var(--md-sys-color-surface-container)
+	);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
 .scam-mode-button[aria-pressed="true"] {
-	border-color: rgb(255 255 255 / 0.34);
-	background: var(--md-sys-color-surface-container-high);
+	border-color: var(--accent);
+	background: color-mix(
+		in srgb,
+		var(--accent) 15%,
+		var(--md-sys-color-surface-container-high)
+	);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 .scam-mode-button strong {
-	font-size: 15.5px;
+	font-size: 16px;
 	line-height: 1.4;
 }
 
 .scam-mode-button span {
-	font-size: 13.5px;
-	line-height: 1.5;
-	color: var(--md-sys-color-outline);
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--md-sys-color-on-surface-variant);
 }
 
 .scam-stage__panel {
 	display: grid;
 	gap: var(--space-6);
-	padding: clamp(24px, 3vw, 40px);
-	border: 1px solid rgb(255 255 255 / 0.08);
-	border-radius: 24px;
+	padding: var(--space-8);
+	border: 1px solid rgb(255 255 255 / 0.085);
+	border-radius: 22px;
 	background: var(--md-sys-color-surface-container-low);
+}
+
+.scam-stage__panel .scam-tool__head {
+	gap: var(--space-3);
+}
+
+.scam-stage__panel .scam-details {
+	padding: var(--space-5);
+	border-radius: 18px;
 }
 
 .scam-stage__panel > * {
@@ -1847,8 +1843,10 @@
 }
 
 .scam-stage__panel .scam-tool__head h2 {
-	font-size: clamp(24px, 1.7vw + 11px, 32px);
-	line-height: 1.18;
+	font-size: clamp(22px, 1vw + 12px, 26px);
+	font-weight: 500;
+	line-height: 1.24;
+	letter-spacing: -0.015em;
 }
 
 /* Static sections and cards: airy, disciplined scale */
@@ -2325,7 +2323,7 @@
 
 /* ------------------------------------------------------- Scam Checker results panel */
 .scam-stage__panel {
-	padding: clamp(24px, 3.4vw, 48px);
+	padding: var(--space-8);
 }
 
 .scam-result--panel {
