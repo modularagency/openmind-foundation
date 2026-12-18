@@ -33,6 +33,15 @@ const items = posts.map((post) => {
 	description="Calm, verified reporting and practical safety guidance on how artificial intelligence affects households, work, and public life."
 >
 	<div class="news-page">
+		<script is:inline>
+			if (
+				!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+				"IntersectionObserver" in window
+			) {
+				document.documentElement.classList.add("news-reveal");
+			}
+		</script>
+
 		<section class="blog-hero">
 			<div class="container blog-hero__copy">
 				<h1>OpenMind™ News</h1>
@@ -67,13 +76,31 @@ const items = posts.map((post) => {
 
 <style>
 	.news-page {
-		/* Fluid desktop width: the shared 80px page gutter is the outer margin,
-		   so the news wrapper, intro, feed band and grid all line up at ~80px. */
 		--container-max: none;
-		/* Leave a clear bottom margin so the floating Ask Andromeda control
-		   never sits over the last row of article cards or their links. */
+		width: 100%;
+		max-width: 1440px;
+		margin-inline: auto;
+		/* Reserve bottom clearance for the floating Ask Andromeda control. */
 		padding-bottom: calc(52px + var(--space-20));
 		scroll-padding-bottom: calc(52px + var(--space-20));
+	}
+
+	/* Responsive news shell: 24px mobile, 48px tablet/laptop, 80px desktop. */
+	.news-page :global(.container) {
+		max-width: none;
+		padding-inline: 24px;
+	}
+
+	@media (min-width: 768px) {
+		.news-page :global(.container) {
+			padding-inline: 48px;
+		}
+	}
+
+	@media (min-width: 1280px) {
+		.news-page :global(.container) {
+			padding-inline: 80px;
+		}
 	}
 
 	.blog-hero {
@@ -92,6 +119,14 @@ const items = posts.map((post) => {
 
 	.feed-section {
 		padding-top: var(--space-16);
+	}
+
+	/* On narrower viewports the fixed control shares the card viewport area;
+	   hide it on the news page so cards and links always have clear space. */
+	@media (max-width: 1279px) {
+		:global(body:has(.news-page) .chat-widget) {
+			display: none !important;
+		}
 	}
 
 	@media (max-width: 960px) {
