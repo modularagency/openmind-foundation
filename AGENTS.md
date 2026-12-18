@@ -43,6 +43,7 @@ npx wrangler deploy --dry-run
 | `src/styles/global.css` | Primitives: `.btn`, `.chip`, `.badge`, `.card`, `.om-card-link` |
 | `src/components/` | Header, footer, cards, ToolDirectory.tsx, ScamChecker.tsx |
 | `src/pages/` | All routes, server-rendered |
+| `.opencode/skills/ui-ux-pro-max/` | Project-installed UI/UX Pro Max lookup skill (reference only; local rules win) |
 | `docs/CONTENT-GUIDE.md` | Editor handover guide |
 
 ## Rules
@@ -60,6 +61,15 @@ npx wrangler deploy --dry-run
   headings derive at `1.25x` from `--om-reference-heading-size`. New
   asymmetric two-column sections use `.om-split` + `.om-sticky-rail`. Run
   `npm run design:validate` after layout or motion changes.
+- `ui-ux-pro-max` (installed at `.opencode/skills/ui-ux-pro-max/`) is a
+  reference-only lookup tool for targeted typography pairings, accessibility
+  checks and layout audits. It never overrides `DESIGN_SYSTEM.md`, Maxwell voice
+  rules, literal page titles, zero bold formatting, no eyebrow labels, 80px
+  desktop gutters, stretched-link cards or Cloudflare routing (Cairn Financial
+  Planning → `contact@cairnfp.co.uk` / account `21d0fad97e076956059dcb6cd85c261a`;
+  everything else → `modularagency@gmail.com` / account
+  `b2b0808a65850dbcdc87ffc17aa9f909`). Never persist `design-system/` MASTER
+  files or adopt generic SaaS copy, palettes or tokens from it.
 - Page H1s and browser titles are plain, literal, factual page names with no
   taglines, puns or questions (for example "AI Glossary", "Scam Checker",
   "Courses", "OpenMind™ News", "About OpenMind Foundation"). The `<title>` and

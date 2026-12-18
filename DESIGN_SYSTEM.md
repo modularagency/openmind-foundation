@@ -10,6 +10,14 @@ Tokens live in `src/styles/tokens.css`; shared primitives and utilities live in
 `src/styles/global.css`. Do not invent parallel tokens, one-off scales, card
 overlays or motion recipes in a page or component.
 
+External UI/UX lookup skills — including `ui-ux-pro-max` installed at
+`.opencode/skills/ui-ux-pro-max/` — are reference-only for targeted typography
+pairings, accessibility checks and layout audits. They never override this
+file, `AGENTS.md`, Maxwell voice rules, literal page titles, zero bold
+formatting, no eyebrow labels, 80px desktop gutters, stretched-link cards or
+Cloudflare routing. Discard conflicting tokens or copy and do not persist
+generated `design-system/` master files in this repository.
+
 ## Coupled rhythm and proportion contract
 
 Every new section on OpenMind Foundation — and On in Edinburgh where the shared
