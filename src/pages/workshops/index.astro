@@ -53,6 +53,15 @@ const dateParts = (value: string) => {
 	title="In-Person AI and Safety Sessions"
 	description="Hands-on AI and digital safety sessions, with fixed-price tickets, pay-what-you-can places and free community sessions."
 >
+	<script is:inline>
+		if (
+			!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+			"IntersectionObserver" in window
+		) {
+			document.documentElement.classList.add("workshops-reveal");
+		}
+	</script>
+
 	<section class="workshops-hero">
 		<div class="container workshops-hero__copy">
 			<h1>In-Person AI and Safety Sessions</h1>
@@ -139,16 +148,24 @@ const dateParts = (value: string) => {
 								{rest.map(({ workshop, remaining }) => {
 									const date = dateParts(workshop.starts_at);
 									return (
-										<li class="session">
+										<li
+											class="session om-card-interactive"
+											data-workshop-reveal
+										>
 											<div class="session__date" aria-hidden="true">
 												<span class="session__day">{date.day}</span>
 												<span class="session__month">{date.month}</span>
 											</div>
 											<div class="session__copy">
 												<h3>
-													<a href={`/workshops/${workshop.slug}`}>{workshop.title}</a>
+													<a
+														class="om-card-link"
+														href={`/workshops/${workshop.slug}`}
+													>
+														{workshop.title}
+													</a>
 												</h3>
-												<p>
+												<p class="session__when">
 													{formatSessionDate(workshop.starts_at)},{" "}
 													{formatSessionTime(workshop.starts_at, workshop.ends_at)}
 												</p>
@@ -156,20 +173,22 @@ const dateParts = (value: string) => {
 													{workshop.venue_name}, {workshop.city}
 												</p>
 											</div>
-											<div class="session__meta">
-												<span class="session__price">
-													{pricingSummary(workshop)}
-												</span>
-												<span class="session__seats">
-													{remaining} seats left
+											<div class="session__end">
+												<div class="session__meta">
+													<span class="session__price">
+														{pricingSummary(workshop)}
+													</span>
+													<span class="session__seats">
+														{remaining} seats left
+													</span>
+												</div>
+												<span
+													class="btn btn--tonal session__action om-pill"
+													aria-hidden="true"
+												>
+													View session
 												</span>
 											</div>
-											<a
-												class="btn btn--tonal session__action"
-												href={`/workshops/${workshop.slug}`}
-											>
-												View session
-											</a>
 										</li>
 									);
 								})}
@@ -180,6 +199,32 @@ const dateParts = (value: string) => {
 			</div>
 		)
 	}
+
+	<script>
+		const rows = Array.from(
+			document.querySelectorAll<HTMLElement>("[data-workshop-reveal]"),
+		);
+		const revealEnabled =
+			document.documentElement.classList.contains("workshops-reveal") &&
+			!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+			"IntersectionObserver" in window;
+
+		if (!revealEnabled) {
+			for (const row of rows) row.classList.add("is-visible");
+		} else {
+			const observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (!entry.isIntersecting) continue;
+						entry.target.classList.add("is-visible");
+						observer.unobserve(entry.target);
+					}
+				},
+				{ threshold: 0.12 },
+			);
+			for (const row of rows) observer.observe(row);
+		}
+	</script>
 
 	<DiscoveryBand
 		title="Want a session in your town?"
@@ -312,14 +357,15 @@ const dateParts = (value: string) => {
 
 	.workshops-list__head {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		max-width: 52ch;
-		margin-bottom: var(--space-8);
+		margin-bottom: var(--space-10);
 	}
 
 	.workshops-list__head h2 {
-		font-size: min(clamp(calc(var(--u) * 3.5), 2.6vw + calc(var(--u) * 1), calc(var(--u) * 5)), var(--om-heading-max));
+		font-size: var(--text-h2);
 		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
 	}
 
 	.workshops-list__head p {
@@ -329,25 +375,48 @@ const dateParts = (value: string) => {
 
 	.session-list {
 		display: grid;
-		gap: var(--space-3);
+		gap: var(--space-4);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	/* Calm once-only reveal: transform and opacity only. */
+	:global(html.workshops-reveal) [data-workshop-reveal] {
+		opacity: 0;
+		transform: translate3d(0, 14px, 0);
+		transition:
+			opacity var(--md-sys-motion-duration-500)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			transform var(--md-sys-motion-duration-500)
+				var(--md-sys-motion-easing-emphasized-decelerate),
+			border-color var(--md-sys-motion-duration-200) ease-out;
+	}
+
+	:global(html.workshops-reveal) [data-workshop-reveal].is-visible {
+		opacity: 1;
+		transform: translate3d(0, 0, 0);
+	}
+
 	.session {
 		display: grid;
-		gap: var(--space-4);
-		padding: var(--space-5);
-		border-radius: var(--radius-card);
+		grid-template-columns: calc(var(--u) * 8) minmax(0, 1fr);
+		grid-template-areas:
+			"date copy"
+			"end end";
+		align-items: center;
+		column-gap: var(--space-4);
+		row-gap: var(--space-5);
+		padding: var(--space-6);
 		background: var(--md-sys-color-surface-container-low);
 	}
 
 	.session__date {
+		grid-area: date;
 		display: grid;
 		justify-items: start;
-		align-content: start;
-		gap: 2px;
+		align-content: center;
+		gap: var(--space-1);
 	}
 
 	.session__day {
@@ -355,42 +424,56 @@ const dateParts = (value: string) => {
 		font-weight: 500;
 		line-height: var(--leading-none);
 		letter-spacing: var(--tracking-display);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.session__month {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		line-height: var(--leading-ui);
+		letter-spacing: var(--tracking-label);
 	}
 
 	.session__copy {
-		display: grid;
-		gap: var(--space-1);
+		grid-area: copy;
 		min-width: 0;
 	}
 
 	.session__copy h3 {
+		margin: 0;
 		font-size: var(--text-h3);
+		font-weight: 500;
 		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
 	}
 
-	.session__copy a {
+	.session__copy h3 a:hover {
 		color: inherit;
-		text-decoration: none;
 	}
 
-	.session__copy a:hover {
+	.session__when {
+		margin-top: var(--space-3);
 		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.session__copy p {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-ui);
+		font-size: var(--text-small);
+		font-weight: 400;
 		line-height: var(--leading-body-compact);
 	}
 
 	.session__venue {
+		margin-top: var(--space-2);
 		color: var(--md-sys-color-outline);
-		font-size: var(--text-small);
+		font-size: var(--text-caption);
+		font-weight: 400;
+		line-height: var(--leading-body-compact);
+	}
+
+	.session__end {
+		grid-area: end;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3) var(--space-4);
+		min-width: 0;
 	}
 
 	.session__meta {
@@ -401,16 +484,23 @@ const dateParts = (value: string) => {
 	}
 
 	.session__price {
-		font-size: var(--text-ui);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		font-weight: 400;
+		line-height: var(--leading-ui);
 	}
 
 	.session__seats {
-		color: var(--md-sys-color-on-surface-variant);
-		font-size: var(--text-small);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-caption);
+		font-weight: 400;
+		line-height: var(--leading-ui);
 	}
 
 	.session__action {
-		justify-self: start;
+		margin-left: auto;
+		white-space: nowrap;
+		pointer-events: none;
 	}
 
 	.workshops-empty {
@@ -456,12 +546,20 @@ const dateParts = (value: string) => {
 			padding-left: 0;
 		}
 
-		/* One row: date, details, price and seats, then the action. Fixed
-		   middle and end columns keep every row on the same vertical lines. */
+		/* Three columns: date, details, then a right-aligned status and
+		   action cluster. Fixed date width and explicit gaps keep every
+		   row on the same vertical lines. */
 		.session {
-			grid-template-columns: 80px minmax(0, 1fr) 190px 170px;
-			align-items: center;
-			gap: var(--space-5) var(--space-6);
+			grid-template-columns: calc(var(--u) * 10) minmax(0, 1fr) auto;
+			grid-template-areas: "date copy end";
+			column-gap: var(--space-8);
+			row-gap: 0;
+		}
+
+		.session__end {
+			flex-wrap: nowrap;
+			justify-content: flex-end;
+			gap: var(--space-5);
 		}
 
 		.session__meta {
@@ -470,13 +568,26 @@ const dateParts = (value: string) => {
 		}
 
 		.session__action {
-			justify-self: end;
+			margin-left: 0;
 		}
 
 		.workshop-feature__media img {
 			height: 520px;
 			aspect-ratio: auto;
 			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html.workshops-reveal) [data-workshop-reveal],
+		:global(html.workshops-reveal) [data-workshop-reveal].is-visible {
+			opacity: 1;
+			transform: none;
+			transition: none;
+		}
+
+		.session {
+			transition: none;
 		}
 	}
 </style>
