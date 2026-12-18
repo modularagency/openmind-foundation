@@ -25,6 +25,7 @@ export type ToolPrivacy = "no-account" | "account-required" | "local";
 /** A module doubles as a bite-sized lesson in the learner checklist. */
 export interface CourseLesson {
 	title: string;
+	duration?: string;
 	summary?: string;
 	outcome?: string;
 	guide?: string;

@@ -44,6 +44,27 @@ describe("toCourseView", () => {
 		});
 	});
 
+	it("maps optional estimated lesson time", () => {
+		const view = toCourseView({
+			id: "first-hour-ai",
+			data: {
+				title: "Your First Hour with AI",
+				modules: [
+					{
+						title: "How AI actually works",
+						duration: "10 min",
+						summary: "A jargon-free look at how modern AI predicts words, images, and answers.",
+					},
+				],
+			},
+		});
+		expect(view.modules?.[0]).toEqual({
+			title: "How AI actually works",
+			duration: "10 min",
+			summary: "A jargon-free look at how modern AI predicts words, images, and answers.",
+		});
+	});
+
 	it("maps lesson detail, reassurance copy and pricing", () => {
 		const view = toCourseView({
 			id: "first-hour-ai",

@@ -1114,9 +1114,13 @@ home.body.includes("data-section-bar") && home.body.includes("Page sections")
 home.body.includes('id="first-hour"') &&
 home.body.includes("Your First Hour with AI") &&
 home.body.includes('role="tablist"') &&
-home.body.includes("Two more lessons inside the course")
-	? pass("home: first-hour syllabus preview")
-	: fail("home: first-hour syllabus preview missing");
+home.body.includes("How AI actually works") &&
+home.body.includes("Your first safe AI prompt") &&
+home.body.includes("Spotting AI fakes and scams") &&
+home.body.includes("Keeping your data private") &&
+home.body.includes("Checking AI answers for facts")
+	? pass("home: first-hour interactive lesson preview")
+	: fail("home: first-hour interactive lesson preview missing");
 
 const failures = checks.filter((check) => !check.ok);
 for (const check of checks) {

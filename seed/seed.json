@@ -125,6 +125,11 @@
                 "required": true
               },
               {
+                "slug": "duration",
+                "label": "Estimated time",
+                "type": "string"
+              },
+              {
                 "slug": "summary",
                 "label": "What it covers",
                 "type": "text"
@@ -13302,23 +13307,67 @@
         "data": {
           "title": "Your First Hour with AI",
           "standfirst": "Getting started with AI at your own pace",
-          "duration": "4 weeks",
+          "duration": "About 50 minutes",
           "level": "beginner",
           "pathway": "everyday",
           "format": "self-paced",
-          "lesson_count": 6,
-          "who_for": "Beginners curious about AI",
+          "lesson_count": 5,
+          "who_for": "For anyone who has heard about AI and would rather understand it than avoid it. No account, no jargon, and nothing to install.",
           "learning_outcomes": [
             "Understand AI basics",
             "Try prompts hands-on",
             "Use AI safely"
           ],
           "modules": [
-            "Intro to AI",
-            "Prompt engineering",
-            "AI safety",
-            "Everyday tools"
-          ]
+            {
+              "title": "How AI actually works",
+              "duration": "10 min",
+              "summary": "A jargon-free look at how modern AI predicts words, images, and answers.",
+              "outcome": "Explain in plain English how an AI model predicts an answer from patterns.",
+              "guide": "Read the short explainer on how AI predicts words, images, and answers from patterns in data.",
+              "exercise": "Ask a chatbot one harmless question, such as how to cook rice, and notice how it predicts each word.",
+              "tip": "Treat the answer as a first draft, not a verdict."
+            },
+            {
+              "title": "Your first safe AI prompt",
+              "duration": "12 min",
+              "summary": "How to ask better questions without sharing personal or financial details.",
+              "outcome": "Write a clear, useful first prompt that keeps personal and financial details out of the chat.",
+              "guide": "Read the five-step guide to giving context, asking for a specific format and checking the result.",
+              "exercise": "Rewrite one everyday question into a clear prompt, then ask the same question twice and compare the answers.",
+              "tip": "If you would not say it in a cafe, leave it out of the prompt."
+            },
+            {
+              "title": "Spotting AI fakes and scams",
+              "duration": "8 min",
+              "summary": "Three quick checks to catch cloned voices, deepfakes, and bogus messages.",
+              "outcome": "Use three quick checks before trusting a message, call or video.",
+              "guide": "Read the three-question check for cloned voices, deepfakes and bogus messages.",
+              "exercise": "Find a suspicious message in your inbox and run the three checks on it.",
+              "tip": "Urgency is the oldest trick. Slow down before you click."
+            },
+            {
+              "title": "Keeping your data private",
+              "duration": "10 min",
+              "summary": "Practical settings and habits to stop personal details leaking into AI tools.",
+              "outcome": "Check privacy settings, limit what you share and know which details belong out of the chat.",
+              "guide": "Read the plain-English guide to data controls, permissions and safe habits for everyday AI tools.",
+              "exercise": "Open one AI tool you use and check its privacy and data-training controls.",
+              "tip": "Share less than you think you need; you can always add context later."
+            },
+            {
+              "title": "Checking AI answers for facts",
+              "duration": "10 min",
+              "summary": "Simple verification habits for catching confident mistakes and invented sources.",
+              "outcome": "Verify an AI answer with an independent source before you rely on it.",
+              "guide": "Read the short fact-checking routine: ask for sources, look outside the chat and compare.",
+              "exercise": "Ask a chatbot a factual question, then check the answer against a trusted source.",
+              "tip": "A confident tone is not evidence; check the source yourself."
+            }
+          ],
+          "summary": "What AI actually is, how to try it safely, spot fakes, protect your data and check answers.",
+          "price_label": "Free",
+          "pricing_note": "No account and no payment. Read it now."
         }
       }
     ]

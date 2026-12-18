@@ -99,6 +99,7 @@ const asLesson = (item: unknown): CourseLesson | null => {
 	const record = item as Record<string, unknown>;
 	const title = asString(record.title);
 	if (!title) return null;
+	const duration = asOptionalString(record.duration);
 	const summary = asOptionalString(record.summary);
 	const outcome = asOptionalString(record.outcome);
 	const guide = asOptionalString(record.guide);
@@ -106,6 +107,7 @@ const asLesson = (item: unknown): CourseLesson | null => {
 	const tip = asOptionalString(record.tip);
 	return {
 		title,
+		...(duration ? { duration } : {}),
 		...(summary ? { summary } : {}),
 		...(outcome ? { outcome } : {}),
 		...(guide ? { guide } : {}),
