@@ -1482,7 +1482,6 @@
               "_key": "b6",
               "src": "/media/news/maryland-portal-lockout.jpg",
               "alt": "A worried older man in a mustard sweater staring at a laptop on a kitchen table, his phone face-down beside him.",
-              "caption": "New applications were halted while the portal was offline.",
               "width": 1400,
               "height": 1050
             },
@@ -1658,7 +1657,6 @@
               "_key": "b13",
               "src": "/media/news/maryland-digital-shield.jpg",
               "alt": "A support worker in a cobalt blazer holding a phone with a glowing shield above it, speaking with a visitor across a desk.",
-              "caption": "Basic security hygiene \u2014 stronger verification on sensitive changes \u2014 still decides many outcomes.",
               "width": 1400,
               "height": 1050
             },
@@ -5222,7 +5220,6 @@
               "_key": "b2",
               "src": "/media/news/practical-ai-literacy-learning.jpg",
               "alt": "An older woman using a laptop at a table in a village hall while the man beside her leans in with encouragement, printed notes and a mug of tea nearby.",
-              "caption": "Patient, one-to-one help at your own pace.",
               "width": 1400,
               "height": 933
             },
@@ -5405,7 +5402,6 @@
               "_key": "b10",
               "src": "/media/news/practical-ai-literacy-community.jpg",
               "alt": "Five people talking around a table covered with maps, notebooks and a tablet in a bright village hall, cups of tea in hand and green hills outside the window.",
-              "caption": "Local knowledge and shared questions make learning stick.",
               "width": 1400,
               "height": 933
             },
@@ -5455,8 +5451,7 @@
             "src": "/media/news/andy-burnham-ai-warning.jpg",
             "alt": "Official portrait of UK Prime Minister Andy Burnham wearing glasses, a dark suit and a green tie against a softly blurred garden background.",
             "width": 1600,
-            "height": 1336,
-            "caption": "Official portrait of Prime Minister Andy Burnham, 22 July 2026. Photo: Alecsandra Dragoi / No 10 Downing Street, OGL 3."
+            "height": 1336
           },
           "topic": "policy-society",
           "keywords": "AI regulation, public sector AI, Andy Burnham, James O\u2019Brien, UK AI policy, AI Security Institute, G20 AI safety, AI cyber security",
@@ -8063,7 +8058,6 @@
               "_key": "img1",
               "src": "/media/news/voice-cloning-scams-kitchen-table.webp",
               "alt": "An older woman in a sage cardigan sits at a kitchen table with a notebook, landline phone and cup of tea.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -8303,7 +8297,6 @@
               "_key": "img2",
               "src": "/media/news/voice-cloning-scams-hall-table.webp",
               "alt": "A landline phone on a wooden hall table beside a notebook, reading glasses, keys and a blue coat.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -8428,7 +8421,6 @@
           "featured_image": {
             "src": "/media/news/voice-cloning-scams-hero-soundwave-handset.webp",
             "alt": "A glossy chrome telephone handset unspools into a soundwave ribbon around a glass prism with stacked lime and silver spheres.",
-            "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675
           }
@@ -8555,7 +8547,6 @@
               "_key": "img1",
               "src": "/media/news/ai-accessibility-tools-inline-1.webp",
               "alt": "An older person\u2019s hands in cream knitted sleeves hold a smartphone showing a mug and window on its screen.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -8764,7 +8755,6 @@
               "_key": "img2",
               "src": "/media/news/ai-accessibility-tools-inline-2.webp",
               "alt": "A wooden kitchen table holds a printed table of figures, reading glasses, an open notebook, a phone and a mug.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -9033,7 +9023,6 @@
           "featured_image": {
             "src": "/media/news/ai-accessibility-tools-hero-tactile-tablet.webp",
             "alt": "A blank glossy tablet with three subtle caption bars stands among clear glass arches on a pale plinth against magenta.",
-            "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675
           }
@@ -9223,7 +9212,6 @@
               "_key": "img1",
               "src": "/media/news/ai-lip-reading-inline-1-acoustic-lens.webp",
               "alt": "A rippled glass acoustic lens and microphone grille sit inside interlocking tangerine rings on a white plaster plinth.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -9587,7 +9575,6 @@
               "_key": "img2",
               "src": "/media/news/ai-lip-reading-inline-2-soundwave-stack.webp",
               "alt": "Stacked coral-pink soundwave arcs rest beside a clear glass acoustic lens and silver microphone capsule under glass arches.",
-              "caption": "Illustration: created with AI",
               "width": 1152,
               "height": 768
             },
@@ -9731,7 +9718,6 @@
           "featured_image": {
             "src": "/media/news/ai-lip-reading-hero-soundwave.webp",
             "alt": "Sculptural cobalt-blue acoustic soundwave coils stand on a matte clay base against a dark charcoal studio backdrop.",
-            "caption": "Illustration: created with AI",
             "width": 1200,
             "height": 675
           }

@@ -147,11 +147,11 @@ describe("article automation generator", () => {
 			descriptor: "sender-check",
 			src: "/images/news/check-suspicious-message-before-acting-sender-check.webp",
 			alt: "A person checking a suspicious text beside a printed checklist.",
-			caption: "Illustration: created with AI",
 			width: 1152,
 			height: 768,
 			placeholder: true,
 		});
+		expect(images[0]).not.toHaveProperty("caption");
 		expect(images[1]).toMatchObject({
 			_type: "image",
 			slot: "inline-2",

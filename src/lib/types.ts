@@ -94,7 +94,6 @@ export interface ToolCatalogueEntry {
 export interface NewsImage {
 	src: string;
 	alt: string;
-	caption?: string;
 	width?: number;
 	height?: number;
 }

@@ -310,7 +310,6 @@ function normalizeBodyBlocks(body, errors) {
       flushList();
       const src = clean(rawBlock.src);
       const alt = clean(rawBlock.alt);
-      const caption = clean(rawBlock.caption);
       const slot = clean(rawBlock.slot);
       const descriptor = clean(rawBlock.descriptor);
       const credit = clean(rawBlock.credit);
@@ -361,7 +360,6 @@ function normalizeBodyBlocks(body, errors) {
         alt,
         width,
         height,
-        ...(caption ? { caption } : {}),
         ...(slot ? { slot } : {}),
         ...(descriptor ? { descriptor } : {}),
         ...(credit ? { credit } : {}),
@@ -514,7 +512,6 @@ export function validateAndNormalizeArticle(raw, context) {
   for (const block of body) {
     if (block.style !== "image") continue;
     scanText(block.alt, "image alt", errors);
-    if (block.caption) scanText(block.caption, "image caption", errors);
   }
 
   if (errors.length > 0) throw new ValidationError(errors);
@@ -531,7 +528,6 @@ export function validateAndNormalizeArticle(raw, context) {
         alt: block.alt,
         width: block.width,
         height: block.height,
-        ...(block.caption ? { caption: block.caption } : {}),
         ...(block.slot ? { slot: block.slot } : {}),
         ...(block.descriptor ? { descriptor: block.descriptor } : {}),
         ...(block.credit ? { credit: block.credit } : {}),

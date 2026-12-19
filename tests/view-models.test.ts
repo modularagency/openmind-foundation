@@ -153,6 +153,7 @@ describe("toNewsView", () => {
 					width: 1920,
 					height: 1080,
 					alt: "A busy call centre.",
+					caption: "Should not be exposed on the article image.",
 					meta: {
 						storageKey: "01M9YTR3X2S0N84EF7NH190R5G.01M9YTR44VMGCBJ3FFYEAZBR5A.avif",
 					},

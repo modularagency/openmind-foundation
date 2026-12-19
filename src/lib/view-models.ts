@@ -70,9 +70,6 @@ const asNewsImage = (value: unknown): NewsImage | undefined => {
 	return {
 		src,
 		alt: asString(record.alt) || asString(media?.alt),
-		...(asOptionalString(record.caption)
-			? { caption: asOptionalString(record.caption) }
-			: {}),
 		width: typeof record.width === "number" ? record.width : undefined,
 		height: typeof record.height === "number" ? record.height : undefined,
 	};

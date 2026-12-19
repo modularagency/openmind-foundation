@@ -3,7 +3,7 @@
  * Inline image block for news articles.
  *
  * Renders plain public-folder images referenced from article body
- * Portable Text (`_type: "image"` blocks with src/alt/caption), with
+ * Portable Text (`_type: "image"` blocks with src/alt), with
  * responsive sizing. Registered as the `image` Portable Text type
  * component on the news article page.
  */
@@ -13,7 +13,6 @@ export interface Props {
 		_key: string;
 		src?: string;
 		alt?: string;
-		caption?: string;
 		width?: number;
 		height?: number;
 	};
@@ -22,7 +21,6 @@ export interface Props {
 const { node } = Astro.props;
 const src = node?.src;
 const alt = node?.alt ?? "";
-const caption = node?.caption;
 const width = node?.width;
 const height = node?.height;
 ---
@@ -38,7 +36,6 @@ const height = node?.height;
 				loading="lazy"
 				decoding="async"
 			/>
-			{caption && <figcaption>{caption}</figcaption>}
 		</figure>
 	)
 }
@@ -54,12 +51,5 @@ const height = node?.height;
 		height: auto;
 		border-radius: var(--md-sys-shape-corner-md);
 		background: var(--md-sys-color-surface-container-high);
-	}
-
-	.news-image figcaption {
-		margin-top: var(--space-2);
-		font-size: var(--text-caption);
-		line-height: var(--leading-body-compact);
-		color: var(--md-sys-color-on-surface-variant);
 	}
 </style>

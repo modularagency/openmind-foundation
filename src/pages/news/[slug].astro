@@ -33,7 +33,6 @@ const heroImage = absoluteUrl(
 	hero.src,
 	publicOrigin(Astro.url.origin, import.meta.env.DEV),
 );
-const heroCaption = post.image?.caption ?? "";
 
 if (Astro.cache?.enabled && result.cacheHint) {
 	Astro.cache.set(result.cacheHint as never);
@@ -337,11 +336,6 @@ for (const entry of [...olderInTopic, ...sameTopic, ...otherPosts]) {
 								decoding="async"
 								fetchpriority="high"
 							/>
-							{heroCaption && (
-								<figcaption class="article-hero__caption">
-									{heroCaption}
-								</figcaption>
-							)}
 						</div>
 					</figure>
 				</div>

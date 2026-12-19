@@ -221,15 +221,6 @@
 	background: var(--md-sys-color-surface-container-high);
 }
 
-.article-hero__caption {
-	padding: 12px 18px;
-	border-top: 1px solid rgba(255, 255, 255, 0.08);
-	background: rgba(12, 12, 13, 0.6);
-	color: var(--md-sys-color-outline);
-	font-size: calc(var(--u) * 1.5);
-	line-height: var(--leading-body-compact);
-}
-
 /* Divider */
 .article-divider {
 	border-top: 1px solid var(--article-hairline);
@@ -669,7 +660,6 @@
 	border-radius: 16px;
 }
 
-.article-copy .news-image figcaption,
 .article-copy .emdash-embed figcaption {
 	margin-top: 10px;
 	color: var(--md-sys-color-outline);
