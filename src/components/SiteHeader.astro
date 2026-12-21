@@ -290,8 +290,9 @@ const compactLinks = [
 			triggerOf(group)?.focus();
 		});
 
-		window.addEventListener("resize", () => {
-			if (window.innerWidth < 1280) closeAll();
+		const compactViewport = window.matchMedia("(max-width: 1279px)");
+		compactViewport.addEventListener("change", (event) => {
+			if (event.matches) closeAll();
 		});
 	}
 
@@ -323,8 +324,9 @@ const compactLinks = [
 			}
 		});
 
-		window.addEventListener("resize", () => {
-			if (window.innerWidth >= 1280) mobileMenu.open = false;
+		const desktopViewport = window.matchMedia("(min-width: 1280px)");
+		desktopViewport.addEventListener("change", (event) => {
+			if (event.matches) mobileMenu.open = false;
 		});
 	}
 </script>
