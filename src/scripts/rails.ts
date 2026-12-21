@@ -88,6 +88,9 @@ if (rails.length > 0) {
 		const observer = new ResizeObserver(markDirty);
 		for (const state of states) observer.observe(state.rail);
 	}
+	for (const state of states) {
+		state.rail.addEventListener("scroll", scheduleFrame, { passive: true });
+	}
 
 	const slideTo = (state: RailState, target: number) => {
 		const max = state.scrollWidth - state.clientWidth;
