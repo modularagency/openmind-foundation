@@ -23,6 +23,8 @@ interface Props {
 	noindex?: boolean;
 	/** Optional SEO keywords for article pages. */
 	keywords?: string[] | string | null;
+	/** Optional LCP image preload for pages with a hero photograph or cutout. */
+	heroImagePreload?: { srcset: string; sizes: string; type?: string } | null;
 }
 
 const {
@@ -34,6 +36,7 @@ const {
 	content,
 	noindex = false,
 	keywords = null,
+	heroImagePreload = null,
 } = Astro.props;
 
 const { siteTitle, siteTagline } = await loadSiteIdentity();
@@ -100,16 +103,33 @@ const pageCtx = createPublicPageContext({
 			href={`/apple-touch-icon.png?v=${faviconVersion}`}
 		/>
 		<link rel="manifest" href={`/site.webmanifest?v=${faviconVersion}`} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+			rel="preload"
+			href="/fonts/plus-jakarta-sans-latin.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
 		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_forward,check,check_circle,mail,menu,person&display=block"
+			rel="preload"
+			href="/fonts/material-symbols-rounded-subset.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
+		{
+			heroImagePreload && (
+				<link
+					rel="preload"
+					as="image"
+					href={heroImagePreload.srcset.split(",")[0]?.trim().split(" ")[0]}
+					imagesrcset={heroImagePreload.srcset}
+					imagesizes={heroImagePreload.sizes}
+					type={heroImagePreload.type}
+					fetchpriority="high"
+				/>
+			)
+		}
 		<title>{fullTitle}</title>
 		{keywordList.length > 0 && (
 			<meta name="keywords" content={keywordList.join(", ")} />

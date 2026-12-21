@@ -1,106 +1,87 @@
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+/**
+ * Lightweight scroll motion for the public site.
+ *
+ * Every effect writes transform only (translate3d) or toggles a class whose
+ * transition uses opacity and transform, so the main thread stays quiet and
+ * reduced-motion visitors get the fully static page immediately.
+ */
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let triggers: ScrollTrigger[] = [];
 
-const killTriggers = () => {
-	for (const trigger of triggers) trigger.kill();
-	triggers = [];
-};
+function parallaxLayer(
+	frame: HTMLElement,
+	layer: HTMLElement,
+	range: number,
+	percentOfHeight = false,
+) {
+	let active = false;
+	let ticking = false;
+
+	const update = () => {
+		const rect = frame.getBoundingClientRect();
+		const viewport = window.innerHeight;
+		const progress = Math.min(
+			1,
+			Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
+		);
+		const depth = percentOfHeight ? rect.height * range : range;
+		const offset = (0.5 - progress) * depth;
+		layer.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+	};
+
+	const onScroll = () => {
+		if (!active || ticking) return;
+		ticking = true;
+		window.requestAnimationFrame(() => {
+			update();
+			ticking = false;
+		});
+	};
+
+	if (typeof IntersectionObserver !== "undefined") {
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				active = entry?.isIntersecting ?? false;
+				if (active) update();
+			},
+			{ rootMargin: "160px 0px" },
+		);
+		observer.observe(frame);
+	} else {
+		active = true;
+	}
+
+	window.addEventListener("scroll", onScroll, { passive: true });
+	window.addEventListener("resize", onScroll);
+	update();
+}
 
 function initMotion() {
-	// Reduced motion: leave every element in its static, visible state.
 	if (reducedMotion.matches) return;
 
-	gsap.registerPlugin(ScrollTrigger);
-	ScrollTrigger.config({ ignoreMobileResize: true });
-
-	const hero = document.querySelector<HTMLElement>(".hero__shell");
-
-	if (hero) {
-		const copy = hero.querySelectorAll<HTMLElement>(".hero__copy > *");
-		gsap.from(copy, {
-			y: 20,
-			autoAlpha: 0,
-			duration: 0.7,
-			stagger: 0.08,
-			ease: "power2.out",
-			clearProps: "opacity,visibility,transform",
-		});
-
-	}
-
+	const rootStyle = getComputedStyle(document.documentElement);
+	const parallaxCap =
+		Number.parseFloat(
+			rootStyle.getPropertyValue("--om-parallax-range-lg"),
+		) || 24;
 	const heroFrame = document.querySelector<HTMLElement>(".hero__visual");
-	const heroLayer = heroFrame?.querySelector<HTMLElement>("[data-hero-parallax]");
-
+	const heroLayer = heroFrame?.querySelector<HTMLElement>(
+		"[data-hero-parallax]",
+	);
 	if (heroFrame && heroLayer) {
-		const parallaxCap =
-			Number.parseFloat(
-				getComputedStyle(document.documentElement).getPropertyValue(
-					"--om-parallax-range-lg",
-				),
-			) || 24;
-		ScrollTrigger.create({
-			trigger: heroFrame,
-			start: "top bottom",
-			end: "bottom top",
-			scrub: 0.6,
-			onUpdate: (self) => {
-				// Bounded to the shared --u parallax cap.
-				const shift = (0.5 - self.progress) * parallaxCap;
-				gsap.set(heroLayer, { y: shift });
-			},
-		});
+		parallaxLayer(heroFrame, heroLayer, parallaxCap);
 	}
 
-	const blogHero = document.querySelector<HTMLElement>(".blog-hero__copy");
-	if (blogHero) {
-		gsap.from(blogHero.querySelectorAll<HTMLElement>(":scope > *"), {
-			y: 20,
-			autoAlpha: 0,
-			duration: 0.7,
-			stagger: 0.08,
-			ease: "power2.out",
-			clearProps: "opacity,visibility,transform",
+	// Scrub story images drift gently inside their rounded frames.
+	document
+		.querySelectorAll<HTMLElement>("[data-scrub-story]")
+		.forEach((story) => {
+			const image = story.querySelector<HTMLElement>("[data-scrub-image]");
+			if (!image) return;
+			parallaxLayer(story, image, 0.04, true);
 		});
-	}
 
-	// One signature motion per editorial track: the rail eases in once.
-	gsap.utils.toArray<HTMLElement>("[data-editorial-track]").forEach((track) => {
-		const rail = track.querySelector<HTMLElement>("[data-track-rail]");
-		if (!rail) return;
-		gsap.from(rail, {
-			x: 24,
-			autoAlpha: 0,
-			duration: 0.6,
-			ease: "power2.out",
-			scrollTrigger: { trigger: track, start: "top 90%", once: true },
-			clearProps: "transform,opacity,visibility",
-		});
-	});
-
-	// Scrub story: a slow vertical drift inside the rounded media frame.
-	gsap.utils.toArray<HTMLElement>("[data-scrub-story]").forEach((story) => {
-		const image = story.querySelector<HTMLElement>("[data-scrub-image]");
-		if (!image) return;
-		gsap.fromTo(
-			image,
-			{ yPercent: -4 },
-			{
-				yPercent: 4,
-				ease: "none",
-				scrollTrigger: {
-					trigger: story,
-					start: "top bottom",
-					end: "bottom top",
-					scrub: 0.6,
-				},
-			},
-		);
-	});
-
-	const revealTargets = gsap.utils.toArray<HTMLElement>(
+	const revealTargets = document.querySelectorAll<HTMLElement>(
 		[
 			".section-heading",
 			".spotlight__panel",
@@ -114,30 +95,25 @@ function initMotion() {
 		].join(", "),
 	);
 
-	if (revealTargets.length > 0) {
-		ScrollTrigger.batch(revealTargets, {
-			start: "top 90%",
-			once: true,
-			onEnter: (batch) => {
-				gsap.fromTo(
-					batch,
-					{ y: 24, autoAlpha: 0 },
-					{
-						y: 0,
-						autoAlpha: 1,
-						duration: 0.65,
-						stagger: 0.06,
-						ease: "power2.out",
-						overwrite: true,
-						clearProps: "opacity,visibility,transform",
-					},
-				);
+	if (
+		revealTargets.length > 0 &&
+		typeof IntersectionObserver !== "undefined"
+	) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (!entry.isIntersecting) continue;
+					entry.target.classList.add("is-revealed");
+					observer.unobserve(entry.target);
+				}
 			},
+			{ threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+		);
+		revealTargets.forEach((target) => {
+			target.classList.add("motion-reveal");
+			observer.observe(target);
 		});
 	}
-
-	triggers = ScrollTrigger.getAll();
-	window.addEventListener("pagehide", killTriggers, { once: true });
 }
 
 if (document.readyState === "loading") {

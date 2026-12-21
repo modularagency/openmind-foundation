@@ -26,6 +26,8 @@ const image = courseImage(course);
 	<figure class="course-card__media">
 		<img
 			src={image.src}
+			srcset={image.srcSet}
+			sizes={image.srcSet ? "(max-width: 640px) 88vw, (max-width: 1024px) 27vw, 380px" : undefined}
 			alt={image.alt}
 			width={image.width}
 			height={image.height}

@@ -9,6 +9,7 @@ const cards = [
 		href: "/courses",
 		variant: "lessons" as const,
 		image: studioVisuals.studio31.src,
+		imageSrcSet: studioVisuals.studio31.srcSet,
 		imageAlt: studioVisuals.studio31.alt,
 	},
 	{
@@ -17,6 +18,7 @@ const cards = [
 		href: "/scam-checker",
 		variant: "safety" as const,
 		image: studioVisuals.studio23.src,
+		imageSrcSet: studioVisuals.studio23.srcSet,
 		imageAlt: studioVisuals.studio23.alt,
 	},
 	{
@@ -25,6 +27,7 @@ const cards = [
 		href: "/tools",
 		variant: "tools" as const,
 		image: studioVisuals.studio32.src,
+		imageSrcSet: studioVisuals.studio32.srcSet,
 		imageAlt: studioVisuals.studio32.alt,
 	},
 	{
@@ -33,6 +36,7 @@ const cards = [
 		href: "/educators",
 		variant: "groups" as const,
 		image: studioVisuals.studio33.src,
+		imageSrcSet: studioVisuals.studio33.srcSet,
 		imageAlt: studioVisuals.studio33.alt,
 	},
 	{
@@ -41,6 +45,7 @@ const cards = [
 		href: "/courses/helping-parents-older-relatives",
 		variant: "groups" as const,
 		image: studioVisuals.studio05.src,
+		imageSrcSet: studioVisuals.studio05.srcSet,
 		imageAlt: studioVisuals.studio05.alt,
 	},
 	{
@@ -49,6 +54,7 @@ const cards = [
 		href: "/knowledge-base",
 		variant: "lessons" as const,
 		image: studioVisuals.studio06.src,
+		imageSrcSet: studioVisuals.studio06.srcSet,
 		imageAlt: studioVisuals.studio06.alt,
 	},
 ];
@@ -64,6 +70,8 @@ const cards = [
 					href={card.href}
 					variant={card.variant}
 					image={card.image}
+					imageSrcSet={card.imageSrcSet}
+					imageSizes="(max-width: 928px) 260px, (max-width: 1285px) 28vw, 360px"
 					imageAlt={card.imageAlt}
 				/>
 			</li>

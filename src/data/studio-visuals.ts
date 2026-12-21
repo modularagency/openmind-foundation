@@ -16,6 +16,16 @@ const asset = (
 	height: 768,
 });
 
+const responsive = (src: string, alt: string): EditorialVisual => {
+	const base = `/images/studio/${src.replace(".avif", "")}`;
+	return {
+		...asset(src, alt),
+		srcSet: [360, 540, 720, 1080]
+			.map((width) => `${base}-${width}.avif ${width}w`)
+			.join(", "),
+	};
+};
+
 export const studioVisuals = {
 	studio01: asset(
 		"studio-01.avif",
@@ -33,11 +43,11 @@ export const studioVisuals = {
 		"studio-04.avif",
 		"A woman with short natural hair in a cobalt blue blazer against a lime-green wall.",
 	),
-	studio05: asset(
+	studio05: responsive(
 		"studio-05.avif",
 		"A silver-haired woman in a deep purple blouse against a warm amber studio wall.",
 	),
-	studio06: asset(
+	studio06: responsive(
 		"studio-06.avif",
 		"A woman with long dark hair in a sunlit-yellow jacket against a coral studio wall.",
 	),
@@ -89,7 +99,7 @@ export const studioVisuals = {
 		"studio-18.avif",
 		"A woman with a short natural afro in an electric blue blazer against a sunlit-yellow wall.",
 	),
-	studio19: asset(
+	studio19: responsive(
 		"studio-19.avif",
 		"A woman with silver hair in a sunlit-yellow blouse against a cyan-teal wall.",
 	),
@@ -105,7 +115,7 @@ export const studioVisuals = {
 		"studio-22.avif",
 		"Tangerine and cream layered arches with a chrome sphere on an electric blue backdrop.",
 	),
-	studio23: asset(
+	studio23: responsive(
 		"studio-23.avif",
 		"Magenta and chrome floating rings on a cyan-teal backdrop.",
 	),
@@ -137,15 +147,15 @@ export const studioVisuals = {
 		"studio-30.avif",
 		"Tangerine and cream folded forms with a glass arch on a cyan-teal backdrop.",
 	),
-	studio31: asset(
+	studio31: responsive(
 		"studio-31.avif",
 		"A woman with short natural hair in a cobalt blue blazer against a lime-green wall.",
 	),
-	studio32: asset(
+	studio32: responsive(
 		"studio-32.avif",
 		"A woman with a sleek dark bob in a magenta blazer holding a notebook against a cyan-teal wall.",
 	),
-	studio33: asset(
+	studio33: responsive(
 		"studio-33.avif",
 		"Cobalt blue and cream stacked arches with floating spheres on a coral backdrop.",
 	),

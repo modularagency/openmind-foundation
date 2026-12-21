@@ -1628,3 +1628,29 @@ a.card:hover {
 		transform: none;
 	}
 }
+
+/* Shared IntersectionObserver reveal for editorial targets. Only transform
+   and opacity animate, and reduced-motion visitors never see hidden content. */
+.motion-reveal {
+	opacity: 0;
+	transform: translate3d(0, 14px, 0);
+	transition:
+		opacity var(--md-sys-motion-duration-500)
+			var(--md-sys-motion-easing-emphasized-decelerate),
+		transform var(--md-sys-motion-duration-500)
+			var(--md-sys-motion-easing-emphasized-decelerate);
+}
+
+.motion-reveal.is-revealed {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.motion-reveal,
+	.motion-reveal.is-revealed {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

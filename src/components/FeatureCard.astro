@@ -7,6 +7,8 @@ interface Props {
 	variant: "lessons" | "safety" | "tools" | "groups";
 	image?: string;
 	imageAlt?: string;
+	imageSrcSet?: string;
+	imageSizes?: string;
 }
 
 const {
@@ -17,6 +19,8 @@ const {
 	variant,
 	image,
 	imageAlt,
+	imageSrcSet,
+	imageSizes,
 } = Astro.props;
 
 const imageFirst = Boolean(image);
@@ -42,9 +46,11 @@ const imageFirst = Boolean(image);
 				<img
 					class="feature-card__image"
 					src={image}
+					srcset={imageSrcSet}
+					sizes={imageSrcSet ? imageSizes : undefined}
 					alt={imageAlt ?? ""}
-					width="2688"
-					height="1512"
+					width="2048"
+					height="1536"
 					loading="lazy"
 					decoding="async"
 				/>

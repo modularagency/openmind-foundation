@@ -1,0 +1,11 @@
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/home/ai-learning-for-everyone-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/studio/studio-*
+  Cache-Control: public, max-age=31536000, immutable

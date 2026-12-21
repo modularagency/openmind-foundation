@@ -9,6 +9,8 @@ export interface EditorialVisual {
 	alt: string;
 	width: number;
 	height: number;
+	/** Optional responsive AVIF srcset for right-sized card art. */
+	srcSet?: string;
 }
 
 const asset = (

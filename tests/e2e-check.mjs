@@ -195,7 +195,7 @@ const homeChecks = [
 	["rail controls", "rail-button"],
 	["header brand foundation", "Foundation"],
 	["hero headline", "AI Learning and Digital Safety"],
-	["hero image", "/images/home/ai-learning-for-everyone.png"],
+	["hero image", "/images/home/ai-learning-for-everyone-"],
 	["hero cutout", "hero__cutout"],
 	["first steps image", "/images/studio/studio-31.avif"],
 	["work image", "/images/studio/studio-32.avif"],
@@ -1082,9 +1082,10 @@ for (const [route, expected] of [
 }
 
 const fontCss = await get("/");
-fontCss.body.includes("Plus+Jakarta+Sans") || fontCss.body.includes("Plus Jakarta Sans")
-	? pass("Plus Jakarta Sans stylesheet linked")
-	: fail("Plus Jakarta Sans stylesheet missing");
+fontCss.body.includes("/fonts/plus-jakarta-sans-latin.woff2") &&
+	!fontCss.body.includes("fonts.googleapis.com")
+	? pass("Plus Jakarta Sans self-hosted")
+	: fail("Plus Jakarta Sans self-hosted font missing");
 
 for (const id of ["pathways", "courses", "tools", "scam-checker", "news"]) {
 	home.body.includes(`id="${id}"`)

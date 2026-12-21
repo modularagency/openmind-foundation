@@ -13,6 +13,11 @@ export default defineConfig({
 	site: SITE_URL,
 	output: "server",
 	adapter: cloudflare(),
+	build: {
+		// Public stylesheets are small enough to inline, removing every
+		// render-blocking CSS round trip on the server-rendered pages.
+		inlineStylesheets: "always",
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,

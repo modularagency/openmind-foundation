@@ -12,6 +12,7 @@ export interface CourseImage {
 	alt: string;
 	width: number;
 	height: number;
+	srcSet?: string;
 }
 
 const BY_SLUG: Record<string, CourseImage> = {

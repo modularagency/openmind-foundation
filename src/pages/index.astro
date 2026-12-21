@@ -24,11 +24,32 @@ const [courses, tools, news, starterCourse] = await Promise.all([
 
 const starter = starterCourse?.view ?? null;
 
+const heroSizes =
+	"(max-width: 767px) calc(130vw - 62px), (max-width: 959px) calc(130vw - 125px), (max-width: 1279px) 63vw, 66vw";
+const heroWidths = [480, 828, 1200, 1600];
+const heroAvifSrcset = heroWidths
+	.map(
+		(width) =>
+			`/images/home/ai-learning-for-everyone-${width}.avif ${width}w`,
+	)
+	.join(", ");
+const heroWebpSrcset = heroWidths
+	.map(
+		(width) =>
+			`/images/home/ai-learning-for-everyone-${width}.webp ${width}w`,
+	)
+	.join(", ");
+
 ---
 
 <Base
 	title="AI Learning and Digital Safety"
 	description="Plain-English AI and digital safety lessons for everyday life and work. Free to read, no account needed and nothing sold to you."
+	heroImagePreload={{
+		srcset: heroAvifSrcset,
+		sizes: heroSizes,
+		type: "image/avif",
+	}}
 >
 	<script is:inline>
 		document.documentElement.classList.add("page-home");
@@ -56,16 +77,28 @@ const starter = starterCourse?.view ?? null;
 				<figure class="hero__visual">
 					<div class="hero__visual-inner" data-hero-parallax>
 						<div class="hero__backdrop" aria-hidden="true"></div>
-						<img
-							class="hero__cutout"
-							src="/images/home/ai-learning-for-everyone.png"
-							alt="A woman in a lime outfit climbing past purple arches, yellow shapes and blue stairs in a playful 3D studio scene."
-							width="1600"
-							height="900"
-							loading="eager"
-							decoding="async"
-							fetchpriority="high"
-						/>
+						<picture class="hero__picture">
+							<source
+								type="image/avif"
+								srcset={heroAvifSrcset}
+								sizes={heroSizes}
+							/>
+							<source
+								type="image/webp"
+								srcset={heroWebpSrcset}
+								sizes={heroSizes}
+							/>
+							<img
+								class="hero__cutout"
+								src="/images/home/ai-learning-for-everyone-1200.webp"
+								alt="A woman in a lime outfit climbing past purple arches, yellow shapes and blue stairs in a playful 3D studio scene."
+								width="1600"
+								height="900"
+								loading="eager"
+								decoding="async"
+								fetchpriority="high"
+							/>
+						</picture>
 					</div>
 				</figure>
 		</div>
@@ -185,7 +218,7 @@ const starter = starterCourse?.view ?? null;
 				href="/tools"
 				linkLabel="Browse all tools →"
 			/>
-			<ToolDirectory client:load tools={tools} collapsible />
+			<ToolDirectory client:visible tools={tools} collapsible />
 		</div>
 	</section>
 
@@ -380,6 +413,10 @@ const starter = starterCourse?.view ?? null;
 		box-shadow: 0 30px 90px -45px rgb(0 0 0 / 0.65);
 	}
 
+	.hero__picture {
+		display: contents;
+	}
+
 	.hero__cutout {
 		position: absolute;
 		left: -28%;
@@ -388,61 +425,25 @@ const starter = starterCourse?.view ?? null;
 		max-width: none;
 		height: auto;
 		transform: translateY(-50%);
-		filter: drop-shadow(0 30px 42px rgb(0 0 0 / 0.35));
 	}
 
-	/* Rack focus: the lens settles from a soft defocus with no slide. The copy
-	   resolves first and the artwork follows a beat behind. */
-	@keyframes hero-rack-text {
+	/* The copy settles in with transform and opacity only; the hero image is
+	   never animated or filtered so it can paint immediately for LCP. */
+	@keyframes hero-enter {
 		from {
-			opacity: 0.55;
-			filter: blur(20px);
-			transform: scale(1.015);
+			opacity: 0.6;
+			transform: translate3d(0, 10px, 0);
 		}
 		to {
 			opacity: 1;
-			filter: blur(0);
-			transform: scale(1);
-		}
-	}
-
-	@keyframes hero-rack-tracking {
-		from {
-			letter-spacing: 0;
-		}
-		to {
-			letter-spacing: var(--tracking-display);
-		}
-	}
-
-	@keyframes hero-rack-art {
-		from {
-			opacity: 0.4;
-			filter: blur(24px);
-			transform: scale(1.015);
-		}
-		to {
-			opacity: 1;
-			filter: blur(0);
-			transform: scale(1);
+			transform: translate3d(0, 0, 0);
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.hero__copy {
-			animation: hero-rack-text 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+			animation: hero-enter 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 			transform-origin: left center;
-		}
-
-		.hero h1 {
-			animation: hero-rack-tracking 1.4s cubic-bezier(0.16, 1, 0.3, 1)
-				backwards;
-		}
-
-		.hero__visual {
-			animation: hero-rack-art 1.4s cubic-bezier(0.16, 1, 0.3, 1) 120ms
-				backwards;
-			transform-origin: center;
 		}
 	}
 
