@@ -2,7 +2,6 @@
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
-import { editorialVisuals } from "../../data/editorial-visuals";
 import { workshopDb } from "../../lib/workshops/schema";
 import {
 	listPublishedWorkshops,
@@ -47,6 +46,23 @@ const dateParts = (value: string) => {
 			.toUpperCase(),
 	};
 };
+
+const featureGallery = [
+	{
+		name: "session-01",
+		alt: "Adults laughing together around a table with notebooks at an OpenMind workshop.",
+	},
+	{
+		name: "session-02",
+		alt: "Adults working together around a table with laptops and tablets at an OpenMind workshop.",
+	},
+	{
+		name: "session-03",
+		alt: "A facilitator speaking to a seated group around a table of orange flowers at an OpenMind workshop.",
+	},
+] as const;
+const featureGallerySizes =
+	"(max-width: 767px) 64vw, (max-width: 1279px) 30vw, 296px";
 ---
 
 <Base
@@ -122,17 +138,30 @@ const dateParts = (value: string) => {
 									<Icon name="arrow_forward" size={20} />
 								</a>
 							</div>
+							<div class="workshop-feature__gallery">
+								{featureGallery.map((image) => (
+									<figure class="workshop-feature__media">
+										<picture>
+											<source
+												type="image/avif"
+												srcset={`/images/workshops/${image.name}-360.avif 360w, /images/workshops/${image.name}-540.avif 540w, /images/workshops/${image.name}-720.avif 720w`}
+												sizes={featureGallerySizes}
+											/>
+											<img
+												src={`/images/workshops/${image.name}-720.webp`}
+												srcset={`/images/workshops/${image.name}-360.webp 360w, /images/workshops/${image.name}-540.webp 540w, /images/workshops/${image.name}-720.webp 720w`}
+												sizes={featureGallerySizes}
+												alt={image.alt}
+												width="720"
+												height="960"
+												loading="lazy"
+												decoding="async"
+											/>
+										</picture>
+									</figure>
+								))}
+							</div>
 						</div>
-						<figure class="workshop-feature__media">
-							<img
-								src={editorialVisuals.workshopsSession.src}
-								alt={editorialVisuals.workshopsSession.alt}
-								width="1344"
-								height="768"
-								loading="eager"
-								decoding="async"
-							/>
-						</figure>
 					</section>
 				)}
 
@@ -314,10 +343,18 @@ const dateParts = (value: string) => {
 		padding-top: 0;
 	}
 
+	.workshop-feature__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: var(--space-8);
+	}
+
 	.workshop-feature__copy {
 		display: grid;
 		justify-items: start;
 		gap: var(--space-4);
+		min-width: 0;
 		max-width: 52ch;
 	}
 
@@ -342,15 +379,38 @@ const dateParts = (value: string) => {
 		font-size: var(--text-small);
 	}
 
+	.workshop-feature__gallery {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: minmax(180px, 64vw);
+		gap: var(--space-4);
+		min-width: 0;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		padding-bottom: var(--space-2);
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.workshop-feature__gallery::-webkit-scrollbar {
+		display: none;
+	}
+
 	.workshop-feature__media {
 		margin: 0;
-		padding-inline: var(--gutter-mobile);
+		min-width: 0;
+		scroll-snap-align: start;
+	}
+
+	.workshop-feature__media picture {
+		display: block;
 	}
 
 	.workshop-feature__media img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 16 / 10;
+		height: auto;
+		aspect-ratio: 3 / 4;
 		object-fit: cover;
 		border-radius: var(--radius-card);
 	}
@@ -519,9 +579,18 @@ const dateParts = (value: string) => {
 	}
 
 	@media (min-width: 768px) {
-		.workshop-feature__media {
-			padding-inline: 0;
-			padding-left: var(--gutter-tablet);
+		.workshop-feature__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--grid-gap);
+		}
+
+		.workshop-feature__copy {
+			grid-column: 1 / -1;
+			max-width: var(--measure);
+		}
+
+		.workshop-feature__gallery {
+			display: contents;
 		}
 	}
 
@@ -531,19 +600,7 @@ const dateParts = (value: string) => {
 		}
 
 		.workshop-feature {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-			align-items: center;
-			gap: var(--space-10);
 			padding-block: var(--space-16) var(--space-20);
-		}
-
-		.workshop-feature .container {
-			padding-right: 0;
-		}
-
-		.workshop-feature__media {
-			min-width: 0;
-			padding-left: 0;
 		}
 
 		/* Three columns: date, details, then a right-aligned status and
@@ -570,11 +627,18 @@ const dateParts = (value: string) => {
 		.session__action {
 			margin-left: 0;
 		}
+	}
 
-		.workshop-feature__media img {
-			height: 520px;
-			aspect-ratio: auto;
-			border-radius: var(--radius-hero) 0 0 var(--radius-hero);
+	@media (min-width: 1280px) {
+		.workshop-feature__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--grid-gap);
+		}
+
+		.workshop-feature__copy {
+			grid-column: auto;
+			max-width: none;
 		}
 	}
 
