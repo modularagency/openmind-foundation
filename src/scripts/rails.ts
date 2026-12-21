@@ -1,75 +1,133 @@
 /** Shared eased scrolling for every horizontal rail. */
 
+import { registerFrameTask, scheduleFrame } from "./frame";
+
 const reduceMotion = window.matchMedia(
 	"(prefers-reduced-motion: reduce)",
 ).matches;
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-function slideTo(rail: HTMLElement, target: number) {
-	const max = rail.scrollWidth - rail.clientWidth;
-	const destination = Math.max(0, Math.min(max, target));
+type RailState = {
+	rail: HTMLElement;
+	prev: HTMLButtonElement | null;
+	next: HTMLButtonElement | null;
+	clientWidth: number;
+	scrollWidth: number;
+	scrollLeft: number;
+	step: number;
+	lastStart: boolean | undefined;
+	lastEnd: boolean | undefined;
+	dirty: boolean;
+};
 
-	if (reduceMotion) {
-		rail.scrollLeft = destination;
-		return;
+const rails = Array.from(document.querySelectorAll<HTMLElement>("[data-rail]"));
+
+if (rails.length > 0) {
+	const states: RailState[] = rails.map((rail) => {
+		const group = rail.closest<HTMLElement>("[data-rail-group]");
+		return {
+			rail,
+			prev: group?.querySelector<HTMLButtonElement>("[data-rail-prev]") ?? null,
+			next: group?.querySelector<HTMLButtonElement>("[data-rail-next]") ?? null,
+			clientWidth: 0,
+			scrollWidth: 0,
+			scrollLeft: 0,
+			step: 0,
+			lastStart: undefined,
+			lastEnd: undefined,
+			dirty: true,
+		};
+	});
+
+	const measure = (state: RailState) => {
+		const { rail } = state;
+		state.clientWidth = rail.clientWidth;
+		state.scrollWidth = rail.scrollWidth;
+		const first = rail.firstElementChild as HTMLElement | null;
+		const gap =
+			Number.parseFloat(getComputedStyle(rail).columnGap || "0") || 0;
+		state.step = (first?.offsetWidth ?? state.clientWidth * 0.8) + gap;
+		state.dirty = false;
+	};
+
+	registerFrameTask({
+		read() {
+			for (const state of states) {
+				if (state.dirty) measure(state);
+				state.scrollLeft = state.rail.scrollLeft;
+			}
+		},
+		write() {
+			for (const state of states) {
+				const atStart = state.scrollLeft <= 4;
+				const atEnd =
+					state.scrollLeft + state.clientWidth >= state.scrollWidth - 4;
+				if (atStart !== state.lastStart) {
+					state.lastStart = atStart;
+					if (state.prev) state.prev.disabled = atStart;
+					state.rail.dataset.railStart = String(atStart);
+				}
+				if (atEnd !== state.lastEnd) {
+					state.lastEnd = atEnd;
+					if (state.next) state.next.disabled = atEnd;
+					state.rail.dataset.railEnd = String(atEnd);
+				}
+			}
+		},
+	});
+
+	const markDirty = () => {
+		for (const state of states) state.dirty = true;
+		scheduleFrame();
+	};
+
+	window.addEventListener("resize", markDirty);
+	window.addEventListener("load", markDirty);
+	if (typeof ResizeObserver !== "undefined") {
+		const observer = new ResizeObserver(markDirty);
+		for (const state of states) observer.observe(state.rail);
 	}
 
-	const start = rail.scrollLeft;
-	const distance = destination - start;
-	const duration = 520;
-	const started = performance.now();
-	const previousSnap = rail.style.scrollSnapType;
+	const slideTo = (state: RailState, target: number) => {
+		const max = state.scrollWidth - state.clientWidth;
+		const destination = Math.max(0, Math.min(max, target));
 
-	// Snap points would jump the rail to the end; pause them while easing.
-	rail.style.scrollSnapType = "none";
-
-	const tick = (now: number) => {
-		const progress = Math.min(1, (now - started) / duration);
-		rail.scrollLeft = start + distance * easeOutCubic(progress);
-		if (progress < 1) {
-			requestAnimationFrame(tick);
-		} else {
-			rail.style.scrollSnapType = previousSnap;
+		if (reduceMotion) {
+			state.rail.scrollLeft = destination;
+			return;
 		}
+
+		const start = state.rail.scrollLeft;
+		const distance = destination - start;
+		const duration = 520;
+		const started = performance.now();
+		const previousSnap = state.rail.style.scrollSnapType;
+
+		// Snap points would jump the rail to the end; pause them while easing.
+		state.rail.style.scrollSnapType = "none";
+
+		const tick = (now: number) => {
+			const progress = Math.min(1, (now - started) / duration);
+			state.rail.scrollLeft = start + distance * easeOutCubic(progress);
+			if (progress < 1) {
+				requestAnimationFrame(tick);
+			} else {
+				state.rail.style.scrollSnapType = previousSnap;
+			}
+		};
+
+		requestAnimationFrame(tick);
 	};
 
-	requestAnimationFrame(tick);
+	for (const state of states) {
+		const step = () =>
+			state.step || state.clientWidth * 0.8 || state.rail.clientWidth * 0.8;
+		state.prev?.addEventListener("click", () =>
+			slideTo(state, state.rail.scrollLeft - step()),
+		);
+		state.next?.addEventListener("click", () =>
+			slideTo(state, state.rail.scrollLeft + step()),
+		);
+	}
 }
-
-function initRail(rail: HTMLElement) {
-	const group = rail.closest<HTMLElement>("[data-rail-group]");
-	const prev = group?.querySelector<HTMLButtonElement>("[data-rail-prev]");
-	const next = group?.querySelector<HTMLButtonElement>("[data-rail-next]");
-
-	const step = () => {
-		const first = rail.firstElementChild as HTMLElement | null;
-		if (!first) return rail.clientWidth * 0.8;
-		const styles = getComputedStyle(rail);
-		const gap = Number.parseFloat(styles.columnGap || "0") || 0;
-		return first.offsetWidth + gap;
-	};
-
-	const sync = () => {
-		const atStart = rail.scrollLeft <= 4;
-		const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
-		if (prev) prev.disabled = atStart;
-		if (next) next.disabled = atEnd;
-		rail.dataset.railStart = String(atStart);
-		rail.dataset.railEnd = String(atEnd);
-	};
-
-	prev?.addEventListener("click", () =>
-		slideTo(rail, rail.scrollLeft - step()),
-	);
-	next?.addEventListener("click", () =>
-		slideTo(rail, rail.scrollLeft + step()),
-	);
-	rail.addEventListener("scroll", sync, { passive: true });
-	window.addEventListener("resize", sync);
-	sync();
-}
-
-document
-	.querySelectorAll<HTMLElement>("[data-rail]")
-	.forEach((rail) => initRail(rail));

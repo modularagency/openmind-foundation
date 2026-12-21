@@ -81,82 +81,105 @@ export default function ToolDirectory({
 		setVisibleCount(PAGE_SIZE);
 	}, [category, query, freeOnly, noAccount, localOnly]);
 
-	const syncRail = () => {
-		const chips = chipsRef.current;
-		if (!chips) return;
-		setRail({
-			canLeft: chips.scrollLeft > 4,
-			canRight: chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 4,
-		});
-	};
-
 	useEffect(() => {
 		const chips = chipsRef.current;
 		if (!chips) return;
-		syncRail();
-		chips.addEventListener("scroll", syncRail, { passive: true });
-		window.addEventListener("resize", syncRail);
+		let width = chips.clientWidth;
+		let scrollWidth = chips.scrollWidth;
+		let raf = 0;
+		let last = { canLeft: false, canRight: false };
+
+		const update = () => {
+			raf = 0;
+			const next = {
+				canLeft: chips.scrollLeft > 4,
+				canRight: chips.scrollLeft + width < scrollWidth - 4,
+			};
+			if (next.canLeft === last.canLeft && next.canRight === last.canRight) {
+				return;
+			}
+			last = next;
+			setRail(next);
+		};
+
+		const schedule = () => {
+			if (!raf) raf = requestAnimationFrame(update);
+		};
+
+		const measure = () => {
+			width = chips.clientWidth;
+			scrollWidth = chips.scrollWidth;
+			schedule();
+		};
+
+		schedule();
+		chips.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", measure);
 		const observer =
 			typeof ResizeObserver !== "undefined"
-				? new ResizeObserver(syncRail)
+				? new ResizeObserver(measure)
 				: null;
 		observer?.observe(chips);
 		return () => {
-			chips.removeEventListener("scroll", syncRail);
-			window.removeEventListener("resize", syncRail);
+			if (raf) cancelAnimationFrame(raf);
+			chips.removeEventListener("scroll", schedule);
+			window.removeEventListener("resize", measure);
 			observer?.disconnect();
 		};
 	}, []);
 
-	/* Measure the card grid so the curtain cuts exactly at the peek line. */
+	/* Measure the card grid so the curtain cuts exactly at the peek line.
+	   Reads stay in one pass and state only changes when the values differ. */
 	useEffect(() => {
 		if (!collapsible) return;
 		const grid = gridRef.current;
 		if (!grid) return;
+		let raf = 0;
 
 		const measure = () => {
+			raf = 0;
 			const template = window.getComputedStyle(grid).gridTemplateColumns;
 			const nextColumns = Math.max(
 				1,
 				template.split(" ").filter(Boolean).length,
 			);
-			setColumns(nextColumns);
 
-			if (isFiltering) {
-				setCollapsedMax(null);
-				setPeekVisible(null);
-				return;
+			let nextPeek: number | null = null;
+			let nextMax: number | null = null;
+			if (!isFiltering) {
+				const firstPeek = grid.children[
+					nextColumns * CLEAR_ROWS
+				] as HTMLElement | undefined;
+				if (firstPeek) {
+					const gridTop = grid.getBoundingClientRect().top;
+					const peek = firstPeek.getBoundingClientRect();
+					nextPeek = Math.round(peek.height * PEEK_RATIO);
+					nextMax = Math.round(peek.top - gridTop + nextPeek);
+				}
 			}
 
-			const firstPeek = grid.children[
-				nextColumns * CLEAR_ROWS
-			] as HTMLElement | undefined;
-
-			if (!firstPeek) {
-				setCollapsedMax(null);
-				setPeekVisible(null);
-				return;
-			}
-
-			const gridTop = grid.getBoundingClientRect().top;
-			const peek = firstPeek.getBoundingClientRect();
-			const visiblePeek = Math.round(peek.height * PEEK_RATIO);
-			setPeekVisible(visiblePeek);
-			setCollapsedMax(Math.round(peek.top - gridTop + visiblePeek));
+			setColumns((value) => (value === nextColumns ? value : nextColumns));
+			setPeekVisible((value) => (value === nextPeek ? value : nextPeek));
+			setCollapsedMax((value) => (value === nextMax ? value : nextMax));
 		};
 
-		measure();
+		const schedule = () => {
+			if (!raf) raf = requestAnimationFrame(measure);
+		};
+
+		schedule();
 		const observer =
 			typeof ResizeObserver !== "undefined"
-				? new ResizeObserver(measure)
+				? new ResizeObserver(schedule)
 				: null;
 		observer?.observe(grid);
-		window.addEventListener("resize", measure);
+		window.addEventListener("resize", schedule);
 		return () => {
+			if (raf) cancelAnimationFrame(raf);
 			observer?.disconnect();
-			window.removeEventListener("resize", measure);
+			window.removeEventListener("resize", schedule);
 		};
-	}, [collapsible, isFiltering, results, columns]);
+	}, [collapsible, isFiltering, results]);
 
 	const scrollRail = (direction: -1 | 1) => {
 		const chips = chipsRef.current;

@@ -440,10 +440,9 @@ export function validateDesignSystem(root = SCRIPT_ROOT) {
 		}
 	}
 	for (const required of [
-		["src/pages/index.astro", "--om-parallax-range"],
-		["src/components/editorial/ScrubStory.astro", "--om-parallax-range-lg"],
-		["src/components/repos/TopReposShowcase.astro", "--om-parallax-range-lg"],
+		["src/scripts/motion.ts", "--om-parallax-range"],
 		["src/scripts/motion.ts", "--om-parallax-range-lg"],
+		["src/components/repos/TopReposShowcase.astro", "--om-parallax-range-lg"],
 	]) {
 		if (!read(required[0]).includes(required[1])) {
 			fail(`${required[0]} must read the shared ${required[1]} cap`);

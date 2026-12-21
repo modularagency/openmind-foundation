@@ -55,6 +55,8 @@ const previews = previewSlugs
 </script>
 
 <script>
+	import { registerFrameTask, scheduleFrame } from "../../scripts/frame";
+
 	const showcase = document.querySelector<HTMLElement>("[data-repos-showcase]");
 
 	if (showcase && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -67,65 +69,91 @@ const previews = previewSlugs
 					"--om-parallax-range-lg",
 				),
 			) || 24;
-		let active = false;
-		let ticking = false;
-
-		const update = () => {
-			const rect = showcase.getBoundingClientRect();
-			const viewport = window.innerHeight;
-			const progress = Math.min(
-				1,
-				Math.max(0, (viewport - rect.top) / (viewport + rect.height)),
-			);
-
-			motions.forEach((motion, index) => {
-				const depth = Math.min(14 + index * 8, parallaxCap);
-				const y = (0.5 - progress) * depth;
-				motion.style.transform = `translate3d(0, ${y}px, 0)`;
-			});
-		};
-
-		const onScroll = () => {
-			if (!active || ticking) return;
-			ticking = true;
-			window.requestAnimationFrame(() => {
-				update();
-				ticking = false;
-			});
-		};
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				active = entry?.isIntersecting ?? false;
-				if (active) {
-					showcase.classList.add("is-visible");
-					update();
-				}
-			},
-			{ rootMargin: "160px 0px" },
+		const depths = motions.map((_, index) =>
+			Math.min(14 + index * 8, parallaxCap),
 		);
+		let showcaseTop = 0;
+		let showcaseHeight = 0;
+		let viewportHeight = 0;
+		let dirty = true;
+		let pending = false;
+		let pendingReveal = false;
+		let revealed = false;
+		let observed = false;
+		let nextTransforms: string[] = [];
 
-		observer.observe(showcase);
-		window.addEventListener("scroll", onScroll, { passive: true });
-		window.addEventListener("resize", onScroll);
-		update();
-
-		/* A position check backs up the observer so the shelf can never be
-		   left waiting at zero opacity. */
-		const revealNow = () => {
-			const rect = showcase.getBoundingClientRect();
-			const viewport = window.innerHeight || document.documentElement.clientHeight;
-			if (rect.top < viewport + 160 && rect.bottom > -160) {
-				showcase.classList.add("is-visible");
-				active = true;
-				update();
-			}
+		const task = {
+			read() {
+				if (dirty) {
+					const rect = showcase.getBoundingClientRect();
+					showcaseTop = rect.top + window.scrollY;
+					showcaseHeight = rect.height;
+					viewportHeight = window.innerHeight;
+					dirty = false;
+				}
+				const top = showcaseTop - window.scrollY;
+				const inRange = top < viewportHeight + 160 && top + showcaseHeight > -160;
+				if (!observed && !inRange) {
+					pending = false;
+					return;
+				}
+				if (inRange && !revealed) {
+					revealed = true;
+					pendingReveal = true;
+				}
+				if (!inRange) {
+					pending = false;
+					return;
+				}
+				const progress = Math.min(
+					1,
+					Math.max(0, (viewportHeight - top) / (viewportHeight + showcaseHeight)),
+				);
+				nextTransforms = depths.map(
+					(depth) => `translate3d(0, ${((0.5 - progress) * depth).toFixed(2)}px, 0)`,
+				);
+				pending = true;
+			},
+			write() {
+				if (pendingReveal) {
+					pendingReveal = false;
+					showcase.classList.add("is-visible");
+				}
+				if (!pending) return;
+				pending = false;
+				motions.forEach((motion, index) => {
+					const next = nextTransforms[index];
+					if (next && motion.style.transform !== next) {
+						motion.style.transform = next;
+					}
+				});
+			},
 		};
 
-		revealNow();
-		window.addEventListener("scroll", revealNow, { passive: true });
-		window.addEventListener("load", revealNow);
-		window.setTimeout(revealNow, 1200);
+		registerFrameTask(task);
+
+		if (typeof ResizeObserver !== "undefined") {
+			const resize = new ResizeObserver(() => {
+				dirty = true;
+				scheduleFrame();
+			});
+			resize.observe(showcase);
+		}
+
+		if (typeof IntersectionObserver !== "undefined") {
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					observed = entry?.isIntersecting ?? false;
+					if (observed) {
+						revealed = true;
+						pendingReveal = true;
+					}
+					scheduleFrame();
+				},
+				{ rootMargin: "160px 0px" },
+			);
+			observer.observe(showcase);
+		}
 	}
 </script>
 

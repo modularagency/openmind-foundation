@@ -26,6 +26,8 @@ const items = [
 </div>
 
 <script>
+	import { registerFrameTask, scheduleFrame } from "../scripts/frame";
+
 	const bar = document.querySelector<HTMLElement>("[data-section-bar]");
 
 	if (bar) {
@@ -33,9 +35,7 @@ const items = [
 			bar.querySelectorAll<HTMLAnchorElement>("[data-section-link]"),
 		);
 		const sections = links
-			.map((link) =>
-				document.getElementById(link.dataset.sectionLink ?? ""),
-			)
+			.map((link) => document.getElementById(link.dataset.sectionLink ?? ""))
 			.filter((section): section is HTMLElement => Boolean(section));
 
 		const LINE = 168;
@@ -53,24 +53,52 @@ const items = [
 		let lockedId: string | null = null;
 		let lockTimer = 0;
 		let settleTimer = 0;
+		let geometryDirty = true;
+		let sectionTops: number[] = [];
+		let pendingId: string | null = null;
+		let hasPending = false;
+		let lastAppliedId: string | null | undefined;
 
-		const setActive = (id: string | null) => {
+		const applyActive = (id: string | null) => {
+			if (id === lastAppliedId) return;
+			lastAppliedId = id;
 			for (const link of links) {
-				const active = targetOf(link) === id;
-				link.setAttribute("aria-current", active ? "location" : "false");
-			}
-		};
-
-		const pickActive = () => {
-			if (lockedId) return;
-			let current: string | null = sections[0]?.id ?? null;
-			for (const section of sections) {
-				if (section.getBoundingClientRect().top <= LINE) {
-					current = section.id;
+				const next = targetOf(link) === id ? "location" : "false";
+				if (link.getAttribute("aria-current") !== next) {
+					link.setAttribute("aria-current", next);
 				}
 			}
-			setActive(current);
 		};
+
+		registerFrameTask({
+			read() {
+				if (geometryDirty) {
+					sectionTops = sections.map((section) => {
+						const rect = section.getBoundingClientRect();
+						return rect.top + window.scrollY;
+					});
+					geometryDirty = false;
+				}
+				if (lockedId) {
+					hasPending = false;
+					return;
+				}
+				const scroll = window.scrollY;
+				let current: string | null = sections[0]?.id ?? null;
+				for (let index = 0; index < sections.length; index += 1) {
+					if ((sectionTops[index] ?? Infinity) - scroll <= LINE) {
+						current = sections[index].id;
+					}
+				}
+				pendingId = current;
+				hasPending = true;
+			},
+			write() {
+				if (!hasPending) return;
+				hasPending = false;
+				applyActive(pendingId);
+			},
+		});
 
 		const clearLock = () => {
 			lockedId = null;
@@ -87,7 +115,7 @@ const items = [
 			window.clearTimeout(settleTimer);
 			settleTimer = window.setTimeout(() => {
 				lockedId = null;
-				pickActive();
+				scheduleFrame();
 			}, 160);
 		};
 
@@ -96,12 +124,12 @@ const items = [
 		const lockTo = (id: string | null) => {
 			if (!id) return;
 			lockedId = id;
-			setActive(id);
+			applyActive(id);
 			window.clearTimeout(lockTimer);
 			// Fallback for a click that does not scroll (already at the target).
 			lockTimer = window.setTimeout(() => {
 				lockedId = null;
-				pickActive();
+				scheduleFrame();
 			}, 1200);
 		};
 
@@ -125,7 +153,7 @@ const items = [
 			clearLock();
 			const route = routeForPath(window.location.pathname);
 			if (route) {
-				setActive(route);
+				applyActive(route);
 				return;
 			}
 			const target = hashTarget();
@@ -133,17 +161,11 @@ const items = [
 				lockTo(target);
 				return;
 			}
-			pickActive();
+			scheduleFrame();
 		};
 
-		/* Threshold callbacks alone are too sparse: a section can cross the
-		   reading line between two intersection steps and be skipped. Reading
-		   the live rects on every scroll keeps the pill in step, and the
-		   observer stays as a nudge for layout changes. */
-		const queuePick = () => pickActive();
-
 		if (typeof IntersectionObserver !== "undefined") {
-			const observer = new IntersectionObserver(() => pickActive(), {
+			const observer = new IntersectionObserver(() => scheduleFrame(), {
 				rootMargin: "-160px 0px -55% 0px",
 				threshold: [0, 0.1, 0.5],
 			});
@@ -153,22 +175,27 @@ const items = [
 		// Expanding the tool directory, loading media or resizing all move the
 		// section edges without a scroll event.
 		if (typeof ResizeObserver !== "undefined") {
-			const resize = new ResizeObserver(() => queuePick());
+			const resize = new ResizeObserver(() => {
+				geometryDirty = true;
+				scheduleFrame();
+			});
 			resize.observe(document.body);
 		}
+
+		window.addEventListener("resize", () => {
+			geometryDirty = true;
+			scheduleFrame();
+		});
+		window.addEventListener("load", () => {
+			geometryDirty = true;
+			scheduleFrame();
+		});
 
 		for (const link of links) {
 			link.addEventListener("click", () => lockTo(targetOf(link)));
 		}
 
-		window.addEventListener(
-			"scroll",
-			() => {
-				settleLock();
-				queuePick();
-			},
-			{ passive: true },
-		);
+		window.addEventListener("scroll", settleLock, { passive: true });
 		window.addEventListener("hashchange", syncFromLocation);
 		window.addEventListener("popstate", syncFromLocation);
 		window.addEventListener("pageshow", syncFromLocation);
