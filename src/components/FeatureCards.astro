@@ -86,11 +86,14 @@ const cards = [
 		display: flex;
 		align-items: stretch;
 		gap: var(--grid-gap);
-		margin: 0 calc(-1 * var(--container-padding-mobile)) 0 0;
-		padding: 0 var(--container-padding-mobile) 0 0;
+		margin: calc(-1 * var(--space-4)) calc(-1 * var(--container-padding-mobile))
+			calc(-1 * var(--space-4)) 0;
+		padding: var(--space-4) var(--container-padding-mobile) var(--space-4) 0;
 		list-style: none;
 		overflow-x: auto;
+		overflow-y: hidden;
 		overscroll-behavior-inline: contain;
+		scroll-snap-type: x mandatory;
 		scrollbar-width: none;
 		-ms-overflow-style: none;
 	}
@@ -108,6 +111,12 @@ const cards = [
 	.feature-slide {
 		display: flex;
 		flex: 0 0 clamp(260px, 28vw, 360px);
+		align-self: stretch;
+		scroll-snap-align: start;
+	}
+
+	.feature-slide :global(.feature-card) {
+		align-self: stretch;
 	}
 
 	.feature-slide:nth-child(even) :global(.feature-card) {
