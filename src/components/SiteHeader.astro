@@ -22,6 +22,8 @@ const compactLinks = [
 	{ label: "Tools", href: "/tools" },
 	{ label: "News", href: "/news" },
 ];
+
+const pinDigits = [0, 1, 2, 3, 4, 5];
 ---
 
 <header class="site-header">
@@ -141,6 +143,68 @@ const compactLinks = [
 		</details>
 	</div>
 </header>
+
+<dialog
+	class="pin-modal"
+	data-pin-modal
+	role="dialog"
+	aria-modal="true"
+	aria-labelledby="pin-modal-title"
+	aria-describedby="pin-modal-intro"
+>
+	<div class="pin-modal__head">
+		<h2 id="pin-modal-title">Student Login</h2>
+		<button
+			type="button"
+			class="btn btn--tonal btn--icon pin-modal__close"
+			aria-label="Close student login"
+			data-pin-close
+		>
+			<svg
+				width="18"
+				height="18"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.8"
+				stroke-linecap="round"
+				aria-hidden="true"
+			>
+				<path d="M6 6l12 12M18 6L6 18"></path>
+			</svg>
+		</button>
+	</div>
+	<p class="pin-modal__intro" id="pin-modal-intro">
+		Enter your six-digit passcode to continue.
+	</p>
+	<form class="pin-modal__form" data-pin-form novalidate>
+		<div class="pin-modal__digits" data-pin-digits>
+			{
+				pinDigits.map((index) => (
+					<input
+						class="pin-modal__digit"
+						type="password"
+						inputmode="numeric"
+						pattern="[0-9]*"
+						maxlength="1"
+						autocomplete="one-time-code"
+						aria-label={`Digit ${index + 1} of 6`}
+						data-pin-digit
+					/>
+				))
+			}
+		</div>
+		<p
+			class="pin-modal__error"
+			id="pin-modal-error"
+			role="alert"
+			aria-live="polite"
+			hidden
+		>
+			Incorrect passcode. Please try again.
+		</p>
+	</form>
+</dialog>
 
 <script>
 	const groups = Array.from(
@@ -328,6 +392,277 @@ const compactLinks = [
 		desktopViewport.addEventListener("change", (event) => {
 			if (event.matches) mobileMenu.open = false;
 		});
+	}
+</script>
+
+<script>
+	const PASSCODE = "291178";
+	const SESSION_KEY = "om-student-login-unlocked";
+	const pinDialog = document.querySelector<HTMLDialogElement>("[data-pin-modal]");
+	const loginLinks = Array.from(
+		document.querySelectorAll<HTMLAnchorElement>(".header-login"),
+	);
+
+	if (pinDialog && loginLinks.length > 0) {
+		const form = pinDialog.querySelector<HTMLFormElement>("[data-pin-form]");
+		const digitsGroup = pinDialog.querySelector<HTMLElement>("[data-pin-digits]");
+		const errorMessage = pinDialog.querySelector<HTMLElement>("#pin-modal-error");
+		const closeButton = pinDialog.querySelector<HTMLButtonElement>("[data-pin-close]");
+		const inputs = Array.from(
+			pinDialog.querySelectorAll<HTMLInputElement>("[data-pin-digit]"),
+		);
+		let activeTrigger: HTMLAnchorElement | null = null;
+		let focusReturn: HTMLElement | null = null;
+		let shakeTimer = 0;
+
+		const isUnlocked = () => {
+			try {
+				return window.sessionStorage.getItem(SESSION_KEY) === "1";
+			} catch {
+				return false;
+			}
+		};
+
+		const rememberUnlocked = () => {
+			try {
+				window.sessionStorage.setItem(SESSION_KEY, "1");
+			} catch {
+				/* Storage can be unavailable in private browsing. */
+			}
+		};
+
+		const clearError = () => {
+			window.clearTimeout(shakeTimer);
+			if (errorMessage) errorMessage.hidden = true;
+			digitsGroup?.classList.remove("is-shaking");
+			for (const input of inputs) input.removeAttribute("aria-invalid");
+		};
+
+		const focusFirstEmpty = () => {
+			const target =
+				inputs.find((input) => input.value === "") ??
+				inputs[inputs.length - 1];
+			target?.focus();
+			target?.select();
+		};
+
+		const openModal = (trigger: HTMLAnchorElement) => {
+			activeTrigger = trigger;
+			const details = trigger.closest("details[data-menu]");
+			const summary = details?.querySelector<HTMLElement>("summary");
+			focusReturn = summary ?? trigger;
+			clearError();
+			for (const input of inputs) input.value = "";
+			if (details instanceof HTMLDetailsElement) details.open = false;
+			if (!pinDialog.open) pinDialog.showModal();
+			document.documentElement.classList.add("pin-modal-open");
+			inputs[0]?.focus();
+			inputs[0]?.select();
+		};
+
+		const closeModal = (restoreFocus = true) => {
+			window.clearTimeout(shakeTimer);
+			document.documentElement.classList.remove("pin-modal-open");
+			if (pinDialog.open) pinDialog.close();
+			if (restoreFocus && focusReturn?.isConnected) {
+				focusReturn.focus();
+			}
+		};
+
+		const currentCode = () => inputs.map((input) => input.value).join("");
+
+		const showError = () => {
+			if (errorMessage) errorMessage.hidden = false;
+			for (const input of inputs) input.setAttribute("aria-invalid", "true");
+			if (digitsGroup) {
+				digitsGroup.classList.remove("is-shaking");
+				window.requestAnimationFrame(() => {
+					digitsGroup.classList.add("is-shaking");
+				});
+			}
+			window.clearTimeout(shakeTimer);
+			shakeTimer = window.setTimeout(() => {
+				digitsGroup?.classList.remove("is-shaking");
+			}, 380);
+			for (const input of inputs) input.value = "";
+			inputs[0]?.focus();
+			inputs[0]?.select();
+		};
+
+		const verify = () => {
+			if (currentCode() === PASSCODE) {
+				rememberUnlocked();
+				const destination = activeTrigger?.getAttribute("href") ?? "/learn";
+				closeModal(false);
+				window.location.assign(destination);
+				return;
+			}
+			showError();
+		};
+
+		const fillFrom = (value: string, startIndex: number) => {
+			const digits = value.replace(/\D/g, "").slice(0, 6);
+			if (!digits) return;
+			clearError();
+			if (digits.length === 6) {
+				inputs.forEach((input, index) => {
+					input.value = digits[index] ?? "";
+				});
+			} else {
+				for (
+					let offset = 0;
+					offset < digits.length && startIndex + offset < inputs.length;
+					offset += 1
+				) {
+					inputs[startIndex + offset].value = digits[offset];
+				}
+			}
+			if (inputs.every((input) => input.value !== "")) {
+				verify();
+				return;
+			}
+			focusFirstEmpty();
+		};
+
+		inputs.forEach((input, index) => {
+			input.addEventListener("focus", () => input.select());
+
+			input.addEventListener("input", () => {
+				const raw = input.value.replace(/\D/g, "");
+				if (!raw) {
+					input.value = "";
+					return;
+				}
+				if (raw.length > 1) {
+					input.value = "";
+					fillFrom(raw, index);
+					return;
+				}
+				input.value = raw;
+				clearError();
+				if (index < inputs.length - 1) {
+					const next = inputs[index + 1];
+					next.focus();
+					next.select();
+				} else if (inputs.every((item) => item.value !== "")) {
+					verify();
+				}
+			});
+
+			input.addEventListener("keydown", (event) => {
+				if (event.key === "Backspace") {
+					event.preventDefault();
+					clearError();
+					if (input.value) {
+						input.value = "";
+						if (index > 0) {
+							const previous = inputs[index - 1];
+							previous.focus();
+							previous.select();
+						}
+					} else if (index > 0) {
+						const previous = inputs[index - 1];
+						previous.value = "";
+						previous.focus();
+						previous.select();
+					}
+					return;
+				}
+				if (event.key === "ArrowLeft" && index > 0) {
+					event.preventDefault();
+					const previous = inputs[index - 1];
+					previous.focus();
+					previous.select();
+					return;
+				}
+				if (event.key === "ArrowRight" && index < inputs.length - 1) {
+					event.preventDefault();
+					const next = inputs[index + 1];
+					next.focus();
+					next.select();
+					return;
+				}
+				if (event.key === "Enter") {
+					event.preventDefault();
+					if (currentCode().length === 6) verify();
+					else focusFirstEmpty();
+				}
+			});
+
+			input.addEventListener("paste", (event) => {
+				const text = event.clipboardData?.getData("text") ?? "";
+				const digits = text.replace(/\D/g, "");
+				if (!digits) return;
+				event.preventDefault();
+				input.value = "";
+				fillFrom(digits, digits.length >= 6 ? 0 : index);
+			});
+		});
+
+		form?.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (currentCode().length === 6) verify();
+			else focusFirstEmpty();
+		});
+
+		pinDialog.addEventListener("cancel", (event) => {
+			event.preventDefault();
+			closeModal();
+		});
+
+		pinDialog.addEventListener("click", (event) => {
+			if (event.target !== pinDialog) return;
+			const rect = pinDialog.getBoundingClientRect();
+			const outside =
+				event.clientX < rect.left ||
+				event.clientX > rect.right ||
+				event.clientY < rect.top ||
+				event.clientY > rect.bottom;
+			if (outside) closeModal();
+		});
+
+		pinDialog.addEventListener("keydown", (event) => {
+			if (event.key !== "Tab") return;
+			const focusables = [closeButton, ...inputs].filter(
+				(item): item is HTMLButtonElement | HTMLInputElement => item !== null,
+			);
+			if (focusables.length === 0) return;
+			const first = focusables[0];
+			const last = focusables[focusables.length - 1];
+			if (!first || !last) return;
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		});
+
+		pinDialog.addEventListener("close", () => {
+			window.clearTimeout(shakeTimer);
+			document.documentElement.classList.remove("pin-modal-open");
+		});
+
+		closeButton?.addEventListener("click", () => closeModal());
+
+		for (const link of loginLinks) {
+			link.addEventListener("click", (event) => {
+				if (
+					event.defaultPrevented ||
+					event.button !== 0 ||
+					event.metaKey ||
+					event.ctrlKey ||
+					event.shiftKey ||
+					event.altKey
+				) {
+					return;
+				}
+				if (isUnlocked()) return;
+				event.preventDefault();
+				openModal(link);
+			});
+		}
 	}
 </script>
 
@@ -988,6 +1323,163 @@ const compactLinks = [
 		.mega__link,
 		.menu__panel nav a {
 			transition: none;
+		}
+	}
+
+	/* Student login PIN lock modal: neutral charcoal card over a smoked-glass
+	   backdrop, with generous padding and transform/opacity-only motion. */
+	:global(html.pin-modal-open) {
+		overflow: hidden;
+	}
+
+	.pin-modal {
+		width: min(calc(100vw - var(--space-10)), 440px);
+		max-width: calc(100vw - var(--space-10));
+		margin: auto;
+		padding: var(--space-6);
+		border: var(--hairline) solid var(--om-card-border);
+		border-radius: var(--om-card-radius);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface);
+		box-shadow: var(--md-sys-elevation-3);
+		font-family: var(--font-sans);
+	}
+
+	.pin-modal[open] {
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.pin-modal::backdrop {
+		background: rgb(10 10 11 / 0.72);
+		-webkit-backdrop-filter: blur(10px) saturate(115%);
+		backdrop-filter: blur(10px) saturate(115%);
+	}
+
+	.pin-modal__head {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--space-4);
+	}
+
+	.pin-modal__head h2 {
+		margin: 0;
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.pin-modal__close {
+		flex: none;
+		margin: calc(-1 * var(--space-1));
+	}
+
+	.pin-modal__intro {
+		margin: 0;
+		max-width: 36ch;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.pin-modal__form {
+		display: grid;
+		gap: var(--space-4);
+	}
+
+	.pin-modal__digits {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: var(--space-2);
+	}
+
+	.pin-modal__digit {
+		width: 100%;
+		min-width: 0;
+		height: calc(var(--u) * 7);
+		padding: 0;
+		border: var(--hairline) solid rgb(255 255 255 / 0.18);
+		border-radius: var(--md-sys-shape-corner-sm);
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-sans);
+		font-size: var(--text-lead);
+		font-weight: 500;
+		line-height: var(--leading-none);
+		text-align: center;
+		caret-color: var(--md-sys-color-on-surface);
+		transition: border-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard),
+			background-color var(--md-sys-motion-duration-150)
+				var(--md-sys-motion-easing-standard);
+	}
+
+	.pin-modal__digit:focus-visible {
+		outline: 2px solid var(--md-sys-color-primary);
+		outline-offset: 3px;
+		border-color: var(--md-sys-color-outline);
+	}
+
+	.pin-modal__digit[aria-invalid="true"] {
+		border-color: var(--md-sys-color-outline);
+		background: var(--md-sys-color-surface-container-highest);
+	}
+
+	.pin-modal__error {
+		margin: 0;
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.pin-modal__error[hidden] {
+		display: none;
+	}
+
+	@keyframes pin-shake {
+		0%,
+		100% {
+			transform: translate3d(0, 0, 0);
+		}
+		20% {
+			transform: translate3d(-4px, 0, 0);
+		}
+		40% {
+			transform: translate3d(4px, 0, 0);
+		}
+		60% {
+			transform: translate3d(-3px, 0, 0);
+		}
+		80% {
+			transform: translate3d(3px, 0, 0);
+		}
+	}
+
+	.pin-modal__digits.is-shaking {
+		animation: pin-shake 320ms ease-in-out;
+	}
+
+	@media (min-width: 480px) {
+		.pin-modal {
+			padding: var(--space-8);
+		}
+	}
+
+	@media (max-width: 380px) {
+		.pin-modal__digits {
+			gap: var(--space-1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pin-modal__digit {
+			transition: none;
+		}
+
+		.pin-modal__digits.is-shaking {
+			animation: none;
 		}
 	}
 </style>
