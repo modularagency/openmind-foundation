@@ -37,6 +37,8 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 			</span>
 		</a>
 
+		<span class="nav-pill" data-nav-pill aria-hidden="true"></span>
+
 		<nav class="nav-compact" aria-label="Primary">
 			{
 				compactLinks.map((link) => (
@@ -666,6 +668,107 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 	}
 </script>
 
+<script>
+	const navPill = document.querySelector<HTMLElement>("[data-nav-pill]");
+	const headerInner = document.querySelector<HTMLElement>(".site-header__inner");
+	const pillLinks = Array.from(
+		document.querySelectorAll<HTMLElement>(
+			".nav-compact .nav__trigger, .nav .nav__trigger, .actions .header-login",
+		),
+	);
+
+	if (navPill && headerInner && pillLinks.length > 0) {
+		const HIDE_DELAY = 180;
+		let activeLink: HTMLElement | null = null;
+		let pillActive = false;
+		let hideTimer = 0;
+		let showFrame = 0;
+		let resizeFrame = 0;
+		let token = 0;
+
+		const place = (hostRect: DOMRect, linkRect: DOMRect) => {
+			navPill.style.transform = `translateX(${(linkRect.left - hostRect.left).toFixed(2)}px)`;
+			navPill.style.width = `${linkRect.width.toFixed(2)}px`;
+		};
+
+		const hideNow = () => {
+			window.clearTimeout(hideTimer);
+			hideTimer = 0;
+			token += 1;
+			cancelAnimationFrame(showFrame);
+			showFrame = 0;
+			activeLink = null;
+			pillActive = false;
+			navPill.classList.remove("is-active", "is-instant");
+		};
+
+		const scheduleHide = () => {
+			window.clearTimeout(hideTimer);
+			hideTimer = window.setTimeout(hideNow, HIDE_DELAY);
+		};
+
+		const showFor = (link: HTMLElement) => {
+			window.clearTimeout(hideTimer);
+			hideTimer = 0;
+			activeLink = link;
+			const wasActive = pillActive;
+			cancelAnimationFrame(showFrame);
+			showFrame = window.requestAnimationFrame(() => {
+				showFrame = 0;
+				if (activeLink !== link) return;
+				// Read both boxes before writing anything to the pill.
+				const hostRect = headerInner.getBoundingClientRect();
+				const linkRect = link.getBoundingClientRect();
+				if (linkRect.width <= 0 || linkRect.height <= 0) return;
+				if (!wasActive) {
+					const localToken = ++token;
+					navPill.classList.add("is-instant");
+					navPill.classList.remove("is-active");
+					place(hostRect, linkRect);
+					window.requestAnimationFrame(() => {
+						if (localToken !== token) return;
+						navPill.classList.remove("is-instant");
+						window.requestAnimationFrame(() => {
+							if (localToken !== token || activeLink !== link) return;
+							pillActive = true;
+							navPill.classList.add("is-active");
+						});
+					});
+				} else {
+					token += 1;
+					place(hostRect, linkRect);
+					navPill.classList.add("is-active");
+				}
+			});
+		};
+
+		for (const link of pillLinks) {
+			link.addEventListener("mouseenter", () => showFor(link));
+		}
+
+		headerInner.addEventListener("mouseleave", scheduleHide);
+
+		window.addEventListener("resize", () => {
+			if (resizeFrame) return;
+			resizeFrame = window.requestAnimationFrame(() => {
+				resizeFrame = 0;
+				if (!activeLink || !pillActive) return;
+				const hostRect = headerInner.getBoundingClientRect();
+				const linkRect = activeLink.getBoundingClientRect();
+				if (linkRect.width <= 0 || linkRect.height <= 0) {
+					hideNow();
+					return;
+				}
+				navPill.classList.add("is-instant");
+				place(hostRect, linkRect);
+				window.requestAnimationFrame(() => {
+					navPill.classList.remove("is-instant");
+				});
+			});
+		});
+	}
+</script>
+
 <style>
 	.site-header {
 		position: sticky;
@@ -836,17 +939,48 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 		cursor: pointer;
 	}
 
+	/* One shared pill replaces per-link hover fills; only the label colour
+	   shifts on the links themselves. */
+	.nav-pill {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		z-index: 0;
+		width: 0;
+		height: var(--pill-min-height);
+		margin-top: calc(var(--pill-min-height) / -2);
+		border: var(--hairline) solid var(--glass-border);
+		border-radius: var(--radius-pill);
+		background: var(--pill-bar-hover);
+		box-shadow: inset 0 1px 0 var(--glass-highlight);
+		-webkit-backdrop-filter: blur(10px) saturate(110%);
+		backdrop-filter: blur(10px) saturate(110%);
+		opacity: 0;
+		pointer-events: none;
+		transform: translateX(0);
+		transition:
+			transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+			width 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+			opacity 0.25s ease;
+		white-space: nowrap;
+		will-change: transform, opacity;
+	}
+
+	.nav-pill.is-active {
+		opacity: 1;
+	}
+
+	.nav-pill.is-instant {
+		transition: none;
+	}
+
 	.nav__trigger:hover {
 		color: var(--md-sys-color-on-surface);
-		background: rgb(255 255 255 / 0.055);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 	}
 
 	.nav__trigger[aria-current="page"],
 	.nav__trigger[aria-expanded="true"] {
 		color: var(--md-sys-color-on-surface);
-		background: rgb(255 255 255 / 0.04);
-		box-shadow: inset 0 0 0 1px var(--outline-pill);
 	}
 
 	.nav__label-full {
@@ -1039,6 +1173,8 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 	}
 
 	.header-login {
+		position: relative;
+		z-index: 1;
 		white-space: nowrap;
 		display: inline-flex;
 		align-items: center;
@@ -1057,8 +1193,6 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 
 	.header-login:hover {
 		color: var(--md-sys-color-on-surface);
-		background: rgb(255 255 255 / 0.055);
-		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
 		text-decoration: none;
 	}
 
@@ -1261,8 +1395,6 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 			box-shadow: inset 0 0 0 1px var(--outline-pill);
 		}
 
-		.actions .header-login:hover,
-		.actions .header-login:focus-visible,
 		.menu__actions .header-login:hover,
 		.menu__actions .header-login:focus-visible {
 			background: var(--md-sys-color-surface-container-high);
@@ -1296,6 +1428,10 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.nav-pill {
+			transition: none;
+		}
+
 		.mega {
 			transform: none !important;
 			transition:
