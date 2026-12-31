@@ -8,6 +8,7 @@ import { loadCourses } from "../../lib/content";
 import { listPublishedCourses } from "../../lib/learning/catalog";
 import { learningDb } from "../../lib/learning/schema";
 import { formatPrice } from "../../lib/learning/types";
+import { faqPageNode } from "../../lib/structured-data";
 import type { CourseLevel } from "../../lib/types";
 
 const all = await loadCourses();
@@ -105,7 +106,7 @@ const faqs = [
 	{
 		question: "Is it really free?",
 		answer:
-			"Every course on this page is free to read. Group sessions and one-to-one help, when we run them, are priced separately and the cost is shown before you book.",
+			"Courses are free forever; paid workshops help fund community sessions. Any workshop price is shown before you book, and community sessions stay free.",
 	},
 	{
 		question: "Can I bring a group from work or a community centre?",
@@ -115,7 +116,7 @@ const faqs = [
 	{
 		question: "What if I get stuck?",
 		answer:
-			"Ask in the community forum, or bring the question to a class. There is no such thing as a silly question here.",
+			"Ask Andromeda, email hello@openmind.foundation, or bring the question to a class. There is no such thing as a silly question here.",
 	},
 ];
 ---
@@ -123,6 +124,7 @@ const faqs = [
 <Base
 	title="Courses"
 	description="Beginner-friendly AI and digital safety courses, free to read, with short lessons and no account required."
+	jsonLd={faqPageNode("https://openmind.foundation/courses", faqs)}
 >
 	<div class="courses-page">
 	<section class="courses-hero">
@@ -296,8 +298,9 @@ const faqs = [
 	}
 
 	<FaqList
+		id="course-faq"
 		title="Questions people ask before starting"
-		intro="If yours is not here, the forum is the fastest place to get it answered."
+		intro="If yours is not here, ask Andromeda or email hello@openmind.foundation."
 		items={faqs}
 	/>
 
@@ -307,7 +310,7 @@ const faqs = [
 		links={[
 			{ label: "Start the free course", href: "/courses/first-hour-ai" },
 			{ label: "Book a Class", href: "/book" },
-			{ label: "Ask a question", href: "/forum" },
+			{ label: "Ask Andromeda", href: "/ask-andromeda" },
 		]}
 	/>
 	</div>

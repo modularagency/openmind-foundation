@@ -4,9 +4,7 @@ import Icon from "../Icon.astro";
 import DiscoveryBand from "../editorial/DiscoveryBand.astro";
 import {
 	WORKSHOP_LOCATIONS,
-	formatSessionDate,
 	formatWorkshopPrice,
-	sessionsForLocation,
 	type WorkshopLocation,
 } from "../../data/workshop-locations";
 
@@ -15,11 +13,10 @@ interface Props {
 }
 
 const { location } = Astro.props;
-const sessions = sessionsForLocation(location).slice(0, 4);
 const otherLocations = WORKSHOP_LOCATIONS.filter(
 	(item) => item.id !== location.id,
 );
-const bookingHref = `/book?location=${location.id}`;
+const bookingHref = `/book?location=${location.id}#booking`;
 ---
 
 <Base title={location.seoTitle} description={location.seoDescription}>
@@ -30,44 +27,31 @@ const bookingHref = `/book?location=${location.id}`;
 				<p class="lead">{location.blurb}</p>
 				<div class="city-actions">
 					<a class="btn btn--filled" href={bookingHref}>
-						Book {location.city}
+						Register interest in {location.city}
 						<Icon name="arrow_forward" size={20} />
 					</a>
 					<a class="btn btn--outlined" href="/workshops">See all sessions</a>
 				</div>
 				<ul class="city-facts">
-					<li>{location.weekdayLabel}</li>
+					<li>{location.region}</li>
 					<li>Three hours</li>
-					<li>{formatWorkshopPrice(location.price)} per place</li>
+					<li>{formatWorkshopPrice(location.price)} per place when confirmed</li>
 					<li>Small group</li>
 				</ul>
 			</div>
 
 			<aside class="city-book" aria-labelledby="next-sessions-title">
 				<p class="city-book__label">Next sessions</p>
-				<h2 id="next-sessions-title">Choose a date</h2>
-				<ul class="city-book__list">
-					{
-						sessions.slice(0, 3).map((session) => (
-							<li>
-								<a href={`${bookingHref}&date=${session.date}`}>
-									<span class="city-book__date">{formatSessionDate(session.date)}</span>
-									<span class="city-book__meta">
-										{session.start}–{session.end} · {session.spots} places left
-									</span>
-								</a>
-							</li>
-						))
-					}
-				</ul>
+				<h2 id="next-sessions-title">Dates being confirmed</h2>
+				<p class="city-preview">
+					Confirmed dates and venues for {location.city} are not live yet. Register
+					your interest and we will email you when places open. No payment is
+					taken now.
+				</p>
 				<a class="btn btn--filled city-book__cta" href={bookingHref}>
-					Book {location.city}
+					Register interest
 					<Icon name="arrow_forward" size={16} />
 				</a>
-				<p class="city-preview">
-					Sample schedule. Dates, venues and prices are being confirmed for the
-					2027 programme.
-				</p>
 			</aside>
 		</div>
 	</section>
@@ -84,27 +68,13 @@ const bookingHref = `/book?location=${location.id}`;
 				</section>
 
 				<section class="city-section" aria-labelledby="dates-title">
-					<h2 id="dates-title">Upcoming dates</h2>
-					<ul class="city-dates">
-						{
-							sessions.map((session) => (
-								<li>
-									<div>
-										<p class="city-dates__day">{formatSessionDate(session.date)}</p>
-										<p class="city-dates__meta">
-											{session.start}–{session.end} · {session.spots} places left
-										</p>
-									</div>
-									<a
-										class="btn btn--tonal city-dates__action"
-										href={`${bookingHref}&date=${session.date}`}
-									>
-										Book this date
-									</a>
-								</li>
-							))
-						}
-					</ul>
+					<h2 id="dates-title">Dates and booking</h2>
+					<p class="city-overview">
+						We are confirming venues and dates for the next {location.city}
+						programme. Register your interest and we will email you when real
+						dates and card payment open. Nothing is charged through that form.
+					</p>
+					<a class="btn btn--tonal" href={bookingHref}>Register interest</a>
 				</section>
 
 				<section class="city-section" aria-labelledby="access-title">
@@ -140,11 +110,11 @@ const bookingHref = `/book?location=${location.id}`;
 						<span>per place</span>
 					</p>
 					<p class="city-card__muted">
-						Includes the full three-hour session, handouts and tea. The fee
-						funds free community sessions.
+						Indicative price when confirmed, including the full three-hour
+						session, handouts and tea. The fee funds free community sessions.
 					</p>
 					<a class="btn btn--filled city-card__cta" href={bookingHref}>
-						Book {location.city}
+						Register interest
 					</a>
 				</section>
 

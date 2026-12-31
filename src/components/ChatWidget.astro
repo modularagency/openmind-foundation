@@ -79,6 +79,13 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 			</div>
 		</div>
 
+		<p class="chat-disclosure">
+			Messages are sent to our server at <code>/api/chat</code> and may be
+			forwarded to an AI model provider to generate a reply. We do not save
+			chat transcripts. Unlike the in-browser scam checker, please do not type
+			personal, financial or confidential details. <a href="/privacy#ask-andromeda-chat-helper">Privacy note</a>.
+		</p>
+
 		<form class="chat-form" data-chat-form>
 			<label class="visually-hidden" for="chat-input">Your question</label>
 			<input
@@ -546,6 +553,22 @@ import { STARTER_PROMPTS } from "../lib/chat-knowledge";
 
 	.chat-links .chip {
 		font-size: var(--text-small);
+	}
+
+	.chat-disclosure {
+		padding: var(--space-3) var(--space-5);
+		background: var(--md-sys-color-surface-container-low);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-caption);
+		line-height: var(--leading-body-compact);
+	}
+
+	.chat-disclosure code {
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.chat-disclosure a {
+		color: var(--md-sys-color-on-surface);
 	}
 
 	.chat-form {

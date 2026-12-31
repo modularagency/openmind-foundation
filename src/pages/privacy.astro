@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const updated = "11 December 2026";
+const updated = "31 December 2026";
 ---
 
 <Base
@@ -15,9 +15,11 @@ const updated = "11 December 2026";
 
 			<h2>Who we are</h2>
 			<p>
-				OpenMind™ Foundation is run by John Douglas MacKay, a sole trader in the
-				UK. That is the legal entity behind this site: John Douglas MacKay
-				trading as OpenMind™ Foundation. You can reach us at
+				OpenMind™ Foundation is the trading name of John Douglas MacKay, a sole
+				trader based in Inverness in the Scottish Highlands. There is no company
+				or registered charity behind the name: it is a one-person project, not a
+				registered charity, and it does not claim charitable status. You can
+				reach us at
 				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>.
 			</p>
 
@@ -41,12 +43,47 @@ const updated = "11 December 2026";
 				</li>
 			</ul>
 
+			<h2 id="ask-andromeda-chat-helper">Ask Andromeda chat helper</h2>
+			<p>
+				The Ask Andromeda chat panel is different from the Scam Checker. When
+				you send a message, your browser posts it to our server route at
+				<code>/api/chat</code> on Cloudflare Workers. If an AI provider is
+				configured, our server forwards the message there to generate a reply;
+				the default provider is OpenAI and the endpoint and model can be changed
+				by the site operator. If no provider key is configured, a local
+				keyword fallback answers without sending your message to an AI provider.
+			</p>
+			<p>
+				We do not save chat transcripts in our database, and we do not use chat
+				messages for advertising or profiling. The message exists in server
+				memory only while a reply is generated, and our host Cloudflare may keep
+				standard technical request logs for security and reliability. The AI
+				provider processes the message to return a reply and handles it under
+				its own terms and retention policy. Please do not type personal,
+				financial, medical or confidential information into the chat; use
+				email if you need to share details with a person.
+			</p>
+
+			<h2 id="student-login-pin">Student Login PIN</h2>
+			<p>
+				The optional six-digit Student Login PIN unlocks the Learning Hub link
+				and saved-progress summary on this site. It is a shared access code,
+				not a personal account, and it does not protect payments, checkout
+				details or any other personal data. When the PIN is entered, we set an
+				HTTP-only cookie so the Learning Hub stays unlocked on that browser for
+				up to 12 hours. Failed attempts are counted server-side and limited to
+				slow down guessing. Courses remain free to read without the PIN.
+			</p>
+
 			<h2>Third parties</h2>
 			<p>
 				Fonts are self-hosted from this site, so no font request is sent to
-				Google. Nothing else on the page comes from a third party. Links to other
-				websites are just links; once you follow one, their privacy policy
-				applies.
+				Google. We run no analytics, advertising pixels or social embed
+				scripts. Visible cards in the AI Tools Directory may load a small site
+				icon from Google's favicon service; that request shares your IP address
+				and browser headers with Google, but we do not use it for tracking. Links
+				to other websites are just links; once you follow one, their privacy
+				policy applies.
 			</p>
 
 			<h2>Email you send us</h2>

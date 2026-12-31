@@ -8,14 +8,26 @@ import ChatWidget from "../components/ChatWidget.astro";
 import { loadSiteIdentity } from "../lib/site-info";
 import { absoluteUrl, publicOrigin } from "../lib/site";
 import { clampDescription, composeTitle } from "../lib/seo";
+import {
+	breadcrumbNode,
+	educationalOrganizationNode,
+	type JsonLdNode,
+} from "../lib/structured-data";
 import "../styles/tokens.css";
 import "../styles/global.css";
+
+const DEFAULT_SHARE_IMAGE = "/images/og/openmind-og.jpg";
+const DEFAULT_SHARE_ALT =
+	"OpenMind™ Foundation — plain-English AI skills and digital safety";
 
 interface Props {
 	title: string;
 	pageTitle?: string | null;
 	description?: string | null;
 	image?: string | null;
+	imageWidth?: number | null;
+	imageHeight?: number | null;
+	imageAlt?: string | null;
 	canonical?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
@@ -25,6 +37,8 @@ interface Props {
 	keywords?: string[] | string | null;
 	/** Optional LCP image preload for pages with a hero photograph or cutout. */
 	heroImagePreload?: { srcset: string; sizes: string; type?: string } | null;
+	/** Additional schema.org nodes for this page (organisation + breadcrumb are automatic). */
+	jsonLd?: JsonLdNode | JsonLdNode[] | null;
 }
 
 const {
@@ -32,11 +46,15 @@ const {
 	pageTitle,
 	description,
 	image,
+	imageWidth = null,
+	imageHeight = null,
+	imageAlt = null,
 	canonical,
 	content,
 	noindex = false,
 	keywords = null,
 	heroImagePreload = null,
+	jsonLd = null,
 } = Astro.props;
 
 const { siteTitle, siteTagline } = await loadSiteIdentity();
@@ -49,6 +67,22 @@ const fullTitle = composeTitle(title, siteTitle);
 const pageDescription = clampDescription(description ?? siteTagline);
 const siteUrl = publicOrigin(Astro.url.origin, import.meta.env.DEV);
 const canonicalHref = canonical ?? absoluteUrl(Astro.url.pathname, siteUrl);
+const shareImagePath = image || DEFAULT_SHARE_IMAGE;
+const shareImageUrl = /^https?:\/\//i.test(shareImagePath)
+	? shareImagePath
+	: absoluteUrl(shareImagePath, siteUrl);
+const shareImageWidth = imageWidth ?? (image ? 1200 : 1200);
+const shareImageHeight = imageHeight ?? (image ? 630 : 630);
+const shareImageAlt = imageAlt ?? (image ? fullTitle : DEFAULT_SHARE_ALT);
+
+const organisation = educationalOrganizationNode(siteUrl, siteTitle);
+const breadcrumb = breadcrumbNode(Astro.url.pathname, title, siteUrl, siteTitle);
+const extraNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const jsonLdGraph = [
+	organisation,
+	...(breadcrumb ? [breadcrumb] : []),
+	...extraNodes,
+];
 
 const keywordList = Array.isArray(keywords)
 	? keywords
@@ -66,13 +100,14 @@ const pageCtx = createPublicPageContext({
 	pageTitle: pageTitle ?? fullTitle,
 	description: pageDescription,
 	canonical: canonicalHref,
-	image,
+	image: shareImageUrl,
 	content,
 	siteUrl,
 	siteName: siteTitle,
 	seo: {
 		ogTitle: fullTitle,
 		ogDescription: pageDescription,
+		ogImage: shareImageUrl,
 		...(noindex ? { robots: "noindex, nofollow" } : {}),
 	},
 });
@@ -131,10 +166,25 @@ const pageCtx = createPublicPageContext({
 			)
 		}
 		<title>{fullTitle}</title>
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title="OpenMind™ News RSS"
+			href={absoluteUrl("/news/rss.xml", siteUrl)}
+		/>
 		{keywordList.length > 0 && (
 			<meta name="keywords" content={keywordList.join(", ")} />
 		)}
 		<EmDashHead page={pageCtx} />
+		<meta property="og:image:width" content={String(shareImageWidth)} />
+		<meta property="og:image:height" content={String(shareImageHeight)} />
+		<meta property="og:image:alt" content={shareImageAlt} />
+		<meta name="twitter:image:alt" content={shareImageAlt} />
+		<script
+			is:inline
+			type="application/ld+json"
+			set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLdGraph })}
+		/>
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />

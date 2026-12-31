@@ -21,9 +21,18 @@ describe("composeTitle", () => {
 		);
 	});
 
-	it("keeps a literal page title that already names the foundation", () => {
+	it("normalises a pipe suffix to one em-dash suffix", () => {
+		expect(
+			composeTitle("Teaching AI Safety in Your Community | OpenMind™ Foundation", BRAND),
+		).toBe(`Teaching AI Safety in Your Community — ${BRAND}`);
+	});
+
+	it("normalises plain brand spelling and avoids a second suffix", () => {
 		expect(composeTitle("About OpenMind Foundation", BRAND)).toBe(
-			"About OpenMind Foundation",
+			`About ${BRAND}`,
+		);
+		expect(composeTitle("OpenMind™ News", BRAND)).toBe(
+			`OpenMind™ News — ${BRAND}`,
 		);
 	});
 

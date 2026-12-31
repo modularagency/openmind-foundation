@@ -10,6 +10,14 @@ const tools = await loadTools();
 <Base
 	title="AI Tools Directory"
 	description={`A directory of ${tools.length} AI tools with plain-English notes on what each does, what it costs and what to keep private. Nobody pays to be listed.`}
+	jsonLd={[
+		{
+			"@type": "CollectionPage",
+			name: "AI Tools Directory",
+			url: "https://openmind.foundation/tools",
+			description: `A directory of ${tools.length} AI tools with plain-English notes on cost, privacy and practical use.`,
+		},
+	]}
 >
 	<section class="section tools-intro">
 		<div class="container">
@@ -25,7 +33,7 @@ const tools = await loadTools();
 
 	<section class="section" style="padding-top: 0">
 		<div class="container">
-			<ToolDirectory client:visible tools={tools} />
+			<ToolDirectory client:visible tools={tools.slice(0, 24)} totalCount={tools.length} catalogueUrl="/api/tools-catalogue.json" />
 		</div>
 	</section>
 
@@ -43,6 +51,24 @@ const tools = await loadTools();
 					<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>
 					and we will check it.
 				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section tools-helper" aria-labelledby="tools-helper-title">
+		<div class="container tools-helper__inner">
+			<div class="tools-helper__copy">
+				<p class="tools-helper__label">Our helper</p>
+				<h2 id="tools-helper-title">Ask Andromeda</h2>
+			</div>
+			<div class="tools-helper__body">
+				<p>
+					Andromeda is OpenMind™ Foundation's own chat helper, not a third-party
+					tool in the directory. It answers beginner questions about courses,
+					sessions and scams in plain English, and messages are handled
+					server-side with a clear privacy note in the chat panel.
+				</p>
+				<a class="btn btn--tonal" href="/ask-andromeda">How Andromeda works</a>
 			</div>
 		</div>
 	</section>
@@ -89,8 +115,50 @@ const tools = await loadTools();
 		color: var(--md-sys-color-on-surface);
 	}
 
+	.tools-helper__inner {
+		display: grid;
+		gap: var(--space-6);
+		padding: var(--space-8);
+		border: 1px solid var(--om-card-border);
+		border-radius: var(--om-card-radius);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.tools-helper__copy {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.tools-helper__label {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-label);
+	}
+
+	.tools-helper h2 {
+		font-size: min(clamp(calc(var(--u) * 3), 2.2vw + calc(var(--u) * 1), calc(var(--u) * 4.5)), var(--om-heading-max));
+		line-height: var(--leading-heading);
+	}
+
+	.tools-helper__body {
+		display: grid;
+		justify-items: start;
+		gap: var(--space-4);
+		max-width: 62ch;
+	}
+
+	.tools-helper__body p {
+		color: var(--md-sys-color-on-surface-variant);
+		line-height: var(--leading-body);
+	}
+
 	@media (min-width: 1024px) {
 		.tools-advice {
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+			gap: var(--space-20);
+			align-items: start;
+		}
+
+		.tools-helper__inner {
 			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
 			gap: var(--space-20);
 			align-items: start;

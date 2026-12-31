@@ -1,10 +1,9 @@
 /**
  * Paid in-person workshop programme.
  *
- * Dates and venues are sample content while the 2027 schedule is confirmed.
- * Sessions are generated forward from the current day so the calendar never
- * shows a date in the past, and the same data feeds the city pages, the
- * booking widget and the sitemap.
+ * Cities, indicative prices and formats are real planning information.
+ * Confirmed dates and venues are not invented here: the booking flow collects
+ * interest and the team emails when real dates open.
  */
 
 export type WorkshopLocationId =
@@ -53,7 +52,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 		venue: "Inverness Library, Meeting Room 2",
 		venueArea: "Farraline Park, Inverness",
 		venueNote:
-			"Sample venue. The final room is confirmed by email once your place is held.",
+			"Venue to be confirmed. The final room is confirmed by email before payment opens.",
 		price: 95,
 		weekday: 4,
 		weekdayLabel: "Thursdays",
@@ -68,7 +67,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 			"Time to check a real message or link together, with a calm three-question scam check.",
 		],
 		accessibility: [
-			"Step-free access and an accessible toilet are available at the sample venue.",
+			"Step-free access and an accessible toilet will be confirmed with the final venue.",
 			"Tell us about any access needs in the booking notes and we will plan around them.",
 			"Quiet breaks are built into the morning; you are welcome to step out at any point.",
 		],
@@ -100,7 +99,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 		venue: "The Melting Pot, 5 Rose Street",
 		venueArea: "Edinburgh city centre",
 		venueNote:
-			"Sample venue. The final room is confirmed by email once your place is held.",
+			"Venue to be confirmed. The final room is confirmed by email before payment opens.",
 		price: 120,
 		weekday: 2,
 		weekdayLabel: "Tuesdays",
@@ -115,7 +114,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 			"A short safety walkthrough for suspicious messages, links and AI-generated images.",
 		],
 		accessibility: [
-			"The sample venue has step-free access from Rose Street; confirm requirements when booking.",
+			"Step-free access details will be confirmed with the final venue; tell us your requirements when registering interest.",
 			"An accessible toilet and a quiet breakout space are available.",
 			"Let us know about sight, hearing or mobility needs and we will arrange the room accordingly.",
 		],
@@ -147,7 +146,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 		venue: "Federation House, 2 Federation Street",
 		venueArea: "Manchester Northern Quarter",
 		venueNote:
-			"Sample venue. The final room is confirmed by email once your place is held.",
+			"Venue to be confirmed. The final room is confirmed by email before payment opens.",
 		price: 135,
 		weekday: 3,
 		weekdayLabel: "Wednesdays",
@@ -162,7 +161,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 			"Scam and deepfake spotting with examples you can practise on.",
 		],
 		accessibility: [
-			"The sample venue is step-free with a lift to the meeting floor.",
+			"Lift and step-free details will be confirmed with the final venue.",
 			"Tell us about access, dietary or quiet-space needs in the booking notes.",
 			"Handouts are available in large print on request.",
 		],
@@ -194,7 +193,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 		venue: "Canada Water Library, Meeting Room 1",
 		venueArea: "Canada Water, London",
 		venueNote:
-			"Sample venue. The final room is confirmed by email once your place is held.",
+			"Venue to be confirmed. The final room is confirmed by email before payment opens.",
 		price: 160,
 		weekday: 1,
 		weekdayLabel: "Mondays",
@@ -209,7 +208,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 			"Privacy and safety habits for phones, accounts and everyday browsing.",
 		],
 		accessibility: [
-			"The sample venue has step-free access from Canada Water station.",
+			"Step-free access will be confirmed with the final venue near Canada Water.",
 			"An accessible toilet and a quiet room are available on the same floor.",
 			"Tell us about access needs, dietary requirements or anything that would help you settle in.",
 		],
@@ -217,7 +216,7 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 			{
 				question: "Is the venue easy to reach?",
 				answer:
-					"Yes. The sample venue is beside Canada Water station, on the Jubilee line and London Overground.",
+					"The planned area is beside Canada Water station, on the Jubilee line and London Overground. The exact room is confirmed by email before payment opens.",
 			},
 			{
 				question: "Do you run private team sessions?",
@@ -236,68 +235,6 @@ export const WORKSHOP_LOCATIONS: WorkshopLocation[] = [
 	},
 ];
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
-const localDate = (date: Date) =>
-	`${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-
-/** The next occurrence of a weekday, always at least one week away. */
-function firstSessionDate(weekday: number, from: Date): Date {
-	const date = new Date(from);
-	date.setHours(12, 0, 0, 0);
-	const delta = (weekday - date.getDay() + 7) % 7;
-	date.setDate(date.getDate() + (delta === 0 ? 7 : delta));
-	return date;
-}
-
-const endTime = (start: string) => {
-	const [hours, minutes] = start.split(":").map(Number);
-	return `${pad(hours + 3)}:${pad(minutes)}`;
-};
-
-export function sessionsForLocation(
-	location: WorkshopLocation,
-	from: Date = new Date(),
-	weeks = 8,
-): WorkshopSession[] {
-	const sessions: WorkshopSession[] = [];
-	const first = firstSessionDate(location.weekday, from);
-	const cityIndex = WORKSHOP_LOCATIONS.findIndex(
-		(item) => item.id === location.id,
-	);
-
-	for (let week = 0; week < weeks; week += 1) {
-		const date = new Date(first);
-		date.setDate(first.getDate() + week * 7);
-		const isoDate = localDate(date);
-
-		location.times.forEach((time, slotIndex) => {
-			const spots = Math.max(
-				3,
-				14 - ((week * 2 + cityIndex + slotIndex * 3) % 9),
-			);
-			sessions.push({
-				id: `${location.id}-${isoDate}-${time.replace(":", "")}`,
-				locationId: location.id,
-				date: isoDate,
-				start: time,
-				end: endTime(time),
-				venue: location.venue,
-				spots,
-				price: location.price,
-			});
-		});
-	}
-
-	return sessions;
-}
-
-export function allWorkshopSessions(from: Date = new Date()): WorkshopSession[] {
-	return WORKSHOP_LOCATIONS.flatMap((location) =>
-		sessionsForLocation(location, from),
-	);
-}
-
 export const locationById = (id: string | null | undefined) =>
 	WORKSHOP_LOCATIONS.find((location) => location.id === id);
 
@@ -307,21 +244,3 @@ export const formatWorkshopPrice = (value: number) =>
 		currency: "GBP",
 		maximumFractionDigits: 0,
 	}).format(value);
-
-export const formatSessionDate = (isoDate: string) => {
-	const [year, month, day] = isoDate.split("-").map(Number);
-	return new Intl.DateTimeFormat("en-GB", {
-		weekday: "long",
-		day: "numeric",
-		month: "long",
-		year: "numeric",
-	}).format(new Date(year, month - 1, day));
-};
-
-export const formatMonthYear = (isoDate: string) => {
-	const [year, month] = isoDate.split("-").map(Number);
-	return new Intl.DateTimeFormat("en-GB", {
-		month: "long",
-		year: "numeric",
-	}).format(new Date(year, month - 1, 1));
-};

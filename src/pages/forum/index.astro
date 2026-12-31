@@ -5,7 +5,7 @@ import { editorialVisuals } from "../../data/editorial-visuals";
 import {
 	forumAreas,
 	forumCategories,
-	forumThreads,
+	forumThreadSummaries,
 } from "../../data/forum";
 import "../../styles/forum.css";
 
@@ -66,7 +66,7 @@ const featured = [
 
 <Base
 	title="Community Forum"
-	description="Ask beginner questions, find local sessions and share practical answers. A plain-English forum for learners, hosts and community venues."
+	description="Read the plain-English Community Forum preview: beginner questions, local session hubs and practical answers for learners, hosts and community venues."
 >
 	<header class="forum-hero">
 		<div class="container forum-hero__grid">
@@ -77,6 +77,11 @@ const featured = [
 					and share the note that would have helped you last week. Keep full
 					names, addresses, passwords and bank details out of posts; a first
 					name and the rough area are plenty.
+				</p>
+				<p class="muted">
+					Preview: these discussions are illustrative, and replies posted here
+					stay in this browser tab only while the community forum is being
+					moderated.
 				</p>
 			</div>
 		</div>
@@ -124,7 +129,7 @@ const featured = [
 	</section>
 
 	<ForumApp
-		threads={forumThreads}
+		threads={forumThreadSummaries}
 		categories={forumCategories}
 		areas={forumAreas}
 		initialArea={initialArea}

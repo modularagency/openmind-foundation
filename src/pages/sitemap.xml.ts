@@ -59,10 +59,11 @@ const escapeXml = (value: string) =>
 
 export const GET: APIRoute = async () => {
 	const [courses, news] = await Promise.all([loadCourses(), loadNews()]);
+	const today = new Date().toISOString().slice(0, 10);
 
 	/* Workshop pages only exist once a session is published. */
 	const db = learningDb();
-	let workshops: Array<{ slug: string }> = [];
+	let workshops: Array<{ slug: string; starts_at?: string }> = [];
 	if (db) {
 		try {
 			workshops = await listPublishedWorkshops(db);
@@ -71,18 +72,33 @@ export const GET: APIRoute = async () => {
 		}
 	}
 
-	const paths = [
-		...STATIC_PATHS,
-		...courses.map((course) => `/courses/${course.slug}`),
-		...news.map((post) => `/news/${post.slug}`),
-		...forumCategories.map((category) => `/forum/${category.slug}`),
-		...forumThreads.map((thread) => `/forum/thread/${thread.slug}`),
-		...workshops.map((workshop) => `/workshops/${workshop.slug}`),
+	const entries = [
+		...STATIC_PATHS.map((path) => ({ path, lastmod: today })),
+		...courses.map((course) => ({
+			path: `/courses/${course.slug}`,
+			lastmod: today,
+		})),
+		...news.map((post) => ({
+			path: `/news/${post.slug}`,
+			lastmod: (post.publishedAt ?? today).slice(0, 10),
+		})),
+		...forumCategories.map((category) => ({
+			path: `/forum/${category.slug}`,
+			lastmod: today,
+		})),
+		...forumThreads.map((thread) => ({
+			path: `/forum/thread/${thread.slug}`,
+			lastmod: today,
+		})),
+		...workshops.map((workshop) => ({
+			path: `/workshops/${workshop.slug}`,
+			lastmod: (workshop.starts_at ?? today).slice(0, 10),
+		})),
 	];
 
-	const urls = paths.map(
-		(path) =>
-			`  <url>\n    <loc>${escapeXml(`${PRODUCTION_ORIGIN}${path}`)}</loc>\n  </url>`,
+	const urls = entries.map(
+		({ path, lastmod }) =>
+			`  <url>\n    <loc>${escapeXml(`${PRODUCTION_ORIGIN}${path}`)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n  </url>`,
 	);
 
 	const xml = [

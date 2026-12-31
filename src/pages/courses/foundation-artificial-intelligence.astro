@@ -12,6 +12,8 @@ import {
 	LESSON_TYPE_LABELS,
 } from "../../lib/learning/types";
 import { mergeEnv } from "../../lib/payments";
+import { absoluteUrl, publicOrigin } from "../../lib/site";
+import { courseNode } from "../../lib/structured-data";
 import { workerBindings } from "../../lib/worker-env";
 
 const SLUG = "foundation-artificial-intelligence";
@@ -32,10 +34,13 @@ const enrollment = email
 const outline = await getCourseOutline(db, course.id, email ?? undefined);
 
 const price = formatPrice(course.price_gbp, course.currency);
+const paymentsLive = Boolean(env.STRIPE_SECRET_KEY);
 const params = Astro.url.searchParams;
 const error = params.get("error");
 const notice =
-	error === "config"
+	!paymentsLive
+		? "Card payments are not switched on yet, so enrolment is not open. Email hello@openmind.foundation if you would like to be told when it opens."
+		: error === "config"
 		? "Card payments are not switched on yet. Please try again later."
 		: error === "stripe"
 			? "The payment page could not open. Nothing has been charged."
@@ -67,6 +72,22 @@ const firstPreview = outline.modules
 	title={course.title}
 	description={`${course.subtitle ??
 		"A twelve-lesson starter course in artificial intelligence, from the plain-English basics to safe everyday use."} Plain-English lessons, written for beginners and busy people.`}
+	image="/images/home/building-for-everyone.avif"
+	imageWidth={1920}
+	imageHeight={1080}
+	imageAlt="A heap of glossy multicoloured spheres and clear bubbles on a hot pink background, standing in for many kinds of AI in one place."
+	jsonLd={courseNode({
+		name: course.title,
+		description:
+			course.subtitle ??
+			"A twelve-lesson starter course in artificial intelligence, from the plain-English basics to safe everyday use.",
+		url: absoluteUrl(`/courses/${course.slug}`, publicOrigin(Astro.url.origin, import.meta.env.DEV)),
+		siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
+		level: "beginner",
+		format: "online",
+		duration: formatMinutes(outline.totalMinutes),
+		teaches: outcomes.map((item) => item.title),
+	})}
 >
 	<section class="paid-hero">
 		<div class="container paid-hero__grid">
@@ -98,7 +119,7 @@ const firstPreview = outline.modules
 							{outline.completedCount > 0 ? "Continue learning" : "Start learning"}
 							<Icon name="arrow_forward" size={20} />
 						</a>
-					) : (
+					) : paymentsLive ? (
 						<form method="POST" action="/api/learning/checkout">
 							<input type="hidden" name="course_slug" value={course.slug} />
 							<button class="btn btn--filled" type="submit">
@@ -106,6 +127,10 @@ const firstPreview = outline.modules
 								<Icon name="arrow_forward" size={20} />
 							</button>
 						</form>
+					) : (
+						<a class="btn btn--outlined" href="/contact">
+							Ask about enrolment
+						</a>
 					)}
 
 					{firstPreview && !enrollment && (
@@ -238,7 +263,7 @@ const firstPreview = outline.modules
 							Continue learning
 							<Icon name="arrow_forward" size={20} />
 						</a>
-					) : (
+					) : paymentsLive ? (
 						<form method="POST" action="/api/learning/checkout">
 							<input type="hidden" name="course_slug" value={course.slug} />
 							<button class="btn btn--filled" type="submit">
@@ -246,6 +271,10 @@ const firstPreview = outline.modules
 								<Icon name="arrow_forward" size={20} />
 							</button>
 						</form>
+					) : (
+						<a class="btn btn--outlined" href="/contact">
+							Ask about enrolment
+						</a>
 					)}
 				</div>
 			</div>

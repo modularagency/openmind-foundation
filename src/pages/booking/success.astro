@@ -26,16 +26,29 @@ const reference = requestRef ?? (sessionId ? sessionId.slice(-12) : null);
 			</h1>
 			<p class="lead">
 				{isRequest
-					? "We will confirm a date and format by email within two working days. Nothing has been charged."
+					? "We have your details and will reply by email within two working days. Nothing has been charged and no date is booked yet."
 					: "Stripe has emailed your receipt. We will be in touch within two working days to agree a date and format."}
 			</p>
 
 			<div class="panel">
 				<h2>What happens next</h2>
 				<ol class="stack" style="padding-left: 1.2em">
-					<li>We check the details and suggest a date.</li>
-					<li>You confirm the room or video link.</li>
-					<li>We run the session and send the handouts afterwards.</li>
+					{
+						(isRequest
+							? [
+									"We check the details and the city you chose.",
+									"We email you when confirmed dates and card payment open, or suggest a free community session.",
+									"Nothing is charged until you choose a confirmed date and pay then.",
+								]
+							: [
+									"We check the details and suggest a date.",
+									"You confirm the room or video link.",
+									"We run the session and send the handouts afterwards.",
+								]
+						).map((step) => (
+							<li>{step}</li>
+						))
+					}
 				</ol>
 				{
 					reference && (

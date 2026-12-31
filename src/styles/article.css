@@ -704,6 +704,32 @@
 	font-weight: 500;
 }
 
+/* UK context block on stories where local rules or routes differ. */
+.article-uk-context {
+	margin-block: var(--space-8);
+	padding: var(--space-8);
+	border: 1px solid var(--article-card-border);
+	border-radius: var(--radius-card);
+	background: var(--md-sys-color-surface-container-low);
+}
+
+.article-uk-context h2 {
+	margin-top: 0;
+	margin-bottom: var(--space-4);
+	font-size: calc(var(--u) * 2);
+	font-weight: 500;
+	line-height: var(--leading-body);
+}
+
+.article-uk-context p {
+	margin-top: 0;
+	line-height: var(--leading-body);
+}
+
+.article-uk-context p + p {
+	margin-top: var(--space-4);
+}
+
 /* The closing takeaway callout */
 .article-takeaway {
 	margin-top: var(--space-10);

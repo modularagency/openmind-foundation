@@ -24,6 +24,7 @@ export const GET: APIRoute = () => {
 		"Disallow: /api/",
 		"",
 		"Sitemap: https://openmind.foundation/sitemap.xml",
+		"Sitemap: https://openmind.foundation/sitemap-index.xml",
 		"",
 	].join("\n");
 

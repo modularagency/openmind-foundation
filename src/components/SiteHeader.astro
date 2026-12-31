@@ -177,7 +177,10 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 		</button>
 	</div>
 	<p class="pin-modal__intro" id="pin-modal-intro">
-		Enter your six-digit passcode to continue.
+		Enter the six-digit Learning Hub passcode. This shared code unlocks the
+		Learning Hub and saved-progress summary. It is not a personal account and
+		does not protect payments or personal data; courses stay free to read
+		without it. Repeated guesses are rate-limited.
 	</p>
 	<form class="pin-modal__form" data-pin-form novalidate>
 		<div class="pin-modal__digits" data-pin-digits>
@@ -398,8 +401,7 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 </script>
 
 <script>
-	const PASSCODE = "291178";
-	const SESSION_KEY = "om-student-login-unlocked";
+	const PIN_ENDPOINT = "/api/student-pin";
 	const pinDialog = document.querySelector<HTMLDialogElement>("[data-pin-modal]");
 	const loginLinks = Array.from(
 		document.querySelectorAll<HTMLAnchorElement>(".header-login"),
@@ -416,22 +418,26 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 		let activeTrigger: HTMLAnchorElement | null = null;
 		let focusReturn: HTMLElement | null = null;
 		let shakeTimer = 0;
+		let unlocked = false;
+		let verifying = false;
 
-		const isUnlocked = () => {
-			try {
-				return window.sessionStorage.getItem(SESSION_KEY) === "1";
-			} catch {
-				return false;
-			}
-		};
+		const isUnlocked = () => unlocked;
 
-		const rememberUnlocked = () => {
-			try {
-				window.sessionStorage.setItem(SESSION_KEY, "1");
-			} catch {
-				/* Storage can be unavailable in private browsing. */
-			}
-		};
+		void fetch(PIN_ENDPOINT, {
+			credentials: "same-origin",
+			headers: { Accept: "application/json" },
+		})
+			.then(async (response) =>
+				response.ok
+					? ((await response.json()) as { authenticated?: boolean })
+					: null,
+			)
+			.then((data) => {
+				if (data?.authenticated) unlocked = true;
+			})
+			.catch(() => {
+				/* A failed status check just leaves the modal as the way in. */
+			});
 
 		const clearError = () => {
 			window.clearTimeout(shakeTimer);
@@ -473,8 +479,12 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 
 		const currentCode = () => inputs.map((input) => input.value).join("");
 
-		const showError = () => {
-			if (errorMessage) errorMessage.hidden = false;
+		const showError = (message = "Incorrect passcode. Please try again.") => {
+			for (const input of inputs) input.disabled = false;
+			if (errorMessage) {
+				errorMessage.textContent = message;
+				errorMessage.hidden = false;
+			}
 			for (const input of inputs) input.setAttribute("aria-invalid", "true");
 			if (digitsGroup) {
 				digitsGroup.classList.remove("is-shaking");
@@ -491,15 +501,50 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 			inputs[0]?.select();
 		};
 
-		const verify = () => {
-			if (currentCode() === PASSCODE) {
-				rememberUnlocked();
-				const destination = activeTrigger?.getAttribute("href") ?? "/learn";
-				closeModal(false);
-				window.location.assign(destination);
+		const verify = async () => {
+			if (verifying) return;
+			const code = currentCode();
+			if (!/^\d{6}$/.test(code)) {
+				focusFirstEmpty();
 				return;
 			}
-			showError();
+			verifying = true;
+			for (const input of inputs) input.disabled = true;
+			try {
+				const response = await fetch(PIN_ENDPOINT, {
+					method: "POST",
+					credentials: "same-origin",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ pin: code }),
+				});
+				const data = (await response.json().catch(() => ({}))) as {
+					ok?: boolean;
+					error?: string;
+					retryAfter?: number;
+				};
+				if (response.ok && data.ok) {
+					unlocked = true;
+					const destination = activeTrigger?.getAttribute("href") ?? "/learn";
+					closeModal(false);
+					window.location.assign(destination);
+					return;
+				}
+				if (response.status === 429) {
+					const minutes = Math.max(1, Math.ceil((data.retryAfter ?? 900) / 60));
+					showError(
+						`Too many attempts. Please wait ${minutes} ${minutes === 1 ? "minute" : "minutes"} and try again.`,
+					);
+				} else if (data.error === "invalid") {
+					showError("Incorrect passcode. Please try again.");
+				} else {
+					showError("Could not check the passcode. Please try again.");
+				}
+			} catch {
+				showError("Could not reach the server. Check your connection and try again.");
+			} finally {
+				verifying = false;
+				for (const input of inputs) input.disabled = false;
+			}
 		};
 
 		const fillFrom = (value: string, startIndex: number) => {
@@ -520,7 +565,7 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 				}
 			}
 			if (inputs.every((input) => input.value !== "")) {
-				verify();
+				void verify();
 				return;
 			}
 			focusFirstEmpty();
@@ -547,7 +592,7 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 					next.focus();
 					next.select();
 				} else if (inputs.every((item) => item.value !== "")) {
-					verify();
+					void verify();
 				}
 			});
 
@@ -586,7 +631,7 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 				}
 				if (event.key === "Enter") {
 					event.preventDefault();
-					if (currentCode().length === 6) verify();
+					if (currentCode().length === 6) void verify();
 					else focusFirstEmpty();
 				}
 			});
@@ -603,7 +648,7 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 
 		form?.addEventListener("submit", (event) => {
 			event.preventDefault();
-			if (currentCode().length === 6) verify();
+			if (currentCode().length === 6) void verify();
 			else focusFirstEmpty();
 		});
 
@@ -664,6 +709,13 @@ const pinDigits = [0, 1, 2, 3, 4, 5];
 				event.preventDefault();
 				openModal(link);
 			});
+		}
+
+		if (
+			new URLSearchParams(window.location.search).get("login") === "required" &&
+			loginLinks[0]
+		) {
+			openModal(loginLinks[0]);
 		}
 	}
 </script>

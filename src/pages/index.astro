@@ -44,7 +44,7 @@ const heroWebpSrcset = heroWidths
 
 <Base
 	title="AI Learning and Digital Safety"
-	description="Plain-English AI and digital safety lessons for everyday life and work. Free to read, no account needed and nothing sold to you."
+	description="Plain-English AI and digital safety lessons for everyday life and work. Courses are free forever; paid workshops help fund community sessions."
 	heroImagePreload={{
 		srcset: heroAvifSrcset,
 		sizes: heroSizes,
@@ -146,7 +146,7 @@ const heroWebpSrcset = heroWidths
 		<div class="container">
 			<SectionHeading
 				title="Free AI Courses"
-				intro="Short, plain-English lessons you can work through at your own pace. No jargon, no sign-up required, and nothing for sale."
+				intro="Short, plain-English lessons you can work through at your own pace. Courses are free forever; paid workshops help fund community sessions."
 				href="/courses"
 				linkLabel="All courses →"
 				tight
@@ -186,8 +186,8 @@ const heroWebpSrcset = heroWidths
 				<h2 id="door-title">Open the door to AI&nbsp;learning</h2>
 				<p class="door__lead">
 					A short, friendly first course for anyone who has ever felt this was
-					not meant for them. One lesson at a time, with no jargon and nothing
-					sold to you.
+					not meant for them. One lesson at a time, with no jargon. Courses are
+					free forever; paid workshops help fund community sessions.
 				</p>
 				<a class="btn btn--filled" href="/courses/first-hour-ai">
 					Take the first hour
@@ -218,7 +218,7 @@ const heroWebpSrcset = heroWidths
 				href="/tools"
 				linkLabel="Browse all tools →"
 			/>
-			<ToolDirectory client:visible tools={tools} collapsible />
+			<ToolDirectory client:visible tools={tools.slice(0, 24)} totalCount={tools.length} catalogueUrl="/api/tools-catalogue.json" collapsible />
 		</div>
 	</section>
 
@@ -307,13 +307,21 @@ const heroWebpSrcset = heroWidths
 		links={[
 			{ label: "Start the free course", href: "/courses/first-hour-ai" },
 			{ label: "Book a Class", href: "/book" },
-			{ label: "Ask a question", href: "/forum" },
+			{ label: "Ask Andromeda", href: "/ask-andromeda" },
 		]}
 	/>
 
 </Base>
 
 <style>
+	/* The homepage carries more bands than an editorial page, so use the
+	   middle section rhythm on desktop to keep the long scroll from dragging. */
+	@media (min-width: 768px) {
+		:global(.page-home) .section {
+			padding-block: var(--section-gap-md);
+		}
+	}
+
 	#courses {
 		overflow-x: clip;
 	}

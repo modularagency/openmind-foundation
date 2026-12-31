@@ -6,10 +6,19 @@ import {
 	type ForumArea,
 	type ForumCategory,
 	type ForumThread,
+	type ForumThreadSummary,
 } from "../../data/forum";
 
+type ForumListItem = ForumThread | ForumThreadSummary;
+
+const hasFullThread = (thread: ForumListItem): thread is ForumThread =>
+	"body" in thread && "replies" in thread;
+
+const replyCountOf = (thread: ForumListItem) =>
+	"replyCount" in thread ? thread.replyCount : thread.replies.length;
+
 interface Props {
-	threads: ForumThread[];
+	threads: ForumListItem[];
 	categories: ForumCategory[];
 	areas: ForumArea[];
 	initialTopic?: string | null;
@@ -63,6 +72,27 @@ export default function ForumApp({
 	const [sort, setSort] = useState<SortKey>("latest");
 	const [localThreads, setLocalThreads] = useState<ForumThread[]>([]);
 	const [selected, setSelected] = useState<ForumThread | null>(null);
+	const openThread = async (thread: ForumListItem) => {
+		if (hasFullThread(thread)) {
+			setSelected(thread);
+			return;
+		}
+		try {
+			const response = await fetch(
+				`/api/forum/thread?slug=${encodeURIComponent(thread.slug)}`,
+				{ headers: { Accept: "application/json" } },
+			);
+			if (!response.ok) throw new Error("thread detail unavailable");
+			const data = (await response.json()) as { thread?: ForumThread };
+			if (data.thread) {
+				setSelected(data.thread);
+				return;
+			}
+		} catch {
+			/* Fall through to the full thread page. */
+		}
+		window.location.assign(`/forum/thread/${thread.slug}`);
+	};
 	const [composerOpen, setComposerOpen] = useState(false);
 	const [form, setForm] = useState({
 		title: "",
@@ -99,7 +129,7 @@ export default function ForumApp({
 			const haystack = [
 				thread.title,
 				thread.excerpt,
-				thread.body,
+				hasFullThread(thread) ? thread.body : "",
 				thread.venue,
 				thread.author,
 				thread.role,
@@ -118,10 +148,12 @@ export default function ForumApp({
 		return result.sort((a, b) => {
 			if (sort === "helpful") return b.helpful - a.helpful;
 			if (sort === "unanswered") {
-				return a.replies.length - b.replies.length || a.updated - b.updated;
+				return (
+					replyCountOf(a) - replyCountOf(b) || a.updated - b.updated
+				);
 			}
 			if (sort === "local") {
-				const score = (thread: ForumThread) => {
+				const score = (thread: ForumListItem) => {
 					if (area !== "all") return thread.area === area ? 0 : 1;
 					return thread.area === "online-remote" ? 1 : 0;
 				};
@@ -335,7 +367,7 @@ export default function ForumApp({
 									{filtered.map((thread) => {
 										const threadCategory = categoryFor(thread.topic);
 										const threadArea = areaFor(thread.area);
-										const replied = thread.replies.length;
+										const replied = replyCountOf(thread);
 										return (
 											<li key={thread.slug}>
 												<article className="forum-thread">
@@ -384,7 +416,7 @@ export default function ForumApp({
 													<h3 className="forum-thread__title">
 														<button
 															type="button"
-															onClick={() => setSelected(thread)}
+															onClick={() => void openThread(thread)}
 														>
 															{thread.title}
 														</button>
@@ -412,7 +444,7 @@ export default function ForumApp({
 														<button
 															type="button"
 															className="forum-thread__open"
-															onClick={() => setSelected(thread)}
+															onClick={() => void openThread(thread)}
 														>
 															Open discussion
 															<span aria-hidden="true">→</span>

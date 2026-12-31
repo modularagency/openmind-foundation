@@ -6,9 +6,11 @@ import ArticleBlock from "../../components/blocks/ArticleBlock.astro";
 import NewsBodyImage from "../../components/blocks/NewsBodyImage.astro";
 import Icon from "../../components/Icon.astro";
 import { articleHeroFor, resolveNewsVisual } from "../../data/news-visuals";
+import { newsUkContext } from "../../data/news-uk-context";
 import glossaryData from "../../data/glossary.json";
 import { loadNewsFeed, loadNewsPost } from "../../lib/content";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
+import { newsArticleNode } from "../../lib/structured-data";
 import { formatDate } from "../../lib/format";
 import { NEWS_TOPIC_LABELS, type NewsView } from "../../lib/types";
 import "../../styles/article.css";
@@ -118,6 +120,9 @@ const preparedBody = bodyBlocks.map((block) => {
 	return block;
 });
 
+const ukContext = newsUkContext(post.slug);
+const ukId = ukContext ? uniqueId("what-this-means-here") : null;
+if (ukId) sections.push({ id: ukId, label: "What this means here" });
 const whyId = post.whyItMatters ? uniqueId("why-it-matters") : null;
 if (whyId) sections.push({ id: whyId, label: "Why it matters in plain English" });
 const takeawayId = post.takeaway ? uniqueId("practical-takeaway") : null;
@@ -261,6 +266,9 @@ for (const entry of [...olderInTopic, ...sameTopic, ...otherPosts]) {
 			? post.standfirst
 			: `${post.standfirst} Why it matters, and what to do next.`)}
 	image={seo?.ogImage ?? heroImage}
+	imageAlt={hero.alt}
+	imageWidth={hero.width}
+	imageHeight={hero.height}
 	keywords={post.keywords}
 	canonical={seo?.canonical ??
 		absoluteUrl(
@@ -270,6 +278,20 @@ for (const entry of [...olderInTopic, ...sameTopic, ...otherPosts]) {
 	content={result.entry
 		? { collection: "news_posts", id: result.entry.data.id, slug }
 		: undefined}
+	jsonLd={newsArticleNode({
+		headline: post.title,
+		description: post.standfirst,
+		url: seo?.canonical ??
+			absoluteUrl(
+				`/news/${post.slug}`,
+				publicOrigin(Astro.url.origin, import.meta.env.DEV),
+			),
+		image: heroImage,
+		datePublished: post.publishedAt,
+		dateModified: post.publishedAt,
+		siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
+		section: NEWS_TOPIC_LABELS[post.topic],
+	})}
 >
 	<article
 		class="article-page"
@@ -442,6 +464,25 @@ for (const entry of [...olderInTopic, ...sameTopic, ...otherPosts]) {
 										}}
 									/>
 								</div>
+							)
+						}
+
+						{
+							ukContext && ukId && (
+								<section class="article-field article-uk-context">
+									<h2 id={ukId} class="article-heading">
+										<a
+											class="heading-anchor"
+											href={`#${ukId}`}
+											aria-hidden="true"
+											tabindex="-1"
+										/>
+										What this means here
+									</h2>
+									{ukContext.map((paragraph) => (
+										<p>{paragraph}</p>
+									))}
+								</section>
 							)
 						}
 

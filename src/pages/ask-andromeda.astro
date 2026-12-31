@@ -29,6 +29,24 @@ import Base from "../layouts/Base.astro";
 				</p>
 			</div>
 
+			<div class="panel">
+				<h2>Privacy and how messages are handled</h2>
+				<p>
+					Messages typed into the Ask Andromeda panel are sent server-side to
+					<code>/api/chat</code>. If an AI provider is configured, the message is
+					forwarded there to generate a reply; the default provider is OpenAI.
+					We do not save chat transcripts in our database. Cloudflare may keep
+					standard technical request logs, and the AI provider handles the
+					message under its own terms.
+				</p>
+				<p>
+					This is different from the Scam Checker's guided check and message
+					paste, which run in your browser. Please do not type personal,
+					financial, medical or confidential details into Ask Andromeda.
+				</p>
+				<p><a href="/privacy#ask-andromeda-chat-helper">Read the privacy policy</a></p>
+			</div>
+
 			<p class="muted">
 				If your question needs a person, email
 				<a href="mailto:hello@openmind.foundation">hello@openmind.foundation</a>

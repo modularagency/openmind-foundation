@@ -347,21 +347,5 @@
 		"pricing": "freemium",
 		"privacy": "account-required",
 		"bestFor": "Making a formal paragraph sound natural without losing its meaning."
-	},
-	{
-		"slug": "andromeda",
-		"name": "Andromeda",
-		"url": "https://openmind.foundation/ask-andromeda",
-		"category": "writing-admin",
-		"tags": [
-			"questions",
-			"help",
-			"openmind"
-		],
-		"summary": "The OpenMind Foundation helper, built to answer beginner questions in plain English.",
-		"pricing": "free",
-		"privacy": "no-account",
-		"bestFor": "Asking the question you think is too basic before you try a bigger tool.",
-		"featured": true
 	}
 ]

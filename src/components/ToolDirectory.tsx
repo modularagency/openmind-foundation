@@ -12,6 +12,8 @@ import {
 
 interface Props {
 	tools: ToolView[];
+	totalCount?: number;
+	catalogueUrl?: string;
 	searchable?: boolean;
 	collapsible?: boolean;
 }
@@ -28,9 +30,16 @@ const prefersReducedMotion = () =>
 
 export default function ToolDirectory({
 	tools,
+	totalCount,
+	catalogueUrl,
 	searchable = true,
 	collapsible = false,
 }: Props) {
+	const totalAvailable = totalCount ?? tools.length;
+	const [catalogue, setCatalogue] = useState<ToolView[]>(tools);
+	const [catalogueLoaded, setCatalogueLoaded] = useState(
+		!catalogueUrl || tools.length >= totalAvailable,
+	);
 	const [category, setCategory] = useState<ToolCategory | "all">("all");
 	const [query, setQuery] = useState("");
 	const [freeOnly, setFreeOnly] = useState(false);
@@ -48,10 +57,32 @@ export default function ToolDirectory({
 		canRight: false,
 	});
 
+	useEffect(() => {
+		if (catalogueLoaded || !catalogueUrl) return;
+		let cancelled = false;
+		fetch(catalogueUrl, { headers: { Accept: "application/json" } })
+			.then(async (response) =>
+				response.ok
+					? ((await response.json()) as { tools?: ToolView[] })
+					: null,
+			)
+			.then((data) => {
+				if (cancelled || !Array.isArray(data?.tools)) return;
+				setCatalogue(data.tools);
+				setCatalogueLoaded(true);
+			})
+			.catch(() => {
+				/* Keep the initial page of cards usable if the fetch fails. */
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [catalogueLoaded, catalogueUrl]);
+
 	const results = useMemo(
 		() =>
 			sortToolsForDirectory(
-				filterTools(tools, {
+				filterTools(catalogue, {
 					category,
 					query: searchable ? query : "",
 					freeOnly,
@@ -59,7 +90,7 @@ export default function ToolDirectory({
 					localOnly,
 				}),
 			),
-		[tools, category, query, freeOnly, noAccount, localOnly, searchable],
+		[catalogue, category, query, freeOnly, noAccount, localOnly, searchable],
 	);
 
 	const isFiltering =
@@ -220,14 +251,15 @@ export default function ToolDirectory({
 		},
 	];
 
+	const totalForCount = catalogueLoaded ? results.length : totalAvailable;
 	const countLabel = collapsible
 		? showCurtain
-			? `Showing ${clearCount} of ${results.length} tools`
-			: `Showing ${Math.min(PAGE_SIZE, results.length)} of ${results.length} ${
-					results.length === 1 ? "match" : "matches"
+			? `Showing ${clearCount} of ${totalForCount} tools`
+			: `Showing ${Math.min(PAGE_SIZE, results.length)} of ${totalForCount} ${
+					totalForCount === 1 ? "match" : "matches"
 				}`
-		: `Showing ${visible.length} of ${results.length} ${
-				results.length === 1 ? "tool" : "tools"
+		: `Showing ${visible.length} of ${totalForCount} ${
+				totalForCount === 1 ? "tool" : "tools"
 			}`;
 
 	return (
@@ -469,6 +501,12 @@ export default function ToolDirectory({
 						</div>
 					)}
 
+					{!catalogueLoaded && (
+						<p className="muted directory__loading">
+							Loading all {totalAvailable} tools…
+						</p>
+					)}
+
 					{collapsible ? (
 						<div
 							className={
@@ -481,7 +519,7 @@ export default function ToolDirectory({
 								className="btn btn--tonal directory__toggle-btn"
 								href="/tools"
 							>
-								{`Browse all ${tools.length} tools`}
+								{`Browse all ${totalAvailable} tools`}
 							</a>
 						</div>
 					) : (

@@ -23,23 +23,22 @@ export function clampDescription(
 	return cutAtWord(clean, max);
 }
 
-/** Keep a title from running away once the brand is appended. */
+/** Keep one consistent brand suffix and strip duplicate/piped variants. */
 export function composeTitle(
 	title: string,
 	siteTitle: string,
 	max = 68,
 ): string {
-	const clean = title.replace(/\s+/g, " ").trim();
 	const suffix = ` — ${siteTitle}`;
 	const plainSiteTitle = siteTitle.replace(/™/g, "");
-	if (
-		clean === siteTitle ||
-		clean === plainSiteTitle ||
-		clean.includes(siteTitle) ||
-		clean.includes(plainSiteTitle) ||
-		clean.endsWith(` — ${siteTitle}`) ||
-		clean.endsWith(` | ${siteTitle}`)
-	) {
+	let clean = title.replace(/\s+/g, " ").trim();
+	clean = clean
+		.replaceAll(/\bOpenMind Foundation\b/gi, siteTitle)
+		.replace(/(?:\s*[—–|-]\s*OpenMind™?\s*Foundation)+\s*$/gi, "")
+		.trim();
+
+	if (clean === siteTitle || clean === plainSiteTitle) return siteTitle;
+	if (clean.endsWith(siteTitle) || clean.endsWith(plainSiteTitle)) {
 		return clean;
 	}
 	if (`${clean}${suffix}`.length <= max) return `${clean}${suffix}`;

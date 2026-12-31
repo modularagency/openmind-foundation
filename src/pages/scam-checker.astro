@@ -1,7 +1,37 @@
 ---
 import ScamPageLayout from "../layouts/ScamPageLayout.astro";
 import ScamTriage from "../components/scam/ScamTriage";
+import FaqList from "../components/editorial/FaqList.astro";
 import Icon from "../components/Icon.astro";
+import { faqPageNode } from "../lib/structured-data";
+
+const faqs = [
+	{
+		question: "Is the Scam Checker free to use?",
+		answer:
+			"Yes. The checker is free, needs no account and does not ask for payment. Courses are free forever; paid workshops help fund community sessions.",
+	},
+	{
+		question: "Does the checker send my message anywhere?",
+		answer:
+			"The guided check and pasted message check run in your browser. If you open the optional guided chat, those messages go to our server to match trusted UK advisories and are not stored. Never paste real passwords, card numbers or one-time codes.",
+	},
+	{
+		question: "Can it confirm whether something is a scam?",
+		answer:
+			"No. It describes patterns that are consistent with known scams and gives one clear next step. Only your bank, the FCA register, the police or another official body can confirm the facts.",
+	},
+	{
+		question: "Where does the advice come from?",
+		answer:
+			"Every scam pattern, source and contact is tied to documented UK guidance and official services. We publish the trusted sources register and review dates so you can check the basis yourself.",
+	},
+	{
+		question: "What should I do if I have already sent money or details?",
+		answer:
+			"Contact your bank straight away using the number on your card or 159, and report it to Action Fraud in England, Wales and Northern Ireland, or Police Scotland. The Report and recover guide sets out the next steps for each payment type.",
+	},
+];
 
 const promises = [
 	{ title: "Certainty, honestly", body: "It says “this pattern is consistent with a well-documented scam type”, not “you have been scammed”. Only your bank, the FCA register or the police can confirm some things." },
@@ -25,6 +55,7 @@ const moreHelp = [
 	description="Check suspicious messages, calls, links or companies for scam warning signs, with guided checks, recovery steps and official verification links."
 	active="checker"
 	minimal
+	jsonLd={faqPageNode("https://openmind.foundation/scam-checker", faqs)}
 >
 	<div class="container scam-checker-home">
 		<ScamTriage client:load />
@@ -67,5 +98,13 @@ const moreHelp = [
 				<p><a class="scam-btn" href="/scam-checker/about-this-tool">Read how this tool works <Icon name="arrow_forward" size={16} /></a></p>
 			</div>
 		</section>
+
 	</div>
+
+	<FaqList
+		id="scam-faq"
+		title="Questions people ask before using the checker"
+		intro="Plain answers about privacy, limits and what to do if money or personal details are already involved."
+		items={faqs}
+	/>
 </ScamPageLayout>

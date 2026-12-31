@@ -4,7 +4,7 @@ import ForumApp from "../../components/forum/ForumApp";
 import {
 	forumAreas,
 	forumCategories,
-	forumThreads,
+	forumThreadSummaries,
 	getForumCategory,
 } from "../../data/forum";
 import "../../styles/forum.css";
@@ -20,7 +20,7 @@ if (!category) {
 
 <Base
 	title={category.title}
-	description={`${category.description} Read and reply to community threads in plain English.`}
+	description={`${category.description} Read the community forum preview in plain English.`}
 >
 	<header class="forum-category-hero">
 		<div class="container">
@@ -33,7 +33,7 @@ if (!category) {
 	</header>
 
 	<ForumApp
-		threads={forumThreads}
+		threads={forumThreadSummaries}
 		categories={forumCategories}
 		areas={forumAreas}
 		initialTopic={category.slug}

@@ -44,9 +44,13 @@ export async function loadTools(): Promise<ToolView[]> {
 				orderBy: { featured: "desc", updated_at: "desc" },
 			});
 			if (error) throw error;
-			return entries.map(toToolView);
+			// Andromeda is OpenMind's own helper, not a third-party directory
+			// listing; keep it out even if an older CMS seed still contains it.
+			return entries
+				.map(toToolView)
+				.filter((tool) => tool.slug !== "andromeda");
 		},
-		STARTER_TOOLS,
+		STARTER_TOOLS.filter((tool) => tool.slug !== "andromeda"),
 		"tools",
 	);
 }

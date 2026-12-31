@@ -652,6 +652,18 @@ export const forumThreads: ForumThread[] = [
 	},
 ];
 
+export type ForumThreadSummary = Omit<ForumThread, "body" | "replies"> & {
+	replyCount: number;
+};
+
+/** List pages only need card fields; thread bodies and replies load on open. */
+export const forumThreadSummaries: ForumThreadSummary[] = forumThreads.map(
+	({ body: _body, replies, ...rest }) => ({
+		...rest,
+		replyCount: replies.length,
+	}),
+);
+
 export const replyCount = (thread: ForumThread) => thread.replies.length;
 
 export const threadsForCategory = (category: string) =>

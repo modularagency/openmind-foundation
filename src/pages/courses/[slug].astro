@@ -7,6 +7,7 @@ import { loadCourse, loadCourses } from "../../lib/content";
 import { courseImage } from "../../data/course-images";
 import { studioVisuals } from "../../data/studio-visuals";
 import { absoluteUrl, publicOrigin } from "../../lib/site";
+import { courseNode } from "../../lib/structured-data";
 import { COURSE_FORMAT_LABELS } from "../../lib/types";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -56,10 +57,11 @@ if (Astro.cache?.enabled && result.cacheHint) {
 	Astro.cache.set(result.cacheHint as never);
 }
 
+const siteUrl = publicOrigin(Astro.url.origin, import.meta.env.DEV);
 const seo = result.entry
 	? getSeoMeta(result.entry as never, {
 			siteTitle: "OpenMind™ Foundation",
-			siteUrl: publicOrigin(Astro.url.origin, import.meta.env.DEV),
+			siteUrl,
 			path: Astro.url.pathname.replace(/\/$/, ""),
 		})
 	: null;
@@ -89,6 +91,8 @@ const next =
 		: undefined;
 
 const heroImage = courseImage(course);
+const courseUrl = absoluteUrl(`/courses/${course.slug}`, siteUrl);
+const courseDescription = `${course.summary} Plain-English lessons, written for beginners and busy people.`;
 
 const lessonVisuals = [
 	studioVisuals.studio21,
@@ -122,15 +126,23 @@ const railItems = [
 	pageTitle={seo?.ogTitle}
 	description={seo?.description ??
 		`${course.summary} Plain-English lessons, written for beginners and busy people.`}
-	image={seo?.ogImage}
-	canonical={seo?.canonical ??
-		absoluteUrl(
-			`/courses/${course.slug}`,
-			publicOrigin(Astro.url.origin, import.meta.env.DEV),
-		)}
+	image={seo?.ogImage ?? heroImage.src}
+	imageAlt={heroImage.alt}
+	canonical={seo?.canonical ?? courseUrl}
 	content={result.entry
 		? { collection: "courses", id: result.entry.data.id, slug }
 		: undefined}
+	jsonLd={courseNode({
+		name: course.title,
+		description: courseDescription,
+		url: courseUrl,
+		siteUrl,
+		level: course.level,
+		format: course.format,
+		duration: course.duration,
+		priceLabel: course.priceLabel ?? "Free to read",
+		teaches: outcomeItems.slice(0, 8),
+	})}
 >
 	<div class="course-page">
 	<section class="course-hero" data-rail-group>

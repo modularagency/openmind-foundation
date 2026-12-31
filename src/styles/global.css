@@ -805,6 +805,12 @@ a.card:hover {
 	color: var(--md-sys-color-surface);
 }
 
+.directory__loading {
+	margin: var(--space-4) 0 0;
+	text-align: center;
+	font-size: var(--text-small);
+}
+
 .directory__footer {
 	display: flex;
 	justify-content: center;

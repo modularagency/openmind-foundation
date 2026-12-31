@@ -5251,7 +5251,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "OpenMind Foundation\u2122",
+                  "text": "OpenMind\u2122 Foundation",
                   "marks": [
                     "b3l1"
                   ],
@@ -5423,7 +5423,7 @@
                 },
                 {
                   "_type": "span",
-                  "text": "OpenMind Foundation\u2122",
+                  "text": "OpenMind\u2122 Foundation",
                   "marks": [
                     "b11l1"
                   ],
@@ -13267,21 +13267,6 @@
           "best_for": "Making a formal paragraph sound natural without losing its meaning.",
           "url": "https://www.deepl.com/write",
           "featured": false
-        }
-      },
-      {
-        "id": "andromeda",
-        "status": "published",
-        "data": {
-          "name": "Andromeda",
-          "summary": "The OpenMind Foundation helper, built to answer beginner questions in plain English.",
-          "category": "writing-admin",
-          "tags": "questions, help, openmind",
-          "pricing": "free",
-          "privacy": "no-account",
-          "best_for": "Asking the question you think is too basic before you try a bigger tool.",
-          "url": "https://openmind.foundation/ask-andromeda",
-          "featured": true
         }
       }
     ],

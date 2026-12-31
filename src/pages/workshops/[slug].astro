@@ -8,6 +8,8 @@ import {
 	getWorkshopBySlug,
 	seatsRemaining,
 } from "../../lib/workshops/store";
+import { mergeEnv } from "../../lib/payments";
+import { workerBindings } from "../../lib/worker-env";
 import {
 	formatMoney,
 	formatSession,
@@ -25,6 +27,7 @@ if (!workshop || !db) {
 }
 
 const remaining = await seatsRemaining(db, workshop);
+const paymentsLive = Boolean(mergeEnv(workerBindings).STRIPE_SECRET_KEY);
 const params = Astro.url.searchParams;
 const cancelled = params.get("cancelled") === "1";
 const error = params.get("error");
@@ -137,8 +140,9 @@ const buttonLabel =
 						you need to the booking form and we will arrange it.
 					</p>
 					<p>
-						Payment is by card through Stripe. Free sessions confirm straight
-						away, and paid seats are held for fifteen minutes while you pay.
+						{paymentsLive
+							? "Payment is by card through Stripe. Free sessions confirm straight away, and paid seats are held for fifteen minutes while you pay."
+							: "Card payment is not switched on yet, so this page does not take payment. Register your interest and we will email you when booking opens."}
 					</p>
 				</div>
 			</aside>
@@ -167,8 +171,19 @@ const buttonLabel =
 						<p>
 							This session is full. Ask us about a waitlist or the next date.
 						</p>
-						<a class="btn btn--outlined" href="/book">
-							Ask about a waitlist
+						<a class="btn btn--outlined" href="/book#booking">
+							Register interest
+						</a>
+					</div>
+				) : !paymentsLive ? (
+					<div class="booking-panel__sold">
+						<p>
+							Card payments are not live yet, so this page is not taking
+							bookings or payment. Register your interest and we will email you
+							when confirmed booking opens.
+						</p>
+						<a class="btn btn--filled" href="/book#booking">
+							Register workshop interest
 						</a>
 					</div>
 				) : (
