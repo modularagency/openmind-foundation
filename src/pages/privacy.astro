@@ -72,7 +72,9 @@ const updated = "31 December 2026";
 				details or any other personal data. When the PIN is entered, we set an
 				HTTP-only cookie so the Learning Hub stays unlocked on that browser for
 				up to 12 hours. Failed attempts are counted server-side and limited to
-				slow down guessing. Courses remain free to read without the PIN.
+				slow down guessing; we store a short-lived hashed IP attempt counter in
+				our database for that purpose. Courses remain free to read without the
+				PIN.
 			</p>
 
 			<h2>Third parties</h2>

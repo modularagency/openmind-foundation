@@ -7,7 +7,7 @@ export const CONTENT_SECURITY_POLICY = [
 	"font-src 'self' data:",
 	"connect-src 'self'",
 	"media-src 'self'",
-	"frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com",
+	"frame-src 'self' https://js.stripe.com https://checkout.stripe.com https://hooks.stripe.com https://www.youtube.com https://www.youtube-nocookie.com",
 	"worker-src 'self' blob:",
 	"manifest-src 'self'",
 	"object-src 'none'",
