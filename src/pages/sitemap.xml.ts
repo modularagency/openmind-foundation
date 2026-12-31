@@ -24,6 +24,7 @@ const STATIC_PATHS = [
 	"/for-educators",
 	"/forum",
 	"/glossary",
+	"/guides/website-and-ai-threats",
 	"/knowledge-base",
 	"/news",
 	"/pathways",

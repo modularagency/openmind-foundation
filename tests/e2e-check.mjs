@@ -56,6 +56,7 @@ const routes = [
 	"/repos",
 	"/glossary",
 	"/cheat-sheets",
+	"/guides/website-and-ai-threats",
 	"/knowledge-base",
 ];
 

@@ -1,0 +1,605 @@
+---
+import Base from "../../layouts/Base.astro";
+import DiscoveryBand from "../../components/editorial/DiscoveryBand.astro";
+import { editorialVisuals } from "../../data/editorial-visuals";
+
+const reviewed = "31 December 2026";
+const heroVisual = editorialVisuals.knowledgeSafety;
+
+const sections = [
+	{ id: "what-changed", label: "What AI has actually changed" },
+	{ id: "practical", label: "Practical self-protection" },
+	{ id: "help", label: "When to ask for help" },
+	{ id: "further-reading", label: "Further reading and tools" },
+];
+
+const relatedLinks = [
+	{
+		title: "Scam Checker",
+		body: "Guided, plain-English help for a suspicious message, call, link or company, with clear next steps.",
+		href: "/scam-checker",
+		label: "Open the Scam Checker",
+	},
+	{
+		title: "Protect Yourself",
+		body: "Passkeys, two-step verification, family safe words and callback scripts for everyday life.",
+		href: "/scam-checker/protect-yourself",
+		label: "Read the safety habits",
+	},
+	{
+		title: "AI Knowledge Base",
+		body: "Longer answers on privacy, AI at work and what to do after a scam attempt.",
+		href: "/knowledge-base",
+		label: "Browse the guides",
+	},
+];
+---
+
+<Base
+	title="AI, Websites, and Everyday Online Safety: What’s Actually Changed"
+	description="A calm, plain-English guide to what AI has changed online, the everyday habits that still protect us, and when to ask a trustworthy web professional for help."
+>
+	<header class="guide-hero">
+		<div class="container guide-hero__grid">
+			<div class="guide-hero__copy">
+				<h1>AI, Websites, and Everyday Online Safety: What’s Actually Changed</h1>
+				<p class="lead guide-hero__lead">
+					If the headlines about AI hackers have left you feeling behind, take a
+					breath. You do not need to become a cybersecurity expert to keep
+					yourself, your family or a small organisation safer online. Most of
+					what protects us has not changed at all: sensible habits, a moment of
+					pause and a few doors kept properly locked.
+				</p>
+				<p class="guide-hero__meta">
+					Independent public education · Last reviewed {reviewed}
+				</p>
+			</div>
+
+			<figure class="guide-hero__media">
+				<img
+					src={heroVisual.src}
+					alt={heroVisual.alt}
+					width={heroVisual.width}
+					height={heroVisual.height}
+					loading="eager"
+					decoding="async"
+					fetchpriority="high"
+				/>
+				<figcaption>
+					Illustration: a simple shield around the phone we already carry.
+				</figcaption>
+			</figure>
+		</div>
+	</header>
+
+	<section class="section guide-body" aria-label="Guide contents">
+		<div class="container om-split guide-body__grid">
+			<aside class="guide-rail om-sticky-rail">
+				<nav class="guide-toc" aria-labelledby="toc-title">
+					<p class="guide-rail__label" id="toc-title">In this guide</p>
+					<ol class="guide-toc__list">
+						{
+							sections.map((section) => (
+								<li>
+									<a class="guide-toc__link" href={`#${section.id}`}>
+										{section.label}
+									</a>
+								</li>
+							))
+						}
+					</ol>
+				</nav>
+
+				<div class="guide-rail__note">
+					<p>
+						The tools have become faster. The basic advice has stayed remarkably
+						steady.
+					</p>
+				</div>
+			</aside>
+
+			<div class="guide-content">
+				<section
+					class="guide-section"
+					id="what-changed"
+					aria-labelledby="what-changed-title"
+				>
+					<h2 id="what-changed-title">What AI has actually changed</h2>
+					<p>
+						Think about the difference between one person trying front doors on a
+						street and a hundred people doing it at the same time. Automated
+						tools can try thousands of usernames and passwords in an hour, and
+						they never get bored. That is the main change: speed and scale, not
+						magic.
+					</p>
+					<p>
+						The same goes for messages. A phishing email used to be easy to spot
+						because the English was clumsy and the story made little sense. Now a
+						convincing message can be written in clear, polite prose, at any
+						hour, in any language. It may mention a real supplier, a recent order
+						or a project you actually recognise.
+					</p>
+					<p>
+						Fake websites have improved in the same way. A copy of a login page or
+						invoice portal can look neat, use the right logo and load quickly on a
+						phone. The polish is the point. It gives us a reason to stop checking
+						and start trusting the surface.
+					</p>
+					<p>
+						Yet AI does not walk through a locked door on its own. It still needs
+						a weak spot to aim at: a password used on several sites, an old staff
+						account nobody remembers, a website plugin left out of date for years,
+						or a person who is rushing.
+					</p>
+					<p>
+						That is worth holding on to. When a headline says an AI system broke
+						into something, the useful question is usually simpler: what was left
+						open, and how long had it been that way? The answer is often ordinary,
+						and often fixable.
+					</p>
+
+					<aside class="guide-callout">
+						<p class="guide-callout__title">The useful question</p>
+						<p>
+							Most online trouble still comes from familiar things: reused
+							passwords, forgotten logins, missed updates and a rushed click.
+							None of those needs a technical specialist to understand.
+						</p>
+					</aside>
+				</section>
+
+				<section
+					class="guide-section"
+					id="practical"
+					aria-labelledby="practical-title"
+				>
+					<h2 id="practical-title">Practical self-protection for everyone</h2>
+					<p>
+						You do not need to read server logs or learn a programming language. A
+						handful of habits covers most of the ground, whether you are looking
+						after your own email or a charity website.
+					</p>
+
+					<h3>Accounts and access</h3>
+					<p>
+						Use a different password for each important account, especially email,
+						banking and anything that controls a website. A password manager makes
+						this easier by remembering them for you. The one password you need to
+						recall is the one that opens the manager itself.
+					</p>
+					<p>
+						Turn on two-step verification wherever it is offered. A code or
+						approval prompt on your phone means a stolen password is not enough on
+						its own. If someone rings asking for that code, do not read it out,
+						even if they sound like your bank, your email provider or your website
+						host.
+					</p>
+					<p>
+						It is also worth knowing who still has keys. Who can log in to your
+						website, your domain account and your business email? If a former
+						helper, a previous web designer or an old supplier still has access,
+						ask for it to be removed. Keep the list short and current.
+					</p>
+
+					<h3>Spotting smarter scams</h3>
+					<p>
+						Clever writing is no longer a sign of legitimacy. A message can have
+						perfect spelling, the right logo and a calm tone and still be a fake.
+						The clue is usually in the request, not the grammar.
+					</p>
+					<p>
+						Slow down when an email, invoice or text creates urgency. A supplier
+						changing bank details, a website warning that your site will be shut
+						down, or a request to confirm a payment before the end of the day all
+						deserve a second look.
+					</p>
+					<p>
+						Check through a route you already trust. Open the organisation’s own
+						app, use the number on your card or invoice, or contact the person
+						through a channel you used before. Do not use the link or phone number
+						in the message that arrived out of the blue.
+					</p>
+
+					<aside class="guide-callout">
+						<p class="guide-callout__title">A simple pause</p>
+						<p>
+							If a message asks you to act quickly, that is the moment to wait five
+							minutes and check it another way. Urgency is often the main tool a
+							scammer has.
+						</p>
+					</aside>
+
+					<h3>Knowing where your things live</h3>
+					<p>
+						Many small organisations discover after a problem that nobody is quite
+						sure who hosts the website, who owns the domain name or who to call
+						when email stops working. That uncertainty makes every decision slower,
+						especially in a hurry.
+					</p>
+					<p>
+						Keep a plain written note, on paper or in a secure shared file, with
+						the name of the company that hosts your website, the registrar for
+						your domain name and the contact for your email. Add the supplier or
+						web professional you would ring if something went wrong.
+					</p>
+					<p>
+						You do not need every technical detail. You need the names, the account
+						owner and a sensible route for help. If you are unsure where to start,
+						ask someone you trust to sit down with you and fill in the gaps.
+					</p>
+				</section>
+
+				<section class="guide-section" id="help" aria-labelledby="help-title">
+					<h2 id="help-title">When to ask for help</h2>
+					<p>
+						If you are worried about a business or charity website, it is
+						reasonable to ask for help before something goes wrong. A trustworthy
+						professional will welcome a few straight questions. You do not need to
+						judge the technical answers; you can judge how clearly they explain
+						them.
+					</p>
+					<p>
+						Ask whether the review is defensive and authorised. A proper review is
+						agreed in writing, stays within the scope you have approved and is
+						designed not to disrupt live customers. Nobody should be testing your
+						website without your permission, and you should know what they are
+						checking before they begin.
+					</p>
+					<p>
+						Ask for findings in plain English. You should be able to tell what is
+						urgent, what can wait and what is normal background noise. If every
+						sentence is designed to alarm you, or the advice moves straight to a
+						large payment before you understand the problem, take a step back and
+						get a second opinion.
+					</p>
+					<p>
+						Ask what is a real risk and what is a scare tactic. A missing backup, a
+						shared admin password or a form sending customer details to an unknown
+						address are real issues. A long list of generic warnings is less
+						useful. Good advice helps you decide what to fix first and what you
+						can safely ignore for now.
+					</p>
+
+					<aside class="guide-note">
+						<h3>A note on independence</h3>
+						<p>
+							OpenMind Foundation publishes free public guidance and does not sell
+							security testing or handle client website data. If you run a
+							business and are looking for a hands-on, defensive website review,
+							our sister practice{" "}
+							<a
+								href="https://edinburghdesignstudio.com/services/ai-era-security-resilience-review/"
+								target="_blank"
+								rel="noopener noreferrer"
+							>The Edinburgh Design Studio offers scoped commercial reviews</a>{" "}
+							separately. Its new review page sets out what is covered and how the
+							work is kept distinct from OpenMind Foundation.
+						</p>
+					</aside>
+				</section>
+
+				<section
+					class="guide-section"
+					id="further-reading"
+					aria-labelledby="further-reading-title"
+				>
+					<h2 id="further-reading-title">Further reading and related tools</h2>
+					<p>
+						If you spot something suspicious, the{" "}
+						<a href="/scam-checker">OpenMind Scam Checker</a> walks through warning
+						signs in plain English and points you to official routes for reporting
+						and recovery. It never asks for passwords or card details.
+					</p>
+					<p>
+						For the everyday habits behind stronger accounts, read{" "}
+						<a href="/scam-checker/protect-yourself">Protect Yourself</a> and our
+						short guide to{" "}
+						<a href="/news/phone-settings-worth-changing">two-step security you can set up once</a>.
+						If you help a community group or a small team, the{" "}
+						<a href="/knowledge-base">AI Knowledge Base</a> collects the longer
+						answers in one place, including{" "}
+						<a href="/news/why-ai-makes-things-up">why a confident AI answer can still be wrong</a>.
+					</p>
+
+					<ul class="guide-links">
+						{
+							relatedLinks.map((item) => (
+								<li class="guide-link-card om-card-interactive">
+									<h3>
+										<a class="om-card-link" href={item.href}>{item.title}</a>
+									</h3>
+									<p>{item.body}</p>
+									<span class="guide-link-card__more" aria-hidden="true">
+										{item.label}
+									</span>
+								</li>
+							))
+						}
+					</ul>
+				</section>
+			</div>
+		</div>
+	</section>
+
+	<DiscoveryBand
+		title="Keep checking, calmly"
+		body="Start with a suspicious message, or build a little confidence with a short plain-English guide."
+		links={[
+			{ label: "Open the Scam Checker", href: "/scam-checker" },
+			{ label: "Browse the Knowledge Base", href: "/knowledge-base" },
+			{ label: "Read the AI Glossary", href: "/glossary" },
+		]}
+	/>
+</Base>
+
+<style>
+	.guide-hero {
+		padding-block: var(--space-24) var(--space-16);
+	}
+
+	.guide-hero__grid {
+		display: grid;
+		gap: var(--space-10);
+		align-items: center;
+	}
+
+	.guide-hero__copy {
+		display: grid;
+		justify-items: start;
+	}
+
+	.guide-hero h1 {
+		max-width: 19ch;
+		font-size: min(clamp(calc(var(--u) * 4.5), 3.2vw + calc(var(--u) * 1.25), calc(var(--u) * 6.5)), var(--om-heading-max));
+		font-weight: 500;
+		line-height: var(--leading-display);
+		letter-spacing: var(--tracking-display);
+		text-wrap: balance;
+	}
+
+	.guide-hero__lead {
+		margin-top: var(--space-6);
+		max-width: var(--measure);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-lead);
+		line-height: var(--leading-body);
+	}
+
+	.guide-hero__meta {
+		margin-top: var(--space-6);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.guide-hero__media {
+		display: grid;
+		gap: var(--space-4);
+		margin: 0;
+	}
+
+	.guide-hero__media img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.guide-hero__media figcaption {
+		max-width: var(--measure);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.guide-body {
+		padding-block: var(--space-12) var(--space-16);
+	}
+
+	.guide-body__grid {
+		align-items: start;
+	}
+
+	.guide-rail {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.guide-rail__label {
+		margin-bottom: var(--space-3);
+		color: var(--md-sys-color-on-surface);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		line-height: var(--leading-ui);
+	}
+
+	.guide-toc__list {
+		display: grid;
+		gap: var(--space-1);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.guide-toc__list li {
+		margin: 0;
+	}
+
+	.guide-toc__link {
+		display: block;
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--md-sys-shape-corner-sm);
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-ui);
+		line-height: var(--leading-ui);
+		text-decoration: none;
+		transition: background-color var(--md-sys-motion-duration-150)
+			var(--md-sys-motion-easing-standard),
+			color var(--md-sys-motion-duration-150) var(--md-sys-motion-easing-standard);
+	}
+
+	.guide-toc__link:hover,
+	.guide-toc__link:focus-visible {
+		background: var(--md-sys-color-surface-container-high);
+		color: var(--md-sys-color-on-surface);
+	}
+
+	.guide-rail__note {
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container-low);
+	}
+
+	.guide-rail__note p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.guide-content {
+		max-width: var(--measure);
+	}
+
+	.guide-section + .guide-section {
+		margin-top: var(--space-20);
+	}
+
+	.guide-section h2 {
+		margin-bottom: var(--space-4);
+		font-size: var(--text-h3);
+		font-weight: 500;
+		line-height: var(--leading-heading);
+		letter-spacing: var(--tracking-heading);
+		text-wrap: balance;
+	}
+
+	.guide-section h3 {
+		margin-top: var(--space-10);
+		margin-bottom: var(--space-3);
+		font-size: var(--text-h4);
+		font-weight: 500;
+		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
+		text-wrap: balance;
+	}
+
+	.guide-section p {
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--text-body-lg);
+		line-height: var(--leading-body);
+	}
+
+	.guide-section p + p {
+		margin-top: var(--space-5);
+	}
+
+	.guide-section p a {
+		color: var(--md-sys-color-on-surface);
+		text-underline-offset: 3px;
+	}
+
+	.guide-section p a:hover,
+	.guide-section p a:focus-visible {
+		text-decoration: underline;
+	}
+
+	.guide-callout,
+	.guide-note {
+		margin-top: var(--space-10);
+		padding: var(--space-6);
+		border-radius: var(--radius-card);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.guide-callout__title {
+		margin-bottom: var(--space-2);
+		color: var(--md-sys-color-on-surface) !important;
+		font-size: var(--text-ui) !important;
+		font-weight: 500;
+	}
+
+	.guide-note h3 {
+		margin-top: 0;
+		margin-bottom: var(--space-3);
+	}
+
+	.guide-links {
+		display: grid;
+		gap: var(--grid-gap);
+		margin: var(--space-10) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.guide-link-card {
+		display: grid;
+		align-content: start;
+		gap: var(--space-3);
+		padding: var(--space-6);
+		border-radius: var(--om-card-radius);
+		background: var(--md-sys-color-surface-container);
+	}
+
+	.guide-link-card:hover {
+		background: var(--md-sys-color-surface-container-high);
+	}
+
+	.guide-link-card h3 {
+		margin: 0;
+		font-size: var(--text-h4);
+		font-weight: 500;
+		line-height: var(--leading-card-title);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.guide-link-card p {
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	.guide-link-card__more {
+		margin-top: var(--space-2);
+		color: var(--md-sys-color-outline);
+		font-size: var(--text-small);
+		line-height: var(--leading-body-compact);
+	}
+
+	@media (min-width: 768px) {
+		.guide-hero__grid {
+			grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+			gap: var(--space-16);
+		}
+
+		.guide-links {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.guide-hero {
+			padding-block: var(--space-30) var(--space-20);
+		}
+
+		.guide-rail {
+			padding-right: var(--space-8);
+		}
+	}
+
+	@media (max-width: 767px) {
+		.guide-body {
+			padding-block: var(--space-10) var(--space-14);
+		}
+
+		.guide-section h2 {
+			font-size: var(--text-h4);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.guide-toc__link {
+			transition: none;
+		}
+	}
+</style>
